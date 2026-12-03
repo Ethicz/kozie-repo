@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="repository.kozie" name="Kozie Repository" version="1.0.0" provider-name="Pixel Slasher">
+<addon id="repository.kozie" name="Kozie Repository" version="1.1.0" provider-name="Pixel Slasher">
 	<extension point="xbmc.addon.repository" name="Kozie Repository">
 		<!-- Kodi 20 (Nexus) -->
 		<dir maxversion="20.9.9">
@@ -16,10 +16,23 @@
 			<datadir zip="true">https://ethicz.github.io/kozie-repo/omega/zips/</datadir>
 			<hashes>sha256</hashes>
 		</dir>
+		<!-- Kozie is built on Arctic Fuse 3: its helper add-ons (SkinVariables, TMDb Helper and
+		     TMDb Helper's sync modules) come straight from their author, jurialmunkey, so they
+		     update from the source. Same folders his own repository uses. -->
+		<dir minversion="21.0.0" maxversion="21.90.900">
+			<info compressed="false">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips/addons.xml</info>
+			<checksum>https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips/addons.xml.md5</checksum>
+			<datadir zip="true">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips/</datadir>
+		</dir>
+		<dir minversion="21.90.901">
+			<info compressed="false">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/piers/zips/addons.xml</info>
+			<checksum>https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/piers/zips/addons.xml.md5</checksum>
+			<datadir zip="true">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/piers/zips/</datadir>
+		</dir>
 	</extension>
 	<extension point="xbmc.addon.metadata">
 		<summary lang="en_GB">Kozie: the skin, its helper and updates</summary>
-		<description lang="en_GB">Installs and updates Kozie, a streaming-style, touch-friendly home for Kodi, and the Kozie Helper. Served over HTTPS from GitHub Pages.</description>
+		<description lang="en_GB">Installs and updates Kozie (a streaming-style skin built on Arctic Fuse 3) and Kozie Helper, plus the Arctic Fuse helper add-ons from jurialmunkey. Served over HTTPS.</description>
 		<platform>all</platform>
 		<license>GPL-2.0-or-later</license>
 		<source>https://github.com/Ethicz/kozie-repo</source>
@@ -29,72 +42,56 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="0.8.0" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="1.0.0" provider-name="Pixel Slasher">
 	<requires>
-		<import addon="xbmc.python" version="3.0.0"/>
+		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
 	<extension point="xbmc.python.script" library="default.py">
 		<provides>executable</provides>
 	</extension>
-	<!-- No <provides>: the plugin only feeds home rows, so it stays out of the add-on lists -->
-	<extension point="xbmc.python.pluginsource" library="plugin.py"/>
 	<extension point="xbmc.service" library="service.py"/>
-	<extension point="kodi.context.item">
-		<menu id="kodi.core.main">
-			<item library="context_add.py">
-				<label>32001</label>
-				<visible>ListItem.IsFolder + !ListItem.IsParentFolder + !String.IsEmpty(ListItem.FolderPath) + !Window.IsActive(home)</visible>
-			</item>
-			<item library="context_customize.py">
-				<label>32002</label>
-				<visible>Window.IsActive(home) + Skin.HasSetting(sl.initialized)</visible>
-			</item>
-		</menu>
-	</extension>
 	<extension point="xbmc.addon.metadata">
 		<platform>all</platform>
-		<summary lang="en_GB">Rows, one-minute setup, players and touch gestures for the Kozie skin</summary>
-		<description lang="en_GB">Runs the Kozie home screen: streaming-style rows from TMDb Helper (Top 10, Trending, New Releases and more), your Trakt lists as rows, Continue Watching, a one-minute first-run setup (TMDb Helper, players for your services, Trakt, Live TV), the Finding sources and Next episode screens, and swipe gestures. Stores nothing outside Kodi, never reads account details, and sends no analytics.</description>
+		<summary lang="en_GB">Quick setup, Trakt lists and touch gestures for the Kozie skin</summary>
+		<description lang="en_GB">Sets up Kozie in about a minute: TMDb Helper ready to go, optional Trakt sign-in, and a simple list of your Trakt lists to show as rows. Also adds swipe gestures for touch screens and fetches missing subtitles. Never reads or stores account details and sends no analytics.</description>
 		<license>GPL-2.0-or-later</license>
+		<source>https://github.com/Ethicz/kozie-repo</source>
 		<assets>
 			<icon>resources/icon.png</icon>
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" version="0.7.0" name="Kozie" provider-name="Pixel Slasher (based on Estuary by phil65, Ichabod Fletchman)">
-	<requires>
-		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="script.streamline.helper" version="0.8.0"/>
-	</requires>
-	<extension point="xbmc.gui.skin" debugging="false">
-		<!-- Landscape: tablet, TV and landscape phone. Navigation rail on the left. -->
-		<res width="1920" height="1440" aspect="4:3" default="false" folder="xml" />
-		<res width="1920" height="1280" aspect="3:2" default="false" folder="xml" />
-		<res width="1920" height="1200" aspect="16:10" default="false" folder="xml" />
-		<res width="2040" height="1080" aspect="17:9" default="false" folder="xml" />
-		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
-		<res width="2560" height="1080" aspect="21:9" default="false" folder="xml" />
-		<res width="2338" height="1080" aspect="19.5:9" default="false" folder="xml" />
-		<res width="2160" height="1080" aspect="18:9" default="false" folder="xml" />
-		<!-- Portrait: phones held upright. Bottom navigation. Windows without a portrait
-		     version fall back to the landscape folder automatically. -->
-		<res width="1080" height="1920" aspect="9:16" default="false" folder="portrait" />
-		<res width="1080" height="2160" aspect="9:18" default="false" folder="portrait" />
-		<res width="1080" height="2340" aspect="9:19.5" default="false" folder="portrait" />
-		<res width="1080" height="2400" aspect="9:20" default="false" folder="portrait" />
-		<res width="1200" height="1920" aspect="10:16" default="false" folder="portrait" />
-	</extension>
-	<extension point="xbmc.addon.metadata">
-		<platform>all</platform>
-		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
-		<source>https://pixelslasher.com/</source>
-		<summary lang="en_GB">Kozie: a streaming-style, touch-friendly home for Kodi. Make yourself comfortable.</summary>
-		<description lang="en_GB">Kozie gives Kodi a streaming-service home: a rotating billboard, Top 10 rows, Trending, New Releases and genre rows from TMDb Helper, your Trakt lists, a full title page with seasons, episodes and More Like This, and a Next episode countdown. Works by touch (tap, swipe right to go back, two-finger swipe down for Home) and by remote. Built on Estuary, so every Kodi feature stays available. Not affiliated with any streaming service.</description>
-		<disclaimer lang="en_GB">Kozie is an independent project and is not endorsed by the Kodi Foundation.</disclaimer>
-		<assets>
-			<icon>resources/icon.png</icon>
-			<fanart>resources/fanart.jpg</fanart>
-		</assets>
-	</extension>
+<addon id="skin.streamline" name="Kozie" provider-name="Pixel Slasher (based on Arctic Fuse 3 by jurialmunkey)" version="1.0.0">
+    <requires>
+        <import addon="xbmc.gui" version="5.17.0" />
+
+        <import addon="script.skinvariables" version="2.3.15" />
+        <import addon="plugin.video.themoviedb.helper" version="6.22.2" />
+        <import addon="resource.images.weathericons.white" version="0.0.1" />
+        <import addon="resource.images.studios.coloured" version="0.0.1" />
+        <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7" />
+        <import addon="script.streamline.helper" version="1.0.0" />
+    </requires>
+    <extension debugging="false" defaultthemename="Textures.xbt" effectslowdown="1" point="xbmc.gui.skin">
+        <res aspect="16:9" default="true" folder="1080i" width="1920" height="1080" />
+        <res aspect="3:2" default="false" folder="1080i" width="1620" height="1080" />
+        <res aspect="4:3" default="false" folder="1080i" width="1440" height="1080" />
+        <res aspect="16:10" default="false" folder="1080i" width="1728" height="1080" />
+        <res aspect="17:9" default="false" folder="1080i" width="2040" height="1080" />
+        <res aspect="21:9" default="false" folder="1080i" width="2520" height="1080" />
+        <res aspect="19.5:9" default="false" folder="1080i" width="2340" height="1080" />
+        <res aspect="18:9" default="false" folder="1080i" width="2160" height="1080" />
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Kozie: streaming-style home, ready to go with TMDb Helper</summary>
+        <description lang="en_GB">Kozie is a streaming-style Kodi skin built on Arctic Fuse 3 by jurialmunkey. It comes set up with movie and TV rows from TMDb Helper; the only thing left to choose is which Trakt lists to show. Works with a remote and with touch.</description>
+        <platform>all</platform>
+        <license>CC BY-NC-SA 4.0</license>
+        <source>https://github.com/Ethicz/kozie-repo</source>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
 </addon>
 </addons>
