@@ -2935,6 +2935,19 @@
         </definition>
     </include>
 
+    <!-- Kozie (Dec 3): genre tiles are coloured cards with the genre's name, no artwork downloads -->
+    <!-- TMDb Helper genre items are folders that open a discover list for one genre -->
+    <expression name="Exp_Kozie_GenreTile">[String.IsEqual(ListItem.DBType,genre) | [ListItem.IsFolder + String.Contains(ListItem.FolderPath,with_genres=) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(poster))]]</expression>
+    <variable name="Image_Kozie_Genre">
+        <value condition="String.IsEqual(ListItem.Label,Adventure) | String.IsEqual(ListItem.Label,Western)">special://skin/extras/kozie/genres/orange.png</value>
+        <value condition="String.IsEqual(ListItem.Label,Fantasy) | String.IsEqual(ListItem.Label,Sci-Fi &amp; Fantasy) | String.IsEqual(ListItem.Label,Science Fiction) | String.IsEqual(ListItem.Label,Mystery)">special://skin/extras/kozie/genres/purple.png</value>
+        <value condition="String.IsEqual(ListItem.Label,Drama) | String.IsEqual(ListItem.Label,History) | String.IsEqual(ListItem.Label,Documentary) | String.IsEqual(ListItem.Label,News)">special://skin/extras/kozie/genres/blue.png</value>
+        <value condition="String.IsEqual(ListItem.Label,Family) | String.IsEqual(ListItem.Label,Kids) | String.IsEqual(ListItem.Label,Animation)">special://skin/extras/kozie/genres/teal.png</value>
+        <value condition="String.IsEqual(ListItem.Label,Comedy) | String.IsEqual(ListItem.Label,Reality) | String.IsEqual(ListItem.Label,Talk)">special://skin/extras/kozie/genres/green.png</value>
+        <value condition="String.IsEqual(ListItem.Label,Romance) | String.IsEqual(ListItem.Label,Soap) | String.IsEqual(ListItem.Label,Music)">special://skin/extras/kozie/genres/pink.png</value>
+        <value condition="String.IsEqual(ListItem.Label,Crime) | String.IsEqual(ListItem.Label,TV Movie)">special://skin/extras/kozie/genres/gold.png</value>
+        <value>special://skin/extras/kozie/genres/red.png</value>
+    </variable>
     <include name="Layout_Landscape">
         <param name="detailed">false</param>
         <param name="selected">false</param>
@@ -2988,6 +3001,25 @@
                     <visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(tvshow.landscape))</visible>
                 </include>
 
+                <!-- Kozie genre tile: coloured card, name in the middle -->
+                <control type="group">
+                    <visible>$EXP[Exp_Kozie_GenreTile]</visible>
+                    <control type="image">
+                        <texture diffuse="$PARAM[diffuse]">$VAR[Image_Kozie_Genre]</texture>
+                        <aspectratio>scale</aspectratio>
+                    </control>
+                    <control type="label">
+                        <left>20</left>
+                        <right>20</right>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font_head_bold</font>
+                        <textcolor>ffffffff</textcolor>
+                        <shadowcolor>80000000</shadowcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </control>
+
                 <include content="Object_ProgressLine">
                     <param name="progress">ListItem.$PARAM[progress]</param>
                 </include>
@@ -3002,13 +3034,17 @@
                 <include content="Object_TraktOverlays" condition="$PARAM[indicator] + [Skin.HasSetting(Indicator.TraktWatchlist) | Skin.HasSetting(Indicator.TraktFavourites)]">
                 </include>
 
-                <include content="Layout_Labels" condition="![$PARAM[detailed]]">
-                    <param name="top">10</param>
-                    <param name="item_h">$PARAM[item_h]</param>
-                    <param name="affix">$PARAM[affix]</param>
-                    <param name="textcolor">$PARAM[textcolor]</param>
-                    <param name="use_label2">$PARAM[use_label2]</param>
-                </include>
+                <control type="group">
+                    <!-- the name is already on a genre tile -->
+                    <visible>!$EXP[Exp_Kozie_GenreTile]</visible>
+                    <include content="Layout_Labels" condition="![$PARAM[detailed]]">
+                        <param name="top">10</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="affix">$PARAM[affix]</param>
+                        <param name="textcolor">$PARAM[textcolor]</param>
+                        <param name="use_label2">$PARAM[use_label2]</param>
+                    </include>
+                </control>
 
                 <include content="Object_SelectBox" condition="$PARAM[selected]">
                     <param name="affix">$PARAM[affix]</param>

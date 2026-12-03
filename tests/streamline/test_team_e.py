@@ -566,3 +566,17 @@ class ParentItemTests(unittest.TestCase):
             self.assertFalse(appearance.hide_parent_folder_item())
         finally:
             appearance.get, appearance.put = orig_get, orig_put
+
+
+class GenreArtOffTests(unittest.TestCase):
+    """1.3.1: Kozie draws genre tiles itself; TMDb Helper's genre fanart lookups stay off."""
+
+    def test_turns_genre_fanart_off_never_on(self):
+        from resources.lib import tmdbh
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        store["genre_fanart"] = True
+        self.assertTrue(tmdbh.genre_pictures_off())
+        self.assertFalse(store["genre_fanart"])
+        self.assertTrue(tmdbh.genre_pictures_off())
+        self.assertFalse(store["genre_fanart"])
+        self.assertFalse(hasattr(tmdbh, "genre_pictures_on"))

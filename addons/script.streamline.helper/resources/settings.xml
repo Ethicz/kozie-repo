@@ -102,6 +102,12 @@
 					<visible>false</visible>
 					<control type="toggle"/>
 				</setting>
+				<setting id="genre_art_off_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
 				<setting id="parent_item_done" type="boolean" label="32000" help="">
 					<level>4</level>
 					<default>false</default>

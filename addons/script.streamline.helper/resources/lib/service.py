@@ -146,11 +146,15 @@ def run():
         addon().setSettingBool("defaults_done", True)
 
     def genre_tiles():
-        # 1.3: In Cinemas / Coming Soon rows become genre tiles, and genre tiles get pictures
+        # 1.3: In Cinemas / Coming Soon rows become genre tiles
         if not addon().getSettingBool("genres_done"):
             from . import rows
-            if tmdbh.genre_pictures_on() and rows.genre_tiles_once():
+            if rows.genre_tiles_once():
                 addon().setSettingBool("genres_done", True)
+        # 1.3.1: Kozie draws genre tiles itself; no genre picture downloads
+        if not addon().getSettingBool("genre_art_off_done"):
+            if tmdbh.genre_pictures_off():
+                addon().setSettingBool("genre_art_off_done", True)
 
     def default_player():
         # 1.2.2: use TMDb Helper's default player when one is set (undo the old "ask every time")

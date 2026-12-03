@@ -75,13 +75,15 @@ def restore_default_player():
     return True
 
 
-def genre_pictures_on():
-    """Genre tiles get a picture (TMDb Helper's "genre fanart", fetched once and cached)."""
+def genre_pictures_off():
+    """Kozie draws its own genre tiles, so TMDb Helper's "genre fanart" stays off. (1.3.0 turned it
+    on: it looks up films for every genre to pick pictures, which showed a looping 2% progress
+    bar.) Turns it off when on; never turns it on."""
     a = _tmdbh()
     if a is None:
         return False
-    if not a.getSettingBool("genre_fanart"):
-        _set(a, "Bool", "genre_fanart", True)
+    if a.getSettingBool("genre_fanart"):
+        _set(a, "Bool", "genre_fanart", False)
     return True
 
 
