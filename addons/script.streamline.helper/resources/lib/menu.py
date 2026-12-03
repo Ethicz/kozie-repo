@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Kozie Helper menu (opening Kozie Helper from Add-ons) and its simple actions."""
 import xbmcgui
+import xbmc
 
 from . import appearance, rowcopy, rows, tmdbh, trakt, wizard
 from .text import t, addon
@@ -92,6 +93,9 @@ def show():
     d = xbmcgui.Dialog()
     while True:
         items = [
+            ("media", "Media & services"),
+            ("suite", "Manage Kozie installation"),
+            ("connections", "Players & connected services"),
             ("rows", t("act_rows")),
             ("lists", t("act_lists")),
             ("trakt", t("act_trakt")),
@@ -103,6 +107,7 @@ def show():
             ("wizard", t("act_wizard")),
             ("player_movie", "%s: %s" % (t("act_player_movie"), _player_state("movie"))),
             ("player_tv", "%s: %s" % (t("act_player_tv"), _player_state("tv"))),
+            ("pack", "Manage compatible players"),
             ("players", t("act_players")),
             ("more", t("act_more")),
         ]
@@ -110,7 +115,18 @@ def show():
         if pick < 0:
             return
         key = items[pick][0]
-        if key == "rows":
+        if key == "media":
+            from . import players
+            try: players.cleanup()
+            except (OSError,RuntimeError): pass
+            xbmc.executebuiltin("RunScript(plugin.video.kozie,manage)", wait=True)
+        elif key == "suite":
+            from . import suite
+            suite.show()
+        elif key == "connections":
+            from . import suite
+            suite.connections()
+        elif key == "rows":
             rows.run()
         elif key == "lists":
             wizard.choose_lists()
@@ -135,6 +151,9 @@ def show():
             tmdbh.choose_default_player("movie")
         elif key == "player_tv":
             tmdbh.choose_default_player("tv")
+        elif key == "pack":
+            from . import playerpack
+            playerpack.show()
         elif key == "players":
             tmdbh.update_players()
         elif key == "more":

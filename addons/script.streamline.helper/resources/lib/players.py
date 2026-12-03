@@ -1,27 +1,15 @@
-# -*- coding: utf-8 -*-
-"""Kozie bundles no TMDb Helper players. Older Kozie versions wrote kozie.*.json players;
-cleanup() removes only those files and never touches any other player."""
-import os
-
-import xbmcvfs
-
-FOLDER = "special://profile/addon_data/plugin.video.themoviedb.helper/players/"
-PREFIX = "kozie."
-
-
+"""Register Kozie's own player without touching other player definitions."""
+import os, shutil
+import xbmcvfs, xbmcaddon
+FOLDER="special://profile/addon_data/plugin.video.themoviedb.helper/players/"
+NAME="kozie.playback.json"
 def cleanup():
-    folder = xbmcvfs.translatePath(FOLDER)
-    try:
-        names = os.listdir(folder)
-    except OSError:
-        return 0
-    removed = 0
-    for name in names:
-        path = os.path.join(folder, name)
-        if name.startswith(PREFIX) and name.endswith(".json") and os.path.isfile(path) and not os.path.islink(path):
-            try:
-                os.remove(path)
-                removed += 1
-            except OSError:
-                pass
-    return removed
+    # Legacy deletion intentionally retired. Do not erase user player definitions.
+    folder=xbmcvfs.translatePath(FOLDER)
+    os.makedirs(folder,exist_ok=True)
+    src=os.path.join(xbmcaddon.Addon("script.streamline.helper").getAddonInfo("path"),"resources",NAME)
+    target=os.path.join(folder,NAME)
+    if not os.path.lexists(target):
+        shutil.copyfile(src,target)
+        return 1
+    return 0

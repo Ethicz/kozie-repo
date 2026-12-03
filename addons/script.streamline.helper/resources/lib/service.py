@@ -179,7 +179,12 @@ def run():
         pass
     try:
         players.cleanup()
-    except OSError:
+        from . import playerpack
+        root,dest,ledger=playerpack.paths()
+        if ledger.exists():
+            entries=playerpack.catalog(root); state=playerpack.load_state(ledger)
+            playerpack.reconcile(entries,set(state),dest,ledger)
+    except (OSError,RuntimeError,ValueError,TypeError,KeyError):
         pass
     settled = 0
     while not monitor.abortRequested():

@@ -1,0 +1,20 @@
+{
+  "name": "Kozie Playback",
+  "plugin": "plugin.video.kozie",
+  "priority": 100,
+  "is_resolvable": "true",
+  "assert": {
+    "play_movie": [
+      "title",
+      "year"
+    ],
+    "play_episode": [
+      "title",
+      "showname",
+      "season",
+      "episode"
+    ]
+  },
+  "play_movie": "plugin://plugin.video.kozie/?action=play&title={title_url}&year={year}&kind=movie",
+  "play_episode": "plugin://plugin.video.kozie/?action=play&title={title_url}&show={showname_url}&season={season}&episode={episode}&kind=episode"
+}

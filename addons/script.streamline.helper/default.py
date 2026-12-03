@@ -11,7 +11,7 @@ Only the names in ACTIONS do anything; everything else is ignored."""
 import sys
 
 ACTIONS = ("menu", "wizard", "traktlists", "trakt", "players", "bigtext", "contrast", "motion",
-           "export", "import", "traktlists_reapply", "rows")
+           "export", "import", "traktlists_reapply", "rows", "connections", "manage_suite", "playerpack")
 MODES = ("toggle", "on", "off")
 
 
@@ -34,6 +34,12 @@ def main(argv=None):
         return None
     mode = params.get("mode", "toggle").lower()
     mode = mode if mode in MODES else "toggle"
+    if action in ("connections", "manage_suite"):
+        from resources.lib import suite
+        return suite.connections() if action=="connections" else suite.show()
+    if action == "playerpack":
+        from resources.lib import playerpack
+        return playerpack.show()
     if action == "rows":
         from resources.lib import rows
         return rows.run()

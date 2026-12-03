@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Language: en_GB\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "#32000"
+msgid "Cloud account"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Premiumize API key"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Registered Premiumize OAuth client ID (optional)"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Real-Debrid account token"
+msgstr ""

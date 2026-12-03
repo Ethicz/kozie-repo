@@ -2005,6 +2005,15 @@
                         <include>Kozie_Info_Primary_OnClick</include>
                     </include>
 
+                    <!-- Kozie Playback: independent manual source selection; existing Play/Resume stays unchanged. -->
+                    <include content="Kozie_Info_Pill">
+                        <param name="id">4007</param>
+                        <param name="gap">24</param>
+                        <param name="label">Sources</param>
+                        <param name="visible">System.AddonIsEnabled(plugin.video.kozie) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)]</param>
+                        <onclick>RunScript(plugin.video.kozie,title)</onclick>
+                    </include>
+
                     <!-- Start over (only for something part watched) -->
                     <include content="Kozie_Info_Pill">
                         <param name="id">4006</param>
