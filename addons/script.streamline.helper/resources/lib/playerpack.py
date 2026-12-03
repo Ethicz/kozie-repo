@@ -69,7 +69,8 @@ def reconcile(entries, selected, destination, ledger):
             state.pop(name)
             skipped += 1
             continue
-        if name not in selected:
+        # Deselected, or retired from the bundled pack (e.g. a definition withdrawn for security).
+        if name not in selected or name not in entries:
             if target.exists():
                 target.unlink()
                 removed += 1
@@ -131,7 +132,7 @@ def show():
         if set(state) - selected and not d.yesno('Remove player definitions?', 'Only unchanged Kozie-managed definitions will be removed. If you selected one as a default or per-title player, choose a replacement in TMDb Helper. External add-ons and their settings stay installed.'):
             return
         updated, removed, skipped = reconcile(entries, selected, dest, ledger)
-        players.cleanup()
+        players.register()
         d.ok('Kozie players', '{} installed or updated; {} removed; {} existing or edited files preserved. Choose movie and TV default players from Kozie Helper if desired.'.format(updated, removed, skipped))
     except (OSError, ValueError, RuntimeError, KeyError, TypeError):
         d.ok('Kozie players', 'Could not manage player definitions. Check the Kodi log and your configuration. Existing player settings have not been reset.')

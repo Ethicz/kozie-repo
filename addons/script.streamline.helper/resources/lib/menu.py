@@ -3,7 +3,7 @@
 import xbmcgui
 import xbmc
 
-from . import appearance, rowcopy, rows, tmdbh, trakt, wizard
+from . import appearance, kodi, rowcopy, rows, tmdbh, trakt, wizard
 from .text import t, addon
 
 HELPER = "script.streamline.helper"
@@ -116,9 +116,12 @@ def show():
             return
         key = items[pick][0]
         if key == "media":
+            if not kodi.playback_enabled():
+                d.ok(t("kozie"), "Kozie Playback is not installed or is turned off. You can add it from the Kozie repository in Kodi's add-on browser.")
+                continue
             from . import players
-            try: players.cleanup()
-            except (OSError,RuntimeError): pass
+            try: players.register()
+            except (OSError,RuntimeError,ValueError): pass
             xbmc.executebuiltin("RunScript(plugin.video.kozie,manage)", wait=True)
         elif key == "suite":
             from . import suite

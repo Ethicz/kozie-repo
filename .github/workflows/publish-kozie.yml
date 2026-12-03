@@ -1,16 +1,20 @@
 name: Publish Kozie repository
+# A release is a deliberate act: push a version tag (git tag v1.5.0 && git push origin v1.5.0)
+# or run this workflow by hand. Pushes to the source branch no longer publish anything.
 on:
   push:
-    branches: [source]
+    tags: ['v*']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: kozie-repository-publish
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out source and release branches
         env:
@@ -19,7 +23,21 @@ jobs:
           set -eu
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" clone --branch source --single-branch "https://github.com/$GITHUB_REPOSITORY.git" source
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" clone --branch main --single-branch "https://github.com/$GITHUB_REPOSITORY.git" release
+          # Only publish commits that are on the source branch (the tag or chosen ref must point there).
+          if ! git -C source merge-base --is-ancestor "$GITHUB_SHA" HEAD 2>/dev/null; then
+            echo "::error::$GITHUB_SHA is not on the source branch; nothing published."
+            exit 1
+          fi
           git -C source checkout --detach "$GITHUB_SHA"
+      - name: Run the test suite (release gate)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -eu
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --disable-pip-version-check --no-input 'pytest==8.3.4'
+          cd source
+          "$RUNNER_TEMP/venv/bin/python" -m pytest -q -p no:cacheprovider tests/streamline
       - name: Build and validate repository
         run: |
           set -eu

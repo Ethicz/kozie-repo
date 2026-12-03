@@ -1,6 +1,6 @@
 # Players for TMDb Helper
 
-The open-players pack plus players for Seren, Prism, Red Light and Otaku Testing, used with the TMDb Helper fork in this repository.
+The open-players pack plus players for Seren, Prism, Red Light and Otaku Testing, used with TMDb Helper.
 
 TMDb Helper -> Settings -> Players -> Install players -> Install from URL, and enter:
 

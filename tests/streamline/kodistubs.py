@@ -86,11 +86,20 @@ class Window:
         Window.PROPS.pop((self.wid, k), None)
 
 
+class WindowXMLDialog:
+    """Base for custom dialogs (Kozie Playback's source picker); does nothing here."""
+
+    def __init__(self, *args, **kwargs):
+        pass
+
+
 class Addon:
     STORE = {}  # settings shared by add-on id, like Kodi
+    INFO = {}  # optional per add-on getAddonInfo overrides: {addon_id: {"path": ..., "version": ...}}
 
     def __init__(self, addon_id=None):
-        self.settings = Addon.STORE.setdefault(addon_id or "script.streamline.helper", {})
+        self.addon_id = addon_id or "script.streamline.helper"
+        self.settings = Addon.STORE.setdefault(self.addon_id, {})
 
     def getSettingString(self, key):
         return str(self.settings.get(key, ""))
@@ -99,7 +108,9 @@ class Addon:
         self.settings[key] = value
 
     def getAddonInfo(self, key):
-        return {"profile": PROFILE, "path": os.path.dirname(__file__), "version": "0.1.0"}.get(key, "")
+        info = {"profile": PROFILE, "path": os.path.dirname(__file__), "version": "0.1.0"}
+        info.update(Addon.INFO.get(self.addon_id, {}))
+        return info.get(key, "")
 
     def getLocalizedString(self, sid):
         return ""
@@ -144,6 +155,8 @@ def install():
     xbmcgui.Window = Window
     xbmcgui.ListItem = object
     xbmcgui.DialogProgress = object
+    xbmcgui.WindowXMLDialog = WindowXMLDialog
+    xbmcgui.ControlList = object
     xbmcplugin = types.ModuleType("xbmcplugin")
     for name, mod in dict(xbmc=xbmc, xbmcaddon=xbmcaddon, xbmcvfs=xbmcvfs, xbmcgui=xbmcgui,
                           xbmcplugin=xbmcplugin).items():

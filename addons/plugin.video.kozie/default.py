@@ -5,6 +5,7 @@ from resources.lib import config, premiumize, selector, debrid, torrent
 from resources.lib.base_scraper import Query
 from resources.lib.scraper_manager import search,discover
 from resources.lib.scrapers.archive_org import Scraper
+from resources.lib import extensions
 from resources.lib.extensions import External
 HANDLE=int(sys.argv[1]); BASE=sys.argv[0]; D=xbmcgui.Dialog()
 def url(**kw): return BASE+'?'+urlencode(kw)
@@ -19,7 +20,8 @@ def play(s,q=None):
     if s.stream_url.startswith('magnet:'):
         engine=config.load().get('torrent_engine','')
         if not engine or not D.yesno('Kozie • Peer-to-peer playback','Only play authorized media. The engine may upload data to peers and expose your IP address. Continue?'): return fail()
-        try: s=torrent.resolve(engine,s)
+        try: s=torrent.resolve(engine,s,ui=True)
+        except extensions.NotApproved: return fail()
         except Exception: D.ok('Kozie','Torrent engine could not resolve this source.'); return fail()
     li=xbmcgui.ListItem(label=q.title if q and q.title else s.title,path=s.stream_url)
     if s.poster: li.setArt({'poster':s.poster,'thumb':s.poster})
@@ -78,7 +80,10 @@ def main():
     if cfg['archive']: providers.extend(discover())
     if cfg['premiumize'] and config.token(): providers.append(premiumize.Premiumize(config.token()))
     if cfg['realdebrid'] and config.rd_token(): providers.append(debrid.RealDebrid(config.rd_token()))
-    for e in cfg['extensions']: providers.append(External(e['id'],e.get('service','')))
+    for e in cfg['extensions']:
+        # Another add-on's code runs only if this exact version is approved; new or changed code asks first.
+        aid=e.get('id','') if isinstance(e,dict) else ''
+        if extensions.permit('provider',aid,ui=True): providers.append(External(aid,str(e.get('service',''))))
     progress=xbmcgui.DialogProgress(); progress.create('Kozie','Looking for available media…')
     def update(done,total):
         progress.update(int(100*done/max(1,total)),"Checking media providers (%d/%d)"%(done,total)); return not progress.iscanceled()

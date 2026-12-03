@@ -26,16 +26,24 @@ def backup():
         playerpack.atomic_write(dest,json.dumps(data,indent=2).encode()); D.ok('Kozie','Saved playback preferences. Accounts, provider approvals and credentials are not included. Use Export home rows separately for your lists.')
     except (OSError,RuntimeError,ValueError,TypeError): D.ok('Kozie','Backup failed. Choose a writable local folder.')
 
+def validate_backup(data):
+    """Explicit check (not assert, which python -O strips). Returns the safe preferences."""
+    if not isinstance(data,dict) or type(data.get('schema')) is not int or data['schema']!=1 or not isinstance(data.get('playback'),dict):
+        raise ValueError('Not a Kozie preference backup')
+    return safe_prefs(data['playback'])
+
 def restore():
     filename=D.browse(1,'Select Kozie preference backup','files','.json')
     if not filename:return
     try:
         src=Path(xbmcvfs.translatePath(filename))
         if src.stat().st_size>65536:raise ValueError('Oversized backup')
-        data=json.loads(src.read_text()); assert data['schema']==1
+        prefs=validate_backup(json.loads(src.read_text(encoding='utf-8')))
         if not D.yesno('Restore preferences?','Replace playback preferences only? Accounts and external provider approvals will remain unchanged.'):return
-        p=profile('plugin.video.kozie')/'config.json'; current=json.loads(p.read_text()) if p.exists() else {}; current.update(safe_prefs(data['playback'])); playerpack.atomic_write(p,json.dumps(current,indent=2).encode()); D.notification('Kozie','Preferences restored')
-    except (OSError,RuntimeError,ValueError,TypeError,KeyError,AssertionError):D.ok('Kozie','Invalid or inaccessible backup.')
+        p=profile('plugin.video.kozie')/'config.json'; current=json.loads(p.read_text()) if p.exists() else {}
+        if not isinstance(current,dict):current={}
+        current.update(prefs); playerpack.atomic_write(p,json.dumps(current,indent=2).encode()); D.notification('Kozie','Preferences restored')
+    except (OSError,RuntimeError,ValueError,TypeError,KeyError):D.ok('Kozie','Invalid or inaccessible backup.')
 
 def status():
     installed=kodi.jsonrpc('Addons.GetAddons',{'properties':['version','enabled','dependencies']}).get('addons',[])
@@ -44,7 +52,7 @@ def status():
 def repair():
     try:
         inventory=status(); missing=[a for a in CORE+REQUIRED if a not in inventory or not inventory[a].get('enabled',True)]
-        players.cleanup(); root,dest,ledger=playerpack.paths(); entries=playerpack.catalog(root); state=playerpack.load_state(ledger); eligible=playerpack.available(entries)
+        players.register(); root,dest,ledger=playerpack.paths(); entries=playerpack.catalog(root); state=playerpack.load_state(ledger); eligible=playerpack.available(entries)
         # Only refresh prior consent, never enroll new definitions.
         playerpack.reconcile(entries,set(state),dest,ledger)
         D.ok('Kozie repair','Player files checked. '+('Missing or disabled: '+', '.join(missing) if missing else 'Core components detected.'))
@@ -61,13 +69,13 @@ def connections():
         elif i in (3,4,5,6):
             key=('trakt','simkl','mdblist','wetrakr')[i-3]
             if not D.yesno('Connect '+entries[i]+'?','Your viewing activity and lists may be shared with this service. Only enable the synchronization features you want.'):continue
-            # Actions verified against the supplied multiservice settings; require its settings file to contain action.
+            # Only run the action when this TMDb Helper's own settings file declares it.
             try:
                 a=xbmcaddon.Addon(tmdbh.TMDB_HELPER); settings=Path(xbmcvfs.translatePath(a.getAddonInfo('path')))/'resources/settings.xml'
                 action='authenticate_'+key
                 if ('id="'+action+'"') in settings.read_text(encoding='utf8'):
                     xbmc.executebuiltin('RunScript('+tmdbh.TMDB_HELPER+','+action+')',wait=True)
-                else:D.ok('Kozie','This metadata version does not expose that service. The optional multiservice build adds it.')
+                else:D.ok('Kozie','This TMDb Helper version does not offer that service.')
             except (OSError,RuntimeError):D.ok('Kozie','Metadata service unavailable.')
         elif i==7:
             if D.yesno('Sync & scrobbling','Cross-service sync can propagate watched status and list changes to other accounts. Playback scrobbling shares viewing activity. Review options before enabling.'):
@@ -95,14 +103,11 @@ def uninstall():
 
 def show():
     while True:
-        pick=D.select('Manage Kozie',['Check for updates','Repair installation','Backup playback preferences','Restore playback preferences','Optional metadata and extension packages','Players & connected services','Uninstall Kozie (guided)'])
+        pick=D.select('Manage Kozie',['Check for updates','Repair installation','Backup playback preferences','Restore playback preferences','Players & connected services','Uninstall Kozie (guided)'])
         if pick<0:return
         if pick==0:xbmc.executebuiltin('UpdateAddonRepos()'); D.notification('Kozie','Repository refresh requested')
         elif pick==1:repair()
         elif pick==2:backup()
         elif pick==3:restore()
-        elif pick==4:
-            if D.yesno('Optional packages','The multiservice fork replaces TMDb Helper using the same ID; compatibility with Kozie on Kodi 21 is unverified. Third-party repositories can deliver executable updates. Only use trusted packages, and back up Kodi before installing. Open Kodi installer?'):
-                xbmc.executebuiltin('InstallFromZip');return
-        elif pick==5:connections()
-        elif pick==6:uninstall();return
+        elif pick==4:connections()
+        elif pick==5:uninstall();return

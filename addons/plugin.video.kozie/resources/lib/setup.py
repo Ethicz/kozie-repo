@@ -1,6 +1,13 @@
 import xbmc, xbmcgui, xbmcaddon
 from . import config, premiumize, extensions, debrid, pairing, torrent
 D=xbmcgui.Dialog()
+# Forgetting a key on this device does not switch it off at the provider (no network call is made).
+REVOKE_PREMIUMIZE=('Kozie removed the key from this device, but it still works at Premiumize until you switch it off there. '
+    'To do that, sign in at premiumize.me, open your Account page, then remove this device from your devices or reset your API key.')
+REVOKE_REALDEBRID=('Kozie removed the token from this device, but it still works at Real-Debrid until you reset it there. '
+    'To do that, sign in at real-debrid.com, open My Account, then reset your API token.')
+REVOKE_BOTH=('Kozie removed its saved cloud keys from this device. Keys still work at the provider until you switch them off there: '
+    'premiumize.me > Account > remove this device or reset your API key; real-debrid.com > My Account > reset your API token.')
 def approve(cfg,key,message):
     if key in cfg['ack']: return True
     if not D.yesno('Kozie • Before you continue',message): return False
@@ -40,7 +47,7 @@ def external(cfg):
     if idx<0: return
     addon_id=found[idx][0]
     if not addon_id: return
-    try: root,m=extensions.manifest(addon_id)
+    try: m,_,_,fingerprint=extensions.inspect('provider',addon_id)
     except Exception: D.ok('Kozie','This add-on does not expose a compatible Kozie provider manifest. Use its own player/settings instead.'); return
     services=m.get('services',[]); service=''
     if services:
@@ -48,7 +55,9 @@ def external(cfg):
         if idx<0: return
         service=services[idx]
         if not approve(cfg,'service-'+service,'This extension manages its own '+service+' authorization. Subscription fees may apply. Only use authorized media.'): return
-    if not D.yesno('Enable '+addon_id+'?','The extension will run Python code whenever you search. Its service configuration remains separate from Kozie.'): return
+    if not D.yesno('Enable '+addon_id+'?','Kozie will run this add-on\'s code whenever you search. Kodi add-ons are not sandboxed: they run with full access to this device and your Kodi settings. If the add-on changes, Kozie asks you again before running the new code. Its service sign-in stays separate from Kozie.'): return
+    try: extensions.approve('provider',addon_id,fingerprint)
+    except Exception: D.ok('Kozie','Could not save your approval. The provider was not enabled.'); return
     cfg['extensions']=[e for e in cfg['extensions'] if e['id']!=addon_id]+[{'id':addon_id,'service':service}]; config.save(cfg)
     xbmcaddon.Addon(addon_id).openSettings()
 
@@ -70,8 +79,11 @@ def engine(cfg):
     if not D.yesno('Torrent playback','Peer-to-peer engines may upload data and expose your IP. Use only authorized magnets and trusted engines. Continue?'): return
     aid=D.input('Installed Kozie torrent adapter ID',cfg['torrent_engine']).strip()
     if not aid: return
-    try: torrent.manifest(aid)
+    try: _,_,_,fingerprint=extensions.inspect('torrent',aid)
     except Exception: D.ok('Kozie','No compatible enabled engine manifest found.'); return
+    if not extensions.ask('torrent',aid,False): return
+    try: extensions.approve('torrent',aid,fingerprint)
+    except Exception: D.ok('Kozie','Could not save your approval. The engine was not enabled.'); return
     cfg['torrent_engine']=aid; config.save(cfg)
 
 def manage():
@@ -82,7 +94,9 @@ def manage():
         if i==0: cfg['archive']=not cfg['archive']; config.save(cfg)
         elif i==1: connect(cfg)
         elif i==2:
-            if D.yesno('Disconnect Premiumize','Remove the local key? This does not revoke it on Premiumize.'): config.set_token(''); cfg['premiumize']=False; config.save(cfg)
+            if D.yesno('Disconnect Premiumize','Remove the Premiumize key from this device?'):
+                config.set_token(''); cfg['premiumize']=False; config.save(cfg)
+                D.ok('Premiumize disconnected',REVOKE_PREMIUMIZE)
         elif i==3:
             try:
                 from datetime import datetime
@@ -90,19 +104,33 @@ def manage():
             except Exception: D.ok('Kozie','Account unavailable.')
         elif i==4: connect_rd(cfg)
         elif i==5:
-            if D.yesno('Disconnect Real-Debrid','Remove the local token? This does not revoke it at the provider.'): config.set_rd_token(''); cfg['realdebrid']=False; config.save(cfg)
+            if D.yesno('Disconnect Real-Debrid','Remove the Real-Debrid token from this device?'):
+                config.set_rd_token(''); cfg['realdebrid']=False; config.save(cfg)
+                D.ok('Real-Debrid disconnected',REVOKE_REALDEBRID)
         elif i==6: cfg['auto']=not cfg['auto']; config.save(cfg)
         elif i==7: preferences(cfg)
         elif i==8: external(cfg)
         elif i==9:
             n=D.select('Disable provider',[e['id'] for e in cfg['extensions']])
-            if n>=0: del cfg['extensions'][n]; config.save(cfg)
+            if n>=0:
+                gone=cfg['extensions'].pop(n); config.save(cfg)
+                if not any(e['id']==gone['id'] for e in cfg['extensions']):
+                    try: extensions.revoke('provider',gone['id'])
+                    except (OSError,ValueError): pass
         elif i==10: engine(cfg)
-        elif i==11: cfg['torrent_engine']=''; config.save(cfg)
+        elif i==11:
+            old=cfg['torrent_engine']; cfg['torrent_engine']=''; config.save(cfg)
+            if old:
+                try: extensions.revoke('torrent',old)
+                except (OSError,ValueError): pass
         elif i==12: xbmc.executebuiltin('RunScript(script.streamline.helper,action=connections)',wait=True)
         elif i==13: xbmc.executebuiltin('RunScript(script.streamline.helper,action=manage_suite)',wait=True); return
         elif i==14:
-            if D.yesno('Reset playback','Clear provider choices, acknowledgments and local cloud credentials?'): config.set_token(''); config.set_rd_token(''); config.save(dict(config.DEFAULT))
+            if D.yesno('Reset playback','Clear provider choices, add-on approvals, acknowledgments and the cloud keys saved on this device?'):
+                config.set_token(''); config.set_rd_token(''); config.save(dict(config.DEFAULT))
+                try: extensions.clear()
+                except OSError: pass
+                D.ok('Kozie',REVOKE_BOTH)
 
 def welcome():
     cfg=config.load(); picks=D.multiselect('Kozie • Choose your media',['Local Kodi library (already available)','Public-domain collections','Premiumize personal cloud','Real-Debrid account downloads','Other installed providers'],preselect=[0,1])

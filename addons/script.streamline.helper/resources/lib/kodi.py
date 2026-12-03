@@ -15,6 +15,13 @@ def has_addon(addon_id):
     return cond("System.HasAddon(%s)" % addon_id)
 
 
+PLAYBACK = "plugin.video.kozie"  # optional: Kozie works without it
+
+
+def playback_enabled():
+    return cond("System.AddonIsEnabled(%s)" % PLAYBACK)
+
+
 def info(label):
     return xbmc.getInfoLabel(label)
 

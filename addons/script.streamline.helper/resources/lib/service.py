@@ -178,7 +178,7 @@ def run():
     except (RuntimeError, ValueError, TypeError):
         pass
     try:
-        players.cleanup()
+        players.register()
         from . import playerpack
         root,dest,ledger=playerpack.paths()
         if ledger.exists():

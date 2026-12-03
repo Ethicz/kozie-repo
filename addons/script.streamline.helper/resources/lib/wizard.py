@@ -19,19 +19,25 @@ def choose_lists():
     return done
 
 
+def _playback_welcome():
+    """Kozie Playback is optional: only open its welcome when it is installed and enabled."""
+    if kodi.playback_enabled():
+        kodi.builtin("RunScript(plugin.video.kozie,welcome)", wait=True)
+
+
 def run():
     d = xbmcgui.Dialog()
     addon().setSettingBool("wizard_done", True)  # offered once; the menu can run it again
     yes_first = getattr(xbmcgui, "DLG_YESNO_YES_BTN", None)  # Kodi 20+: OK on "Connect Trakt"
     kwargs = {"defaultbutton": yes_first} if yes_first is not None else {}
     from . import players
-    try: players.cleanup()
-    except (OSError,RuntimeError): pass
+    try: players.register()
+    except (OSError,RuntimeError,ValueError): pass
     if not d.yesno(t("kozie"), t("wiz_welcome"), nolabel=t("wiz_later"), yeslabel=t("wiz_connect"), **kwargs):
         kodi.notify(t("wiz_later_note"), ms=6000)
         from . import playerpack
         playerpack.offer()
-        kodi.builtin("RunScript(plugin.video.kozie,welcome)", wait=True)
+        _playback_welcome()
         return
     if trakt.sign_in():
         d.ok(t("trakt_title"), t("trakt_done"))
@@ -41,4 +47,4 @@ def run():
 
     from . import playerpack
     playerpack.offer()
-    kodi.builtin("RunScript(plugin.video.kozie,welcome)", wait=True)
+    _playback_welcome()

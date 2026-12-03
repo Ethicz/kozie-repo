@@ -108,8 +108,11 @@ class TitlePageTests(unittest.TestCase):
 
     def test_button_order_play_mylist_trailer_episodes_more(self):
         order = [pid for pid, _ in pills(self.buttons)]
-        self.assertEqual(order, ["4001", "4006", "4003", "4002", "4004", "4005"])
+        # Sources (4007, Kozie Playback) sits right after Play and only shows when that add-on is enabled.
+        self.assertEqual(order, ["4001", "4007", "4006", "4003", "4002", "4004", "4005"])
         labels = {pid: p.get("label") for pid, p in pills(self.buttons)}
+        self.assertEqual(labels["4007"], "Sources")
+        self.assertIn("System.AddonIsEnabled(plugin.video.kozie)", dict(pills(self.buttons))["4007"].get("visible", ""))
         self.assertEqual(labels["4003"], "My List")
         self.assertEqual(labels["4004"], "Episodes")
         self.assertEqual(labels["4005"], "More")

@@ -205,18 +205,28 @@ class TraktListsTests(unittest.TestCase):
 
 
 class PlayersCleanupTests(unittest.TestCase):
-    def test_only_old_kozie_players_removed(self):
-        import xbmcvfs
+    """players.register() (old name cleanup) installs Kozie's own player and never removes or
+    rewrites any other player file."""
+
+    def test_registers_own_player_and_keeps_others(self):
+        xbmcvfs = players.xbmcvfs  # the module players uses, even if stubs were reinstalled
         tmp = tempfile.mkdtemp()
         for name in ("kozie.plugin.video.crackle.json", "gplayers.custom.json"):
             open(os.path.join(tmp, name), "w").write("{}")
         real = xbmcvfs.translatePath
+        real_bundled = players._bundled
         xbmcvfs.translatePath = lambda p: tmp if p == players.FOLDER else real(p)
+        players._bundled = lambda: open(os.path.join(HELPER, "resources", players.NAME), "rb").read()
+        kodistubs.CONDITIONS["System.AddonIsEnabled(plugin.video.kozie)"] = True
         try:
-            self.assertEqual(players.cleanup(), 1)
+            self.assertEqual(players.cleanup(), 1)  # old name still works
+            self.assertEqual(players.register(), 0)  # already current
         finally:
             xbmcvfs.translatePath = real
-        self.assertEqual(os.listdir(tmp), ["gplayers.custom.json"])
+            players._bundled = real_bundled
+            kodistubs.CONDITIONS.pop("System.AddonIsEnabled(plugin.video.kozie)", None)
+        self.assertEqual(sorted(os.listdir(tmp)), ["gplayers.custom.json", "kozie.playback.json",
+                                                   "kozie.plugin.video.crackle.json"])
 
 
 class HelperPackageTests(unittest.TestCase):
