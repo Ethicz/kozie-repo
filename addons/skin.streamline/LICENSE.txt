@@ -1,0 +1,12 @@
+Kozie is based on Arctic Fuse 3 by jurialmunkey
+(https://github.com/jurialmunkey/skin.arctic.fuse.3, omega branch).
+
+Kozie, like Arctic Fuse 3, is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License.
+To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Changes from Arctic Fuse 3: renamed and rebranded as Kozie, preset streaming-style rows and
+defaults, unused features removed, and Kozie Helper integration (touch gestures, voice search,
+quick setup). Kozie is free and not sold.
+
+Fonts: Inter, Outfit, League Spartan (SIL Open Font License, see fonts/*-OFL.txt).

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="1">
+	<section id="script.streamline.helper">
+		<category id="general" label="32001" help="">
+			<group id="1">
+				<setting id="act_wizard" type="action" label="32040" help="">
+					<level>0</level>
+					<data>RunScript(script.streamline.helper,action=wizard)</data>
+					<constraints><allowempty>true</allowempty></constraints>
+					<control type="button" format="action"><close>true</close></control>
+				</setting>
+				<setting id="act_trakt" type="action" label="32041" help="">
+					<level>0</level>
+					<data>RunScript(script.streamline.helper,action=trakt)</data>
+					<constraints><allowempty>true</allowempty></constraints>
+					<control type="button" format="action"><close>true</close></control>
+				</setting>
+				<setting id="act_lists" type="action" label="32030" help="">
+					<level>0</level>
+					<data>RunScript(script.streamline.helper,action=traktlists)</data>
+					<constraints><allowempty>true</allowempty></constraints>
+					<control type="button" format="action"><close>true</close></control>
+				</setting>
+				<setting id="act_players" type="action" label="32042" help="">
+					<level>0</level>
+					<data>RunScript(script.streamline.helper,action=players)</data>
+					<constraints><allowempty>true</allowempty></constraints>
+					<control type="button" format="action"><close>true</close></control>
+				</setting>
+				<setting id="install_keymap" type="boolean" label="32002" help="">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="auto_subtitles" type="boolean" label="32003" help="">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="wizard_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+				<setting id="pick_source_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+				<setting id="defaults_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+			</group>
+		</category>
+	</section>
+</settings>

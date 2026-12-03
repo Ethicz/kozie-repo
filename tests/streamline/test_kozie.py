@@ -1,0 +1,209 @@
+# -*- coding: utf-8 -*-
+"""Kozie 1.0 (Arctic Fuse 3 base) checks: skin metadata and preset, and the slim Kozie Helper."""
+import json
+import os
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+SKIN = os.path.join(ROOT, "addons", "skin.streamline")
+HELPER = os.path.join(ROOT, "addons", "script.streamline.helper")
+sys.path.insert(0, HERE)
+sys.path.insert(0, HELPER)
+
+import kodistubs  # noqa: E402
+
+kodistubs.install()
+
+from resources.lib import players, tmdbh, traktlists  # noqa: E402
+
+# Add-ons Kodi's official Omega repository doesn't have, other than the ones the Kozie
+# repository points at (jurialmunkey's Omega folder) and Kozie's own helper.
+NOT_ALLOWED_DEPS = {"script.texturemaker", "resource.images.arctic.splash", "resource.font.inter.unicode"}
+
+
+class SkinTests(unittest.TestCase):
+    def setUp(self):
+        self.addon = ET.parse(os.path.join(SKIN, "addon.xml")).getroot()
+
+    def test_identity_and_omega(self):
+        self.assertEqual(self.addon.get("id"), "skin.streamline")
+        self.assertEqual(self.addon.get("name"), "Kozie")
+        deps = {i.get("addon"): i.get("version") for i in self.addon.findall("requires/import")}
+        self.assertEqual(deps["xbmc.gui"], "5.17.0")  # Kodi 21 Omega
+        self.assertFalse(NOT_ALLOWED_DEPS & set(deps))
+        self.assertIn("script.streamline.helper", deps)
+        self.assertIn("context.themoviedb.helper", deps)  # long-press: Trakt watched, lists, ratings
+        self.assertIn("CC BY-NC-SA", self.addon.find(".//license").text)
+
+    def test_credit_kept(self):
+        lic = open(os.path.join(SKIN, "LICENSE.txt"), encoding="utf-8").read()
+        self.assertIn("Arctic Fuse 3 by jurialmunkey", lic)
+        self.assertIn("by-nc-sa/4.0", lic)
+
+    def test_never_shares_arctic_fuse_settings(self):
+        """Kozie's widget files must not land in Arctic Fuse's folder (would clobber Jimmy's AF3)."""
+        for folder in ("1080i", "shortcuts"):
+            for dirpath, _, files in os.walk(os.path.join(SKIN, folder)):
+                for f in files:
+                    if f.endswith((".xml", ".json")):
+                        text = open(os.path.join(dirpath, f), encoding="utf-8").read()
+                        self.assertNotIn("skin.arctic.fuse.3", text, f)
+
+    def test_no_removed_dependency_used_at_startup(self):
+        fonts = open(os.path.join(SKIN, "1080i", "Font.xml"), encoding="utf-8").read()
+        self.assertNotIn("resource.font.inter.unicode", fonts)
+
+    def test_kozie_preset(self):
+        folder = os.path.join(SKIN, "shortcuts", "presets", "kozie")
+        home = json.load(open(os.path.join(folder, "skinvariables-shortcut-homewidgets.json")))
+        labels = [w["label"] for w in home]
+        self.assertEqual(labels[0], "Top 10 TV Shows Today")
+        # rows that need Trakt are added by Kozie Helper once Trakt is connected
+        self.assertFalse([w for w in home if "info=sync_" in w["path"]])
+        for want in ("Trending Now", "K-Dramas", "Top 10 Movies Today"):
+            self.assertIn(want, labels)
+        top10 = [w for w in home if w["label"].startswith("Top 10")]
+        self.assertTrue(all(w.get("widget_style") == "Ranked" for w in top10))
+        for w in home:
+            self.assertTrue(w["path"].startswith("plugin://plugin.video.themoviedb.helper/?"), w)
+            self.assertNotIn("Crackle", w["label"])
+        hubs = json.load(open(os.path.join(folder, "skinvariables-shortcut-hubs.json")))
+        on = sorted(h["window"] for h in hubs if not h.get("disabled"))
+        self.assertEqual(on, ["1101", "1102", "1107"])  # Movies, TV, Live TV (no Add-ons hub)
+
+    def test_side_menu_strip(self):
+        start = open(os.path.join(SKIN, "shortcuts", "skinvariables-startup.json"), encoding="utf-8").read()
+        self.assertIn("Skin.SetBool(HomeSwitcher.Vertical)", start)
+        home = open(os.path.join(SKIN, "1080i", "Includes_Home.xml"), encoding="utf-8").read()
+        rail = home[home.index('<include name="Home_Switcher_Vert">'):home.index('<include name="Home_Switcher_Right_Buttons">')]
+        self.assertIn("special://skin/extras/kozie/mark.png", rail)
+        self.assertIn("special://skin/extras/kozie/wordmark.png", rail)
+        self.assertIn('colordiffuse="ff000000"', rail)  # solid black strip
+        for f in ("mark.png", "wordmark.png"):
+            self.assertTrue(os.path.isfile(os.path.join(SKIN, "extras", "kozie", f)))
+        ET.fromstring(home)  # still valid XML
+
+    def test_hero_buttons_are_kozie_pills(self):
+        hubs = open(os.path.join(SKIN, "1080i", "Includes_Hubs.xml"), encoding="utf-8").read()
+        block = hubs[hubs.index('<include name="Hub_Spotlight_Button_Circle">'):hubs.index('<include name="Hub_Spotlight_OnLeft">')]
+        self.assertIn("special://skin/extras/kozie/pill.png", block)
+        # the button must be a sibling of the picture (inside the picture group Kodi drops its navigation)
+        group = block[block.index('<control type="group" id="$PARAM[groupid]">'):block.index('<control type="button" id="$PARAM[id]">')]
+        self.assertEqual(group.count("<control type=\"group\""), 1)
+        self.assertNotIn("<nested", group)
+        self.assertTrue(os.path.isfile(os.path.join(SKIN, "extras", "kozie", "pill.png")))
+
+    def test_first_start_applies_preset_without_wizard(self):
+        s = open(os.path.join(SKIN, "shortcuts", "skinvariables-startup.json"), encoding="utf-8").read()
+        self.assertIn("preset=kozie", s)
+        self.assertNotIn("Skin.SetBool(SetupWizard.Pending)", s)
+        preset = json.load(open(os.path.join(SKIN, "shortcuts", "builtins", "skinvariables-setupwizard-preset.json")))
+        self.assertIn("preset_kozie", preset["parts"])
+
+
+class TmdbHelperDefaultsTests(unittest.TestCase):
+    def setUp(self):
+        kodistubs.Addon.STORE.pop(tmdbh.TMDB_HELPER, None)
+
+    def test_fills_only_empty(self):
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        store["sync_provider_watched"] = "trakt"  # Jimmy's own choice
+        self.assertTrue(tmdbh.set_local_defaults())
+        self.assertEqual(store["sync_provider_watched"], "trakt")
+        self.assertEqual(store["sync_provider_collection"], "kodi")
+        self.assertEqual(store["sync_provider_watchlist"], "never")
+        self.assertFalse(tmdbh.set_local_defaults())
+
+    def test_use_trakt_keeps_other_providers(self):
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        store.update({"sync_provider_watched": "kodi", "sync_provider_watchlist": "never",
+                      "sync_provider_collection": "simkl", "sync_provider_scrobbling": ""})
+        tmdbh.use_trakt()
+        self.assertEqual(store["sync_provider_watched"], "trakt")
+        self.assertEqual(store["sync_provider_watchlist"], "trakt")
+        self.assertEqual(store["sync_provider_collection"], "simkl")
+        self.assertEqual(store["sync_provider_scrobbling"], "trakt")
+
+
+class ChooseSourceTests(unittest.TestCase):
+    def test_source_picker_every_time(self):
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        store.update({"default_player_provider": True, "default_player_movies": "x.json play_movie",
+                      "default_player_episodes": "x.json play_episode"})
+        self.assertTrue(tmdbh.always_choose_source())
+        self.assertFalse(store["default_player_provider"])
+        self.assertEqual(store["default_player_movies"], "")
+        self.assertEqual(store["default_player_episodes"], "")
+
+
+class TraktListsTests(unittest.TestCase):
+    def test_safe_path(self):
+        ok = "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_slug=k-dramas&user_slug=me"
+        self.assertTrue(traktlists.safe_path(ok))
+        for bad in ("plugin://plugin.video.evil/?x=1", ok + "&x=$INFO[System.Time]", ok + ")", "", "x" * 700):
+            self.assertFalse(traktlists.safe_path(bad), bad)
+
+    def test_apply_replaces_only_kozie_rows_after_first(self):
+        rows = [{"label": "Continue Watching", "path": "p1", "guid": "guid-aaaa"},
+                {"label": "Old list", "path": "plugin://plugin.video.themoviedb.helper/?info=x", "guid": "guid-kozie12345678"},
+                {"label": "Trending Now", "path": "p2", "guid": "guid-bbbb"}]
+        path = "plugin://plugin.video.themoviedb.helper/?info=sync_watchlist&tmdb_type=movie"
+        cw = "plugin://plugin.video.themoviedb.helper/?info=sync_currentlywatching&tmdb_type=both"
+        out = traktlists.apply(rows, [("Watchlist: movies", path, "Poster"), ("Keep watching", cw, "Landscape"),
+                                      ("Bad", "plugin://evil/?x", "Poster")])
+        self.assertEqual([r["label"] for r in out], ["Keep watching", "Continue Watching", "Watchlist: movies", "Trending Now"])
+        new = out[2]
+        self.assertTrue(new["guid"].startswith("guid-kozie"))
+        self.assertTrue(new["path"].startswith(path + "&reload="))
+        self.assertEqual(traktlists._base(new["path"]), path)
+
+    def test_save_and_load_roundtrip(self):
+        tmp = tempfile.mkdtemp()
+        real = traktlists._home_path
+        traktlists._home_path = lambda: os.path.join(tmp, "home.json")
+        try:
+            self.assertIsNone(traktlists.load_home())
+            traktlists.save_home([{"label": "A"}])
+            self.assertEqual(traktlists.load_home(), [{"label": "A"}])
+        finally:
+            traktlists._home_path = real
+
+
+class PlayersCleanupTests(unittest.TestCase):
+    def test_only_old_kozie_players_removed(self):
+        import xbmcvfs
+        tmp = tempfile.mkdtemp()
+        for name in ("kozie.plugin.video.crackle.json", "gplayers.custom.json"):
+            open(os.path.join(tmp, name), "w").write("{}")
+        real = xbmcvfs.translatePath
+        xbmcvfs.translatePath = lambda p: tmp if p == players.FOLDER else real(p)
+        try:
+            self.assertEqual(players.cleanup(), 1)
+        finally:
+            xbmcvfs.translatePath = real
+        self.assertEqual(os.listdir(tmp), ["gplayers.custom.json"])
+
+
+class HelperPackageTests(unittest.TestCase):
+    def test_no_crackle_archive_or_secrets(self):
+        for dirpath, _, files in os.walk(HELPER):
+            for f in files:
+                if f.endswith((".py", ".xml", ".po")):
+                    text = open(os.path.join(dirpath, f), encoding="utf-8").read().lower()
+                    self.assertNotIn("plugin.video.crackle", text, f)
+                    self.assertNotIn("archive.org", text, f)
+                    self.assertNotIn("access_token", text, f)
+
+    def test_touch_keymap_parses(self):
+        root = ET.parse(os.path.join(HELPER, "resources", "keymaps", "streamline_touch.xml")).getroot()
+        self.assertEqual(root.tag, "keymap")
+        names = {w.tag.lower() for w in root}
+        self.assertNotIn("home", names)  # sideways swipes scroll rows on Home
+
+
+if __name__ == "__main__":
+    unittest.main()

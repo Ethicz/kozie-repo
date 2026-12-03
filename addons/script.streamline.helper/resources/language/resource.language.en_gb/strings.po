@@ -1,0 +1,118 @@
+# Kodi Media Center language file
+# Addon Name: Kozie Helper
+# Addon id: script.streamline.helper
+msgid ""
+msgstr ""
+"Project-Id-Version: script.streamline.helper\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+
+msgctxt "#32000"
+msgid "Kozie"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Kozie Helper"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Touch gestures (swipe right to go back)"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Fetch missing subtitles automatically"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Welcome to Kozie. Your movie and TV rows are ready. Do you want to connect Trakt now? It adds My List, Continue Watching across devices and your own lists."
+msgstr ""
+
+msgctxt "#32011"
+msgid "Connect Trakt"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Not now"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Installing Trakt support for TMDb Helper..."
+msgstr ""
+
+msgctxt "#32014"
+msgid "Trakt support could not be installed. Check your internet connection and try again from Kozie settings."
+msgstr ""
+
+msgctxt "#32015"
+msgid "Trakt is not connected yet. You can connect any time from Kozie settings."
+msgstr ""
+
+msgctxt "#32016"
+msgid "Do you use a TMDb Helper players pack (a web address someone gave you)?"
+msgstr ""
+
+msgctxt "#32017"
+msgid "Yes"
+msgstr ""
+
+msgctxt "#32018"
+msgid "No"
+msgstr ""
+
+msgctxt "#32019"
+msgid "All set. Enjoy Kozie."
+msgstr ""
+
+msgctxt "#32030"
+msgid "Choose your Trakt lists"
+msgstr ""
+
+msgctxt "#32031"
+msgid "No Trakt lists found. Connect Trakt first."
+msgstr ""
+
+msgctxt "#32032"
+msgid "Home rows updated"
+msgstr ""
+
+msgctxt "#32033"
+msgid "Watchlist: movies"
+msgstr ""
+
+msgctxt "#32034"
+msgid "Watchlist: TV shows"
+msgstr ""
+
+msgctxt "#32035"
+msgid "Next episodes to watch"
+msgstr ""
+
+msgctxt "#32036"
+msgid "Recently watched"
+msgstr ""
+
+msgctxt "#32037"
+msgid "Next Up"
+msgstr ""
+
+msgctxt "#32038"
+msgid "My List"
+msgstr ""
+
+msgctxt "#32039"
+msgid "Because You Watched"
+msgstr ""
+
+msgctxt "#32040"
+msgid "Run Kozie setup again"
+msgstr ""
+
+msgctxt "#32041"
+msgid "Connect Trakt"
+msgstr ""
+
+msgctxt "#32042"
+msgid "Add a TMDb Helper players pack"
+msgstr ""

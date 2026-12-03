@@ -1,0 +1,137 @@
+# -*- coding: utf-8 -*-
+"""Choose your Trakt lists: the one setup step Kozie leaves to her.
+
+She ticks the Trakt lists she wants; each becomes a row on Home, right after Continue Watching.
+Rows are written into the skin's own home row file (Arctic Fuse / SkinVariables format), so they
+can be moved or removed later with the normal widget editor. Only list names and TMDb Helper
+list addresses are used; Kozie never sees Trakt account details.
+"""
+import hashlib
+import json
+import os
+import re
+import time
+
+import xbmcgui
+import xbmcvfs
+
+from . import kodi
+from .text import t
+
+TMDBH = "plugin://plugin.video.themoviedb.helper/"
+RELOAD = "&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true"
+NODES = "special://profile/addon_data/script.skinvariables/nodes/skin.streamline/"
+HOME_FILE = "skinvariables-shortcut-homewidgets.json"
+GUID = "guid-kozie"            # rows made here: guid-kozie<hash>
+_SAFE = re.compile(r"^plugin://plugin\.video\.themoviedb\.helper/\?[A-Za-z0-9_\-.=&%+]*$")
+
+BUILT_IN = [  # (string key, TMDb Helper query, widget style, ticked the first time)
+    ("l_continue", "info=sync_currentlywatching&tmdb_type=both", "Landscape", True),
+    ("l_mylist", "info=sync_watchlist&tmdb_type=both", "Poster", True),
+    ("l_because", "info=sync_becauseyouwatched&tmdb_type=movie", "Landscape", True),
+    ("l_next", "info=sync_nextepisodes&tmdb_type=tv", "Landscape", False),
+    ("l_watch_movies", "info=sync_watchlist&tmdb_type=movie", "Poster", False),
+    ("l_watch_tv", "info=sync_watchlist&tmdb_type=tv", "Poster", False),
+    ("l_history", "info=sync_history&tmdb_type=both", "Landscape", False),
+]
+LIST_FOLDERS = ["info=trakt_mylists", "info=trakt_likedlists"]
+
+
+def safe_path(path):
+    return bool(path) and len(path) <= 600 and _SAFE.match(path) is not None
+
+
+def _base(path):
+    """The list address without Kozie's reload/widget suffix (used for matching)."""
+    return path.split("&reload=")[0].replace("&widget=true", "")
+
+
+def _guid(base):
+    return GUID + hashlib.sha1(base.encode("utf-8")).hexdigest()[:8]
+
+
+def _clean_label(label):
+    return re.sub(r"\[/?[A-Za-z]+[^\]]*\]", "", label or "").strip()[:80]
+
+
+def _folder(query):
+    try:
+        files = kodi.jsonrpc("Files.GetDirectory", {"directory": TMDBH + "?" + query, "media": "files"}).get("files") or []
+    except (RuntimeError, ValueError, TypeError, AttributeError):
+        return []
+    out = []
+    for f in files:
+        path, label = f.get("file", ""), _clean_label(f.get("label"))
+        if label and safe_path(path) and "info=trakt_userlist" in path:
+            out.append((label, _base(path), "Poster"))
+    return out
+
+
+def available():
+    lists = [(t(key), TMDBH + "?" + q, style) for key, q, style, _ in BUILT_IN]
+    for q in LIST_FOLDERS:
+        lists += _folder(q)
+    seen, out = set(), []
+    for label, path, style in lists:
+        if path not in seen:
+            seen.add(path)
+            out.append((label, path, style))
+    return out
+
+
+def _home_path():
+    return os.path.join(xbmcvfs.translatePath(NODES), HOME_FILE)
+
+
+def load_home():
+    try:
+        with open(_home_path(), "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, list) else None
+    except (OSError, ValueError):
+        return None
+
+
+def save_home(rows):
+    path = _home_path()
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(rows, f, indent=4, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def apply(rows, chosen):
+    """Return Home rows with Kozie's Trakt rows replaced by the chosen lists (label, path, style).
+    Continue Watching goes first, the rest after the first preset row (Top 10). Every other row
+    is kept as it was."""
+    keep = [r for r in rows if not str(r.get("guid", "")).startswith(GUID)]
+    new = [{"label": label, "icon": "", "path": path + RELOAD, "target": "videos",
+            "widget_style": style, "guid": _guid(path)} for label, path, style in chosen if safe_path(path)]
+    first = [r for r in new if "info=sync_currentlywatching" in r["path"]]
+    rest = [r for r in new if r not in first]
+    at = 1 if keep else 0
+    return first + keep[:at] + rest + keep[at:]
+
+
+def rebuild():
+    kodi.builtin("Skin.SetString(Shortcuts.RebuildDateTime,%s)" % time.strftime("%Y-%m-%d_%H:%M:%S"))
+    kodi.builtin('RunScript(script.skinvariables,"run_executebuiltin=special://skin/shortcuts/skinvariables-build-templates.json",use_rules)')
+
+
+def choose():
+    rows = load_home()
+    if rows is None:
+        xbmcgui.Dialog().ok(t("lists_title"), t("lists_none"))
+        return False
+    lists = available()
+    current = {_base(r.get("path", "")) for r in rows if str(r.get("guid", "")).startswith(GUID)}
+    if not current:  # first time: Continue Watching, My List and Because You Watched ticked
+        current = {TMDBH + "?" + q for _, q, _, first in BUILT_IN if first}
+    pre = [i for i, (_, path, _) in enumerate(lists) if path in current]
+    picked = xbmcgui.Dialog().multiselect(t("lists_title"), [label for label, _, _ in lists], preselect=pre)
+    if picked is None:
+        return False
+    save_home(apply(rows, [lists[i] for i in picked]))
+    rebuild()
+    kodi.notify(t("lists_saved"))
+    return True

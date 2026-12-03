@@ -1,0 +1,85 @@
+[
+    {
+        "label": "Top 10 TV Shows Today",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trending_day&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos",
+        "widget_style": "Ranked",
+        "widget_limit": "10"
+    },
+    {
+        "label": "Trending Now",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trending_week&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos"
+    },
+    {
+        "label": "New Episodes",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=on_the_air&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos"
+    },
+    {
+        "label": "K-Dramas",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_original_language=ko&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos",
+        "widget_style": "Poster"
+    },
+    {
+        "label": "Popular on TV",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=popular&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos",
+        "widget_style": "Poster"
+    },
+    {
+        "label": "Critically Acclaimed TV",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=top_rated&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos",
+        "widget_style": "Poster"
+    },
+    {
+        "label": "Crime TV Shows",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=80&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos"
+    },
+    {
+        "label": "TV Comedies",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=35&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos"
+    },
+    {
+        "label": "TV Dramas",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=18&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos"
+    },
+    {
+        "label": "Reality TV",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=10764&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos"
+    },
+    {
+        "label": "Animation",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=16&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos"
+    },
+    {
+        "label": "Docuseries",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=99&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos"
+    },
+    {
+        "label": "Your Shows",
+        "icon": "",
+        "path": "special://skin/extras/playlists/NewEpisodes.xsp",
+        "target": "videos"
+    }
+]

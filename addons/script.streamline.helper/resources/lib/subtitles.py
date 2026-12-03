@@ -1,0 +1,150 @@
+# -*- coding: utf-8 -*-
+"""Automatic subtitles: when a video starts without subtitles in one of your languages, ask your
+subtitle service add-on for them and load the best match, without opening any dialog.
+
+Uses Kodi's own subtitle add-on protocol (the same calls Kodi's subtitle search window makes):
+    plugin://<service>/?action=search&languages=<Kodi download languages>&preferredlanguage=<first>
+    <result path>(&action=download)  ->  a listing whose items are the subtitle files
+Your choices in Settings > Player > Language decide the service and the languages.
+"""
+import threading
+from urllib.parse import quote
+
+import xbmc
+import xbmcgui
+
+from . import kodi
+from .text import addon
+
+HOME = xbmcgui.Window(10000)
+TRIED = "sl.subs.tried"
+WARNED = "sl.subs.warned"
+MIN_SECONDS = 5 * 60  # skip trailers and clips
+
+
+def _setting(name):
+    try:
+        return kodi.jsonrpc("Settings.GetSettingValue", {"setting": name}).get("value")
+    except RuntimeError:
+        return None
+
+
+def languages():
+    """Kodi's subtitle download languages, as English names (e.g. ['English', 'Korean'])."""
+    value = _setting("subtitles.languages") or ["English"]
+    if isinstance(value, str):
+        value = [v for v in value.split(",") if v]
+    return [v.strip() for v in value if v and v.strip()] or ["English"]
+
+
+def _codes(names):
+    codes = set()
+    for name in names:
+        for fmt in (xbmc.ISO_639_2, xbmc.ISO_639_1):
+            try:
+                c = xbmc.convertLanguage(name, fmt)
+            except Exception:  # unknown names in some Kodi builds
+                c = ""
+            if c:
+                codes.add(c.lower())
+        codes.add(name.lower())
+    return codes
+
+
+def has_wanted_subtitles(wanted):
+    try:
+        props = kodi.jsonrpc("Player.GetProperties", {"playerid": 1, "properties": ["subtitles"]})
+    except RuntimeError:
+        return True  # can't tell: do nothing rather than guess
+    codes = _codes(wanted)
+    for sub in props.get("subtitles", []):
+        if (sub.get("language") or "").lower() in codes:
+            return True
+    return False
+
+
+def service(is_episode):
+    first, second = ("subtitles.tv", "subtitles.movie") if is_episode else ("subtitles.movie", "subtitles.tv")
+    return _setting(first) or _setting(second) or ""
+
+
+def _listing(path):
+    return kodi.jsonrpc("Files.GetDirectory", {"directory": path, "media": "files",
+                                               "properties": ["file", "thumbnail"]}).get("files", [])
+
+
+def pick(results, wanted):
+    """First result in the most preferred language (services already rank their results)."""
+    for name in wanted:
+        lang_codes = _codes([name])
+        for r in results:
+            label = (r.get("label") or "").strip().lower()
+            flag = (r.get("thumbnail") or "").strip().lower()
+            if label in lang_codes or flag in lang_codes:
+                return r
+    return None
+
+
+def fetch(is_episode):
+    svc = service(is_episode)
+    if not svc:
+        if not HOME.getProperty(WARNED):
+            HOME.setProperty(WARNED, "1")
+            kodi.notify("Pick a subtitle service in Settings > Player > Language to get subtitles automatically.", ms=7000)
+        return False
+    wanted = languages()
+    search = "plugin://%s/?action=search&languages=%s&preferredlanguage=%s" % (
+        svc, quote(",".join(wanted)), quote(wanted[0]))
+    try:
+        chosen = pick(_listing(search), wanted)
+        if not chosen:
+            kodi.notify("No %s subtitles found" % wanted[0], ms=4000)
+            return False
+        url = chosen.get("file", "")
+        if not url.startswith("plugin://"):
+            return False
+        if "action=" not in url:
+            url += ("&" if "?" in url else "?") + "action=download"
+        files = [f.get("file") for f in _listing(url) if f.get("file")]
+    except RuntimeError as exc:
+        kodi.redact(str(exc))
+        return False
+    if not files or not xbmc.Player().isPlayingVideo():
+        return False
+    player = xbmc.Player()
+    player.setSubtitles(files[0])
+    player.showSubtitles(True)
+    kodi.notify("%s subtitles added" % (chosen.get("label") or wanted[0]), ms=3000)
+    return True
+
+
+def _should_run():
+    if not addon().getSettingBool("auto_subtitles"):
+        return None
+    if not xbmc.getCondVisibility("Player.HasVideo") or xbmc.getCondVisibility("Pvr.IsPlayingTv"):
+        return None
+    current = xbmc.getInfoLabel("Player.Filenameandpath")
+    if not current or HOME.getProperty(TRIED) == current:
+        return None
+    try:
+        total = kodi.jsonrpc("Player.GetProperties", {"playerid": 1, "properties": ["totaltime"]}).get("totaltime", {})
+        seconds = total.get("hours", 0) * 3600 + total.get("minutes", 0) * 60 + total.get("seconds", 0)
+    except RuntimeError:
+        seconds = 0
+    if 0 < seconds < MIN_SECONDS:
+        return None
+    HOME.setProperty(TRIED, current)  # one attempt per video
+    return bool(xbmc.getInfoLabel("VideoPlayer.TVShowTitle"))
+
+
+def on_playback_started(monitor):
+    """Runs in the background so the player is never held up."""
+    def work():
+        # Give the player a moment to list the file's own subtitle tracks.
+        if monitor.waitForAbort(4):
+            return
+        is_episode = _should_run()
+        if is_episode is None or has_wanted_subtitles(languages()):
+            return
+        fetch(is_episode)
+    threading.Thread(target=work, name="streamline-subtitles", daemon=True).start()

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.streamline.helper" name="Kozie Helper" version="1.1.0" provider-name="Pixel Slasher">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+	</requires>
+	<extension point="xbmc.python.script" library="default.py">
+		<provides>executable</provides>
+	</extension>
+	<extension point="xbmc.service" library="service.py"/>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<summary lang="en_GB">Quick setup, Trakt lists and touch gestures for the Kozie skin</summary>
+		<description lang="en_GB">Sets up Kozie in about a minute: TMDb Helper ready to go, optional Trakt sign-in, and a simple list of your Trakt lists to show as rows. Also adds swipe gestures for touch screens and fetches missing subtitles. Never reads or stores account details and sends no analytics.</description>
+		<license>GPL-2.0-or-later</license>
+		<source>https://github.com/Ethicz/kozie-repo</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+		</assets>
+	</extension>
+</addon>
