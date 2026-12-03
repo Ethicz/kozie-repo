@@ -42,7 +42,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="1.2.0" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="1.2.1" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -61,7 +61,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" provider-name="Pixel Slasher (based on Arctic Fuse 3 by jurialmunkey)" version="1.2.1">
+<addon id="skin.streamline" name="Kozie" provider-name="Pixel Slasher (based on Arctic Fuse 3 by jurialmunkey)" version="1.2.2">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
 
@@ -71,7 +71,7 @@
         <import addon="resource.images.studios.coloured" version="0.0.1" />
         <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7" />
         <import addon="context.themoviedb.helper" version="2.0.0" />
-        <import addon="script.streamline.helper" version="1.2.0" />
+        <import addon="script.streamline.helper" version="1.2.1" />
         <import addon="service.upnext" version="1.4.1" />
     </requires>
     <extension debugging="false" defaultthemename="Textures.xbt" effectslowdown="1" point="xbmc.gui.skin">
