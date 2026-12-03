@@ -1339,4 +1339,18 @@
         </definition>
     </include>
 
+    <!-- Options menu (side panel, last icon): Kozie Settings first, then the editable power menu items. -->
+    <include name="Kozie_PowerMenu_Items">
+        <item>
+            <label>Kozie Settings</label>
+            <icon>special://skin/extras/icons/sliders.png</icon>
+            <property name="path">RunScript(script.streamline.helper,action=settings)</property>
+            <property name="menu">kozie</property>
+            <onclick>Dialog.Close(1170,true)</onclick>
+            <onclick>RunScript(script.streamline.helper,action=settings)</onclick>
+            <visible>System.HasAddon(script.streamline.helper)</visible>
+        </item>
+        <include>skinvariables-powermenu-staticitems</include>
+    </include>
+
 </includes>

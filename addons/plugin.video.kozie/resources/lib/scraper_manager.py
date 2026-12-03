@@ -5,16 +5,21 @@ from time import monotonic
 from . import scrapers
 from .base_scraper import BaseScraper, Source
 
-def discover():
-    modules=[]
+def builtin():
+    """Built-in scrapers shipped inside Kozie Playback: [(id, class)] sorted by id."""
+    out=[]
     for info in sorted(pkgutil.iter_modules(scrapers.__path__),key=lambda i:i.name):
         if info.name.startswith('_') or info.ispkg: continue
         try:
             cls=import_module(scrapers.__name__+'.'+info.name).Scraper
-            if issubclass(cls,BaseScraper): modules.append(cls())
+            if issubclass(cls,BaseScraper): out.append((info.name,cls))
         except Exception:
             continue
-    return modules
+    return out
+
+def discover(off=()):
+    """Instances of the built-in scrapers that are switched on (ids in `off` are skipped)."""
+    return [cls() for sid,cls in builtin() if sid not in off]
 
 def search(query, providers=None, timeout=12, progress=None):
     providers=discover() if providers is None else providers

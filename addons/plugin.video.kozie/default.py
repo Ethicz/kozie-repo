@@ -77,7 +77,7 @@ def main():
     if not title: return fail()
     q=Query(title,p.get('year',''),p.get('kind','movie'),p.get('show',''),p.get('season',''),p.get('episode',''),p.get('tmdb',''))
     providers=[]
-    if cfg['archive']: providers.extend(discover())
+    if cfg['archive']: providers.extend(discover(off=[x for x in cfg.get('builtin_off',[]) if isinstance(x,str)]))
     if cfg['premiumize'] and config.token(): providers.append(premiumize.Premiumize(config.token()))
     if cfg['realdebrid'] and config.rd_token(): providers.append(debrid.RealDebrid(config.rd_token()))
     for e in cfg['extensions']:

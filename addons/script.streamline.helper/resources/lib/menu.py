@@ -90,6 +90,16 @@ def import_rows():
 
 
 def show():
+    """Kozie Settings screen; the plain list below is the fallback if the screen can't open."""
+    try:
+        from . import hub
+        return hub.open_hub()
+    except Exception:  # noqa: BLE001  (a missing skin file must not lock the viewer out)
+        xbmc.log("Kozie Helper: settings screen unavailable, using the list", xbmc.LOGWARNING)
+        return classic()
+
+
+def classic():
     d = xbmcgui.Dialog()
     while True:
         items = [

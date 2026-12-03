@@ -37,5 +37,8 @@ class Source:
             return False
 
 class BaseScraper:
+    NAME = ''    # Shown in Scrapers. Falls back to the module name.
+    ABOUT = ''   # One short line shown under the name.
+
     def search(self, query):
         raise NotImplementedError

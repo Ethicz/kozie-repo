@@ -13,6 +13,9 @@ def normalize(s):
     return ' '.join(re.findall(r'\w+', str(s).casefold()))
 
 class Scraper(BaseScraper):
+    NAME = 'Internet Archive'
+    ABOUT = 'Public-domain and CC0 movies from archive.org.'
+
     def search(self, query):
         if query.kind == 'episode': return []
         title = re.sub(r'[^\w\s]', ' ', query.title).strip()[:150]

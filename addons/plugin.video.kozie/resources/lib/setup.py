@@ -86,58 +86,91 @@ def engine(cfg):
     except Exception: D.ok('Kozie','Could not save your approval. The engine was not enabled.'); return
     cfg['torrent_engine']=aid; config.save(cfg)
 
+def premiumize_info():
+    try:
+        from datetime import datetime
+        a=premiumize.request(config.token(),'account/info'); expiry=a.get('premium_until'); end=datetime.fromtimestamp(expiry).strftime('%Y-%m-%d') if expiry else 'Not available'; D.ok('Premiumize account','Premium until: '+end+'\nFair-use used: '+str(round(float(a.get('limit_used',0))*100,1))+'%')
+    except Exception: D.ok('Kozie','Account unavailable.')
+
+def disconnect_premiumize(cfg):
+    if D.yesno('Disconnect Premiumize','Remove the Premiumize key from this device?'):
+        config.set_token(''); cfg['premiumize']=False; config.save(cfg)
+        D.ok('Premiumize disconnected',REVOKE_PREMIUMIZE)
+
+def disconnect_rd(cfg):
+    if D.yesno('Disconnect Real-Debrid','Remove the Real-Debrid token from this device?'):
+        config.set_rd_token(''); cfg['realdebrid']=False; config.save(cfg)
+        D.ok('Real-Debrid disconnected',REVOKE_REALDEBRID)
+
+def premiumize_account():
+    """One place for Premiumize: connect when not connected, otherwise account info or disconnect."""
+    cfg=config.load()
+    if not (config.token() and cfg['premiumize']): return connect(cfg)
+    i=D.select('Premiumize • Connected',['Account information','Disconnect Premiumize'])
+    if i==0: premiumize_info()
+    elif i==1: disconnect_premiumize(cfg)
+
+def realdebrid_account():
+    cfg=config.load()
+    if not (config.rd_token() and cfg['realdebrid']): return connect_rd(cfg)
+    if D.select('Real-Debrid • Connected',['Disconnect Real-Debrid'])==0: disconnect_rd(cfg)
+
+def toggle_auto():
+    cfg=config.load(); cfg['auto']=not cfg['auto']; config.save(cfg)
+
+def quality():
+    preferences(config.load())
+
+def disable_engine(cfg):
+    old=cfg['torrent_engine']; cfg['torrent_engine']=''; config.save(cfg)
+    if old:
+        try: extensions.revoke('torrent',old)
+        except (OSError,ValueError): pass
+
+def reset():
+    if D.yesno('Reset playback','Clear scraper choices, add-on approvals, acknowledgments and the cloud keys saved on this device?'):
+        config.set_token(''); config.set_rd_token(''); config.save(dict(config.DEFAULT))
+        try: extensions.clear()
+        except OSError: pass
+        D.ok('Kozie',REVOKE_BOTH)
+
 def manage():
+    """Kozie Playback's own menu (also reachable from Kozie Settings > More)."""
+    from . import scraper_admin
     while True:
-        cfg=config.load(); choices=['Public-domain collections: '+('On' if cfg['archive'] else 'Off'),'Premiumize: '+('Connected' if config.token() and cfg['premiumize'] else 'Connect'),'Disconnect Premiumize','Premiumize account information','Real-Debrid: '+('Connected' if config.rd_token() and cfg['realdebrid'] else 'Connect'),'Disconnect Real-Debrid','Automatic playback: '+('On' if cfg['auto'] else 'Off'),'Quality and cloud preferences','Add installed provider','Remove enabled provider','Torrent engine (optional)','Disable torrent engine','Compatible players and connected services','Manage Kozie installation','Reset Kozie Playback']
-        i=D.select('Kozie • Media & services',choices)
+        cfg=config.load()
+        items=[('scrapers','Scrapers: '+scraper_admin.summary(scraper_admin.rows(cfg))),
+               ('pm','Premiumize: '+('Connected' if config.token() and cfg['premiumize'] else 'Connect')),
+               ('rd','Real-Debrid: '+('Connected' if config.rd_token() and cfg['realdebrid'] else 'Connect')),
+               ('auto','Automatic playback: '+('On' if cfg['auto'] else 'Off')),
+               ('quality','Quality and cloud preferences'),
+               ('engine','Torrent engine (optional)'),
+               ('engine_off','Disable torrent engine'),
+               ('connections','Compatible players and connected services'),
+               ('suite','Manage Kozie installation'),
+               ('reset','Reset Kozie Playback')]
+        i=D.select('Kozie • Media & services',[label for _,label in items])
         if i<0: return
-        if i==0: cfg['archive']=not cfg['archive']; config.save(cfg)
-        elif i==1: connect(cfg)
-        elif i==2:
-            if D.yesno('Disconnect Premiumize','Remove the Premiumize key from this device?'):
-                config.set_token(''); cfg['premiumize']=False; config.save(cfg)
-                D.ok('Premiumize disconnected',REVOKE_PREMIUMIZE)
-        elif i==3:
-            try:
-                from datetime import datetime
-                a=premiumize.request(config.token(),'account/info'); expiry=a.get('premium_until'); end=datetime.fromtimestamp(expiry).strftime('%Y-%m-%d') if expiry else 'Not available'; D.ok('Premiumize account','Premium until: '+end+'\nFair-use used: '+str(round(float(a.get('limit_used',0))*100,1))+'%')
-            except Exception: D.ok('Kozie','Account unavailable.')
-        elif i==4: connect_rd(cfg)
-        elif i==5:
-            if D.yesno('Disconnect Real-Debrid','Remove the Real-Debrid token from this device?'):
-                config.set_rd_token(''); cfg['realdebrid']=False; config.save(cfg)
-                D.ok('Real-Debrid disconnected',REVOKE_REALDEBRID)
-        elif i==6: cfg['auto']=not cfg['auto']; config.save(cfg)
-        elif i==7: preferences(cfg)
-        elif i==8: external(cfg)
-        elif i==9:
-            n=D.select('Disable provider',[e['id'] for e in cfg['extensions']])
-            if n>=0:
-                gone=cfg['extensions'].pop(n); config.save(cfg)
-                if not any(e['id']==gone['id'] for e in cfg['extensions']):
-                    try: extensions.revoke('provider',gone['id'])
-                    except (OSError,ValueError): pass
-        elif i==10: engine(cfg)
-        elif i==11:
-            old=cfg['torrent_engine']; cfg['torrent_engine']=''; config.save(cfg)
-            if old:
-                try: extensions.revoke('torrent',old)
-                except (OSError,ValueError): pass
-        elif i==12: xbmc.executebuiltin('RunScript(script.streamline.helper,action=connections)',wait=True)
-        elif i==13: xbmc.executebuiltin('RunScript(script.streamline.helper,action=manage_suite)',wait=True); return
-        elif i==14:
-            if D.yesno('Reset playback','Clear provider choices, add-on approvals, acknowledgments and the cloud keys saved on this device?'):
-                config.set_token(''); config.set_rd_token(''); config.save(dict(config.DEFAULT))
-                try: extensions.clear()
-                except OSError: pass
-                D.ok('Kozie',REVOKE_BOTH)
+        key=items[i][0]
+        if key=='scrapers': scraper_admin.show()
+        elif key=='pm': premiumize_account()
+        elif key=='rd': realdebrid_account()
+        elif key=='auto': toggle_auto()
+        elif key=='quality': preferences(cfg)
+        elif key=='engine': engine(cfg)
+        elif key=='engine_off': disable_engine(cfg)
+        elif key=='connections': xbmc.executebuiltin('RunScript(script.streamline.helper,action=connections)',wait=True)
+        elif key=='suite': xbmc.executebuiltin('RunScript(script.streamline.helper,action=manage_suite)',wait=True); return
+        elif key=='reset': reset()
 
 def welcome():
-    cfg=config.load(); picks=D.multiselect('Kozie • Choose your media',['Local Kodi library (already available)','Public-domain collections','Premiumize personal cloud','Real-Debrid account downloads','Other installed providers'],preselect=[0,1])
+    cfg=config.load(); picks=D.multiselect('Kozie • Choose your media',['Local Kodi library (already available)','Public-domain collections','Premiumize personal cloud','Real-Debrid account downloads','Other installed scrapers'],preselect=[0,1])
     if picks is None: return
-    cfg['archive']=1 in picks; config.save(cfg)
+    cfg['archive']=1 in picks; cfg['builtin_off']=[]; config.save(cfg)
     if 2 in picks: connect(cfg)
     if 3 in picks: connect_rd(cfg)
-    if 4 in picks: external(cfg)
+    if 4 in picks:
+        from . import scraper_admin
+        scraper_admin.show()
     if D.yesno('Kozie • Playback','Set quality and automatic playback preferences now?',yeslabel='Configure',nolabel='Later'):
         preferences(cfg); cfg['auto']=D.yesno('Automatic playback','Automatically play the best eligible source? You can always use Sources for manual selection.'); config.save(cfg)

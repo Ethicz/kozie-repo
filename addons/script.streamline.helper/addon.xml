@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="script.streamline.helper" name="Kozie Helper" version="1.5.2" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="1.6.0" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
-		<import addon="plugin.video.kozie" version="0.3.0" optional="true"/>
+		<import addon="plugin.video.kozie" version="0.4.0" optional="true"/>
 	</requires>
 	<extension point="xbmc.python.script" library="default.py">
 		<provides>executable</provides>
