@@ -14,6 +14,13 @@
         "target": "videos"
     },
     {
+        "label": "Genres",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=genres&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos",
+        "widget_style": "Landscape"
+    },
+    {
         "label": "New Episodes",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=on_the_air&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
@@ -56,12 +63,6 @@
         "label": "TV Dramas",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=18&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
-    },
-    {
-        "label": "Reality TV",
-        "icon": "",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=10764&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
         "target": "videos"
     }
 ]

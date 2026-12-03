@@ -204,3 +204,14 @@ def set_reduce_motion(on):
         return False
     kodi.set_skin_bool(REDUCE_MOTION, on)
     return True
+
+
+def hide_parent_folder_item():
+    """Lists opened from a row (a genre, a Trakt list) start on the first title, not on a ".." tile.
+    Kodi's "Show parent folder items" is on by default; turn it off once, only if it is still on."""
+    current = get("filelists.showparentdiritems")
+    if current is None:
+        return False
+    if current is True:
+        return put("filelists.showparentdiritems", False)
+    return True

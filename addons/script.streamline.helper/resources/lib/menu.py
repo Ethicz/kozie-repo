@@ -2,7 +2,7 @@
 """Kozie Helper menu (opening Kozie Helper from Add-ons) and its simple actions."""
 import xbmcgui
 
-from . import appearance, rowcopy, tmdbh, trakt, wizard
+from . import appearance, rowcopy, rows, tmdbh, trakt, wizard
 from .text import t, addon
 
 HELPER = "script.streamline.helper"
@@ -92,6 +92,7 @@ def show():
     d = xbmcgui.Dialog()
     while True:
         items = [
+            ("rows", t("act_rows")),
             ("lists", t("act_lists")),
             ("trakt", t("act_trakt")),
             ("bigtext", "%s: %s" % (t("set_bigtext"), _state(appearance.big_text_on()))),
@@ -109,7 +110,9 @@ def show():
         if pick < 0:
             return
         key = items[pick][0]
-        if key == "lists":
+        if key == "rows":
+            rows.run()
+        elif key == "lists":
             wizard.choose_lists()
         elif key == "trakt":
             trakt_and_lists()

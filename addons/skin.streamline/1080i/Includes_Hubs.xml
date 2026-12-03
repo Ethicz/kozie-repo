@@ -478,8 +478,8 @@
         <param name="groupid">321</param>
         <param name="label">$VAR[Label_FullscreenWidget_PlayButton]</param>
         <param name="image">$VAR[Image_FullscreenWidget_PlayButton]</param>
-        <param name="pill_w">220</param>
-        <param name="center">110</param>
+        <param name="pill_w">260</param>
+        <param name="center">130</param>
         <param name="primary">true</param>
         <definition>
             <!-- the picture (no width of its own, so the button below sits exactly on top of it) -->
@@ -500,43 +500,48 @@
                     <texture border="16" colordiffuse="ffffffff">special://skin/extras/kozie/pill.png</texture>
                     <visible>Control.HasFocus($PARAM[id])</visible>
                 </control>
-                <control type="image">
-                    <left>12</left>
-                    <centertop>50%</centertop>
-                    <width>64</width>
-                    <height>64</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture background="true" colordiffuse="ff000000">$PARAM[image]</texture>
-                    <visible>Control.HasFocus($PARAM[id]) | $PARAM[primary]</visible>
-                </control>
-                <control type="image">
-                    <left>12</left>
-                    <centertop>50%</centertop>
-                    <width>64</width>
-                    <height>64</height>
-                    <aspectratio>keep</aspectratio>
-                    <texture background="true" colordiffuse="ffffffff">$PARAM[image]</texture>
-                    <visible>!Control.HasFocus($PARAM[id]) + !$PARAM[primary]</visible>
-                </control>
-                <control type="label">
-                    <left>80</left>
+                <!-- icon and words centred together in the pill -->
+                <control type="grouplist">
                     <width>$PARAM[pill_w]</width>
                     <height>72</height>
-                    <aligny>center</aligny>
-                    <font>font_main_bold</font>
-                    <textcolor>ff000000</textcolor>
-                    <label>$PARAM[label]</label>
-                    <visible>Control.HasFocus($PARAM[id]) | $PARAM[primary]</visible>
-                </control>
-                <control type="label">
-                    <left>80</left>
-                    <width>$PARAM[pill_w]</width>
-                    <height>72</height>
-                    <aligny>center</aligny>
-                    <font>font_main_bold</font>
-                    <textcolor>ffffffff</textcolor>
-                    <label>$PARAM[label]</label>
-                    <visible>!Control.HasFocus($PARAM[id]) + !$PARAM[primary]</visible>
+                    <orientation>horizontal</orientation>
+                    <align>center</align>
+                    <itemgap>10</itemgap>
+                    <usecontrolcoords>true</usecontrolcoords>
+                    <control type="image">
+                        <top>12</top>
+                        <width>48</width>
+                        <height>48</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true" colordiffuse="ff000000">$PARAM[image]</texture>
+                        <visible>Control.HasFocus($PARAM[id]) | $PARAM[primary]</visible>
+                    </control>
+                    <control type="image">
+                        <top>12</top>
+                        <width>48</width>
+                        <height>48</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true" colordiffuse="ffffffff">$PARAM[image]</texture>
+                        <visible>!Control.HasFocus($PARAM[id]) + !$PARAM[primary]</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>72</height>
+                        <aligny>center</aligny>
+                        <font>font_main_bold</font>
+                        <textcolor>ff000000</textcolor>
+                        <label>$PARAM[label]</label>
+                        <visible>Control.HasFocus($PARAM[id]) | $PARAM[primary]</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>72</height>
+                        <aligny>center</aligny>
+                        <font>font_main_bold</font>
+                        <textcolor>ffffffff</textcolor>
+                        <label>$PARAM[label]</label>
+                        <visible>!Control.HasFocus($PARAM[id]) + !$PARAM[primary]</visible>
+                    </control>
                 </control>
             </control>
             <!-- the button: invisible, same size, on top -->
@@ -627,7 +632,7 @@
                     </control>
 
                     <control type="group" id="316">
-                        <width>244</width>
+                        <width>284</width>
                         <height>160</height>
                         <orientation>horizontal</orientation>
 
@@ -660,8 +665,8 @@
                         <param name="groupid">322</param>
                         <param name="label">$VAR[Label_FullscreenWidget_InfoButton]</param>
                         <param name="image">$VAR[Kozie_Pill_InfoIcon]</param>
-                        <param name="pill_w">330</param>
-                        <param name="center">165</param>
+                        <param name="pill_w">260</param>
+                        <param name="center">130</param>
                         <param name="primary">false</param>
                         <onleft>311</onleft>
                         <onclick>SetFocus(301)</onclick>

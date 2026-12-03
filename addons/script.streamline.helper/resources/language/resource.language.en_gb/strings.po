@@ -236,3 +236,123 @@ msgstr ""
 msgctxt "#32076"
 msgid "Not chosen, so you pick each time"
 msgstr ""
+
+msgctxt "#32077"
+msgid "Edit rows on Home, Movies and TV Shows"
+msgstr ""
+
+msgctxt "#32078"
+msgid "Edit rows"
+msgstr ""
+
+msgctxt "#32079"
+msgid "Home"
+msgstr ""
+
+msgctxt "#32080"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#32081"
+msgid "TV Shows"
+msgstr ""
+
+msgctxt "#32082"
+msgid "+ Add a row"
+msgstr ""
+
+msgctxt "#32083"
+msgid "Add a row"
+msgstr ""
+
+msgctxt "#32084"
+msgid "My Trakt lists"
+msgstr ""
+
+msgctxt "#32085"
+msgid "Trakt lists I liked"
+msgstr ""
+
+msgctxt "#32086"
+msgid "Continue Watching, My List and more (Trakt)"
+msgstr ""
+
+msgctxt "#32087"
+msgid "A movie genre"
+msgstr ""
+
+msgctxt "#32088"
+msgid "A TV genre"
+msgstr ""
+
+msgctxt "#32089"
+msgid "Genre tiles"
+msgstr ""
+
+msgctxt "#32090"
+msgid "Popular, trending and Top 10"
+msgstr ""
+
+msgctxt "#32091"
+msgid "No Trakt lists found. Connect Trakt first from the Kozie Helper menu."
+msgstr ""
+
+msgctxt "#32092"
+msgid "Where should the row go?"
+msgstr ""
+
+msgctxt "#32093"
+msgid "At the top"
+msgstr ""
+
+msgctxt "#32094"
+msgid "At the bottom"
+msgstr ""
+
+msgctxt "#32095"
+msgid "That row is already on this page."
+msgstr ""
+
+msgctxt "#32096"
+msgid "Move up"
+msgstr ""
+
+msgctxt "#32097"
+msgid "Move down"
+msgstr ""
+
+msgctxt "#32098"
+msgid "Rename"
+msgstr ""
+
+msgctxt "#32099"
+msgid "Change the look"
+msgstr ""
+
+msgctxt "#32100"
+msgid "Remove"
+msgstr ""
+
+msgctxt "#32101"
+msgid "Remove %s from this page?"
+msgstr ""
+
+msgctxt "#32102"
+msgid "Posters"
+msgstr ""
+
+msgctxt "#32103"
+msgid "Wide pictures"
+msgstr ""
+
+msgctxt "#32104"
+msgid "Top 10 with numbers"
+msgstr ""
+
+msgctxt "#32105"
+msgid "Rows saved. They update in a moment."
+msgstr ""
+
+msgctxt "#32106"
+msgid "Kozie couldn't save that change. Restart Kodi and try again."
+msgstr ""

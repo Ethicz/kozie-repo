@@ -496,3 +496,73 @@ class LabelBypassTests(unittest.TestCase):
         good = "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_slug=x"
         self.assertTrue(tl.safe_path(good))
         self.assertFalse(tl.safe_path(good + "\n"))
+
+
+class RowEditorTests(unittest.TestCase):
+    """Dec 3: Jimmy can add his own Trakt lists, genres and more to Home, Movies and TV Shows."""
+
+    def setUp(self):
+        from resources.lib import rows, traktlists
+        self.rows, self.tl = rows, traktlists
+
+    def test_make_row_is_safe(self):
+        r = self.rows.make_row("Us [B]two[/B]", "info=trakt_userlist&list_slug=movies-with-us&user_slug=jimmy", "Poster")
+        self.assertEqual(r["label"], "Us two")
+        self.assertTrue(r["path"].endswith(self.tl.RELOAD))
+        self.assertTrue(r["guid"].startswith("guid-kzrow"))
+        self.assertFalse(r["guid"].startswith(self.tl.GUID))  # the Trakt picker never removes editor rows
+        self.assertIsNone(self.rows.make_row("x", "info=popular)&tmdb_type=movie", "Poster"))
+        self.assertIsNone(self.rows.make_row("x", "plugin://plugin.video.evil/?a=1", "Poster"))
+        self.assertIsNone(self.rows.make_row("x", "info=popular&tmdb_type=movie", "Bogus"))
+        self.assertIsNone(self.rows.make_row("$INFO[x]", "info=popular&tmdb_type=movie", "Poster"))
+
+    def test_add_move_rename_restyle(self):
+        rows = [{"label": "A", "path": self.tl.TMDBH + "?info=popular&tmdb_type=tv" + self.tl.RELOAD}]
+        new = self.rows.make_row("Movies with us", "info=trakt_userlist&list_slug=us&user_slug=j", "Poster")
+        self.assertTrue(self.rows.add(rows, new, at_top=True))
+        self.assertFalse(self.rows.add(rows, new, at_top=False))  # no duplicates
+        self.assertEqual(rows[0]["label"], "Movies with us")
+        self.assertEqual(self.rows.move(rows, 0, 1), 1)
+        self.assertEqual(rows[1]["label"], "Movies with us")
+        self.assertEqual(self.rows.move(rows, 1, 1), 1)  # can't go past the end
+        self.assertTrue(self.rows.rename(rows, 1, "Date night"))
+        self.assertFalse(self.rows.rename(rows, 1, "[B][/B]"))
+        self.assertTrue(self.rows.restyle(rows, 1, "Ranked"))
+        self.assertFalse(self.rows.restyle(rows, 1, "Huge"))
+
+    def test_genre_rows_and_tiles(self):
+        name, q, style = self.rows.genre_row("movie", "Comedy", 35)
+        self.assertIsNotNone(self.rows.make_row(name, q, style))
+        for kind in ("movie", "tv"):
+            self.assertIsNotNone(self.rows.make_row(*self.rows.GENRE_TILES[kind]))
+        for label, q, style in self.rows.POPULAR:
+            self.assertIsNotNone(self.rows.make_row(label, q, style), label)
+
+    def test_in_cinemas_becomes_genre_tiles(self):
+        R = self.tl.RELOAD
+        rows = [{"label": "In Cinemas", "path": self.tl.TMDBH + "?info=now_playing&tmdb_type=movie" + R},
+                {"label": "Coming Soon", "path": self.tl.TMDBH + "?info=upcoming&tmdb_type=movie" + R},
+                {"label": "Popular", "path": self.tl.TMDBH + "?info=popular&tmdb_type=movie" + R}]
+        self.assertTrue(self.rows.swap_in_genre_tiles(rows))
+        self.assertEqual([r["label"] for r in rows], ["Movie Genres", "Popular"])
+        self.assertFalse(self.rows.swap_in_genre_tiles(rows))
+
+
+class ParentItemTests(unittest.TestCase):
+    def test_turns_off_only_when_on(self):
+        from resources.lib import appearance
+        calls = []
+        orig_get, orig_put = appearance.get, appearance.put
+        try:
+            appearance.get = lambda s: True
+            appearance.put = lambda s, v: calls.append((s, v)) or True
+            self.assertTrue(appearance.hide_parent_folder_item())
+            self.assertEqual(calls, [("filelists.showparentdiritems", False)])
+            calls.clear()
+            appearance.get = lambda s: False
+            self.assertTrue(appearance.hide_parent_folder_item())
+            self.assertEqual(calls, [])
+            appearance.get = lambda s: None
+            self.assertFalse(appearance.hide_parent_folder_item())
+        finally:
+            appearance.get, appearance.put = orig_get, orig_put

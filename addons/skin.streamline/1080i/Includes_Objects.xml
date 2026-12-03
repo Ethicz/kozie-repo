@@ -1784,7 +1784,9 @@
     </include>
 
     <!-- Kozie progress bar: a 6 px red bar on a dark track at the bottom of the card art -->
-    <expression name="Exp_Kozie_ProgressBar">!Skin.HasSetting(Indicator.DisableProgress) + !ListItem.IsCollection + [ListItem.IsResumable | Integer.IsGreater(ListItem.PercentPlayed,0)]</expression>
+    <!-- Dec 3 (Jimmy): finished titles keep their watched tick. The bar is only for titles part-way
+         through (TMDb Helper can report 100% for watched ones, which hid the tick). -->
+    <expression name="Exp_Kozie_ProgressBar">!Skin.HasSetting(Indicator.DisableProgress) + !ListItem.IsCollection + [ListItem.IsResumable | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,95) + [String.IsEmpty(ListItem.PlayCount) | Integer.IsEqual(ListItem.PlayCount,0)]]]</expression>
     <include name="Object_Kozie_ProgressBar">
         <control type="progress">
             <left>16</left>

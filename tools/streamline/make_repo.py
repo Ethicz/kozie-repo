@@ -7,13 +7,11 @@ Layout written into that folder:
 
     index.html                         landing page; Kodi's File manager reads its links
     repository.kozie-<ver>.zip         install this first ("Install from zip file")
-    nexus/addons.xml (+ .md5)          what Kodi 20 sees
-    nexus/zips/<id>/<id>-<ver>.zip     (+ .sha256)
-    omega/...                          same for Kodi 21 and newer
+    omega/addons.xml (+ .md5)          what Kodi 21 and newer see
+    omega/zips/<id>/<id>-<ver>.zip     (+ .sha256), current version only
     .nojekyll                          serve files as they are
 
-The skin needs a different xbmc.gui version per Kodi release, so each folder gets its own copy.
-Old zips are kept so Kodi can roll back; addons.xml always lists the newest.
+Only the current version of each add-on is kept (older zips are removed on every build).
 """
 import hashlib
 import html
@@ -27,12 +25,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ADDONS = os.path.normpath(os.path.join(HERE, "..", "..", "addons"))
 SHIP = ["repository.kozie", "script.streamline.helper", "skin.streamline"]
 TARGETS = {  # folder: (label, xbmc.gui version the skin requires there)
-    "nexus": ("Kodi 20 (Nexus)", "5.16.0"),
     "omega": ("Kodi 21 (Omega) and newer", "5.17.0"),
 }
-# Kozie 1.0 (Arctic Fuse 3 base) needs Kodi 21. Kodi 20 keeps the last Kozie it can run: these
-# add-ons are taken from the folder's existing addons.xml instead of being rebuilt.
-FROZEN = {"nexus": {"skin.streamline", "script.streamline.helper"}}
+# Kozie 1.3 (Dec 2026): only the current version of each add-on is published. Kodi 20 (Nexus) and
+# every older zip were retired at Jimmy's request; old folders are removed on each build.
+FROZEN = {}
+RETIRED_TARGETS = ("nexus",)
 SKIP_DIRS = {"__pycache__", ".git"}
 # Fixed timestamp inside zips: the same files always give the same zip (and checksum).
 ZIP_TIME = (2026, 1, 1, 0, 0, 0)
@@ -124,6 +122,10 @@ def build_target(out, target):
         build_zip(addon_id, xml, zpath)
         with open(zpath + ".sha256", "w", encoding="ascii") as f:
             f.write(sha256_of(zpath))
+        keep = {os.path.basename(zpath), os.path.basename(zpath) + ".sha256"}
+        for old in os.listdir(zdir):  # only the current version stays
+            if old.startswith(addon_id + "-") and (old.endswith(".zip") or old.endswith(".zip.sha256")) and old not in keep:
+                os.remove(os.path.join(zdir, old))
         copy_assets(addon_id, xml, zdir)
         body = re.sub(r"^<\?xml[^>]*\?>\s*", "", xml.strip())
         entries.append(body)
@@ -166,6 +168,8 @@ def main():
     os.makedirs(out, exist_ok=True)
     for target in TARGETS:
         build_target(out, target)
+    for target in RETIRED_TARGETS:
+        shutil.rmtree(os.path.join(out, target), ignore_errors=True)
     # the repository add-on itself, at the top, for "Install from zip file"
     repo_xml = addon_xml("repository.kozie")
     repo_zip = "repository.kozie-%s.zip" % version_of(repo_xml)

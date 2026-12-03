@@ -134,7 +134,8 @@ class TitlePageTests(unittest.TestCase):
     def test_buttons_go_down_to_episodes_then_cast(self):
         nav = include_def("Kozie_Info_Buttons_OnDown")
         downs = [o.text for o in nav.findall("ondown")]
-        self.assertEqual(downs, ["SetFocus(5018)", "SetFocus(5029)"])
+        # Up next (5017) first when this show has one, then seasons, then cast
+        self.assertEqual(downs, ["SetFocus(5017)", "SetFocus(5018)", "SetFocus(5029)"])
         self.assertEqual(self.buttons.find("include").text, "Kozie_Info_Buttons_OnDown")
         # no artwork slide on Left/Right from the buttons: Left on Play does nothing surprising
         self.assertNotIn("DialogInfo_ArtworkSlideOpen", ET.tostring(self.buttons, encoding="unicode"))
@@ -279,3 +280,15 @@ class UpNextForkTests(unittest.TestCase):
         self.assertIn('<variable name="Kozie_UpNext_CloseLabel">', osd)
         self.assertIn("Window.Property(stop_close_label)", osd)
         self.assertIn("String.IsEmpty(Window.Property(remaining_time))", osd)
+
+
+class ShowUpNextTests(unittest.TestCase):
+    """Dec 3: a show's page has an Up next row above the seasons; the first button jumps there."""
+
+    def test_up_next_row_and_path(self):
+        txt = open(os.path.join(XML, "Includes_DialogInfo.xml"), encoding="utf-8").read()
+        self.assertIn("info=trakt_upnext&amp;nextpage=false&amp;tmdb_type=tv&amp;tmdb_id=", txt)
+        self.assertIn("System.AddonIsEnabled(script.module.tmdbhelper.sync.trakt)", txt)
+        self.assertLess(txt.index("<param name=\"label\">Up next</param>"), txt.index("<param name=\"categoryid\">5018</param>"))
+        click = [o.text for o in include_def("Kozie_Info_Primary_OnClick").findall("onclick")]
+        self.assertEqual(click[:2], ["SetFocus(5017,0,absolute)", "SetFocus(5018)"])

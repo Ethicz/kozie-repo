@@ -199,6 +199,21 @@
                                     <pagecontrol>$PARAM[scrollbar_id]</pagecontrol>
                                     <onright>$PARAM[scrollbar_id]</onright>
                                     <include>Size_Grouplist_Pad</include>
+                                    <!-- Kozie: "Information" first, so the title page (plot, cast) is one press away.
+                                         Kodi adds its own items below this one. -->
+                                    <include content="Settings_Button">
+                                        <param name="id">1990</param>
+                                        <param name="control">button</param>
+                                        <param name="dialog">true</param>
+                                        <include content="Object_Width" condition="$PARAM[has_menu]">
+                                            <param name="width">400</param>
+                                        </include>
+                                        <width>dialog_main_button_w</width>
+                                        <label>$LOCALIZE[19033]</label>
+                                        <onclick>Dialog.Close(contextmenu,true)</onclick>
+                                        <onclick>Action(Info)</onclick>
+                                        <visible>$EXP[Exp_Kozie_ContextHasInfo]</visible>
+                                    </include>
                                 </control>
                                 <include content="Part_Scrollbar">
                                     <param name="id">$PARAM[scrollbar_id]</param>
@@ -226,6 +241,8 @@
             </include>
         </definition>
     </include>
+
+    <expression name="Exp_Kozie_ContextHasInfo">[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),movie) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),tvshow) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),season) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),episode)]</expression>
 
     <!-- Variables -->
     <variable name="DialogContextMenu_Wiki_Title">

@@ -943,6 +943,29 @@
     <include name="DialogInfo_VideoWidgets">
 
         <!-- Kozie: a show's seasons and episodes come first, right under the buttons; cast below. -->
+        <!-- Kozie (Dec 3): "Up next" for this show above the seasons: the next episode(s) she hasn't
+             watched, from TMDb Helper (Trakt progress). Hidden when there is nothing up next. -->
+        <include content="Widget_Info_Row" condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + $EXP[Exp_TMDbHelper_IsData]">
+            <param name="id">17</param>
+            <param name="baseid">50</param>
+            <param name="basegroupid">51</param>
+            <param name="label">Up next</param>
+            <param name="include">List_Landscape_Row</param>
+            <param name="visible">$EXP[Kozie_Info_HasUpNext]</param>
+            <param name="widgetfade_include">true</param>
+            <param name="set_widgetcontainer">false</param>
+            <param name="menuid">8000</param>
+            <param name="widget_hideartwork">true</param>
+            <param name="widget_showoverlay">true</param>
+            <param name="detailed">true</param>
+            <param name="altvisible">Container(5017).IsUpdating | !Integer.IsEqual(Container(5017).NumItems,0)</param>
+            <param name="busy_isupdating">Container(5017).IsUpdating</param>
+            <onup>8000</onup>
+            <ondown condition="Control.IsVisible(5018)">5018</ondown>
+            <ondown condition="!Control.IsVisible(5018)">5029</ondown>
+            <content>$VAR[Path_Kozie_Info_UpNext]</content>
+            <include>DialogInfo_Widgets_Action</include>
+        </include>
         <!-- Standalone seasons when the episodes widget is disabled -->
         <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
             <param name="id">18</param>
@@ -1919,6 +1942,7 @@
     <!-- What the big first button says. Episodes say which one ("Play S2 E4"), so a Next Up item
          reads as the next episode; part-watched items say Resume. -->
     <variable name="Kozie_Info_Primary_Label">
+        <value condition="$EXP[Kozie_Info_Primary_IsEpisodes] + $EXP[Kozie_Info_UpNextReady] + !String.IsEmpty(Container(5017).ListItemAbsolute(0).Episode)">Up next: S$INFO[Container(5017).ListItemAbsolute(0).Season] E$INFO[Container(5017).ListItemAbsolute(0).Episode]</value>
         <value condition="$EXP[Kozie_Info_Primary_IsEpisodes]">Episodes</value>
         <value condition="$EXP[Exp_IsFolder]">$LOCALIZE[1024]</value>
         <value condition="ListItem.IsResumable + String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Episode)">Resume S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
@@ -1928,10 +1952,18 @@
     </variable>
     <!-- A show or season with the season strip and episode row on this page: the first button jumps there. -->
     <expression name="Kozie_Info_HasEpisodeRow">[[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData] + !Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons)]</expression>
+    <!-- Up next row: only for shows, only while TMDb Helper's Trakt add-on is on (Trakt keeps her progress). -->
+    <expression name="Kozie_Info_HasUpNext">[[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + $EXP[Exp_TMDbHelper_IsData] + System.AddonIsEnabled(script.module.tmdbhelper.sync.trakt)]</expression>
+    <expression name="Kozie_Info_UpNextReady">[$EXP[Kozie_Info_HasUpNext] + Integer.IsGreater(Container(5017).NumItems,0) + Control.IsVisible(5017)]</expression>
+    <variable name="Path_Kozie_Info_UpNext">
+        <value condition="!$EXP[Kozie_Info_HasUpNext] | String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_ID)) | !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),tv)">special://skin/extras/playlists/Null.xsp</value>
+        <value>plugin://plugin.video.themoviedb.helper/?info=trakt_upnext&amp;nextpage=false&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_ID)]</value>
+    </variable>
     <expression name="Kozie_Info_Primary_IsEpisodes">[[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + $EXP[Kozie_Info_HasEpisodeRow]]</expression>
 
     <include name="Kozie_Info_Primary_OnClick">
-        <onclick condition="$EXP[Kozie_Info_Primary_IsEpisodes]">SetFocus(5018)</onclick>
+        <onclick condition="$EXP[Kozie_Info_Primary_IsEpisodes] + $EXP[Kozie_Info_UpNextReady]">SetFocus(5017,0,absolute)</onclick>
+        <onclick condition="$EXP[Kozie_Info_Primary_IsEpisodes] + !$EXP[Kozie_Info_UpNextReady]">SetFocus(5018)</onclick>
         <!-- Part watched: carry on from where she stopped, no "resume from?" question. -->
         <onclick condition="!$EXP[Kozie_Info_Primary_IsEpisodes] + ListItem.IsResumable + !String.IsEmpty(ListItem.FileNameAndPath) + !$EXP[Exp_IsFolder]">RunScript(plugin.video.themoviedb.helper,close_dialog=1190,"playmedia=$INFO[ListItem.FileNameAndPath]",resume=true)</onclick>
         <onclick condition="!$EXP[Kozie_Info_Primary_IsEpisodes] + ![ListItem.IsResumable + !String.IsEmpty(ListItem.FileNameAndPath) + !$EXP[Exp_IsFolder]]">$VAR[Action_DialogInfo_PlayMedia]</onclick>
@@ -1939,7 +1971,8 @@
 
     <!-- Down from the buttons: the episodes of a show first, otherwise the cast. -->
     <include name="Kozie_Info_Buttons_OnDown">
-        <ondown condition="$EXP[Kozie_Info_HasEpisodeRow]">SetFocus(5018)</ondown>
+        <ondown condition="$EXP[Kozie_Info_HasEpisodeRow] + $EXP[Kozie_Info_UpNextReady]">SetFocus(5017)</ondown>
+        <ondown condition="$EXP[Kozie_Info_HasEpisodeRow] + !$EXP[Kozie_Info_UpNextReady]">SetFocus(5018)</ondown>
         <ondown condition="!$EXP[Kozie_Info_HasEpisodeRow]">SetFocus(5029)</ondown>
     </include>
 

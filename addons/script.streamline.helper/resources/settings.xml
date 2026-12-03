@@ -3,6 +3,12 @@
 	<section id="script.streamline.helper">
 		<category id="general" label="32001" help="">
 			<group id="1" label="32006">
+				<setting id="act_rows" type="action" label="32077" help="">
+					<level>0</level>
+					<data>RunScript(script.streamline.helper,action=rows)</data>
+					<constraints><allowempty>true</allowempty></constraints>
+					<control type="button" format="action"><close>true</close></control>
+				</setting>
 				<setting id="act_lists" type="action" label="32043" help="">
 					<level>0</level>
 					<data>RunScript(script.streamline.helper,action=traktlists)</data>
@@ -85,6 +91,18 @@
 					<control type="toggle"/>
 				</setting>
 				<setting id="default_player_restored" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+				<setting id="genres_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+				<setting id="parent_item_done" type="boolean" label="32000" help="">
 					<level>4</level>
 					<default>false</default>
 					<visible>false</visible>

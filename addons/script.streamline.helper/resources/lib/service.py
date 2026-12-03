@@ -71,6 +71,7 @@ def first_run_steps():
         _once("threads_done", tmdbh.set_thread_limit)
     _once("subs_style_done", appearance.apply_subtitle_style)
     _once("subs_font_done", appearance.apply_subtitle_font)
+    _once("parent_item_done", appearance.hide_parent_folder_item)
     try:
         rowcopy.remember_once()
     except OSError:
@@ -138,18 +139,31 @@ def run():
         _install_keymap()
     except OSError as exc:
         xbmc.log("[Kozie] keymap install failed: %s" % exc, xbmc.LOGWARNING)
-    try:
-        if kodi.has_addon(tmdbh.TMDB_HELPER):
-            # Every start (it only fills settings that are empty): if TMDb Helper's settings are
-            # ever reset, rows like Continue Watching would otherwise ask her to "choose a sync provider".
-            tmdbh.set_local_defaults()
-            addon().setSettingBool("defaults_done", True)
+    def tmdbh_defaults():
+        # Every start (it only fills settings that are empty): if TMDb Helper's settings are
+        # ever reset, rows like Continue Watching would otherwise ask her to "choose a sync provider".
+        tmdbh.set_local_defaults()
+        addon().setSettingBool("defaults_done", True)
+
+    def genre_tiles():
+        # 1.3: In Cinemas / Coming Soon rows become genre tiles, and genre tiles get pictures
+        if not addon().getSettingBool("genres_done"):
+            from . import rows
+            if tmdbh.genre_pictures_on() and rows.genre_tiles_once():
+                addon().setSettingBool("genres_done", True)
+
+    def default_player():
         # 1.2.2: use TMDb Helper's default player when one is set (undo the old "ask every time")
-        if not addon().getSettingBool("default_player_restored") and kodi.has_addon(tmdbh.TMDB_HELPER):
+        if not addon().getSettingBool("default_player_restored"):
             if tmdbh.restore_default_player():
                 addon().setSettingBool("default_player_restored", True)
-    except Exception as exc:  # a different TMDb Helper version must never stop the service loop
-        xbmc.log("[Kozie] TMDb Helper defaults skipped: %s" % exc, xbmc.LOGWARNING)
+
+    if kodi.has_addon(tmdbh.TMDB_HELPER):
+        for step in (tmdbh_defaults, genre_tiles, default_player):
+            try:  # each on its own: one failing step (another TMDb Helper version) can't block the rest
+                step()
+            except Exception as exc:
+                xbmc.log("[Kozie] TMDb Helper step %s skipped: %s" % (step.__name__, exc), xbmc.LOGWARNING)
     for step in (first_run_steps, voice_hint):
         try:
             step()

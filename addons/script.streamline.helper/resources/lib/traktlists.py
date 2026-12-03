@@ -97,8 +97,13 @@ def available():
     return out
 
 
+def page_path(filename):
+    """Row file for one page (homewidgets, 1101widgets, 1102widgets) in the skin's nodes folder."""
+    return os.path.join(xbmcvfs.translatePath(NODES), filename)
+
+
 def _home_path():
-    return os.path.join(xbmcvfs.translatePath(NODES), HOME_FILE)
+    return page_path(HOME_FILE)
 
 
 def _load_rows(path):
@@ -131,7 +136,10 @@ def load_backup():
 
 
 def save_home(rows):
-    path = _home_path()
+    save_rows(_home_path(), rows)
+
+
+def save_rows(path, rows):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(rows, f, indent=4, ensure_ascii=False)

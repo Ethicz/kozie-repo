@@ -51,8 +51,10 @@ class PresetTests(unittest.TestCase):
         self.assertLessEqual(len(home), 10)
         self.assertEqual(labels[0], "Continue Watching")
         self.assertEqual(labels[1:4], ["Top 10 TV Shows Today", "Trending Now", "Top 10 Movies Today"])
-        for want in ("New Releases", "New Episodes", "Popular on TV", "Family Movie Night", "Comedies", "K-Dramas"):
+        for want in ("Movie Genres", "New Episodes", "Popular on TV", "Family Movie Night", "Comedies", "K-Dramas"):
             self.assertIn(want, labels)
+        # Jimmy (Dec 3): genre tiles instead of In Cinemas, no upcoming movies
+        self.assertFalse([w for w in home if "info=now_playing" in w["path"] or "info=upcoming" in w["path"]])
         self.assertEqual(len(set(labels)), len(labels))
         for w in home:
             self.assertTrue(w["path"].startswith(TMDBH), w)
@@ -248,7 +250,7 @@ class RowPathTests(unittest.TestCase):
             self.assertIn('<value name="kozie_row_paths">', text, base)
             self.assertEqual(text.count("widgets_row_path.xmltemplate"), text.count("parts/widgets_row.xmltemplate"), base)
         self.assertIn("widgets_simple_include.xmltemplate", read(GEN, "base", "home_widgets_simple.xml"))
-        self.assertEqual(json.loads(read(SC, "skinvariables-generator.json"))["buildv"], "0.3.29")
+        self.assertEqual(json.loads(read(SC, "skinvariables-generator.json"))["buildv"], "0.3.30")
 
 
 class TraktLabelTests(unittest.TestCase):

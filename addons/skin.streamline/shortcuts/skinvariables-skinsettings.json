@@ -284,6 +284,7 @@
         },
         "home_position": {
             "label": "$LOCALIZE[31104]",
+            "visible": "false",
             "control": "button",
             "group": "home_menu",
             "description": "$LOCALIZE[31655]",

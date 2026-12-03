@@ -25,8 +25,8 @@
             "value": "Skin.SetString(HomeSwitcher.Home.Type,Custom)"
         }],
         [{
-            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Home.Name))"],
-            "value": "Skin.SetString(HomeSwitcher.Home.Name,$LOCALIZE[10000])"
+            "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.Home.Name)) | String.Contains(Skin.String(HomeSwitcher.Home.Name),LOCALIZE)"],
+            "value": "Skin.SetString(HomeSwitcher.Home.Name,Home)"
         }],
         [{
             "rules": ["String.IsEmpty(Skin.String(HomeSwitcher.1101.Type))"],
@@ -118,7 +118,7 @@
                     ]
                 }],
                 [{
-                    "rules": ["!Skin.HasSetting(Kozie.SideMenuSet)"],
+                    "rules": ["!Skin.HasSetting(HomeSwitcher.Vertical)"],
                     "value": [
                         "Skin.SetBool(HomeSwitcher.Vertical)",
                         "Skin.SetBool(Kozie.SideMenuSet)"

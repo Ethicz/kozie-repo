@@ -17,7 +17,7 @@ LOCAL = {"watched": "kodi", "collection": "kodi", "scrobbling": "kodi", "watchli
 
 # The only TMDb Helper settings Kozie may change (plan acceptance criterion 6).
 ALLOWED = re.compile(r"^(sync_provider_(watched|watchlist|collection|scrobbling)"
-                     r"|default_player_(provider|movies|episodes)|max_threads)$")
+                     r"|default_player_(provider|movies|episodes)|max_threads|genre_fanart)$")
 # Thread limit: TMDb Helper's default 0 means "unlimited". On the Shield, Home starts three
 # list calls at once and each one opens a thread per item, which can trip TMDb Helper's
 # connection guard and leave every row empty ("No Results"). 10 keeps rows quick and safe.
@@ -72,6 +72,16 @@ def restore_default_player():
         return False
     if not a.getSettingBool("default_player_provider"):
         _set(a, "Bool", "default_player_provider", True)
+    return True
+
+
+def genre_pictures_on():
+    """Genre tiles get a picture (TMDb Helper's "genre fanart", fetched once and cached)."""
+    a = _tmdbh()
+    if a is None:
+        return False
+    if not a.getSettingBool("genre_fanart"):
+        _set(a, "Bool", "genre_fanart", True)
     return True
 
 
