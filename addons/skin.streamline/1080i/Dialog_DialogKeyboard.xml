@@ -22,6 +22,7 @@
                         <include content="Part_HeadText">
                             <param name="id">311</param>
                         </include>
+                        <include>DialogKeyboard_VoiceHint</include>
                         <include>Part_CloseButton</include>
                     </control>
                     <control type="group">
@@ -135,7 +136,7 @@
                             <param name="itemlayout_w">280</param>
                             <param name="itemlayout_include">Layout_DialogSimple</param>
                             <param name="orientation">vertical</param>
-                            <content>plugin://plugin.program.autocompletion?info=autocomplete&amp;&amp;id=$INFO[Control.GetLabel(312).index(1)]</content>
+                            <content>$VAR[Kozie_Keyboard_Suggestions]</content>
                             <visible>!Control.IsViible(313)</visible>
                             <visible>!Control.IsViible(314)</visible>
                             <onup>9000</onup>
@@ -147,6 +148,47 @@
             </control>
         </control>
     </include>
+
+    <!-- Kozie: voice search hint. Kodi's keyboard maps a long press of OK/Enter to VoiceRecognizer
+         (system keymap VirtualKeyboard section) and only Kodi for Android has speech recognition. Kozie Helper sets
+         Skin.HasSetting(Kozie.VoiceHint) on Android TV boxes such as the Shield (not on phones or tablets, which
+         have no OK button). Text only: nothing here takes focus,
+         so OK and long-press OK behave exactly as before. -->
+    <include name="DialogKeyboard_VoiceHint">
+        <control type="grouplist">
+            <top>constant_dialog_pad</top>
+            <height>40</height>
+            <left>constant_dialog_pad</left>
+            <right>constant_dialog_header_right</right>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <itemgap>14</itemgap>
+            <usecontrolcoords>true</usecontrolcoords>
+            <visible>Skin.HasSetting(Kozie.VoiceHint)</visible>
+            <control type="label">
+                <width>auto</width>
+                <height>40</height>
+                <aligny>center</aligny>
+                <font>font_main_iconic</font>
+                <textcolor>dialog_fg_70</textcolor>
+                <label>&#xf130;</label>
+            </control>
+            <control type="label">
+                <width>auto</width>
+                <height>40</height>
+                <aligny>center</aligny>
+                <font>font_main</font>
+                <textcolor>dialog_fg_90</textcolor>
+                <label>Hold OK to talk</label>
+            </control>
+        </control>
+    </include>
+
+    <!-- Kozie: typing suggestions only when the AutoCompletion add-on is installed. An empty path loads nothing, so
+         Kodi no longer pops up "Add-on required: AutoCompletion for virtual keyboard" every time the keyboard opens -->
+    <variable name="Kozie_Keyboard_Suggestions">
+        <value condition="System.HasAddon(plugin.program.autocompletion)">plugin://plugin.program.autocompletion?info=autocomplete&amp;&amp;id=$INFO[Control.GetLabel(312).index(1)]</value>
+    </variable>
 
     <include name="DialogKeyboard_Items">
         <definition>

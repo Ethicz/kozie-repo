@@ -1,0 +1,17 @@
+{
+    "infolabels": {
+        "Stamp": "System.Time(hh:mm:ss)"
+    },
+    "actions": [
+        {
+            "rules": [
+                "!System.HasVisibleModalDialog",
+                "[String.IsEqual(Container(501).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(502).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(503).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(504).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(505).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(506).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(507).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(508).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(509).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(510).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(511).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(512).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(513).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(514).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(515).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(516).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(517).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(518).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(519).ListItemAbsolute(0).Property(kozie_retry),true) | String.IsEqual(Container(520).ListItemAbsolute(0).Property(kozie_retry),true)]"
+            ],
+            "value": [
+                "SetProperty(TMDbHelper.Widgets.Reload,{Stamp},Home)",
+                "SetProperty(Kozie.AutoRetried,{Stamp},Home)"
+            ]
+        }
+    ]
+}

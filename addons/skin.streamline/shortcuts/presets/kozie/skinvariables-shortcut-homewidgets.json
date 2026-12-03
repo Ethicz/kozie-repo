@@ -1,5 +1,12 @@
 [
     {
+        "label": "Continue Watching",
+        "icon": "",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=sync_currentlywatching&tmdb_type=both&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos",
+        "widget_style": "Landscape"
+    },
+    {
         "label": "Top 10 TV Shows Today",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=trending_day&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
@@ -54,34 +61,9 @@
         "target": "videos"
     },
     {
-        "label": "Action & Adventure",
-        "icon": "",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=28&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
-    },
-    {
-        "label": "Crime TV Shows",
-        "icon": "",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=80&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
-    },
-    {
         "label": "Family Movie Night",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=10751&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
-    },
-    {
-        "label": "Critically Acclaimed",
-        "icon": "",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=top_rated&tmdb_type=movie&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos",
-        "widget_style": "Poster"
-    },
-    {
-        "label": "Documentaries",
-        "icon": "",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=99&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
         "target": "videos"
     }
 ]

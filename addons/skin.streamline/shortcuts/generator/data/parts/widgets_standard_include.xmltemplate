@@ -4,6 +4,7 @@
     {includes_misc}
 </include>
 {combined_widget_paths}
+{kozie_row_paths}
 <include name="{includes_name}-onunload">
     {combined_widget_unload}
 </include>

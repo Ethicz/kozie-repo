@@ -153,24 +153,29 @@
 
     <!-- Run custom submenu shortcuts from either the widget row or a combined category selector. -->
     <include name="Widget_Submenu_OnClick">
-        <onclick condition="String.IsEmpty(ListItem.Property(target))">$INFO[ListItem.FolderPath]</onclick>
-        <onclick condition="!String.IsEmpty(ListItem.Property(target))">ActivateWindow($INFO[ListItem.Property(target)],$INFO[ListItem.FolderPath],return)</onclick>
+        <onclick condition="String.IsEmpty(ListItem.Property(target)) + !$EXP[Exp_Kozie_Placeholder_Focused]">$INFO[ListItem.FolderPath]</onclick>
+        <onclick condition="!String.IsEmpty(ListItem.Property(target)) + !$EXP[Exp_Kozie_Placeholder_Focused]">ActivateWindow($INFO[ListItem.Property(target)],$INFO[ListItem.FolderPath],return)</onclick>
     </include>
 
     <!-- Play action (non-folder items) and Browse action (folder items) overrides for library type items, set for all hubs in the skin settings.
          Unset leaves the item's own click. Not used by the spotlight. -->
     <include name="Widget_Action_OnClick">
         <definition>
+            <!-- Kozie retry tile: OK reloads the rows. Container onclicks win over the tile's own
+                 onclick (CGUIBaseContainer::OnClick), so it has to be here and first. -->
+            <onclick condition="$EXP[Exp_Kozie_Retry_Focused]">SetProperty(TMDbHelper.Widgets.Reload,$INFO[System.Time(hh:mm:ss)],Home)</onclick>
             <include content="Widget_Action_OnClick_Setting">
                 <param name="setting">HomeSwitcher.home.PlayAction</param>
-                <param name="condition">!ListItem.IsFolder + $EXP[Exp_Widget_Action_IsLibraryType]</param>
+                <param name="condition">!ListItem.IsFolder + $EXP[Exp_Widget_Action_IsLibraryType] + !$EXP[Exp_Kozie_Placeholder_Focused]</param>
             </include>
             <include content="Widget_Action_OnClick_Setting">
                 <param name="setting">HomeSwitcher.home.BrowseAction</param>
-                <param name="condition">ListItem.IsFolder + $EXP[Exp_Widget_Action_IsLibraryType]</param>
+                <param name="condition">ListItem.IsFolder + $EXP[Exp_Widget_Action_IsLibraryType] + !$EXP[Exp_Kozie_Placeholder_Focused]</param>
             </include>
         </definition>
     </include>
+    <expression name="Exp_Kozie_Retry_Focused">String.IsEqual(ListItem.Property(kozie_retry),true)</expression>
+    <expression name="Exp_Kozie_Placeholder_Focused">String.IsEqual(ListItem.Property(kozie_placeholder),true)</expression>
     <include name="Widget_Action_OnClick_Setting">
         <definition>
             <onclick condition="[$PARAM[condition]] + Skin.String($PARAM[setting],info)">Action(Info)</onclick>
@@ -735,6 +740,8 @@
                 <animation type="Visible" reversible="false">
                     <effect type="fade" start="0" end="100" time="200" delay="200" />
                 </animation>
+                <!-- Kozie (Team C): skeleton cards pulse gently while a row loads -->
+                <include>Animation_Kozie_SkeletonPulse</include>
                 <include>Widget_Busy_BlankItems__$PARAM[include]</include>
             </control>
         </control>
@@ -842,7 +849,7 @@
                 <param name="detailed">$PARAM[detailed]</param>
                 <param name="busy_isupdating">$PARAM[busy_isupdating]</param>
                 <param name="busy_spinner">$PARAM[busy_spinner]</param>
-                <param name="busy_visible">[Integer.IsEqual(Container($PARAM[id]).NumItems,0) | [Integer.IsEqual(Container($PARAM[id]).NumItems,1) + String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Label,$LOCALIZE[31046]) + Container($PARAM[id]).IsUpdating]]</param>
+                <param name="busy_visible">[Integer.IsEqual(Container($PARAM[id]).NumItems,0) | [Integer.IsEqual(Container($PARAM[id]).NumItems,1) + String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(kozie_loading),true)]]</param>
                 <param name="widgetfade_include">$PARAM[widgetfade_include]</param>
                 <param name="widgetfade_disable">$PARAM[widgetfade_disable]</param>
                 <param name="widget_hideartwork">$PARAM[widget_hideartwork]</param>
@@ -920,21 +927,62 @@
         </definition>
     </include>
 
+    <!-- Kozie row placeholders (replace AF3's "No Results" item).
+         loading: the row is still loading (or its path is not set yet). It keeps the row visible,
+                  because Kodi stops updating a hidden list, and shows the skeleton row.
+         retry:   the row finished loading and is empty. OK (or a tap) reloads the rows
+                  (Widget_Action_OnClick). Rows that may be empty on purpose pass retry=False and hide.
+         For other teams: a row is loading while
+         String.IsEqual(Container(ID).ListItemAbsolute(0).Property(kozie_loading),true) or NumItems is 0. -->
+    <include name="_Widget_Placeholder_Loading">
+        <param name="ready">True</param>
+        <definition>
+            <content>
+                <item>
+                    <label>Loading</label>
+                    <property name="kozie_placeholder">true</property>
+                    <property name="kozie_loading">true</property>
+                    <visible>[Integer.IsEqual(Container($PARAM[id]).NumItems,0) | [Integer.IsEqual(Container($PARAM[id]).NumItems,1) + String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(kozie_placeholder),true)]] + ![[$PARAM[ready]] + !Container($PARAM[id]).IsUpdating]</visible>
+                </item>
+            </content>
+        </definition>
+    </include>
     <include name="_Widget_NoResults">
-        <content>
-            <item>
-                <label>$LOCALIZE[31046]</label>
-                <property name="override_square">fallback/no-results-square.png</property>
-                <property name="override_poster">fallback/no-results-poster.png</property>
-                <property name="override_landscape">fallback/no-results-landscape.png</property>
-                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,0) | [Integer.IsEqual(Container($PARAM[id]).NumItems,1) + String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Label,$LOCALIZE[31046])]</visible>
-            </item>
-        </content>
+        <param name="ready">True</param>
+        <param name="retry">True</param>
+        <definition>
+            <content>
+                <item>
+                    <label>Couldn't load. Press OK to try again</label>
+                    <label2>Couldn't load</label2>
+                    <!-- dark card art (landscape rows otherwise show a white folder graphic) -->
+                    <thumb>fallback/no-results-landscape.png</thumb>
+                    <icon>fallback/no-results-landscape.png</icon>
+                    <property name="kozie_placeholder">true</property>
+                    <property name="kozie_retry">true</property>
+                    <property name="override_square">fallback/no-results-square.png</property>
+                    <property name="override_poster">fallback/no-results-poster.png</property>
+                    <property name="override_landscape">fallback/no-results-landscape.png</property>
+                    <visible>[$PARAM[retry]] + [Integer.IsEqual(Container($PARAM[id]).NumItems,0) | [Integer.IsEqual(Container($PARAM[id]).NumItems,1) + String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(kozie_placeholder),true)]] + [$PARAM[ready]] + !Container($PARAM[id]).IsUpdating</visible>
+                </item>
+            </content>
+        </definition>
     </include>
 
     <include name="Widget_NoResults">
-        <include content="_Widget_NoResults" condition="!Skin.HasSetting(Widgets.DisableNoResultsItem)">
-            <param name="id">$PARAM[id]</param>
-        </include>
+        <param name="ready">True</param>
+        <param name="retry">True</param>
+        <definition>
+            <include content="_Widget_Placeholder_Loading">
+                <param name="id">$PARAM[id]</param>
+                <param name="ready">$PARAM[ready]</param>
+            </include>
+            <include content="_Widget_NoResults" condition="!Skin.HasSetting(Widgets.DisableNoResultsItem)">
+                <param name="id">$PARAM[id]</param>
+                <param name="ready">$PARAM[ready]</param>
+                <param name="retry">$PARAM[retry]</param>
+            </include>
+        </definition>
     </include>
+
 </includes>

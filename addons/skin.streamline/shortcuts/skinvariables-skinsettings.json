@@ -1661,6 +1661,20 @@
                 "$LOCALIZE[19033]"
             ]
         },
+        "tools_debug_kozie_rows": {
+            "label": "Row loading details (for troubleshooting)",
+            "control": "radiobutton",
+            "group": "tools_debug",
+            "selected": "Skin.HasSetting(Kozie.DebugRows)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Kozie.DebugRows)"
+                }
+            ],
+            "tags": [
+                "$LOCALIZE[19033]"
+            ]
+        },
         "tools_debug_gridlines": {
             "label": "$LOCALIZE[31223]",
             "control": "radiobutton",

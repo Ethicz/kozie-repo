@@ -138,8 +138,10 @@
     <include name="Action_Widget_OnBack">
         <param name="enable">True</param>
         <param name="ondisabled">noop</param>
-        <param name="onprevious">$EXP[Exp_Navigation_OnPrevious]</param>
-        <param name="onparent">$EXP[Exp_Navigation_OnParent]</param>
+        <!-- Kozie (A3): with the side menu the rows always go first card, then top, then menu (the "Previous" style),
+             whatever Navigation.OnBack says (Arctic Fuse's first start sets it to Parent, which skipped the first card) -->
+        <param name="onprevious">[$EXP[Exp_Navigation_OnPrevious] | Skin.HasSetting(HomeSwitcher.Vertical)]</param>
+        <param name="onparent">[$EXP[Exp_Navigation_OnParent] + !Skin.HasSetting(HomeSwitcher.Vertical)]</param>
         <definition>
 
             <!-- Previous: Return to First Item -->
@@ -148,10 +150,60 @@
 
             <!-- Parent: Return to Top Focus (Previous on First Item = Parent Back) -->
             <onback condition="$PARAM[enable] + [[Integer.IsEqual(Container($PARAM[id]).CurrentItem,1) + $PARAM[onprevious]] | $PARAM[onparent]]">$PARAM[grouplistid]</onback>
-            <onback condition="$PARAM[enable] + [[Integer.IsEqual(Container($PARAM[id]).CurrentItem,1) + $PARAM[onprevious]] | $PARAM[onparent]]">AlarmClock(refocus2,$PARAM[refocus],00:00,silent)</onback>
+            <onback condition="$PARAM[enable] + [[Integer.IsEqual(Container($PARAM[id]).CurrentItem,1) + $PARAM[onprevious]] | $PARAM[onparent]] + !$EXP[Kozie_Back_RowsWithoutHero]">AlarmClock(refocus2,$PARAM[refocus],00:00,silent)</onback>
+            <!-- Kozie (A3): a page of rows with no hero goes to the first item of the top row first, then to the side menu -->
+            <onback condition="$PARAM[enable] + [[Integer.IsEqual(Container($PARAM[id]).CurrentItem,1) + $PARAM[onprevious]] | $PARAM[onparent]] + $EXP[Kozie_Back_RowsWithoutHero]">AlarmClock(refocus2,$VAR[Kozie_Action_BackToTopRow],00:00,silent)</onback>
 
         </definition>
     </include>
+
+    <!-- Kozie (A3) Back in the rows of a page without a hero: the top row's first item, and from the top row on to
+         the side menu through hub button 302 (as Arctic Fuse does). Standard rows live in grouplist 602; the hero is
+         list 301 and the category selector of Wall/Combined pages is 601, which keep Arctic Fuse's own order. -->
+    <expression name="Kozie_Back_RowsWithoutHero">Skin.HasSetting(HomeSwitcher.Vertical) + ControlGroup(602).HasFocus() + !Control.IsVisible(301) + !Control.IsVisible(601)</expression>
+    <variable name="Kozie_Action_BackToTopRow">
+        <value condition="Control.IsVisible(501) + Control.HasFocus(501)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(501)">SetFocus(501,0,absolute)</value>
+        <value condition="Control.IsVisible(502) + Control.HasFocus(502)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(502)">SetFocus(502,0,absolute)</value>
+        <value condition="Control.IsVisible(503) + Control.HasFocus(503)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(503)">SetFocus(503,0,absolute)</value>
+        <value condition="Control.IsVisible(504) + Control.HasFocus(504)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(504)">SetFocus(504,0,absolute)</value>
+        <value condition="Control.IsVisible(505) + Control.HasFocus(505)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(505)">SetFocus(505,0,absolute)</value>
+        <value condition="Control.IsVisible(506) + Control.HasFocus(506)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(506)">SetFocus(506,0,absolute)</value>
+        <value condition="Control.IsVisible(507) + Control.HasFocus(507)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(507)">SetFocus(507,0,absolute)</value>
+        <value condition="Control.IsVisible(508) + Control.HasFocus(508)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(508)">SetFocus(508,0,absolute)</value>
+        <value condition="Control.IsVisible(509) + Control.HasFocus(509)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(509)">SetFocus(509,0,absolute)</value>
+        <value condition="Control.IsVisible(510) + Control.HasFocus(510)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(510)">SetFocus(510,0,absolute)</value>
+        <value condition="Control.IsVisible(511) + Control.HasFocus(511)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(511)">SetFocus(511,0,absolute)</value>
+        <value condition="Control.IsVisible(512) + Control.HasFocus(512)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(512)">SetFocus(512,0,absolute)</value>
+        <value condition="Control.IsVisible(513) + Control.HasFocus(513)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(513)">SetFocus(513,0,absolute)</value>
+        <value condition="Control.IsVisible(514) + Control.HasFocus(514)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(514)">SetFocus(514,0,absolute)</value>
+        <value condition="Control.IsVisible(515) + Control.HasFocus(515)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(515)">SetFocus(515,0,absolute)</value>
+        <value condition="Control.IsVisible(516) + Control.HasFocus(516)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(516)">SetFocus(516,0,absolute)</value>
+        <value condition="Control.IsVisible(517) + Control.HasFocus(517)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(517)">SetFocus(517,0,absolute)</value>
+        <value condition="Control.IsVisible(518) + Control.HasFocus(518)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(518)">SetFocus(518,0,absolute)</value>
+        <value condition="Control.IsVisible(519) + Control.HasFocus(519)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(519)">SetFocus(519,0,absolute)</value>
+        <value condition="Control.IsVisible(520) + Control.HasFocus(520)">SetFocus(302)</value>
+        <value condition="Control.IsVisible(520)">SetFocus(520,0,absolute)</value>
+        <value>SetFocus(302)</value>
+    </variable>
 
     <include name="Action_View_Movement_OnUp">
         <definition>

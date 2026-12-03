@@ -5,5 +5,23 @@
         <include>Font_Default</include>
     </fontset>
 
-</fonts>
+    <!-- Kozie "Bigger text": every size about 18 % larger than Default.
+         Kozie Helper switches to it with lookandfeel.font = "Large" (back with "Default"). -->
+    <fontset id="Large" unicode="false">
+        <include content="Font_Default">
+            <param name="size_itsy">15</param>
+            <param name="size_hint">20</param>
+            <param name="size_tiny">27</param>
+            <param name="size_mini">31</param>
+            <param name="size_main">35</param>
+            <param name="size_midi">40</param>
+            <param name="size_head">47</param>
+            <param name="size_huge">53</param>
+            <param name="size_main_x2">66</param>
+            <param name="size_midi_x2">75</param>
+            <param name="size_huge_x2">100</param>
+            <param name="mini_linespacing">0.88</param>
+        </include>
+    </fontset>
 
+</fonts>

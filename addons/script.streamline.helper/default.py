@@ -1,31 +1,73 @@
 # -*- coding: utf-8 -*-
-"""Kozie Helper actions: RunScript(script.streamline.helper,action=<name>)."""
+"""Kozie Helper actions.
+
+    RunScript(script.streamline.helper)                          the Kozie Helper menu
+    RunScript(script.streamline.helper,action=<name>)            one action (names below)
+    RunScript(script.streamline.helper,<name>)                   the same, short form
+    RunScript(script.streamline.helper,action=bigtext,mode=on)   mode: toggle (default), on, off
+                                                                 (also contrast, motion)
+
+Only the names in ACTIONS do anything; everything else is ignored."""
 import sys
 
+ACTIONS = ("menu", "wizard", "traktlists", "trakt", "players", "bigtext", "contrast", "motion",
+           "export", "import", "traktlists_reapply")
+MODES = ("toggle", "on", "off")
 
-def _params():
+
+def _params(argv):
     out = {}
-    for arg in sys.argv[1:]:
+    for arg in argv:
+        arg = arg.strip()
         if "=" in arg:
             key, value = arg.split("=", 1)
-            out[key.strip()] = value.strip()
+            out[key.strip().lower()] = value.strip()
+        elif arg and "action" not in out:
+            out["action"] = arg
     return out
 
 
-def main():
-    action = _params().get("action", "wizard")
+def main(argv=None):
+    params = _params(sys.argv[1:] if argv is None else argv)
+    action = params.get("action", "menu").lower()
+    if action not in ACTIONS:
+        return None
+    mode = params.get("mode", "toggle").lower()
+    mode = mode if mode in MODES else "toggle"
+    if action == "menu":
+        from resources.lib import menu
+        return menu.show()
     if action == "wizard":
         from resources.lib import wizard
-        wizard.run()
-    elif action == "traktlists":
-        from resources.lib import traktlists
-        traktlists.choose()
-    elif action == "trakt":
-        from resources.lib import trakt
-        trakt.sign_in()
-    elif action == "players":
+        return wizard.run()
+    if action == "traktlists":
+        from resources.lib import wizard
+        return wizard.choose_lists()
+    if action == "trakt":
+        from resources.lib import menu
+        return menu.trakt_and_lists()
+    if action == "players":
         from resources.lib import tmdbh
-        tmdbh.update_players()
+        return tmdbh.update_players()
+    if action == "bigtext":
+        from resources.lib import menu
+        return menu.big_text(mode)
+    if action == "contrast":
+        from resources.lib import menu
+        return menu.high_contrast(mode)
+    if action == "motion":
+        from resources.lib import menu
+        return menu.reduce_motion(mode)
+    if action == "export":
+        from resources.lib import menu
+        return menu.export_rows()
+    if action == "import":
+        from resources.lib import menu
+        return menu.import_rows()
+    if action == "traktlists_reapply":
+        from resources.lib import rowcopy
+        return rowcopy.reapply()
+    return None
 
 
 if __name__ == "__main__":

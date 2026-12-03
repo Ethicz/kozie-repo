@@ -19,6 +19,15 @@
 
     <onload>$VAR[Action_RatingsMonitor]</onload>
 
+    <!-- Kozie side menu: Home opens with focus in its rows when it was chosen on the menu (the menu button already
+         handled it if it had focus); a page chosen on the search screen's menu opens once Home is back. -->
+    <onload>ClearProperty(Kozie.RailEnter,Home)</onload>
+    <onload condition="Skin.HasSetting(HomeSwitcher.Vertical) + !String.IsEmpty(Window(Home).Property(Kozie.RailPending)) + !String.Contains(Window(Home).Property(Kozie.RailPending),home) + String.StartsWith(Window(Home).Property(Kozie.RailPending),ReplaceWindow)">SetProperty(Kozie.RailEnter,1,Home)</onload>
+    <onload condition="Skin.HasSetting(HomeSwitcher.Vertical) + !String.IsEmpty(Window(Home).Property(Kozie.RailPending)) + !String.Contains(Window(Home).Property(Kozie.RailPending),home) + String.StartsWith(Window(Home).Property(Kozie.RailPending),ReplaceWindow)">AlarmClock(kozie_rail_enterexpire,ClearProperty(Kozie.RailEnter,Home),00:05,silent)</onload>
+    <onload condition="Skin.HasSetting(HomeSwitcher.Vertical) + !String.IsEmpty(Window(Home).Property(Kozie.RailPending)) + !String.Contains(Window(Home).Property(Kozie.RailPending),home)">AlarmClock(kozie_rail_go,$INFO[Window(Home).Property(Kozie.RailPending)],00:00,silent)</onload>
+    <onload>ClearProperty(Kozie.RailPending,Home)</onload>
+    <!-- Kozie (A5): focus memory comes from Hub_Onload above (Kozie_FocusMemory) -->
+
     <onload condition="Skin.HasSetting(Home.FirstRun) + String.IsEmpty(Window(1198).Property(FirstStart))">$VAR[Action_FirstStart_HomeFocus]</onload>
     <onload condition="Skin.HasSetting(Home.FirstRun) + String.IsEmpty(Window(1198).Property(FirstStart))">SetProperty(FirstStart,True,1198)</onload>
 

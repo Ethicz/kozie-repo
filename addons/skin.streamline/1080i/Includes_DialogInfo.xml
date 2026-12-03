@@ -647,7 +647,9 @@
     </include>
 
     <include name="DialogInfo_CastCrew_Navigation">
-        <onup>SetFocus(8000)</onup>
+        <onup condition="$EXP[Kozie_Info_HasEpisodeRow] + Control.IsVisible(5019)">SetFocus(5019)</onup>
+        <onup condition="$EXP[Kozie_Info_HasEpisodeRow] + !Control.IsVisible(5019)">SetFocus(5018)</onup>
+        <onup condition="!$EXP[Kozie_Info_HasEpisodeRow]">SetFocus(8000)</onup>
         <ondown condition="$EXP[Exp_InfoDialogs_CastCrew_IsCast] + $EXP[Exp_InfoDialogs_UseOnlineCast]">SetFocus(5050)</ondown>
         <ondown condition="$EXP[Exp_InfoDialogs_CastCrew_IsCast] + !$EXP[Exp_InfoDialogs_UseOnlineCast]">SetFocus(50)</ondown>
         <ondown condition="!$EXP[Exp_InfoDialogs_CastCrew_IsCast]">SetFocus(5021)</ondown>
@@ -927,7 +929,85 @@
         <ondown>$PARAM[id]</ondown>
     </include>
 
+    <variable name="Kozie_Path_VideoInfo_Comments">
+        <value condition="System.AddonIsEnabled(script.module.tmdbhelper.sync.trakt)">$VAR[Path_VideoInfo_OnlineComments]</value>
+        <value>special://skin/extras/playlists/Null.xsp</value>
+    </variable>
+
+    <!-- Kozie: the side rail (dialog 1182) stays drawn under the title page, so slide the page's
+         text and rows right to clear it. -->
+    <include name="Kozie_Info_Rail_Slide">
+        <animation effect="slide" start="72,0" end="72,0" time="0" condition="Window.IsVisible(1182) + Skin.HasSetting(HomeSwitcher.Vertical)">Conditional</animation>
+    </include>
+
     <include name="DialogInfo_VideoWidgets">
+
+        <!-- Kozie: a show's seasons and episodes come first, right under the buttons; cast below. -->
+        <!-- Standalone seasons when the episodes widget is disabled -->
+        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
+            <param name="id">18</param>
+            <param name="baseid">50</param>
+            <param name="basegroupid">51</param>
+            <param name="label">$LOCALIZE[33054]</param>
+            <param name="include">List_Poster_Row</param>
+            <param name="visible">true</param>
+            <param name="widgetfade_include">true</param>
+            <param name="set_widgetcontainer">false</param>
+            <param name="menuid">8000</param>
+            <param name="widget_hideartwork">true</param>
+            <param name="widget_showoverlay">true</param>
+            <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
+            <onfocus>SetProperty(CurrentID,$INFO[Window.Property(BaseID)])</onfocus>
+            <content>$VAR[Path_VideoInfo_OnlineSeasons]</content>
+            <!-- <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$INFO[Container(5018).ListItem.FolderPath])</onclick> -->
+            <include>DialogInfo_Widgets_Action</include>
+        </include>
+        <!-- Season categories with episodes from the selected season underneath -->
+        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
+            <param name="id">19</param>
+            <param name="baseid">50</param>
+            <param name="basegroupid">51</param>
+            <param name="label">$INFO[Container(5018).ListItem.Label,$LOCALIZE[20360] (,)]</param>
+            <param name="labelinclude">Widget_Categories</param>
+            <param name="categoryid">5018</param>
+            <param name="categorydebounce">true</param>
+            <param name="categorynavigationinclude">DialogInfo_Combined_Categories_Navigation</param>
+            <param name="categorycontent">$VAR[Path_VideoInfo_OnlineSeasons]</param>
+            <param name="categoryonfocus">SetProperty(CurrentID,$INFO[Window.Property(BaseID)])</param>
+            <param name="categoryonclickinclude">DialogInfo_Widgets_Action</param>
+            <param name="include">List_Landscape_Row</param>
+            <param name="visible">true</param>
+            <param name="widgetfade_include">true</param>
+            <param name="set_widgetcontainer">false</param>
+            <param name="menuid">8000</param>
+            <param name="widget_hideartwork">true</param>
+            <param name="widget_showoverlay">true</param>
+            <param name="detailed">true</param>
+            <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID)) | Container(5018).IsUpdating | !Integer.IsEqual(Container(5018).NumItems,0)</param>
+            <param name="busy_isupdating">Container(5018).IsUpdating</param>
+            <onup>5018</onup>
+            <onfocus>SetProperty(CurrentID,$INFO[Window.Property(BaseID)])</onfocus>
+            <content>$VAR[DialogInfo_Combined_5018_Path]</content>
+            <include>DialogInfo_Widgets_Action</include>
+        </include>
+        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
+            <param name="id">19</param>
+            <param name="baseid">50</param>
+            <param name="basegroupid">51</param>
+            <param name="label">$LOCALIZE[20360] ($LOCALIZE[593])</param>
+            <param name="include">List_Landscape_Row</param>
+            <param name="visible">true</param>
+            <param name="widgetfade_include">true</param>
+            <param name="set_widgetcontainer">false</param>
+            <param name="menuid">8000</param>
+            <param name="widget_hideartwork">true</param>
+            <param name="widget_showoverlay">true</param>
+            <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
+            <onfocus>SetProperty(CurrentID,$INFO[Window.Property(BaseID)])</onfocus>
+            <content>$VAR[Path_VideoInfo_OnlineFlatSeasons]</content>
+            <!-- <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,playmedia=$INFO[Container(5018).ListItem.FolderPath])</onclick> -->
+            <include>DialogInfo_Widgets_Action</include>
+        </include>
 
         <!-- Cast / Crew -->
         <include>DialogInfo_CrewWidget</include>
@@ -991,72 +1071,6 @@
             <include>DialogInfo_Widgets_Action</include>
         </include>
 
-        <!-- Standalone seasons when the episodes widget is disabled -->
-        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
-            <param name="id">18</param>
-            <param name="baseid">50</param>
-            <param name="basegroupid">51</param>
-            <param name="label">$LOCALIZE[33054]</param>
-            <param name="include">List_Poster_Row</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
-            <param name="widgetfade_include">true</param>
-            <param name="set_widgetcontainer">false</param>
-            <param name="menuid">8000</param>
-            <param name="widget_hideartwork">true</param>
-            <param name="widget_showoverlay">true</param>
-            <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
-            <onfocus>SetProperty(CurrentID,$INFO[Window.Property(BaseID)])</onfocus>
-            <content>$VAR[Path_VideoInfo_OnlineSeasons]</content>
-            <!-- <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$INFO[Container(5018).ListItem.FolderPath])</onclick> -->
-            <include>DialogInfo_Widgets_Action</include>
-        </include>
-        <!-- Season categories with episodes from the selected season underneath -->
-        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
-            <param name="id">19</param>
-            <param name="baseid">50</param>
-            <param name="basegroupid">51</param>
-            <param name="label">$INFO[Container(5018).ListItem.Label,$LOCALIZE[20360] (,)]</param>
-            <param name="labelinclude">Widget_Categories</param>
-            <param name="categoryid">5018</param>
-            <param name="categorydebounce">true</param>
-            <param name="categorynavigationinclude">DialogInfo_Combined_Categories_Navigation</param>
-            <param name="categorycontent">$VAR[Path_VideoInfo_OnlineSeasons]</param>
-            <param name="categoryonfocus">SetProperty(CurrentID,$INFO[Window.Property(BaseID)])</param>
-            <param name="categoryonclickinclude">DialogInfo_Widgets_Action</param>
-            <param name="include">List_Landscape_Row</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
-            <param name="widgetfade_include">true</param>
-            <param name="set_widgetcontainer">false</param>
-            <param name="menuid">8000</param>
-            <param name="widget_hideartwork">true</param>
-            <param name="widget_showoverlay">true</param>
-            <param name="detailed">true</param>
-            <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID)) | Container(5018).IsUpdating | !Integer.IsEqual(Container(5018).NumItems,0)</param>
-            <param name="busy_isupdating">Container(5018).IsUpdating</param>
-            <onup>5018</onup>
-            <onfocus>SetProperty(CurrentID,$INFO[Window.Property(BaseID)])</onfocus>
-            <content>$VAR[DialogInfo_Combined_5018_Path]</content>
-            <include>DialogInfo_Widgets_Action</include>
-        </include>
-        <include content="Widget_Info_Row" condition="!Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + Skin.HasSetting(VideoInfo.Widgets.DisableSeasons) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData]">
-            <param name="id">19</param>
-            <param name="baseid">50</param>
-            <param name="basegroupid">51</param>
-            <param name="label">$LOCALIZE[20360] ($LOCALIZE[593])</param>
-            <param name="include">List_Landscape_Row</param>
-            <param name="visible">$EXP[Exp_InfoDialogs_WidgetsGroup_HasFocus]</param>
-            <param name="widgetfade_include">true</param>
-            <param name="set_widgetcontainer">false</param>
-            <param name="menuid">8000</param>
-            <param name="widget_hideartwork">true</param>
-            <param name="widget_showoverlay">true</param>
-            <param name="altvisible">!String.IsEqual(Window.Property(CurrentID),Window.Property(BaseID))</param>
-            <onfocus>SetProperty(CurrentID,$INFO[Window.Property(BaseID)])</onfocus>
-            <content>$VAR[Path_VideoInfo_OnlineFlatSeasons]</content>
-            <!-- <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,playmedia=$INFO[Container(5018).ListItem.FolderPath])</onclick> -->
-            <include>DialogInfo_Widgets_Action</include>
-        </include>
-
         <!-- Year / Studio / Videos / Recommendations -->
         <include condition="$EXP[Exp_TMDbHelper_IsData]">DialogInfo_Related_Widget</include>
 
@@ -1084,7 +1098,9 @@
                     <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Awards)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_consensus))</visible>
                 </item>
             </content>
-            <content>$VAR[Path_VideoInfo_OnlineComments]</content>
+            <!-- Kozie: Trakt comments live in TMDb Helper's Trakt module. Without it, asking for them pops
+                 up an "install this module?" question every time a title page opens, so only ask when it is there. -->
+            <content>$VAR[Kozie_Path_VideoInfo_Comments]</content>
             <onclick>SetProperty(header,$INFO[ListItem.Label]$INFO[ListItem.Label2, - ,],1114)</onclick>
             <onclick>SetProperty(textbox,$ESCINFO[Container(5015).ListItem.Plot]$ESCINFO[Container(5015).ListItem.Property(plotlabel)],1114)</onclick>
             <onclick>ActivateWindow(1114)</onclick>
@@ -1713,16 +1729,16 @@
     </include>
 
     <include name="DialogInfo_VideoButtons_Overflow">
-        <include condition="!Skin.String(DialogInfo.$PARAM[type].item01,Trailer) + !Skin.String(DialogInfo.$PARAM[type].item02,Trailer) + !Skin.String(DialogInfo.$PARAM[type].item03,Trailer)">DialogInfo_VideoButtons_Trailer</include>
-        <include condition="!Skin.String(DialogInfo.$PARAM[type].item01,Trakt) + !Skin.String(DialogInfo.$PARAM[type].item02,Trakt) + !Skin.String(DialogInfo.$PARAM[type].item03,Trakt)">DialogInfo_VideoButtons_Trakt</include>
-        <include condition="!Skin.String(DialogInfo.$PARAM[type].item01,Wikipedia) + !Skin.String(DialogInfo.$PARAM[type].item02,Wikipedia) + !Skin.String(DialogInfo.$PARAM[type].item03,Wikipedia)">DialogInfo_VideoButtons_Wikipedia</include>
-        <include condition="!Skin.String(DialogInfo.$PARAM[type].item01,Plot) + !Skin.String(DialogInfo.$PARAM[type].item02,Plot) + !Skin.String(DialogInfo.$PARAM[type].item03,Plot)">DialogInfo_VideoButtons_Plot</include>
-        <include condition="!Skin.String(DialogInfo.$PARAM[type].item01,Artwork) + !Skin.String(DialogInfo.$PARAM[type].item02,Artwork) + !Skin.String(DialogInfo.$PARAM[type].item03,Artwork)">DialogInfo_VideoButtons_Artwork</include>
-        <include condition="!Skin.String(DialogInfo.$PARAM[type].item01,UserRating) + !Skin.String(DialogInfo.$PARAM[type].item02,UserRating) + !Skin.String(DialogInfo.$PARAM[type].item03,UserRating)">DialogInfo_VideoButtons_UserRating</include>
-        <include condition="!Skin.String(DialogInfo.$PARAM[type].item01,Versions) + !Skin.String(DialogInfo.$PARAM[type].item02,Versions) + !Skin.String(DialogInfo.$PARAM[type].item03,Versions)">DialogInfo_VideoButtons_Versions</include>
-        <include condition="!Skin.String(DialogInfo.$PARAM[type].item01,Extras) + !Skin.String(DialogInfo.$PARAM[type].item02,Extras) + !Skin.String(DialogInfo.$PARAM[type].item03,Extras)">DialogInfo_VideoButtons_Extras</include>
-        <include condition="!Skin.String(DialogInfo.$PARAM[type].item01,FileInfo) + !Skin.String(DialogInfo.$PARAM[type].item02,FileInfo) + !Skin.String(DialogInfo.$PARAM[type].item03,FileInfo)">DialogInfo_VideoButtons_FileInfo</include>
-        <include condition="!Skin.String(DialogInfo.$PARAM[type].item01,Refresh) + !Skin.String(DialogInfo.$PARAM[type].item02,Refresh) + !Skin.String(DialogInfo.$PARAM[type].item03,Refresh)">DialogInfo_VideoButtons_Refresh</include>
+        <!-- Kozie: Trailer and My List have their own buttons on the title page, so "More" lists
+             everything else, whatever the old AF3 button slots (DialogInfo.*.item01-03) say. -->
+        <include>DialogInfo_VideoButtons_Plot</include>
+        <include>DialogInfo_VideoButtons_Wikipedia</include>
+        <include>DialogInfo_VideoButtons_Extras</include>
+        <include>DialogInfo_VideoButtons_Versions</include>
+        <include>DialogInfo_VideoButtons_UserRating</include>
+        <include>DialogInfo_VideoButtons_Artwork</include>
+        <include>DialogInfo_VideoButtons_FileInfo</include>
+        <include>DialogInfo_VideoButtons_Refresh</include>
     </include>
 
     <include name="DialogInfo_VideoButtons">
@@ -1860,79 +1876,145 @@
     </include>
 
     <!-- Additional Video Info Details not included in info line such as Director and Genres -->
+    <!-- ==== Kozie title page (Team D) ==== -->
+    <!-- A Kozie pill for the title page buttons, in the style of Hub_Spotlight_Button_Circle:
+         white with black text when focused; brand red (primary) or soft grey when not.
+         Text only and auto width, so any label (and the "Large" font set) always fits.
+         Put it in a horizontal grouplist with itemgap 0: the gap before a pill is its own "gap". -->
+    <include name="Kozie_Info_Pill">
+        <param name="gap">0</param>
+        <param name="primary">false</param>
+        <param name="visible">true</param>
+        <definition>
+            <control type="button" id="$PARAM[id]">
+                <left>$PARAM[gap]</left>
+                <width min="150">auto</width>
+                <height>72</height>
+                <label>$PARAM[label]</label>
+                <font>font_main_bold</font>
+                <textoffsetx>40</textoffsetx>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>ffffffff</textcolor>
+                <focusedcolor>ff000000</focusedcolor>
+                <disabledcolor>66ffffff</disabledcolor>
+                <shadowcolor>00000000</shadowcolor>
+                <pulseonselect>false</pulseonselect>
+                <texturefocus border="16" colordiffuse="ffffffff">special://skin/extras/kozie/pill.png</texturefocus>
+                <include content="Kozie_Info_Pill_Idle" condition="$PARAM[primary]">
+                    <param name="colour">fff20d30</param>
+                </include>
+                <include content="Kozie_Info_Pill_Idle" condition="!$PARAM[primary]">
+                    <param name="colour">996d6d6e</param>
+                </include>
+                <visible>$PARAM[visible]</visible>
+                <nested />
+            </control>
+        </definition>
+    </include>
+    <include name="Kozie_Info_Pill_Idle">
+        <texturenofocus border="16" colordiffuse="$PARAM[colour]">special://skin/extras/kozie/pill.png</texturenofocus>
+    </include>
+
+    <!-- What the big first button says. Episodes say which one ("Play S2 E4"), so a Next Up item
+         reads as the next episode; part-watched items say Resume. -->
+    <variable name="Kozie_Info_Primary_Label">
+        <value condition="$EXP[Kozie_Info_Primary_IsEpisodes]">Episodes</value>
+        <value condition="$EXP[Exp_IsFolder]">$LOCALIZE[1024]</value>
+        <value condition="ListItem.IsResumable + String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Episode)">Resume S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
+        <value condition="ListItem.IsResumable">Resume</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Episode)">Play S$INFO[ListItem.Season] E$INFO[ListItem.Episode]</value>
+        <value>Play</value>
+    </variable>
+    <!-- A show or season with the season strip and episode row on this page: the first button jumps there. -->
+    <expression name="Kozie_Info_HasEpisodeRow">[[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + $EXP[Exp_TMDbHelper_IsData] + !Skin.HasSetting(VideoInfo.Widgets.DisableEpisodes) + !Skin.HasSetting(VideoInfo.Widgets.DisableSeasons)]</expression>
+    <expression name="Kozie_Info_Primary_IsEpisodes">[[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + $EXP[Kozie_Info_HasEpisodeRow]]</expression>
+
+    <include name="Kozie_Info_Primary_OnClick">
+        <onclick condition="$EXP[Kozie_Info_Primary_IsEpisodes]">SetFocus(5018)</onclick>
+        <!-- Part watched: carry on from where she stopped, no "resume from?" question. -->
+        <onclick condition="!$EXP[Kozie_Info_Primary_IsEpisodes] + ListItem.IsResumable + !String.IsEmpty(ListItem.FileNameAndPath) + !$EXP[Exp_IsFolder]">RunScript(plugin.video.themoviedb.helper,close_dialog=1190,"playmedia=$INFO[ListItem.FileNameAndPath]",resume=true)</onclick>
+        <onclick condition="!$EXP[Kozie_Info_Primary_IsEpisodes] + ![ListItem.IsResumable + !String.IsEmpty(ListItem.FileNameAndPath) + !$EXP[Exp_IsFolder]]">$VAR[Action_DialogInfo_PlayMedia]</onclick>
+    </include>
+
+    <!-- Down from the buttons: the episodes of a show first, otherwise the cast. -->
+    <include name="Kozie_Info_Buttons_OnDown">
+        <ondown condition="$EXP[Kozie_Info_HasEpisodeRow]">SetFocus(5018)</ondown>
+        <ondown condition="!$EXP[Kozie_Info_HasEpisodeRow]">SetFocus(5029)</ondown>
+    </include>
+
     <include name="DialogInfo_VideoDetails">
         <param name="left_group_width">480</param>
         <param name="right">80</param>
         <definition>
             <control type="group">
-                <top>20</top>
+                <top>16</top>
                 <left>20</left>
-                <height>80</height>
-                <include content="View_Line">
-                    <param name="top">20</param>
-                    <param name="use_spinner">false</param>
-                    <param name="left">20</param>
-                    <param name="label" />
-                </include>
+                <height>104</height>
+                <!-- Kozie buttons: Play/Resume first (focused when the page opens), then Start over,
+                     My List, Trailer, Episodes and More. Cast and the other rows sit below. -->
                 <control type="grouplist" id="9000">
                     <orientation>horizontal</orientation>
-                    <top>-2</top>
+                    <top>8</top>
                     <left>20</left>
-                    <height>57</height>
-                    <itemgap>40</itemgap>
-                    <ondown>90001</ondown>
-                    <include>DialogInfo_ArtworkSlideOpen</include>
+                    <height>80</height>
+                    <itemgap>0</itemgap>
+                    <usecontrolcoords>true</usecontrolcoords>
+                    <include>Kozie_Info_Buttons_OnDown</include>
                     <onup condition="$EXP[Exp_TMDbHelper_IsData]">ActivateWindow(1113)</onup>
 
-                    <!-- Play/Browse -->
-                    <include content="Button_Underline_Switcher">
+                    <!-- Play / Resume / Play S1 E2 / Episodes -->
+                    <include content="Kozie_Info_Pill">
                         <param name="id">4001</param>
-                        <param name="control">button</param>
-                        <label>$VAR[Label_DialogInfo_PlayButton]</label>
+                        <param name="primary">true</param>
+                        <param name="label">$VAR[Kozie_Info_Primary_Label]</param>
                         <onfocus>ClearProperty(DialogInfo.ArtworkView)</onfocus>
-                        <onclick>$VAR[Action_DialogInfo_PlayMedia]</onclick>
+                        <include>Kozie_Info_Primary_OnClick</include>
                     </include>
 
-                    <!-- Button 0 -->
-                    <include content="Button_Underline_Switcher">
-                        <param name="id">4002</param>
-                        <param name="control">button</param>
-                        <label>$INFO[Container(4900).ListItemAbsolute(0).Label]</label>
-                        <onclick>SetFocus(4900,0,absolute)</onclick>
-                        <onclick>Action(select)</onclick>
-                        <onclick>SetFocus(4002)</onclick>
-                        <visible>!String.IsEmpty(Container(4900).ListItemAbsolute(0).Label)</visible>
+                    <!-- Start over (only for something part watched) -->
+                    <include content="Kozie_Info_Pill">
+                        <param name="id">4006</param>
+                        <param name="gap">24</param>
+                        <param name="label">Start over</param>
+                        <param name="visible">ListItem.IsResumable + !String.IsEmpty(ListItem.FileNameAndPath) + !$EXP[Exp_IsFolder]</param>
+                        <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,"playmedia=$INFO[ListItem.FileNameAndPath]",noresume=true)</onclick>
                     </include>
 
-                    <!-- Button 1 -->
-                    <include content="Button_Underline_Switcher">
+                    <!-- My List (Trakt: watchlist, collection, watched) -->
+                    <include content="Kozie_Info_Pill">
                         <param name="id">4003</param>
-                        <param name="control">button</param>
-                        <label>$INFO[Container(4900).ListItemAbsolute(1).Label]</label>
-                        <onclick>SetFocus(4900,1,absolute)</onclick>
-                        <onclick>Action(select)</onclick>
-                        <onclick>SetFocus(4003)</onclick>
-                        <visible>!String.IsEmpty(Container(4900).ListItemAbsolute(1).Label)</visible>
+                        <param name="gap">24</param>
+                        <param name="label">My List</param>
+                        <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth)) + !String.IsEqual(ListItem.DBType,musicvideo) + $EXP[Exp_TMDbHelper_IsData]</param>
+                        <onclick>$VAR[Action_Sync]</onclick>
                     </include>
 
-                    <!-- Button 2 -->
-                    <include content="Button_Underline_Switcher">
+                    <!-- Trailer -->
+                    <include content="Kozie_Info_Pill">
+                        <param name="id">4002</param>
+                        <param name="gap">24</param>
+                        <param name="label">$LOCALIZE[31393]</param>
+                        <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_trailer)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Trailer)) | $EXP[Exp_Trailer_HasIMDb] | $EXP[Exp_Trailer_HasTMDbHelper]</param>
+                        <include>Action_SelectTrailerSource_OnClick</include>
+                    </include>
+
+                    <!-- Episodes, for a single episode (a show's first button already says Episodes) -->
+                    <include content="Kozie_Info_Pill">
                         <param name="id">4004</param>
-                        <param name="control">button</param>
-                        <label>$INFO[Container(4900).ListItemAbsolute(2).Label]</label>
-                        <onclick>SetFocus(4900,2,absolute)</onclick>
-                        <onclick>Action(select)</onclick>
-                        <onclick>SetFocus(4004)</onclick>
-                        <visible>!String.IsEmpty(Container(4900).ListItemAbsolute(2).Label)</visible>
+                        <param name="gap">24</param>
+                        <param name="label">Episodes</param>
+                        <param name="visible">$EXP[Kozie_Info_HasEpisodeRow] + !$EXP[Kozie_Info_Primary_IsEpisodes]</param>
+                        <onclick>SetFocus(5018)</onclick>
                     </include>
 
-                    <!-- Options -->
-                    <include content="Button_Underline_Switcher">
+                    <!-- More: everything else (Wikipedia, artwork, rating, versions, extras, file info) -->
+                    <include content="Kozie_Info_Pill">
                         <param name="id">4005</param>
-                        <param name="control">button</param>
-                        <label>$LOCALIZE[33063]</label>
+                        <param name="gap">24</param>
+                        <param name="label">More</param>
                         <onfocus>ClearProperty(DialogInfo.ArtworkView)</onfocus>
-                        <onclick>SetProperty(Dialog.1172.DBTYPE,$INFO[ListITem.DBTYpe],Home)</onclick>
+                        <onclick>SetProperty(Dialog.1172.DBTYPE,$INFO[ListItem.DBType],Home)</onclick>
                         <onclick>ActivateWindow(1172)</onclick>
                     </include>
 

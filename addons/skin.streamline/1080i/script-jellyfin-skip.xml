@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Kozie: Jellyfin "skip intro/credits" prompt as Kozie pills at the bottom right.
+     3012 skips (focused), 3013 closes. -->
 <window>
     <defaultcontrol always="true">3012</defaultcontrol>
     <onload>Dialog.Close(fullscreeninfo,true)</onload>
     <onload>Dialog.Close(videoosd,true)</onload>
     <include>Animation_FadeIn</include>
+    <include>Animation_FadeOut</include>
     <controls>
-        <include content="OSD_UpNext">
-            <param name="is_addon">false</param>
-            <param name="icon">$VAR[Image_JellyfinSkip]</param>
-            <param name="label">$INFO[Window.Property(skip_detail)]</param>
-            <param name="secondary_label"></param>
-            <param name="top_title">$INFO[VideoPlayer.Title]</param>
-            <param name="sub_title">$VAR[Label_OSD_JellyfinSkip_SubTitle]</param>
+        <include content="Kozie_Skip_Popup">
+            <param name="id">3012</param>
+            <param name="label">$VAR[Kozie_JellyfinSkip_Label]</param>
+            <include content="Kozie_Popup_Pill">
+                <param name="id">3013</param>
+                <param name="label">Close</param>
+            </include>
         </include>
-        <include>OSD_JellyfinSkip_Buttons</include>
     </controls>
 </window>

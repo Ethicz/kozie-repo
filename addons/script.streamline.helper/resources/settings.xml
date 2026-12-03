@@ -2,10 +2,10 @@
 <settings version="1">
 	<section id="script.streamline.helper">
 		<category id="general" label="32001" help="">
-			<group id="1">
-				<setting id="act_wizard" type="action" label="32040" help="">
+			<group id="1" label="32006">
+				<setting id="act_lists" type="action" label="32043" help="">
 					<level>0</level>
-					<data>RunScript(script.streamline.helper,action=wizard)</data>
+					<data>RunScript(script.streamline.helper,action=traktlists)</data>
 					<constraints><allowempty>true</allowempty></constraints>
 					<control type="button" format="action"><close>true</close></control>
 				</setting>
@@ -15,9 +15,9 @@
 					<constraints><allowempty>true</allowempty></constraints>
 					<control type="button" format="action"><close>true</close></control>
 				</setting>
-				<setting id="act_lists" type="action" label="32030" help="">
+				<setting id="act_wizard" type="action" label="32040" help="">
 					<level>0</level>
-					<data>RunScript(script.streamline.helper,action=traktlists)</data>
+					<data>RunScript(script.streamline.helper,action=wizard)</data>
 					<constraints><allowempty>true</allowempty></constraints>
 					<control type="button" format="action"><close>true</close></control>
 				</setting>
@@ -27,16 +27,51 @@
 					<constraints><allowempty>true</allowempty></constraints>
 					<control type="button" format="action"><close>true</close></control>
 				</setting>
-				<setting id="install_keymap" type="boolean" label="32002" help="">
+			</group>
+			<group id="2" label="32007">
+				<setting id="big_text" type="boolean" label="32004" help="">
 					<level>0</level>
-					<default>true</default>
+					<default>false</default>
 					<control type="toggle"/>
 				</setting>
+				<setting id="high_contrast" type="boolean" label="32005" help="">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="reduce_motion" type="boolean" label="32014" help="">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+			</group>
+			<group id="3" label="32008">
 				<setting id="auto_subtitles" type="boolean" label="32003" help="">
 					<level>0</level>
 					<default>true</default>
 					<control type="toggle"/>
 				</setting>
+				<setting id="install_keymap" type="boolean" label="32002" help="">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+				</setting>
+			</group>
+			<group id="4" label="32009">
+				<setting id="act_export" type="action" label="32044" help="">
+					<level>0</level>
+					<data>RunScript(script.streamline.helper,action=export)</data>
+					<constraints><allowempty>true</allowempty></constraints>
+					<control type="button" format="action"><close>true</close></control>
+				</setting>
+				<setting id="act_import" type="action" label="32045" help="">
+					<level>0</level>
+					<data>RunScript(script.streamline.helper,action=import)</data>
+					<constraints><allowempty>true</allowempty></constraints>
+					<control type="button" format="action"><close>true</close></control>
+				</setting>
+			</group>
+			<group id="9">
 				<setting id="wizard_done" type="boolean" label="32000" help="">
 					<level>4</level>
 					<default>false</default>
@@ -50,6 +85,24 @@
 					<control type="toggle"/>
 				</setting>
 				<setting id="defaults_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+				<setting id="threads_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+				<setting id="subs_style_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+				<setting id="subs_font_done" type="boolean" label="32000" help="">
 					<level>4</level>
 					<default>false</default>
 					<visible>false</visible>

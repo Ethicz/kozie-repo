@@ -22,6 +22,9 @@ TMDBH = "plugin://plugin.video.themoviedb.helper/"
 RELOAD = "&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true"
 NODES = "special://profile/addon_data/script.skinvariables/nodes/skin.streamline/"
 HOME_FILE = "skinvariables-shortcut-homewidgets.json"
+# Kozie 1.2 puts its new preset rows on existing installs once (skinvariables-startup.json). Just
+# before, the skin copies the old row files here so her Trakt rows can be put back afterwards.
+BACKUP = "special://profile/addon_data/script.skinvariables/nodes/skin.streamline.kozie11/"
 GUID = "guid-kozie"            # rows made here: guid-kozie<hash>
 _SAFE = re.compile(r"^plugin://plugin\.video\.themoviedb\.helper/\?[A-Za-z0-9_\-.=&%+]*$")
 
@@ -38,7 +41,7 @@ LIST_FOLDERS = ["info=trakt_mylists", "info=trakt_likedlists"]
 
 
 def safe_path(path):
-    return bool(path) and len(path) <= 600 and _SAFE.match(path) is not None
+    return bool(path) and len(path) <= 600 and _SAFE.fullmatch(path) is not None
 
 
 def _base(path):
@@ -50,8 +53,23 @@ def _guid(base):
     return GUID + hashlib.sha1(base.encode("utf-8")).hexdigest()[:8]
 
 
+_TAGS = re.compile(r"\[/?[A-Za-z]+[^\]]*\]")          # Kodi formatting such as [B] or [COLOR red]
+_INFOLABEL = re.compile(r"\$[A-Za-z]+\[[^\]]*\]?")      # $INFO[...], $VAR[...], $LOCALIZE[...]
+_UNSAFE = re.compile(r"[\x00-\x1f\x7f<>{}\[\]$]")         # XML/template breakers, plus any leftover $ [ ]
+
+
 def _clean_label(label):
-    return re.sub(r"\[/?[A-Za-z]+[^\]]*\]", "", label or "").strip()[:80]
+    """Plain text for a row title. The title ends up in skin XML that script.skinvariables
+    generates; it escapes only "&", so "<" or ">" in a Trakt list name would break every row
+    (all rows show "No Results"). "{" and "}" are template markers there. "&" stays (escaped)."""
+    label = label or ""
+    for _ in range(20):  # repeat: removing one code can join the pieces of another
+        before = label
+        label = _TAGS.sub("", _INFOLABEL.sub("", label))
+        if label == before:
+            break
+    label = _UNSAFE.sub("", label)  # whatever is left can't form $INFO[...] or [B] any more
+    return " ".join(label.split())[:80]
 
 
 def _folder(query):
@@ -83,13 +101,33 @@ def _home_path():
     return os.path.join(xbmcvfs.translatePath(NODES), HOME_FILE)
 
 
-def load_home():
+def _load_rows(path):
     try:
-        with open(_home_path(), "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
-        return data if isinstance(data, list) else None
-    except (OSError, ValueError):
+        # rows that aren't objects are broken entries: drop them rather than crash later
+        return [r for r in data if isinstance(r, dict)] if isinstance(data, list) else None
+    except (OSError, ValueError, RecursionError):
         return None
+
+
+def load_home():
+    return _load_rows(_home_path())
+
+
+def _backup_path():
+    return os.path.join(xbmcvfs.translatePath(BACKUP), HOME_FILE)
+
+
+def load_backup():
+    """Home rows as they were before Kozie 1.2 put its new preset on (None if there is no copy).
+
+    The skin's one-time migration copies the old row files here, puts the 1.2 preset on, then runs
+    RunScript(script.streamline.helper,action=traktlists_reapply). The helper service's
+    remember_once() can run after the preset copy and find no Trakt rows, so reapply() should use
+    rowcopy.remembered() or, failing that, rowcopy.from_home(load_backup()). Only Kozie's own Trakt
+    rows in it are ever used (rowcopy.from_home checks every one)."""
+    return _load_rows(_backup_path())
 
 
 def save_home(rows):
@@ -102,11 +140,14 @@ def save_home(rows):
 
 def apply(rows, chosen):
     """Return Home rows with Kozie's Trakt rows replaced by the chosen lists (label, path, style).
-    Continue Watching goes first, the rest after the first preset row (Top 10). Every other row
-    is kept as it was."""
+    Continue Watching goes first, the rest after the first preset row. Every other row is kept as
+    it was; a chosen list that is already a preset row is not added twice."""
     keep = [r for r in rows if not str(r.get("guid", "")).startswith(GUID)]
-    new = [{"label": label, "icon": "", "path": path + RELOAD, "target": "videos",
-            "widget_style": style, "guid": _guid(path)} for label, path, style in chosen if safe_path(path)]
+    # A list Home already has as a preset row (Continue Watching) isn't added a second time.
+    have = {_base(str(r.get("path", ""))) for r in keep}
+    new = [{"label": _clean_label(label), "icon": "", "path": path + RELOAD, "target": "videos",
+            "widget_style": style, "guid": _guid(path)}
+           for label, path, style in chosen if safe_path(path) and path not in have and _clean_label(label)]
     first = [r for r in new if "info=sync_currentlywatching" in r["path"]]
     rest = [r for r in new if r not in first]
     at = 1 if keep else 0

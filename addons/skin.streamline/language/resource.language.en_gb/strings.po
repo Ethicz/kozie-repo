@@ -612,7 +612,7 @@ msgstr ""
 
 #: /shortcuts/skinvariables-splash.json
 msgctxt "#31133"
-msgid "Loading Widgets"
+msgid "Loading your rows"
 msgstr ""
 
 #: /1080i/Includes_Labels.xml
@@ -666,7 +666,7 @@ msgid "Play"
 msgstr ""
 
 msgctxt "#31145"
-msgid "Initialising Skin"
+msgid "Getting things ready"
 msgstr ""
 
 #: /1080i/Includes_Labels.xml

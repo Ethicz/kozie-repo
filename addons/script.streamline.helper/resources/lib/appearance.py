@@ -1,0 +1,206 @@
+# -*- coding: utf-8 -*-
+"""How Kozie looks: modern subtitles, Bigger text and High contrast.
+
+Everything goes through Kodi's own settings (JSON-RPC Settings.GetSettingValue/SetSettingValue)
+and only these Kodi settings are touched. Subtitles are changed once, and only where a setting
+is still at Kodi's default, so nothing Jimmy picked himself is ever changed."""
+import os
+import re
+import shutil
+
+import xbmc
+import xbmcaddon
+import xbmcvfs
+
+from . import kodi
+
+SKIN = "skin.streamline"
+
+# Modern subtitles, no black box (user decision): white, bold, a little larger than Kodi's 42 px,
+# thin dark outline softened by a light blur so the edge reads like a soft shadow.
+# (setting id, Kodi 21 default, Kozie value). Ids and defaults: system/settings/settings.xml.
+# subtitles.backgroundtype: 0 none, 1 shadow, 2 box, 3 square box. Kozie uses 1: a soft drop shadow, never a box.
+SUBTITLES = (
+    ("subtitles.fontsize", 42, 50),
+    ("subtitles.style", 0, 1),                    # 1 = bold
+    ("subtitles.colorpick", "FFFFFFFF", "FFFFFFFF"),
+    ("subtitles.bordersize", 25, 25),            # thin outline
+    ("subtitles.bordercolorpick", "FF000000", "FF000000"),
+    ("subtitles.blur", 0, 15),                   # softens the outline only, never the letters
+    ("subtitles.backgroundtype", 0, 1),          # soft drop shadow, no box
+    ("subtitles.shadowopacity", 100, 60),        # softer than Kodi's solid shadow
+)
+FONTNAME = "subtitles.fontname"
+FONT_DEFAULT = "DEFAULT"
+FONT_FAMILY = "Inter"
+FONT_FILES = ("Inter-Regular.ttf", "Inter-Bold.ttf", "Inter-OFL.txt")
+USER_FONTS = "special://home/media/Fonts/"
+
+# Bigger text and High contrast: the skin's fontset id and colour file name (Kodi drops ".xml").
+FONT_SETTING = "lookandfeel.font"
+COLORS_SETTING = "lookandfeel.skincolors"
+FONT_NORMAL, FONT_LARGE = "Default", "Large"
+COLORS_NORMAL, COLORS_HIGH = "SKINDEFAULT", "High contrast"
+
+
+def get(setting):
+    try:
+        return kodi.jsonrpc("Settings.GetSettingValue", {"setting": setting}).get("value")
+    except (RuntimeError, ValueError, TypeError, AttributeError):
+        return None
+
+
+def put(setting, value):
+    try:
+        return bool(kodi.jsonrpc("Settings.SetSettingValue", {"setting": setting, "value": value}))
+    except (RuntimeError, ValueError, TypeError, AttributeError):
+        return False
+
+
+def _same(current, default):
+    if isinstance(default, str):
+        return str(current or "").upper() == default.upper()
+    return current == default
+
+
+# ---------------------------------------------------------------- subtitles
+
+def apply_subtitle_style():
+    """Once (first run): set the modern subtitle look on settings still at Kodi's default.
+    Returns the list of settings changed; None if Kodi could not be asked."""
+    changed = []
+    for setting, default, value in SUBTITLES:
+        current = get(setting)
+        if current is None:
+            return None
+        if _same(current, default) and not _same(current, value) and put(setting, value):
+            changed.append(setting)
+    return changed
+
+
+def _skin_fonts_dir():
+    try:
+        return os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon(SKIN).getAddonInfo("path")), "fonts")
+    except RuntimeError:
+        return ""
+
+
+def install_subtitle_font():
+    """Copy Inter (OFL licence, shipped with the skin) into Kodi's user fonts folder, where Kodi 21
+    looks for extra subtitle fonts. Kodi lists new fonts after its next start. True when present."""
+    src = _skin_fonts_dir()
+    dst = xbmcvfs.translatePath(USER_FONTS)
+    if not src or not all(os.path.isfile(os.path.join(src, f)) for f in FONT_FILES):
+        return False
+    try:
+        os.makedirs(dst, exist_ok=True)
+        for name in FONT_FILES:
+            target = os.path.join(dst, name)
+            if not os.path.exists(target):
+                tmp = target + ".tmp"
+                shutil.copyfile(os.path.join(src, name), tmp)
+                os.replace(tmp, target)
+    except OSError as exc:
+        xbmc.log("[Kozie] subtitle font copy failed: %s" % exc, xbmc.LOGWARNING)
+        return False
+    return True
+
+
+def font_listed():
+    """True when Kodi offers Inter as a subtitle font (fonts are read when Kodi starts)."""
+    try:
+        res = kodi.jsonrpc("Settings.GetSettings", {"level": "expert",
+                                                    "filter": {"section": "player", "category": "subtitles"}})
+    except (RuntimeError, ValueError, TypeError, AttributeError):
+        return False
+    for s in res.get("settings", []) if isinstance(res, dict) else []:
+        if s.get("id") == FONTNAME:
+            return any(o.get("value") == FONT_FAMILY for o in s.get("options", []) if isinstance(o, dict))
+    return False
+
+
+def apply_subtitle_font():
+    """Use Inter for subtitles once Kodi lists it, only if the font is still Kodi's default.
+    Returns True when finished (set, or left alone because someone chose another font)."""
+    current = get(FONTNAME)
+    if current is None:
+        return False
+    if not _same(current, FONT_DEFAULT):
+        return True
+    if not install_subtitle_font() or not font_listed():
+        return False  # try again on the next start
+    return put(FONTNAME, FONT_FAMILY)
+
+
+# ---------------------------------------------------------------- bigger text / high contrast
+
+def _skin_file(*parts):
+    try:
+        base = xbmcvfs.translatePath(xbmcaddon.Addon(SKIN).getAddonInfo("path"))
+    except RuntimeError:
+        return ""
+    return os.path.join(base, *parts)
+
+
+def large_available():
+    path = _skin_file("1080i", "Font.xml")
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return re.search(r'<fontset\s+id="%s"' % FONT_LARGE, f.read()) is not None
+    except (OSError, UnicodeDecodeError):
+        return False
+
+
+def contrast_available():
+    path = _skin_file("colors", COLORS_HIGH + ".xml")
+    return bool(path) and os.path.isfile(path)
+
+
+def big_text_on():
+    return get(FONT_SETTING) == FONT_LARGE
+
+
+def high_contrast_on():
+    return str(get(COLORS_SETTING) or "").lower() in (COLORS_HIGH.lower(), COLORS_HIGH.lower() + ".xml")
+
+
+def set_big_text(on):
+    """Switch Kodi's skin font between Kozie's Default and Large sets. Kodi reloads the skin.
+    Returns True when Kodi now has what was asked for; False if Large isn't in this skin."""
+    if on and not large_available():
+        return False
+    current = get(FONT_SETTING)
+    if on:
+        return current == FONT_LARGE or put(FONT_SETTING, FONT_LARGE)
+    if current != FONT_LARGE:
+        return True  # never touch any other font set
+    return put(FONT_SETTING, FONT_NORMAL)
+
+
+def set_high_contrast(on):
+    """Switch Kodi's skin colours between Kozie's default colours and the High contrast file."""
+    if on and not contrast_available():
+        return False
+    current = str(get(COLORS_SETTING) or "")
+    if on:
+        return high_contrast_on() or put(COLORS_SETTING, COLORS_HIGH)
+    if current.lower() not in (COLORS_HIGH.lower(), COLORS_HIGH.lower() + ".xml"):
+        return True  # never touch any other colour file
+    return put(COLORS_SETTING, COLORS_NORMAL)
+
+
+# ---------------------------------------------------------------- less movement
+
+REDUCE_MOTION = "Kozie.ReduceMotion"  # skin bool from Team C: turns off background zoom animations
+
+
+def reduce_motion_on():
+    return kodi.cond("Skin.HasSetting(%s)" % REDUCE_MOTION)
+
+
+def set_reduce_motion(on):
+    """A skin bool, so Kodi needs no reload. Only meaningful while Kozie is the skin."""
+    if xbmc.getSkinDir() != SKIN:
+        return False
+    kodi.set_skin_bool(REDUCE_MOTION, on)
+    return True

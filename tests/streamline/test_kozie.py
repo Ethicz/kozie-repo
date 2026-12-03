@@ -61,9 +61,13 @@ class SkinTests(unittest.TestCase):
         folder = os.path.join(SKIN, "shortcuts", "presets", "kozie")
         home = json.load(open(os.path.join(folder, "skinvariables-shortcut-homewidgets.json")))
         labels = [w["label"] for w in home]
-        self.assertEqual(labels[0], "Top 10 TV Shows Today")
-        # rows that need Trakt are added by Kozie Helper once Trakt is connected
-        self.assertFalse([w for w in home if "info=sync_" in w["path"]])
+        self.assertLessEqual(len(home), 10)  # Kozie 1.2: at most 10 rows on Home
+        self.assertEqual(labels[0], "Continue Watching")  # local progress, no Trakt needed
+        self.assertEqual(labels[1], "Top 10 TV Shows Today")
+        # other rows that need Trakt are added by Kozie Helper once Trakt is connected
+        sync = [w for w in home if "info=sync_" in w["path"]]
+        self.assertEqual(len(sync), 1)
+        self.assertIn("info=sync_currentlywatching", sync[0]["path"])
         for want in ("Trending Now", "K-Dramas", "Top 10 Movies Today"):
             self.assertIn(want, labels)
         top10 = [w for w in home if w["label"].startswith("Top 10")]
@@ -212,8 +216,9 @@ class HelperPackageTests(unittest.TestCase):
     def test_touch_keymap_parses(self):
         root = ET.parse(os.path.join(HELPER, "resources", "keymaps", "streamline_touch.xml")).getroot()
         self.assertEqual(root.tag, "keymap")
-        names = {w.tag.lower() for w in root}
-        self.assertNotIn("home", names)  # sideways swipes scroll rows on Home
+        for w in root:
+            if w.tag.lower() == "home":  # only the hold-Back shortcut; sideways swipes still scroll rows
+                self.assertIsNone(w.find("touch"))
 
 
 if __name__ == "__main__":

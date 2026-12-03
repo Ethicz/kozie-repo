@@ -857,13 +857,13 @@
     </variable>
 
     <variable name="Label_FullscreenWidget_PlayButton">
-        <value condition="Container(301).ListItem.IsFolder + !String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">$LOCALIZE[31136]</value>
+        <value condition="Container(301).ListItem.IsFolder + !String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">Episodes</value>
         <value>$LOCALIZE[31144]</value>
     </variable>
 
     <variable name="Label_FullscreenWidget_InfoButton">
         <value condition="Skin.HasSetting(Spotlight.UseMenuButton)">$LOCALIZE[31502]</value>
-        <value>$LOCALIZE[31077]</value>
+        <value>More info</value>
     </variable>
 
     <variable name="Label_Setting_Spotlight_UseMenuButton">

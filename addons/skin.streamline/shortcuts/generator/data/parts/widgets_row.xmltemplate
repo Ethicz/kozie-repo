@@ -8,7 +8,10 @@
     <param name="refocus">{grouplist_refocus}</param>
     <param name="detailed">{widget_detailed}</param>
     <param name="visible">[{widget_category_visible}] + [{widget_visible}]</param>
-    <param name="altvisible">{widget_altvisible}</param>
+    <!-- Kozie: rows that can show the retry tile never hide. A row that had cards and comes back
+         empty would otherwise hide in the same frame, and Kodi never updates a hidden list, so the
+         retry tile could not appear (the row would be gone until the page reloads). -->
+    <param name="altvisible">[{widget_altvisible}] | [[{widget_kozie_retry}] + !Skin.HasSetting(Widgets.DisableNoResultsItem)]</param>
     <param name="busy_isupdating">{widget_busy_isupdating}</param>
     <param name="widgetfade_include">{widget_widgetfade_include}</param>
     <param name="widgetfade_disable">{widget_widgetfade_disable}</param>
@@ -23,9 +26,10 @@
 
     <include content="Widget_NoResults">
         <param name="id">{widget_id}</param>
+        <param name="retry">{widget_kozie_retry}</param>
     </include>
 
-    <content sortby="{widget_sortby}" sortorder="{widget_sortorder}" target="{widget_target}" limit="{widget_limit}" browse="$VAR[Defs_BrowseLimitedLists]">{widget_path}</content>
+    <content sortby="{widget_sortby}" sortorder="{widget_sortorder}" target="{widget_target}" limit="{widget_limit}" browse="$VAR[Defs_BrowseLimitedLists]">$VAR[Kozie_Row_Path_{window_id}_{widget_id}]</content>
 
     <include content="Defs_AutoScroll" condition="{widget_isautoscroll}">
         <param name="condition">[!Control.HasFocus({widget_id}) | System.IdleTime(3)]</param>

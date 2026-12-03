@@ -1,7 +1,10 @@
 {
     "infolabels": {
         "StartupReplaceWindow": "Window(Home).Property(StartupReplaceWindow)",
-        "StartupWindow": "System.StartupWindow"
+        "StartupWindow": "System.StartupWindow",
+        "SkinFolder": "$VAR[Path_SkinVariables_SkinFolder]",
+        "Date": "System.Date(yyyy-mm-dd)",
+        "Time": "System.Time(hh:mm:ss)"
     },
     "localize": {
         "LocalizePVR": "31249",
@@ -86,7 +89,32 @@
                         "Skin.SetString(SetupWizard.WidgetGroup,kozie)",
                         "Skin.SetBool(HomeSwitcher.Vertical)",
                         "RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-setupwizard-preset.json,use_rules=True,preset=kozie)",
+                        "Skin.SetBool(Kozie.Preset12)",
                         "Skin.SetBool(DefaultConfig.InitDone)"
+                    ]
+                }],
+                [{
+                    "rules": [
+                        "!Skin.HasSetting(Kozie.Preset12)",
+                        "Skin.HasSetting(DefaultConfig.InitDone)",
+                        "String.IsEqual(Skin.String(SetupWizard.WidgetGroup),kozie)"],
+                    "value": [
+                        "route=copy_menufolder=special://profile/addon_data/script.skinvariables/nodes/{SkinFolder}/&skin={SkinFolder}.kozie11&force=True",
+                        "route=copy_menufolder=special://skin/shortcuts/presets/kozie/&skin={SkinFolder}&force=True",
+                        "Skin.SetString(Shortcuts.RebuildDateTime,{Date}_{Time})",
+                        "RunScript(script.streamline.helper,action=traktlists_reapply)"
+                    ]
+                }],
+                [{
+                    "rules": ["!Skin.HasSetting(Kozie.Preset12)"],
+                    "value": "Skin.SetBool(Kozie.Preset12)"
+                }],
+                [{
+                    "rules": ["!Skin.HasSetting(Kozie.CardOpensInfo)"],
+                    "value": [
+                        "Skin.SetString(HomeSwitcher.home.PlayAction,info)",
+                        "Skin.SetString(HomeSwitcher.home.BrowseAction,info)",
+                        "Skin.SetBool(Kozie.CardOpensInfo)"
                     ]
                 }],
                 [{
@@ -232,7 +260,7 @@
                     "rules": ["Skin.HasSetting(TMDbHelper.Service)"],
                     "value": "Skin.SetBool(TMDbHelper.EnableData)"
                 }],
-                "SetProperty(InitStatus,Reticulating Splines,1198)",
+                "SetProperty(InitStatus,Getting things ready,1198)",
                 "RunScript(plugin.video.themoviedb.helper,blur_image={var_image_simplebackground},prefix=SimpleBackground)"
             ]
         }],

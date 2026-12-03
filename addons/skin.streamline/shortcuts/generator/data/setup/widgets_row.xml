@@ -271,6 +271,41 @@
         </rule>
     </rules>
 
+    <!-- Kozie: an empty TMDb row shows "Couldn't load. Press OK to try again". Rows that can be
+         empty on purpose (Continue Watching and other sync_ lists, library rows) just hide. -->
+    <rules name="widget_kozie_retry">
+        <rule>
+            <condition>{item_path}&lt;&lt;info=sync_</condition>
+            <value>False</value>
+        </rule>
+        <rule>
+            <condition>{item_path}&lt;&lt;info=trakt_</condition>
+            <value>False</value>
+        </rule>
+        <rule>
+            <condition>{item_path}&lt;&lt;plugin://plugin.video.themoviedb.helper/</condition>
+            <value>True</value>
+        </rule>
+        <rule>
+            <condition>True</condition>
+            <value>False</value>
+        </rule>
+    </rules>
+
+    <!-- Kozie: a TMDb Helper sync_ row (Continue Watching) stays empty until TMDb Helper knows where
+         to read it from (Kozie Helper sets "kodi" or "trakt"). Otherwise TMDb Helper would pop up
+         its "choose a sync provider" question on Home. -->
+    <rules name="widget_kozie_gate">
+        <rule>
+            <condition>{item_path}&lt;&lt;info=sync_watchlist</condition>
+            <value><![CDATA[<value condition="String.IsEmpty(Addon.SettingStr(plugin.video.themoviedb.helper,sync_provider_watchlist))" />]]></value>
+        </rule>
+        <rule>
+            <condition>{item_path}&lt;&lt;info=sync_</condition>
+            <value><![CDATA[<value condition="String.IsEmpty(Addon.SettingStr(plugin.video.themoviedb.helper,sync_provider_watched))" />]]></value>
+        </rule>
+    </rules>
+
     <value name="widget_showoverlay">false</value>
     <value name="widget_hideartwork">false</value>
     <value name="widget_infopanel_onfocus">ClearProperty(InfoPanel.FullSwitch,Home)</value>

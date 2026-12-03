@@ -1,36 +1,89 @@
 # -*- coding: utf-8 -*-
 """All user-facing text for Kozie Helper. tools/streamline/gen_helper_strings.py turns this table
-into resources/language/resource.language.en_gb/strings.po. Code calls t("key")."""
+into resources/language/resource.language.en_gb/strings.po. Code calls t("key").
+
+Plain words only: every message says what happened and what to press next. No technical words
+such as "widget", "provider", "plugin" or "sync". [CR] is a line break in Kodi dialogs."""
 import xbmcaddon
 
 STRINGS = {
+    # Names
     "kozie": (32000, "Kozie"),
     "settings": (32001, "Kozie Helper"),
-    "set_touch": (32002, "Touch gestures (swipe right to go back)"),
-    "set_subs": (32003, "Fetch missing subtitles automatically"),
-    "wiz_welcome": (32010, "Welcome to Kozie. Your movie and TV rows are ready. Do you want to connect Trakt now? It adds My List, Continue Watching across devices and your own lists."),
+
+    # Settings screen
+    "set_touch": (32002, "Shortcuts: hold Back to go Home, Back stops a video, swipe to go back"),
+    "set_subs": (32003, "Find subtitles by itself when a video has none"),
+    "set_bigtext": (32004, "Bigger text"),
+    "set_contrast": (32005, "High contrast (brighter text and icons)"),
+    "set_motion": (32014, "Less movement on screen"),
+    "grp_setup": (32006, "Setup"),
+    "grp_look": (32007, "Look"),
+    "grp_watch": (32008, "Watching"),
+    "grp_copy": (32009, "Copy to another device"),
+
+    # First start
+    "wiz_welcome": (32010, "Welcome to Kozie. Your movies and TV shows are ready on Home.[CR][CR]"
+                           "Do you use Trakt? Connect it to add your own lists to Home.[CR]"
+                           "Choose Connect Trakt, or Not now to start watching."),
     "wiz_connect": (32011, "Connect Trakt"),
     "wiz_later": (32012, "Not now"),
-    "wiz_installing": (32013, "Installing Trakt support for TMDb Helper..."),
-    "wiz_install_failed": (32014, "Trakt support could not be installed. Check your internet connection and try again from Kozie settings."),
-    "wiz_signin_failed": (32015, "Trakt is not connected yet. You can connect any time from Kozie settings."),
-    "wiz_pack": (32016, "Do you use a TMDb Helper players pack (a web address someone gave you)?"),
+    "wiz_later_note": (32013, "You can connect Trakt any time: open Kozie Helper in Add-ons."),
+    "wiz_signin_failed": (32015, "Trakt isn't connected yet. That's OK, Home works without it.[CR][CR]"
+                                 "To try again later, open Kozie Helper in Add-ons and choose Connect Trakt."),
     "wiz_yes": (32017, "Yes"),
     "wiz_no": (32018, "No"),
-    "wiz_done": (32019, "All set. Enjoy Kozie."),
-    "act_wizard": (32040, "Run Kozie setup again"),
-    "act_trakt": (32041, "Connect Trakt"),
-    "act_players": (32042, "Add a TMDb Helper players pack"),
-    "lists_title": (32030, "Choose your Trakt lists"),
-    "lists_none": (32031, "No Trakt lists found. Connect Trakt first."),
-    "lists_saved": (32032, "Home rows updated"),
-    "l_continue": (32037, "Next Up"),
-    "l_mylist": (32038, "My List"),
-    "l_because": (32039, "Because You Watched"),
+    "wiz_done": (32019, "All set. Press OK to start watching."),
+
+    # Trakt sign-in
+    "trakt_title": (32020, "Connect Trakt"),
+    "trakt_intro": (32021, "Next you'll see a website and a short code.[CR][CR]"
+                           "On your phone, go to the website shown and type the code. Take your time.[CR][CR]"
+                           "This screen moves on by itself when you're done. Press OK to start."),
+    "trakt_done": (32022, "Trakt is connected. Next, tick the lists you want on Home, then choose OK."),
+
+    # Trakt lists (traktlists.py)
+    "lists_title": (32030, "Tick the lists to show on Home"),
+    "lists_none": (32031, "Home isn't ready yet, so your lists can't be added.[CR][CR]"
+                          "Go to Home and wait until the rows appear, then try again."),
+    "lists_saved": (32032, "Done. Your lists are on Home now."),
     "l_watch_movies": (32033, "Watchlist: movies"),
     "l_watch_tv": (32034, "Watchlist: TV shows"),
     "l_next": (32035, "Next episodes to watch"),
     "l_history": (32036, "Recently watched"),
+    "l_continue": (32037, "Next Up"),
+    "l_mylist": (32038, "My List"),
+    "l_because": (32039, "Because You Watched"),
+
+    # Actions (settings screen and the Kozie Helper menu)
+    "act_wizard": (32040, "Show the welcome steps again"),
+    "act_trakt": (32041, "Connect Trakt"),
+    "act_players": (32042, "Add video sources from a web address"),
+    "act_lists": (32043, "Choose your Trakt lists for Home"),
+    "act_export": (32044, "Save Home rows to a file (for another device)"),
+    "act_import": (32045, "Load Home rows from a file"),
+    "act_more": (32046, "More settings"),
+    "state_on": (32047, "On"),
+    "state_off": (32048, "Off"),
+
+    # Copy rows to another device
+    "export_where": (32050, "Choose where to save the file, such as a USB stick"),
+    "export_done": (32051, "Saved as kozie-rows.json.[CR][CR]"
+                           "On the other device, open Kozie Helper and choose Load Home rows from a file."),
+    "export_failed": (32052, "The file couldn't be saved there. Press OK, then try another place, such as a USB stick."),
+    "export_empty": (32053, "There are no Trakt rows to save yet.[CR][CR]Choose your Trakt lists for Home first."),
+    "import_pick": (32054, "Choose the kozie-rows.json file"),
+    "import_done": (32055, "Done. Home now has the same rows as the other device."),
+    "import_bad": (32056, "That file can't be used. Choose a kozie-rows.json file that Kozie saved."),
+
+    # Look
+    "bigtext_missing": (32060, "Bigger text isn't in this version of Kozie yet. Update Kozie, then try again."),
+    "contrast_missing": (32061, "High contrast isn't in this version of Kozie yet. Update Kozie, then try again."),
+
+    # Subtitles while watching
+    "subs_no_source": (32070, "Kozie can't find subtitles yet. Add a subtitle source in Settings > Player > Language."),
+    "subs_not_found": (32071, "No %s subtitles found for this video."),
+    "subs_added": (32072, "%s subtitles added."),
 }
 
 

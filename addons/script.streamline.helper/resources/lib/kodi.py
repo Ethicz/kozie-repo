@@ -43,7 +43,10 @@ def set_skin_string(name, value):
 def set_skin_bool(name, value):
     if cond("Skin.HasSetting(%s)" % name) == bool(value):
         return
-    xbmc.executebuiltin("Skin.SetBool(%s,%s)" % (name, "true" if value else "false"))
+    if value:
+        xbmc.executebuiltin("Skin.SetBool(%s)" % name)
+    else:
+        xbmc.executebuiltin("Skin.Reset(%s)" % name)
 
 
 def builtin(cmd, wait=False):

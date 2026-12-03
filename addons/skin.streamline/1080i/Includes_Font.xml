@@ -115,17 +115,25 @@
         <param name="font_regular">Inter-Regular.ttf</param>
         <param name="font_light">Outfit-Light.ttf</param>
         <param name="style_light" />
-        <param name="size_itsy">12</param>
-        <param name="size_hint">15</param>
-        <param name="size_tiny">21</param>
-        <param name="size_mini">24</param>
-        <param name="size_main">28</param>
-        <param name="size_midi">32</param>
-        <param name="size_head">38</param>
-        <param name="size_huge">43</param>
+        <!-- Kozie type floor (sofa distance): the pentatonic scale above, content text
+             (card titles, plots, row titles) never under size_mini 26; hint/itsy are only
+             for small caps captions next to bigger values (itsy stays small: the info line
+             captions such as RATED sit over short values like PG). The Large fontset in
+             Font.xml passes bigger sizes (about +15-20 %). -->
+        <param name="size_itsy">13</param>
+        <param name="size_hint">17</param>
+        <param name="size_tiny">23</param>
+        <param name="size_mini">26</param>
+        <param name="size_main">30</param>
+        <param name="size_midi">34</param>
+        <param name="size_head">40</param>
+        <param name="size_huge">45</param>
         <param name="size_main_x2">56</param>
         <param name="size_huge_x2">86</param>
         <param name="size_midi_x2">64</param>
+
+        <!-- Line spacing of font_mini (two-line card titles fit an 80 px label box) -->
+        <param name="mini_linespacing">1.0</param>
 
         <!-- Linespacing -->
         <param name="plot_linespacing_head">1.169</param>
@@ -242,6 +250,7 @@
                 <name>font_mini</name>
                 <filename>$PARAM[font_regular]</filename>
                 <size>$PARAM[size_mini]</size>
+                <linespacing>$PARAM[mini_linespacing]</linespacing>
             </font>
             <font>
                 <name>font_tiny</name>

@@ -37,7 +37,8 @@
             <control type="group">
                 <visible>!$EXP[Exp_OSD_SliderVisible]</visible>
                 <include content="OSD_CustomDialog_GroupList">
-                    <param name="onclick">ActivateWindow(osdsubtitlesettings)</param>
+                    <!-- Kozie: OK opens the list of choices right above; Kodi's full settings only when there is no list -->
+                    <param name="onclick">$VAR[Kozie_OSD_Subtitles_OnClick]</param>
                     <param name="onup">SetFocus(6207)</param>
                     <param name="icon">special://skin/extras/icons/quote.png</param>
                     <param name="label">$VAR[Label_OSD_SubtitlesLanguage]</param>

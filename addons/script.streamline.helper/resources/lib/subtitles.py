@@ -14,7 +14,7 @@ import xbmc
 import xbmcgui
 
 from . import kodi
-from .text import addon
+from .text import addon, t
 
 HOME = xbmcgui.Window(10000)
 TRIED = "sl.subs.tried"
@@ -90,7 +90,7 @@ def fetch(is_episode):
     if not svc:
         if not HOME.getProperty(WARNED):
             HOME.setProperty(WARNED, "1")
-            kodi.notify("Pick a subtitle service in Settings > Player > Language to get subtitles automatically.", ms=7000)
+            kodi.notify(t("subs_no_source"), ms=7000)
         return False
     wanted = languages()
     search = "plugin://%s/?action=search&languages=%s&preferredlanguage=%s" % (
@@ -98,7 +98,7 @@ def fetch(is_episode):
     try:
         chosen = pick(_listing(search), wanted)
         if not chosen:
-            kodi.notify("No %s subtitles found" % wanted[0], ms=4000)
+            kodi.notify(t("subs_not_found") % wanted[0], ms=4000)
             return False
         url = chosen.get("file", "")
         if not url.startswith("plugin://"):
@@ -114,7 +114,7 @@ def fetch(is_episode):
     player = xbmc.Player()
     player.setSubtitles(files[0])
     player.showSubtitles(True)
-    kodi.notify("%s subtitles added" % (chosen.get("label") or wanted[0]), ms=3000)
+    kodi.notify(t("subs_added") % (chosen.get("label") or wanted[0]), ms=3000)
     return True
 
 

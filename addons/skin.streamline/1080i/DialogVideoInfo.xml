@@ -56,6 +56,7 @@
 
         <control type="group">
             <include>DialogInfo_Main_Group</include>
+            <include>Kozie_Info_Rail_Slide</include>
             <control type="group">
                 <include>DialogInfo_Animation_ArtworkSlide</include>
                 <include>DialogInfo_Animation_ArtworkReturn_Incoming</include>
@@ -64,11 +65,19 @@
                     <param name="showposter">false</param>
                 </include>
                 <control type="group">
-                    <include content="DialogInfo_Info_Group">
+                    <include content="DialogInfo_Info_Group" condition="![Window.IsVisible(1182) + Skin.HasSetting(HomeSwitcher.Vertical)]">
                         <param name="extended_include">DialogInfo_VideoDetails</param>
                         <param name="person_details">true</param>
                         <param name="biography_height">240</param>
                         <param name="plotwidth">90%</param>
+                    </include>
+                    <!-- Kozie: the text is slid right of the side rail (Kozie_Info_Rail_Slide), so it ends that much earlier and never runs under the poster -->
+                    <include content="DialogInfo_Info_Group" condition="Window.IsVisible(1182) + Skin.HasSetting(HomeSwitcher.Vertical)">
+                        <param name="extended_include">DialogInfo_VideoDetails</param>
+                        <param name="person_details">true</param>
+                        <param name="biography_height">240</param>
+                        <param name="plotwidth">90%</param>
+                        <param name="indent">592</param>
                     </include>
                 </control>
             </control>
@@ -78,6 +87,7 @@
         <control type="group">
             <include>DialogInfo_Animation_Down</include>
             <include>DialogInfo_Widget_Group</include>
+            <include>Kozie_Info_Rail_Slide</include>
             <control type="grouplist" id="5000">
                 <include>DialogInfo_Widget_Grouplist</include>
 

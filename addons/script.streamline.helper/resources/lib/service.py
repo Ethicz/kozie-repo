@@ -2,15 +2,18 @@
 """Kozie Helper background service.
 
 On start: keeps the touch keymap current, fills in TMDb Helper's sync settings once (only empty
-ones), removes players older Kozie versions added, and offers quick setup the first time Kozie's
-Home appears. While playing: fetches missing subtitles (setting)."""
+ones), caps TMDb Helper's thread limit once (only while unlimited), sets the modern subtitle look
+once (only settings still at Kodi's default), remembers her Trakt rows, removes players older Kozie
+versions added, and offers quick setup the first time Kozie's Home appears.
+While running: Bigger text / High contrast / Less movement follow Kozie Helper's settings.
+While playing: fetches missing subtitles (setting)."""
 import os
 
 import xbmc
 import xbmcvfs
 
-from . import kodi, players, subtitles, tmdbh
-from .text import addon
+from . import appearance, kodi, players, rowcopy, subtitles, tmdbh
+from .text import addon, t
 
 SKIN = "skin.streamline"
 KEYMAP = "streamline_touch.xml"
@@ -50,10 +53,74 @@ def _install_keymap():
         kodi.builtin("Action(reloadkeymaps)")
 
 
+def _once(flag, step):
+    """Run a first-run step until it reports done, then never again."""
+    if addon().getSettingBool(flag):
+        return
+    try:
+        done = step()
+    except (OSError, RuntimeError, ValueError, TypeError) as exc:
+        xbmc.log("[Kozie] %s step failed: %s" % (flag, kodi.redact(str(exc))), xbmc.LOGWARNING)
+        return
+    if done is not None and done is not False:
+        addon().setSettingBool(flag, True)
+
+
+def first_run_steps():
+    if kodi.has_addon(tmdbh.TMDB_HELPER):
+        _once("threads_done", tmdbh.set_thread_limit)
+    _once("subs_style_done", appearance.apply_subtitle_style)
+    _once("subs_font_done", appearance.apply_subtitle_font)
+    try:
+        rowcopy.remember_once()
+    except OSError:
+        pass
+
+
+def voice_hint():
+    """Kozie.VoiceHint: Android TV boxes (Shield) can hold OK in the keyboard to talk; the skin shows
+    "Hold OK to talk" only there (not on phones, tablets or PCs)."""
+    if xbmc.getSkinDir() == SKIN:
+        kodi.set_skin_bool("Kozie.VoiceHint", kodi.is_android_tv())
+
+
+def look_from_kodi():
+    """Show Kodi's current Bigger text / High contrast state in Kozie Helper's settings."""
+    if xbmc.getSkinDir() != SKIN:
+        return
+    for key, on in (("big_text", appearance.big_text_on()), ("high_contrast", appearance.high_contrast_on()),
+                    ("reduce_motion", appearance.reduce_motion_on())):
+        if addon().getSettingBool(key) != on:
+            addon().setSettingBool(key, on)
+
+
+def look_to_kodi():
+    """Kozie Helper settings changed: switch Kodi's font set / colours to match the toggles."""
+    if xbmc.getSkinDir() != SKIN:
+        return
+    a = addon()
+    want_big, want_contrast = a.getSettingBool("big_text"), a.getSettingBool("high_contrast")
+    if want_big != appearance.big_text_on() and not appearance.set_big_text(want_big):
+        a.setSettingBool("big_text", False)
+        kodi.notify(t("bigtext_missing"), ms=6000)
+    if want_contrast != appearance.high_contrast_on() and not appearance.set_high_contrast(want_contrast):
+        a.setSettingBool("high_contrast", False)
+        kodi.notify(t("contrast_missing"), ms=6000)
+    want_still = a.getSettingBool("reduce_motion")
+    if want_still != appearance.reduce_motion_on():
+        appearance.set_reduce_motion(want_still)
+
+
 class Monitor(xbmc.Monitor):
     def __init__(self):
         super().__init__()
         self.player = Player(self)
+
+    def onSettingsChanged(self):
+        try:
+            look_to_kodi()
+        except (RuntimeError, ValueError, TypeError) as exc:
+            xbmc.log("[Kozie] look settings failed: %s" % exc, xbmc.LOGWARNING)
 
 
 class Player(xbmc.Player):
@@ -71,12 +138,26 @@ def run():
         _install_keymap()
     except OSError as exc:
         xbmc.log("[Kozie] keymap install failed: %s" % exc, xbmc.LOGWARNING)
-    if not addon().getSettingBool("defaults_done") and kodi.has_addon(tmdbh.TMDB_HELPER):
-        tmdbh.set_local_defaults()
-        addon().setSettingBool("defaults_done", True)
-    if not addon().getSettingBool("pick_source_done") and kodi.has_addon(tmdbh.TMDB_HELPER):
-        if tmdbh.always_choose_source():
-            addon().setSettingBool("pick_source_done", True)
+    try:
+        if kodi.has_addon(tmdbh.TMDB_HELPER):
+            # Every start (it only fills settings that are empty): if TMDb Helper's settings are
+            # ever reset, rows like Continue Watching would otherwise ask her to "choose a sync provider".
+            tmdbh.set_local_defaults()
+            addon().setSettingBool("defaults_done", True)
+        if not addon().getSettingBool("pick_source_done") and kodi.has_addon(tmdbh.TMDB_HELPER):
+            if tmdbh.always_choose_source():
+                addon().setSettingBool("pick_source_done", True)
+    except Exception as exc:  # a different TMDb Helper version must never stop the service loop
+        xbmc.log("[Kozie] TMDb Helper defaults skipped: %s" % exc, xbmc.LOGWARNING)
+    for step in (first_run_steps, voice_hint):
+        try:
+            step()
+        except Exception as exc:  # keep the service (subtitles, look sync) running whatever happens
+            xbmc.log("[Kozie] start step %s skipped: %s" % (step.__name__, exc), xbmc.LOGWARNING)
+    try:
+        look_from_kodi()
+    except (RuntimeError, ValueError, TypeError):
+        pass
     try:
         players.cleanup()
     except OSError:

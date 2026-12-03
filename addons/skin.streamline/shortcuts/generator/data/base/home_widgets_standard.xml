@@ -48,6 +48,23 @@
             </item>
         </items>
     </value>
+    <value name="kozie_row_paths">
+        <items menu="{item}">
+            <item>
+                <template>generator/data/parts/widgets_row_path.xmltemplate</template>
+                <datafile>generator/data/setup/widgets_row.xml</datafile>
+                <condition>{item_disabled}!=True</condition>
+                <condition>{item_widget_combined}!=True</condition>
+            </item>
+            <item>
+                <template>generator/data/parts/widgets_row_path.xmltemplate</template>
+                <datafile>generator/data/setup/widgets_row.xml</datafile>
+                <condition>{item_disabled}!=True</condition>
+                <condition>{item_widget_combined}==True</condition>
+                <condition>{item_path}==Weather</condition>
+            </item>
+        </items>
+    </value>
     <value name="combined_widget_unload">
         <items menu="{item}">
             <item>

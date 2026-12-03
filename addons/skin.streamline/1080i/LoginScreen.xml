@@ -1,18 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Kozie "Who's watching?" (Kodi profiles). Kodi only shows this window when there is more than one profile or
+     the login screen is switched on. Kodi fills list 52 with the profiles (name, picture). Restyle only: OK picks the
+     profile, Up/Down opens the power menu as before. Big rounded picture tiles with the name underneath; the focused
+     tile gets a white ring and grows a little. -->
 <window type="window">
     <defaultcontrol always="true">52</defaultcontrol>
     <onunload>SetProperty(System.ProfileNumber,$INFO[Container(52).CurrentItem],Home)</onunload>
     <controls>
+        <include>Background_StartUp</include>
+
+        <control type="image">
+            <centerleft>50%</centerleft>
+            <top>110</top>
+            <width>300</width>
+            <height>94</height>
+            <aspectratio>keep</aspectratio>
+            <texture>special://skin/extras/kozie/wordmark.png</texture>
+        </control>
+
+        <control type="label">
+            <left>0</left>
+            <right>0</right>
+            <top>290</top>
+            <height>80</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>font_head_bold</font>
+            <textcolor>main_fg_100</textcolor>
+            <label>Who's watching?</label>
+        </control>
 
         <control type="group">
-            <include>Background_StartUp</include>
-            <include>Object_StartUp_Weather</include>
-            <control type="group">
-                <include>Animation_StartUp_Offset</include>
-                <include>Object_StartUp_Logo</include>
-                <include>Object_StartUp_Selector</include>
+            <animation effect="fade" start="0" end="100" time="400" tween="sine" easing="out">WindowOpen</animation>
+            <control type="fixedlist" id="52">
+                <centerleft>50%</centerleft>
+                <width>1260</width>
+                <top>400</top>
+                <height>420</height>
+                <orientation>horizontal</orientation>
+                <focusposition>1</focusposition>
+                <preloaditems>0</preloaditems>
+                <onup>ActivateWindow(shutdownmenu)</onup>
+                <ondown>ActivateWindow(shutdownmenu)</ondown>
+                <scrolltime tween="cubic" easing="out">400</scrolltime>
+                <itemlayout width="420" height="420">
+                    <control type="group">
+                        <centerleft>50%</centerleft>
+                        <top>30</top>
+                        <width>240</width>
+                        <height>240</height>
+                        <control type="image">
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="diffuse/square_w280_h280.png" colordiffuse="ffb0b0b0">$VAR[Image_ProfileIcon]</texture>
+                        </control>
+                    </control>
+                    <control type="label">
+                        <left>10</left>
+                        <width>400</width>
+                        <top>300</top>
+                        <height>50</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font_main_bold</font>
+                        <textcolor>main_fg_70</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="420" height="420">
+                    <control type="group">
+                        <centerleft>50%</centerleft>
+                        <top>30</top>
+                        <width>240</width>
+                        <height>240</height>
+                        <animation effect="zoom" start="100" end="108" center="auto" time="160" tween="sine" easing="out" reversible="false">Focus</animation>
+                        <animation effect="zoom" start="108" end="100" center="auto" time="160" tween="sine" easing="out" reversible="false">UnFocus</animation>
+                        <control type="image">
+                            <left>-8</left>
+                            <top>-8</top>
+                            <right>-8</right>
+                            <bottom>-8</bottom>
+                            <texture border="20" colordiffuse="ffffffff">common/box.png</texture>
+                            <visible>Control.HasFocus(52)</visible>
+                        </control>
+                        <control type="image">
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="diffuse/square_w280_h280.png">$VAR[Image_ProfileIcon]</texture>
+                        </control>
+                    </control>
+                    <control type="label">
+                        <left>10</left>
+                        <width>400</width>
+                        <top>300</top>
+                        <height>50</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font_main_bold</font>
+                        <textcolor>main_fg_100</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </focusedlayout>
             </control>
+        </control>
 
+        <control type="label">
+            <left>0</left>
+            <right>0</right>
+            <top>880</top>
+            <height>50</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>font_main</font>
+            <textcolor>main_fg_70</textcolor>
+            <label>Choose your name, then press OK.</label>
         </control>
     </controls>
 </window>

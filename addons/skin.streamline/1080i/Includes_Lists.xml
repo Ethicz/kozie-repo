@@ -33,6 +33,24 @@
         <movement>0</movement>
     </include>
 
+    <!-- ================== -->
+    <!-- Kozie focus visuals -->
+    <!-- ================== -->
+    <include name="Dimension_Kozie_WH">
+        <width>$PARAM[w]</width>
+        <height>$PARAM[h]</height>
+    </include>
+
+    <!-- Focused card zoom (R1 #6): about 1.07x in 160 ms, back out when focus leaves.
+         Kozie.ReduceMotion keeps the outline but drops the zoom. -->
+    <include name="Animation_Kozie_FocusZoom">
+        <param name="zoom">107</param>
+        <definition>
+            <animation effect="zoom" start="100" end="$PARAM[zoom]" time="160" tween="cubic" easing="out" center="auto" condition="!Skin.HasSetting(Kozie.ReduceMotion)">Focus</animation>
+            <animation effect="zoom" start="$PARAM[zoom]" end="100" time="120" tween="cubic" easing="out" center="auto" condition="!Skin.HasSetting(Kozie.ReduceMotion)">Unfocus</animation>
+        </definition>
+    </include>
+
     <include name="List_Button_Row">
         <param name="item_h">80</param>
         <param name="itemlayout_h">120</param>
@@ -279,6 +297,8 @@
         <param name="itemlayout_include">Layout_Card</param>
         <param name="hidden_button_enabled">false</param>
         <param name="hidden_button">List_Widget_Row_HiddenButton</param>
+        <param name="focus_zoom">true</param>
+        <param name="focus_zoom_amount">106</param>
         <definition>
             <include content="List_Core">
                 <param name="orientation">horizontal</param>
@@ -309,6 +329,20 @@
                         <right>-$PARAM[offset_x]</right>
                         <top>$PARAM[offset_y]</top>
                         <bottom>-$PARAM[offset_y]</bottom>
+                        <!-- Kozie focus zoom (see List_Core_FocusedLayout) -->
+                        <control type="group">
+                        <include content="Dimension_Kozie_WH" condition="$PARAM[focus_zoom]">
+                            <param name="w">$PARAM[item_w]</param>
+                            <param name="h">$PARAM[item_h]</param>
+                        </include>
+                        <include content="Animation_Kozie_FocusZoom" condition="$PARAM[focus_zoom]">
+                            <param name="zoom">$PARAM[focus_zoom_amount]</param>
+                        </include>
+                        <control type="group">
+                        <include content="Dimension_Kozie_WH" condition="$PARAM[focus_zoom]">
+                            <param name="w">$PARAM[itemlayout_w]</param>
+                            <param name="h">$PARAM[itemlayout_h]</param>
+                        </include>
                         <control type="group">
                             <animation effect="fade" start="100" end="0" condition="[Control.HasFocus($PARAM[id]) | $PARAM[altfocus]]">Conditional</animation>
                             <include content="$PARAM[itemlayout_include]">
@@ -343,6 +377,8 @@
                                 <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
                             </include>
                         </control>
+                        </control>
+                        </control>
                     </control>
                 </focusedlayout>
             </include>
@@ -376,8 +412,12 @@
         <param name="orientation">horizontal</param>
         <param name="detailed">false</param>
         <param name="itemlayout_include">Layout_Poster</param>
+        <param name="focus_zoom">true</param>
+        <param name="focus_zoom_amount">107</param>
         <definition>
             <include content="List_Core">
+                <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 <param name="orientation">$PARAM[orientation]</param>
                 <param name="control">$PARAM[control]</param>
                 <param name="id">$PARAM[id]</param>
@@ -432,8 +472,12 @@
         <param name="control">fixedlist</param>
         <param name="orientation">horizontal</param>
         <param name="include_movement">List_Landscape_Row_Movement</param>
+        <param name="focus_zoom">true</param>
+        <param name="focus_zoom_amount">106</param>
         <definition>
             <include content="List_Core">
+                <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 <param name="orientation">$PARAM[orientation]</param>
                 <param name="control">$PARAM[control]</param>
                 <param name="id">$PARAM[id]</param>
@@ -486,8 +530,12 @@
         <param name="itemlayout_h">view_poster_itemlayout_h</param>
         <param name="orientation">horizontal</param>
         <param name="control">fixedlist</param>
+        <param name="focus_zoom">true</param>
+        <param name="focus_zoom_amount">106</param>
         <definition>
             <include content="List_Core">
+                <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 <param name="orientation">$PARAM[orientation]</param>
                 <param name="control">$PARAM[control]</param>
                 <param name="id">$PARAM[id]</param>
@@ -521,8 +569,12 @@
         <param name="orientation">horizontal</param>
         <param name="use_movement">true</param>
         <param name="control">fixedlist</param>
+        <param name="focus_zoom">true</param>
+        <param name="focus_zoom_amount">107</param>
         <definition>
             <include content="List_Core">
+                <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 <param name="orientation">$PARAM[orientation]</param>
                 <param name="control">$PARAM[control]</param>
                 <param name="id">$PARAM[id]</param>
@@ -551,8 +603,12 @@
         <param name="orientation">horizontal</param>
         <param name="control">fixedlist</param>
         <param name="poster_left">0</param>
+        <param name="focus_zoom">true</param>
+        <param name="focus_zoom_amount">107</param>
         <definition>
             <include content="List_Core">
+                <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 <param name="orientation">$PARAM[orientation]</param>
                 <param name="control">$PARAM[control]</param>
                 <param name="id">$PARAM[id]</param>
@@ -618,8 +674,12 @@
     <include name="List_Shelf_Row">
         <param name="control">fixedlist</param>
         <param name="orientation">horizontal</param>
+        <param name="focus_zoom">true</param>
+        <param name="focus_zoom_amount">107</param>
         <definition>
             <include content="List_Core">
+                <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 <param name="orientation">$PARAM[orientation]</param>
                 <param name="control">$PARAM[control]</param>
                 <param name="id">$PARAM[id]</param>
@@ -647,8 +707,12 @@
     <include name="List_Timeline_Row">
         <param name="control">fixedlist</param>
         <param name="orientation">horizontal</param>
+        <param name="focus_zoom">true</param>
+        <param name="focus_zoom_amount">106</param>
         <definition>
             <include content="List_Core">
+                <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 <param name="orientation">$PARAM[orientation]</param>
                 <param name="control">$PARAM[control]</param>
                 <param name="id">$PARAM[id]</param>
@@ -675,8 +739,12 @@
     <include name="List_Gatefold_Row">
         <param name="control">fixedlist</param>
         <param name="orientation">horizontal</param>
+        <param name="focus_zoom">true</param>
+        <param name="focus_zoom_amount">105</param>
         <definition>
             <include content="List_Core">
+                <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 <param name="orientation">$PARAM[orientation]</param>
                 <param name="control">$PARAM[control]</param>
                 <param name="id">$PARAM[id]</param>
@@ -705,8 +773,12 @@
         <param name="orientation">horizontal</param>
         <param name="use_movement">true</param>
         <param name="control">fixedlist</param>
+        <param name="focus_zoom">true</param>
+        <param name="focus_zoom_amount">107</param>
         <definition>
             <include content="List_Core">
+                <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 <param name="orientation">$PARAM[orientation]</param>
                 <param name="control">$PARAM[control]</param>
                 <param name="id">$PARAM[id]</param>
@@ -778,7 +850,8 @@
         <param name="id" />
         <param name="preloaditems">2</param>
         <param name="tween">quadratic</param>
-        <param name="scrolltime">400</param>
+        <!-- Kozie: 250 ms keeps rows quick on the Shield (R1 #11, #25) -->
+        <param name="scrolltime">250</param>
         <param name="viewtype">list</param>
         <param name="offset_x">view_offx</param>
         <param name="offset_y">80</param>
@@ -794,6 +867,9 @@
         <param name="indicator">true</param>
         <param name="hidden_button_enabled">false</param>
         <param name="hidden_button">List_Widget_Row_HiddenButton</param>
+        <!-- Kozie focus zoom on the focused card (see Animation_Kozie_FocusZoom); rows switch it on -->
+        <param name="focus_zoom">false</param>
+        <param name="focus_zoom_amount">107</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
                 <nested />
@@ -862,6 +938,8 @@
                     <param name="poster_left">$PARAM[poster_left]</param>
                     <param name="artwork">$PARAM[artwork]</param>
                     <param name="generic_size">$PARAM[generic_size]</param>
+                    <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                    <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 </include>
                 <!-- Custom focused layout: a different item width and layout for the focused item (e.g. Shelf) -->
                 <include content="List_Core_FocusedLayout" condition="$PARAM[focusedlayout_custom]">
@@ -892,6 +970,8 @@
                     <param name="poster_left">$PARAM[poster_left]</param>
                     <param name="artwork">$PARAM[artwork]</param>
                     <param name="generic_size">$PARAM[generic_size]</param>
+                    <param name="focus_zoom">$PARAM[focus_zoom]</param>
+                    <param name="focus_zoom_amount">$PARAM[focus_zoom_amount]</param>
                 </include>
             </control>
         </definition>
@@ -899,6 +979,8 @@
 
     <!-- Focused layout of List_Core, also used with custom focused item sizes (focusedlayout_custom) -->
     <include name="List_Core_FocusedLayout">
+        <param name="focus_zoom">false</param>
+        <param name="focus_zoom_amount">107</param>
         <definition>
             <include content="Object_FocusedLayout">
                 <param name="width">$PARAM[itemlayout_w]</param>
@@ -912,6 +994,22 @@
                     <right>-$PARAM[offset_x]</right>
                     <top>$PARAM[offset_y]</top>
                     <bottom>-$PARAM[offset_y]</bottom>
+                    <!-- Kozie focus zoom: with focus_zoom the outer group is card-sized and zooms about
+                         the card centre, the inner group restores the item layout size. Without it both
+                         groups have no size and simply fill the parent, as before. -->
+                    <control type="group">
+                    <include content="Dimension_Kozie_WH" condition="$PARAM[focus_zoom]">
+                        <param name="w">$PARAM[item_w]</param>
+                        <param name="h">$PARAM[item_h]</param>
+                    </include>
+                    <include content="Animation_Kozie_FocusZoom" condition="$PARAM[focus_zoom]">
+                        <param name="zoom">$PARAM[focus_zoom_amount]</param>
+                    </include>
+                    <control type="group">
+                    <include content="Dimension_Kozie_WH" condition="$PARAM[focus_zoom]">
+                        <param name="w">$PARAM[itemlayout_w]</param>
+                        <param name="h">$PARAM[itemlayout_h]</param>
+                    </include>
                     <control type="group">
                         <animation effect="fade" start="100" end="0" condition="[Control.HasFocus($PARAM[id]) | $PARAM[altfocus]]">Conditional</animation>
                         <include content="$PARAM[itemlayout_include]">
@@ -961,6 +1059,8 @@
                             <param name="artwork">$PARAM[artwork]</param>
                             <param name="generic_size">$PARAM[generic_size]</param>
                         </include>
+                    </control>
+                    </control>
                     </control>
                 </control>
             </include>

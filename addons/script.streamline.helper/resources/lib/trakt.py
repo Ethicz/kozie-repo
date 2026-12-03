@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 """Connect Trakt through TMDb Helper. TMDb Helper installs its Trakt module from the installed
-repositories and shows Trakt's own sign-in code; Kozie only waits for it to finish."""
+repositories and shows Trakt's own sign-in code; Kozie only explains the step first and then
+waits for it to finish. Kozie never sees, stores or logs the code or any account detail."""
 import xbmc
+import xbmcgui
 
 from . import kodi, tmdbh
+from .text import t
 
 
 def _wait_dialogs(monitor, start_timeout=15, total=900):
@@ -28,8 +31,15 @@ def connected():
     return isinstance(res, dict) and "files" in res
 
 
-def sign_in():
+def intro():
+    """One friendly screen before Trakt's own code screen (plan E4). Back cancels."""
+    return xbmcgui.Dialog().ok(t("trakt_title"), t("trakt_intro")) is not False
+
+
+def sign_in(explain=True):
     monitor = xbmc.Monitor()
+    if explain and not intro():
+        return False
     kodi.builtin("RunScript(%s,authenticate_trakt)" % tmdbh.TMDB_HELPER)
     _wait_dialogs(monitor)
     if kodi.has_addon(tmdbh.TRAKT_MODULE):

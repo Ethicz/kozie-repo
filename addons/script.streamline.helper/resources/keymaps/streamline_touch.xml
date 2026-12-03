@@ -11,9 +11,19 @@
      While a video plays:
        * Tap: show the controls. Swipe left/right: back/forward 10 seconds.
        * Swipe up: controls. Swipe down: stop and go back.
-     A remote keeps working exactly as before: none of this changes any button. -->
+
+     Remote (Kozie 1.2): hold Back to go Home from anywhere (Home, the pages, the title page, settings,
+     lists). Kodi's own Home default for holding Back (the power menu) is replaced. Nothing else on the
+     remote changes: a short Back is still Back, holding OK still opens the options menu (and talks in the
+     keyboard). During a video, Back (short or held) stops it and goes back to where she started it;
+     with the player controls showing, Back only hides them.
+     A window with its own short Back key (the on-screen keyboard) keeps it. -->
 <keymap>
   <global>
+    <keyboard>
+      <!-- Close any dialog first: Kodi refuses ActivateWindow(Home) while a dialog is open -->
+      <backspace mod="longpress">RunScript(script.skinvariables,"run_executebuiltin=Dialog.Close(all,true)||ActivateWindow(Home)")</backspace>
+    </keyboard>
     <touch>
       <tap>LeftClick</tap>
       <longpress>ContextMenu</longpress>
@@ -23,6 +33,13 @@
       <swipe direction="down" pointers="2">ActivateWindow(Home)</swipe>
     </touch>
   </global>
+  <!-- Kodi maps holding Back on Home to the power menu: Kozie keeps her on Home instead. Keys only, so sideways
+       swipes still scroll the rows on Home. -->
+  <home>
+    <keyboard>
+      <backspace mod="longpress">ActivateWindow(Home)</backspace>
+    </keyboard>
+  </home>
   <videos><touch><swipe direction="right">Back</swipe></touch></videos>
   <programs><touch><swipe direction="right">Back</swipe></touch></programs>
   <pictures><touch><swipe direction="right">Back</swipe></touch></pictures>
@@ -46,14 +63,32 @@
   <tvtimers><touch><swipe direction="right">Back</swipe></touch></tvtimers>
   <tvsearch><touch><swipe direction="right">Back</swipe></touch></tvsearch>
   <radiochannels><touch><swipe direction="right">Back</swipe></touch></radiochannels>
-  <movieinformation><touch><swipe direction="right">Back</swipe></touch></movieinformation>
+  <!-- The title page is a dialog, and Kodi refuses to open Home while a dialog is open, so close it first. -->
+  <movieinformation>
+    <keyboard>
+      <backspace mod="longpress">RunScript(script.skinvariables,"run_executebuiltin=Dialog.Close(all,true)||ActivateWindow(Home)")</backspace>
+    </keyboard>
+    <touch><swipe direction="right">Back</swipe></touch>
+  </movieinformation>
   <addoninformation><touch><swipe direction="right">Back</swipe></touch></addoninformation>
   <musicinformation><touch><swipe direction="right">Back</swipe></touch></musicinformation>
   <selectdialog><touch><swipe direction="right">Back</swipe></touch></selectdialog>
   <addonsettings><touch><swipe direction="right">Back</swipe></touch></addonsettings>
   <filebrowser><touch><swipe direction="right">Back</swipe></touch></filebrowser>
   <textviewer><touch><swipe direction="right">Back</swipe></touch></textviewer>
+  <!-- Back during a video stops it and returns to the page she started it from (Kodi's default leaves the video
+       playing behind the menus). With the player controls (OSD) open, Back still only hides them: VideoOSD gets
+       no Back key here and Kodi does not fall back from VideoOSD to FullscreenVideo. -->
   <FullScreenVideo>
+    <keyboard>
+      <backspace>Stop</backspace>
+      <backspace mod="longpress">Stop</backspace>
+      <browser_back>Stop</browser_back>
+      <escape>Stop</escape>
+    </keyboard>
+    <remote>
+      <back>Stop</back>
+    </remote>
     <touch>
       <tap>OSD</tap>
       <swipe direction="left">Seek(-10)</swipe>
@@ -64,6 +99,10 @@
     </touch>
   </FullScreenVideo>
   <VideoOSD>
+    <keyboard>
+      <!-- a short Back only hides the controls (Kodi default); holding Back stops the video -->
+      <backspace mod="longpress">Stop</backspace>
+    </keyboard>
     <touch>
       <swipe direction="down">Back</swipe>
     </touch>

@@ -87,6 +87,12 @@
         </definition>
     </include>
 
+    <!-- Kozie side menu (A1): item 0 of this hidden list is always the page on screen, the items after it are the
+         pages below it on the menu (then Power), and the items before it wrap round from the end. Up/Down on the
+         menu only move Window(Home).Property(Kozie.RailOffset) along this list and copy the highlighted item's action
+         into Kozie.RailFocus; OK or Right runs it. The kozie_rail_end item marks the ends so the highlight never
+         wraps. Back on the menu "moves" focus here and this list hands it straight back (so Kodi's own Back,
+         which would leave the page, never runs). -->
     <include name="Home_ControlList">
         <control type="list" id="399">
             <top>-2000</top>
@@ -94,6 +100,7 @@
             <orientation>horizontal</orientation>
             <itemlayout width="1" />
             <focusedlayout width="1" />
+            <onfocus>SetFocus(300)</onfocus>
             <content>
                 <include content="Home_ControlList_Items">
                     <param name="mod" />
@@ -106,6 +113,10 @@
                 <item>
                     <property name="action">noop</property>
                     <visible>!$EXP[Exp_Hubs_Menu_Loopback]</visible>
+                </item>
+                <item>
+                    <property name="action">kozie_rail_end</property>
+                    <visible>Skin.HasSetting(HomeSwitcher.Vertical)</visible>
                 </item>
 
                 <include content="Home_ControlList_Items">
@@ -123,15 +134,149 @@
         <ondown>$VAR[Hub_Action_Down]</ondown>
     </include>
 
+    <!-- ===== Kozie side menu (A1, A3) =====
+         Up/Down only move the highlight (no page opens, so no rows load while she passes pages).
+         OK or Right opens the highlighted page and focus lands in its hero or first row.
+         Back: a moved highlight goes back to the page on screen; on any other page Back goes to Home;
+         on Home it does nothing. Never a confirmation. -->
+    <expression name="Kozie_Rail_AtCurrent">[String.IsEmpty(Window(Home).Property(Kozie.RailOffset)) | String.IsEqual(Window(Home).Property(Kozie.RailOffset),0)]</expression>
+    <expression name="Kozie_Rail_Choosing">[!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + !$EXP[Kozie_Rail_AtCurrent] + !String.IsEmpty(Window(Home).Property(Kozie.RailFocus))]</expression>
+    <expression name="Kozie_Rail_FullPageDialog">[Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(addoninformation) | Window.IsVisible(1113) | Window.IsVisible(1114) | Window.IsVisible(1123) | Window.IsVisible(1193)]</expression>
+    <expression name="Kozie_Rail_FocusIsPage">String.StartsWith(Window(Home).Property(Kozie.RailFocus),ReplaceWindow)</expression>
+
+    <!-- One step of the highlight along the hidden list 399 (from offset "from" to offset "to") -->
+    <include name="Kozie_Rail_Up">
+        <param name="zero">false</param>
+        <definition>
+            <onup condition="Skin.HasSetting(HomeSwitcher.Vertical) + [String.IsEqual(Window(Home).Property(Kozie.RailOffset),$PARAM[from]) | [$PARAM[zero] + String.IsEmpty(Window(Home).Property(Kozie.RailOffset))]] + !String.IsEmpty(Container(399).ListItem($PARAM[to]).Property(action)) + !String.IsEqual(Container(399).ListItem($PARAM[to]).Property(action),noop) + !String.IsEqual(Container(399).ListItem($PARAM[to]).Property(action),kozie_rail_end)">SetProperty(Kozie.RailFocus,$INFO[Container(399).ListItem($PARAM[to]).Property(action)],Home)</onup>
+            <onup condition="Skin.HasSetting(HomeSwitcher.Vertical) + [String.IsEqual(Window(Home).Property(Kozie.RailOffset),$PARAM[from]) | [$PARAM[zero] + String.IsEmpty(Window(Home).Property(Kozie.RailOffset))]] + !String.IsEmpty(Container(399).ListItem($PARAM[to]).Property(action)) + !String.IsEqual(Container(399).ListItem($PARAM[to]).Property(action),noop) + !String.IsEqual(Container(399).ListItem($PARAM[to]).Property(action),kozie_rail_end)">SetProperty(Kozie.RailOffset,$PARAM[to],Home)</onup>
+        </definition>
+    </include>
+    <include name="Kozie_Rail_Down">
+        <param name="zero">false</param>
+        <definition>
+            <ondown condition="Skin.HasSetting(HomeSwitcher.Vertical) + [String.IsEqual(Window(Home).Property(Kozie.RailOffset),$PARAM[from]) | [$PARAM[zero] + String.IsEmpty(Window(Home).Property(Kozie.RailOffset))]] + !String.IsEmpty(Container(399).ListItem($PARAM[to]).Property(action)) + !String.IsEqual(Container(399).ListItem($PARAM[to]).Property(action),noop) + !String.IsEqual(Container(399).ListItem($PARAM[to]).Property(action),kozie_rail_end)">SetProperty(Kozie.RailFocus,$INFO[Container(399).ListItem($PARAM[to]).Property(action)],Home)</ondown>
+            <ondown condition="Skin.HasSetting(HomeSwitcher.Vertical) + [String.IsEqual(Window(Home).Property(Kozie.RailOffset),$PARAM[from]) | [$PARAM[zero] + String.IsEmpty(Window(Home).Property(Kozie.RailOffset))]] + !String.IsEmpty(Container(399).ListItem($PARAM[to]).Property(action)) + !String.IsEqual(Container(399).ListItem($PARAM[to]).Property(action),noop) + !String.IsEqual(Container(399).ListItem($PARAM[to]).Property(action),kozie_rail_end)">SetProperty(Kozie.RailOffset,$PARAM[to],Home)</ondown>
+        </definition>
+    </include>
+
+    <!-- Search, Home, up to nine pages and Power: offsets -11..11 cover every menu. -->
+    <include name="Kozie_Rail_Steps">
+        <onup condition="Skin.HasSetting(HomeSwitcher.Vertical)">ClearProperty(Kozie.TouchUsed,Home)</onup>
+        <ondown condition="Skin.HasSetting(HomeSwitcher.Vertical)">ClearProperty(Kozie.TouchUsed,Home)</ondown>
+        <include content="Kozie_Rail_Up"><param name="from">-10</param><param name="to">-11</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">-9</param><param name="to">-10</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">-8</param><param name="to">-9</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">-7</param><param name="to">-8</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">-6</param><param name="to">-7</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">-5</param><param name="to">-6</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">-4</param><param name="to">-5</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">-3</param><param name="to">-4</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">-2</param><param name="to">-3</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">-1</param><param name="to">-2</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">0</param><param name="to">-1</param><param name="zero">true</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">1</param><param name="to">0</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">2</param><param name="to">1</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">3</param><param name="to">2</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">4</param><param name="to">3</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">5</param><param name="to">4</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">6</param><param name="to">5</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">7</param><param name="to">6</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">8</param><param name="to">7</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">9</param><param name="to">8</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">10</param><param name="to">9</param></include>
+        <include content="Kozie_Rail_Up"><param name="from">11</param><param name="to">10</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-11</param><param name="to">-10</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-10</param><param name="to">-9</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-9</param><param name="to">-8</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-8</param><param name="to">-7</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-7</param><param name="to">-6</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-6</param><param name="to">-5</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-5</param><param name="to">-4</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-4</param><param name="to">-3</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-3</param><param name="to">-2</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-2</param><param name="to">-1</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">-1</param><param name="to">0</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">0</param><param name="to">1</param><param name="zero">true</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">1</param><param name="to">2</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">2</param><param name="to">3</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">3</param><param name="to">4</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">4</param><param name="to">5</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">5</param><param name="to">6</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">6</param><param name="to">7</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">7</param><param name="to">8</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">8</param><param name="to">9</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">9</param><param name="to">10</param></include>
+        <include content="Kozie_Rail_Down"><param name="from">10</param><param name="to">11</param></include>
+    </include>
+
+    <!-- OK / Right on a highlighted page other than the one on screen: open it. Kozie.RailEnter tells the new page's
+         menu button to hand focus to the page (hero or first row) instead of keeping the menu open.
+         Opening a page is synchronous, so RailEnter is cleared again straight after. -->
+    <include name="Kozie_Rail_Go">
+        <param name="multisearch">false</param>
+        <definition>
+            <onclick condition="Skin.HasSetting(HomeSwitcher.Vertical)">ClearProperty(Kozie.TouchUsed,Home)</onclick>
+            <onclick condition="Skin.HasSetting(HomeSwitcher.Vertical) + ![$PARAM[multisearch]] + !$EXP[Kozie_Rail_AtCurrent] + $EXP[Kozie_Rail_FocusIsPage]">SetProperty(Kozie.RailEnter,1,Home)</onclick>
+            <onclick condition="Skin.HasSetting(HomeSwitcher.Vertical) + ![$PARAM[multisearch]] + !$EXP[Kozie_Rail_AtCurrent]">$INFO[Window(Home).Property(Kozie.RailFocus)]</onclick>
+            <onclick condition="Skin.HasSetting(HomeSwitcher.Vertical) + ![$PARAM[multisearch]] + !$EXP[Kozie_Rail_AtCurrent] + $EXP[Kozie_Rail_FocusIsPage]">ClearProperty(Kozie.RailEnter,Home)</onclick>
+            <onright condition="Skin.HasSetting(HomeSwitcher.Vertical)">ClearProperty(Kozie.TouchUsed,Home)</onright>
+            <onright condition="Skin.HasSetting(HomeSwitcher.Vertical) + ![$PARAM[multisearch]] + !$EXP[Kozie_Rail_AtCurrent] + $EXP[Kozie_Rail_FocusIsPage]">SetProperty(Kozie.RailEnter,1,Home)</onright>
+            <onright condition="Skin.HasSetting(HomeSwitcher.Vertical) + ![$PARAM[multisearch]] + !$EXP[Kozie_Rail_AtCurrent]">$INFO[Window(Home).Property(Kozie.RailFocus)]</onright>
+            <onright condition="Skin.HasSetting(HomeSwitcher.Vertical) + ![$PARAM[multisearch]] + !$EXP[Kozie_Rail_AtCurrent] + $EXP[Kozie_Rail_FocusIsPage]">ClearProperty(Kozie.RailEnter,Home)</onright>
+            <!-- Search screen: it has to close itself first (button 109). The page under it then runs the choice
+                 (Kozie_Rail_Pending_Run). The choice expires after 5 s so it can never fire later by surprise. -->
+            <onclick condition="Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[multisearch] + !$EXP[Kozie_Rail_AtCurrent]">SetProperty(Kozie.RailPending,$INFO[Window(Home).Property(Kozie.RailFocus)],Home)</onclick>
+            <onclick condition="Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[multisearch] + !$EXP[Kozie_Rail_AtCurrent]">AlarmClock(kozie_rail_pending,ClearProperty(Kozie.RailPending,Home),00:05,silent)</onclick>
+            <onclick condition="Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[multisearch] + !$EXP[Kozie_Rail_AtCurrent]">SendClick(109)</onclick>
+            <onright condition="Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[multisearch] + !$EXP[Kozie_Rail_AtCurrent]">SetProperty(Kozie.RailPending,$INFO[Window(Home).Property(Kozie.RailFocus)],Home)</onright>
+            <onright condition="Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[multisearch] + !$EXP[Kozie_Rail_AtCurrent]">AlarmClock(kozie_rail_pending,ClearProperty(Kozie.RailPending,Home),00:05,silent)</onright>
+            <onright condition="Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[multisearch] + !$EXP[Kozie_Rail_AtCurrent]">SendClick(109)</onright>
+        </definition>
+    </include>
+
+    <!-- Runs a page chosen on the search screen's menu once the page under the search screen is back -->
+    <include name="Kozie_Rail_Pending_Run">
+        <definition>
+            <onfocus condition="$PARAM[condition] + !String.IsEmpty(Window(Home).Property(Kozie.RailPending)) + String.IsEqual(Window(Home).Property(Kozie.RailPending),Container(399).ListItem(0).Property(action))">AlarmClock(kozie_rail_enter,SetFocus(400),00:00,silent)</onfocus>
+            <onfocus condition="$PARAM[condition] + !String.IsEmpty(Window(Home).Property(Kozie.RailPending)) + !String.IsEqual(Window(Home).Property(Kozie.RailPending),Container(399).ListItem(0).Property(action)) + String.StartsWith(Window(Home).Property(Kozie.RailPending),ReplaceWindow)">SetProperty(Kozie.RailEnter,1,Home)</onfocus>
+            <onfocus condition="$PARAM[condition] + !String.IsEmpty(Window(Home).Property(Kozie.RailPending)) + !String.IsEqual(Window(Home).Property(Kozie.RailPending),Container(399).ListItem(0).Property(action)) + String.StartsWith(Window(Home).Property(Kozie.RailPending),ReplaceWindow)">AlarmClock(kozie_rail_enterexpire,ClearProperty(Kozie.RailEnter,Home),00:05,silent)</onfocus>
+            <onfocus condition="$PARAM[condition] + !String.IsEmpty(Window(Home).Property(Kozie.RailPending)) + !String.IsEqual(Window(Home).Property(Kozie.RailPending),Container(399).ListItem(0).Property(action))">AlarmClock(kozie_rail_go,$INFO[Window(Home).Property(Kozie.RailPending)],00:00,silent)</onfocus>
+            <onfocus condition="$PARAM[condition] + !String.IsEmpty(Window(Home).Property(Kozie.RailPending))">ClearProperty(Kozie.RailPending,Home)</onfocus>
+        </definition>
+    </include>
+
+    <!-- Menu button 300 gets focus: either finish a page change (go into the page) or open the menu on this page -->
+    <include name="Kozie_Rail_OnFocus">
+        <param name="multisearch">false</param>
+        <definition>
+            <onfocus condition="Skin.HasSetting(HomeSwitcher.Vertical) + !String.IsEmpty(Window(Home).Property(Kozie.RailEnter))">ClearProperty(Kozie.RailOffset,Home)</onfocus>
+            <onfocus condition="Skin.HasSetting(HomeSwitcher.Vertical) + !String.IsEmpty(Window(Home).Property(Kozie.RailEnter))">ClearProperty(Kozie.RailFocus,Home)</onfocus>
+            <onfocus condition="Skin.HasSetting(HomeSwitcher.Vertical) + !String.IsEmpty(Window(Home).Property(Kozie.RailEnter))">AlarmClock(kozie_rail_enter,SetFocus(400),00:00,silent)</onfocus>
+            <onfocus condition="Skin.HasSetting(HomeSwitcher.Vertical) + !String.IsEmpty(Window(Home).Property(Kozie.RailEnter))">ClearProperty(Kozie.RailEnter,Home)</onfocus>
+            <!-- a page chosen on the search screen's menu (the search screen has closed and this page is back) -->
+            <include content="Kozie_Rail_Pending_Run" condition="![$PARAM[multisearch]]">
+                <param name="condition">Skin.HasSetting(HomeSwitcher.Vertical) + String.IsEmpty(Window(Home).Property(Kozie.RailEnter))</param>
+            </include>
+            <onfocus condition="[!Skin.HasSetting(HomeSwitcher.Vertical) | String.IsEmpty(Window(Home).Property(Kozie.RailEnter))]">SetProperty(HomeSwitcher.IsVisible,True,Home)</onfocus>
+            <onfocus condition="Skin.HasSetting(HomeSwitcher.Vertical) + String.IsEmpty(Window(Home).Property(Kozie.RailEnter))">SetProperty(Kozie.RailOffset,0,Home)</onfocus>
+            <onfocus condition="Skin.HasSetting(HomeSwitcher.Vertical) + String.IsEmpty(Window(Home).Property(Kozie.RailEnter))">SetProperty(Kozie.RailFocus,$INFO[Container(399).ListItem(0).Property(action)],Home)</onfocus>
+            <onunfocus condition="Skin.HasSetting(HomeSwitcher.Vertical)">ClearProperty(Kozie.RailOffset,Home)</onunfocus>
+            <onunfocus condition="Skin.HasSetting(HomeSwitcher.Vertical)">ClearProperty(Kozie.RailFocus,Home)</onunfocus>
+        </definition>
+    </include>
+
     <include name="Home_Vert_Movement">
-        <!-- Kozie: no sub-menus. Left in the side menu does nothing; Right or OK opens the page. -->
-        <onleft>noop</onleft>
-
-        <!-- <onright condition="![String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Wall) | String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Combined)]">SetFocus($INFO[Window.Property(TMDBHelper.WidgetContainer)],0,absolute)</onright>
-        <onright condition="[String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Wall) | String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Combined)]">400</onright> -->
-
-        <onright>400</onright>
-
+        <param name="multisearch">false</param>
+        <definition>
+            <!-- Kozie: no sub-menus. Left in the side menu does nothing; Right or OK opens the highlighted page. -->
+            <onleft>noop</onleft>
+            <onright condition="$EXP[Kozie_Rail_AtCurrent]">400</onright>
+            <include>Kozie_Rail_Steps</include>
+            <include content="Kozie_Rail_Go">
+                <param name="multisearch">$PARAM[multisearch]</param>
+            </include>
+        </definition>
     </include>
 
     <!-- Back from the multisearch menu returns to its search edit instead -->
@@ -143,11 +288,15 @@
             </include>
             <include content="Home_Vert_Movement" condition="Skin.HasSetting(HomeSwitcher.Vertical)">
                 <param name="window">$PARAM[window]</param>
+                <param name="multisearch">$PARAM[multisearch]</param>
             </include>
 
             <onback condition="Player.HasMedia + ![$PARAM[multisearch]]">SetProperty(FullscreenRefocus,SetFocus(300))</onback>
             <onback condition="Player.HasMedia + ![$PARAM[multisearch]]">309</onback>
-            <onback condition="!Player.HasMedia + ![$PARAM[multisearch]]">303</onback>
+            <onback condition="!Player.HasMedia + ![$PARAM[multisearch]] + !Skin.HasSetting(HomeSwitcher.Vertical)">303</onback>
+            <!-- Kozie side menu: no power menu and no confirmation on Back (A3) -->
+            <onback condition="!Player.HasMedia + ![$PARAM[multisearch]] + Skin.HasSetting(HomeSwitcher.Vertical) + $EXP[Kozie_Rail_AtCurrent] + !Window.IsVisible(Home)">AlarmClock(kozie_rail_back,ReplaceWindow(Home),00:00,silent)</onback>
+            <onback condition="!Player.HasMedia + ![$PARAM[multisearch]] + Skin.HasSetting(HomeSwitcher.Vertical)">399</onback>
             <include content="MultiSearch_OnBack">
                 <param name="condition">$PARAM[multisearch]</param>
             </include>
@@ -170,21 +319,21 @@
                 <onleft condition="!Skin.HasSetting(HomeSwitcher.Vertical)">$INFO[Container(399).ListItem(-1).Property(action)]</onleft>
                 <onright condition="!Skin.HasSetting(HomeSwitcher.Vertical) + ![$PARAM[multisearch]]">$INFO[Container(399).ListItem(1).Property(action)]</onright>
                 <onright condition="!Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[multisearch]">SendClick(109)</onright>
-                <onup condition="Skin.HasSetting(HomeSwitcher.Vertical)">$INFO[Container(399).ListItem(-1).Property(action)]</onup>
-                <ondown condition="Skin.HasSetting(HomeSwitcher.Vertical) + ![$PARAM[multisearch]]">$INFO[Container(399).ListItem(1).Property(action)]</ondown>
-                <ondown condition="Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[multisearch]">SendClick(109)</ondown>
+                <!-- Kozie side menu: Up/Down move the highlight only (Kozie_Rail_Steps in Home_Vert_Movement) -->
 
-                <onfocus>SetProperty(HomeSwitcher.IsVisible,True,Home)</onfocus>
+                <include content="Kozie_Rail_OnFocus">
+                    <param name="multisearch">$PARAM[multisearch]</param>
+                </include>
                 <onfocus condition="$PARAM[overlay]">SetProperty(InfoPanel.FullSwitch,Wall,Home)</onfocus>
                 <onfocus condition="![$PARAM[overlay]]">ClearProperty(InfoPanel.FullSwitch,Home)</onfocus>
                 <onfocus condition="$PARAM[overlay]">SetProperty(Background.ShowOverlay,True,Home)</onfocus>
                 <onfocus condition="![$PARAM[overlay]]">ClearProperty(Background.ShowOverlay,Home)</onfocus>
                 <include content="Hub_ClickActions" condition="![$PARAM[multisearch]]">
                     <param name="window">$PARAM[window]</param>
-                    <param name="condition">$PARAM[onclick_condition]</param>
+                    <param name="condition">[$PARAM[onclick_condition]] + [!Skin.HasSetting(HomeSwitcher.Vertical) | $EXP[Kozie_Rail_AtCurrent]]</param>
                 </include>
-                <onclick condition="$PARAM[multisearch]">SetFocus(3001)</onclick>
-                <onclick condition="$PARAM[multisearch]">AlarmClock(reclick,Action(Select),00:00,silent)</onclick>
+                <onclick condition="$PARAM[multisearch] + [!Skin.HasSetting(HomeSwitcher.Vertical) | $EXP[Kozie_Rail_AtCurrent]]">SetFocus(3001)</onclick>
+                <onclick condition="$PARAM[multisearch] + [!Skin.HasSetting(HomeSwitcher.Vertical) | $EXP[Kozie_Rail_AtCurrent]]">AlarmClock(reclick,Action(Select),00:00,silent)</onclick>
 
                 <include content="Home_Movement">
                     <param name="window">$PARAM[window]</param>
@@ -193,6 +342,14 @@
 
                 <nested />
             </control>
+            <include content="Kozie_Rail_TapTargets" condition="Skin.HasSetting(HomeSwitcher.Vertical)">
+                <param name="multisearch">$PARAM[multisearch]</param>
+            </include>
+            <include content="Kozie_Touch_BackChevron" condition="Skin.HasSetting(HomeSwitcher.Vertical)">
+                <param name="visible">!String.IsEmpty(Window(Home).Property(Kozie.TouchUsed)) + !Window.IsVisible(Home)</param>
+                <param name="id">3098</param>
+                <param name="actions">Kozie_Touch_BackChevron_Page$PARAM[multisearch]</param>
+            </include>
             <control type="image">
                 <include>Home_Fade_Animation</include>
                 <visible>$PARAM[fade_visible]</visible>
@@ -292,9 +449,183 @@
         </control>
     </include>
 
+    <!-- ===== Focus memory (A5) =====
+         Kodi rebuilds a hub page every time it opens again (after the player, a library list, settings), and its
+         rows refill a moment later, so the row comes back but on its first card. This remembers the row and card
+         when the page closes from a row, and puts the card back once that row has refilled - only if she has not
+         moved yet (skinvariables-kozie-refocus.json waits for the row, up to 10 s). Leaving from the side menu
+         stores nothing (the page then opens on its hero/first row). Use inside a window: Home.xml and Hub_Onload. -->
+    <include name="Kozie_FocusMemory">
+        <definition>
+            <onunload condition="Integer.IsGreater(System.CurrentControlId,500) + Integer.IsLess(System.CurrentControlId,600)">SetProperty(Kozie.Refocus.$PARAM[window_id].Control,$INFO[System.CurrentControlId],Home)</onunload>
+            <onunload condition="Integer.IsGreater(System.CurrentControlId,500) + Integer.IsLess(System.CurrentControlId,600)">SetProperty(Kozie.Refocus.$PARAM[window_id].Item,$INFO[Container.CurrentItem],Home)</onunload>
+            <onunload condition="![Integer.IsGreater(System.CurrentControlId,500) + Integer.IsLess(System.CurrentControlId,600)]">ClearProperty(Kozie.Refocus.$PARAM[window_id].Control,Home)</onunload>
+            <onload condition="!String.IsEmpty(Window(Home).Property(Kozie.Refocus.$PARAM[window_id].Control)) + Integer.IsGreater(Window(Home).Property(Kozie.Refocus.$PARAM[window_id].Item),1)">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-kozie-refocus.json,use_rules=True,attempts=40,control=$INFO[Window(Home).Property(Kozie.Refocus.$PARAM[window_id].Control)],position=$INFO[Window(Home).Property(Kozie.Refocus.$PARAM[window_id].Item)])</onload>
+            <onload>ClearProperty(Kozie.Refocus.$PARAM[window_id].Control,Home)</onload>
+        </definition>
+    </include>
+
+    <!-- ===== Kozie side menu for touch (A2) =====
+         The menu itself is drawn by modeless dialog 1182, which Kodi never sends taps or keys to. So every page
+         (Home, the hubs, search) carries invisible buttons laid out exactly like the menu (same grouplist
+         geometry as Home_Switcher_Vert). A tap opens that page; tapping the page already on screen goes into it.
+         The remote never reaches these buttons: nothing navigates to them and they have no id. -->
+    <include name="Kozie_Rail_TapTargets">
+        <param name="multisearch">false</param>
+        <definition>
+            <control type="grouplist">
+                <orientation>vertical</orientation>
+                <left>0</left>
+                <top>140</top>
+                <width>112</width>
+                <height>800</height>
+                <itemgap>12</itemgap>
+                <align>center</align>
+                <include content="Kozie_Rail_Tap" condition="!Skin.HasSetting(HomeSwitcher.DisableSearch)">
+                    <param name="window">script-skinvariables-multisearch-generated.xml</param>
+                    <param name="is_search">true</param>
+                    <param name="multisearch">$PARAM[multisearch]</param>
+                </include>
+                <include content="Kozie_Rail_Tap">
+                    <param name="window">home</param>
+                    <param name="multisearch">$PARAM[multisearch]</param>
+                </include>
+                <include content="skinvariables-hubs-all">
+                    <param name="include">Kozie_Rail_Tap_Hub$PARAM[multisearch]</param>
+                </include>
+                <include content="Kozie_Rail_Tap" condition="$EXP[Exp_Hubs_Power_IsEnabled]">
+                    <param name="window">1170</param>
+                    <param name="is_power">true</param>
+                    <param name="multisearch">$PARAM[multisearch]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <!-- skinvariables-hubs-all only passes window/id/icon, so the search-screen flag rides on the include name -->
+    <include name="Kozie_Rail_Tap_Hubfalse">
+        <include content="Kozie_Rail_Tap">
+            <param name="window">$PARAM[window]</param>
+            <param name="multisearch">false</param>
+        </include>
+    </include>
+    <include name="Kozie_Rail_Tap_Hubtrue">
+        <include content="Kozie_Rail_Tap">
+            <param name="window">$PARAM[window]</param>
+            <param name="multisearch">true</param>
+        </include>
+    </include>
+    <include name="Kozie_Rail_Tap">
+        <param name="is_search">false</param>
+        <param name="is_power">false</param>
+        <param name="multisearch">false</param>
+        <definition>
+            <control type="button">
+                <width>112</width>
+                <height>72</height>
+                <texturefocus />
+                <texturenofocus />
+                <font>font_tiny</font>
+                <onup>SetFocus(300)</onup>
+                <ondown>SetFocus(300)</ondown>
+                <onleft>SetFocus(300)</onleft>
+                <onright>SetFocus(400)</onright>
+                <onclick>SetProperty(Kozie.TouchUsed,1,Home)</onclick>
+                <!-- the page already on screen: go into it -->
+                <onclick condition="Window.IsVisible($PARAM[window]) + ![$PARAM[is_search]]">SetFocus(400)</onclick>
+                <onclick condition="Window.IsVisible($PARAM[window]) + $PARAM[is_search]">SetFocus(3001)</onclick>
+                <!-- another page: park focus on the menu button first, so coming back to this page later
+                     never lands on this invisible button -->
+                <onclick condition="!Window.IsVisible($PARAM[window])">SetFocus(300)</onclick>
+                <onclick condition="!Window.IsVisible($PARAM[window]) + $PARAM[multisearch]">SetProperty(Kozie.RailPending,$VAR[Kozie_Rail_Tap_Action_$PARAM[window]],Home)</onclick>
+                <onclick condition="!Window.IsVisible($PARAM[window]) + $PARAM[multisearch]">AlarmClock(kozie_rail_pending,ClearProperty(Kozie.RailPending,Home),00:05,silent)</onclick>
+                <onclick condition="!Window.IsVisible($PARAM[window]) + $PARAM[multisearch]">SendClick(109)</onclick>
+                <onclick condition="!Window.IsVisible($PARAM[window]) + ![$PARAM[multisearch]] + ![$PARAM[is_search] | $PARAM[is_power]]">SetProperty(Kozie.RailEnter,1,Home)</onclick>
+                <onclick condition="!Window.IsVisible($PARAM[window]) + ![$PARAM[multisearch]]">$VAR[Kozie_Rail_Tap_Action_$PARAM[window]]</onclick>
+                <onclick condition="!Window.IsVisible($PARAM[window]) + ![$PARAM[multisearch]] + ![$PARAM[is_search] | $PARAM[is_power]]">ClearProperty(Kozie.RailEnter,Home)</onclick>
+            </control>
+        </definition>
+    </include>
+    <variable name="Kozie_Rail_Tap_Action_script-skinvariables-multisearch-generated.xml">
+        <value>RunScript(script.skinvariables,run_multisearch,tmdbhelper_container,progress_dialog$VAR[Value_MultiSearch_Layout_Param]$VAR[Value_MultiSearch_Discover_Param])</value>
+    </variable>
+    <variable name="Kozie_Rail_Tap_Action_home"><value>ReplaceWindow(Home)</value></variable>
+    <variable name="Kozie_Rail_Tap_Action_1101"><value>ReplaceWindow(1101)</value></variable>
+    <variable name="Kozie_Rail_Tap_Action_1102"><value>ReplaceWindow(1102)</value></variable>
+    <variable name="Kozie_Rail_Tap_Action_1103"><value>ReplaceWindow(1103)</value></variable>
+    <variable name="Kozie_Rail_Tap_Action_1104"><value>ReplaceWindow(1104)</value></variable>
+    <variable name="Kozie_Rail_Tap_Action_1106"><value>ReplaceWindow(1106)</value></variable>
+    <variable name="Kozie_Rail_Tap_Action_1107"><value>ReplaceWindow(1107)</value></variable>
+    <variable name="Kozie_Rail_Tap_Action_1108"><value>ReplaceWindow(1108)</value></variable>
+    <variable name="Kozie_Rail_Tap_Action_1109"><value>ReplaceWindow(1109)</value></variable>
+    <variable name="Kozie_Rail_Tap_Action_1170"><value>ActivateWindow(1170)</value></variable>
+
+    <!-- ===== Touch Back chevron (A6) =====
+         Top-left round Back button, only while touch is in use: Window(Home).Property(Kozie.TouchUsed) is set by a
+         tap on the side menu (or on this button) and cleared by any remote key on the side menu. Kodi 21 has no
+         "mouse/touch active" condition (no System.HasActiveMouse; the pointer window never opens on Android), so
+         a remote-only user never sees it. Other windows can use it too:
+         <include content="Kozie_Touch_BackChevron" /> (its Back is Kodi's Back for that window), or pass
+         <param name="actions">YourOnclickInclude</param>. -->
+    <include name="Kozie_Touch_BackChevron">
+        <param name="visible">!String.IsEmpty(Window(Home).Property(Kozie.TouchUsed))</param>
+        <param name="left">136</param>
+        <param name="top">40</param>
+        <param name="id">0</param>
+        <param name="actions">Kozie_Touch_BackChevron_Back</param>
+        <definition>
+            <control type="group">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>72</width>
+                <height>72</height>
+                <visible>$PARAM[visible]</visible>
+                <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+                <control type="image">
+                    <texture colordiffuse="b3000000">diffuse/circle/circle_128.png</texture>
+                </control>
+                <control type="button" id="$PARAM[id]">
+                    <width>72</width>
+                    <height>72</height>
+                    <texturefocus colordiffuse="33ffffff">diffuse/circle/circle_128.png</texturefocus>
+                    <texturenofocus />
+                    <onup>SetFocus(300)</onup>
+                    <ondown>SetFocus(400)</ondown>
+                    <onleft>SetFocus(300)</onleft>
+                    <onright>SetFocus(400)</onright>
+                    <onclick>SetProperty(Kozie.TouchUsed,1,Home)</onclick>
+                    <include>$PARAM[actions]</include>
+                </control>
+                <control type="image">
+                    <left>18</left>
+                    <top>18</top>
+                    <width>36</width>
+                    <height>36</height>
+                    <texture colordiffuse="ffffffff">special://skin/extras/icons/angle-left.png</texture>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Chevron actions. Default: Kodi's own Back for the window it sits in (the button has no onback itself). -->
+    <include name="Kozie_Touch_BackChevron_Back">
+        <onclick>Action(Back)</onclick>
+    </include>
+    <!-- On a page (Home_Control): park focus on the menu button, then go Home with focus in Home's rows -->
+    <include name="Kozie_Touch_BackChevron_Pagefalse">
+        <onclick>SetFocus(300)</onclick>
+        <onclick>SetProperty(Kozie.RailEnter,1,Home)</onclick>
+        <onclick>ReplaceWindow(Home)</onclick>
+        <onclick>ClearProperty(Kozie.RailEnter,Home)</onclick>
+    </include>
+    <!-- On the search screen: close it (it returns to the page it was opened from) -->
+    <include name="Kozie_Touch_BackChevron_Pagetrue">
+        <onclick>SetFocus(300)</onclick>
+        <onclick>SendClick(109)</onclick>
+    </include>
+
     <!-- Kozie side menu: a black strip that is always there (icons only), with the Kozie mark on
          top. While the menu has focus it widens to show the labels and the full Kozie logo.
-         Up/Down in the menu switches hubs straight away (Arctic Fuse's vertical menu). -->
+         Up/Down move the highlight; OK or Right opens the highlighted page. -->
     <include name="Home_Switcher_Vert">
         <control type="image">
             <visible>Window.IsActive(1181)</visible>
@@ -359,6 +690,8 @@
                 <width>520</width>
                 <height>80</height>
                 <visible>!$EXP[Exp_Hubs_Window_IsMultiSearch]</visible>
+                <!-- full-page dialogs over a page (title page, plot, trailer) have their own top-right content -->
+                <visible>!$EXP[Kozie_Rail_FullPageDialog]</visible>
                 <control type="label">
                     <right>86</right>
                     <top>-4</top>
@@ -420,6 +753,7 @@
                 <include content="Home_Object_VertIcon" condition="!Skin.HasSetting(HomeSwitcher.DisableSearch)">
                     <param name="icon">special://skin/extras/icons/search.png</param>
                     <param name="window">script-skinvariables-multisearch-generated.xml</param>
+                    <param name="match">run_multisearch</param>
                 </include>
                 <include content="Home_Object_VertIcon">
                     <param name="icon">$VAR[Home_Icon_home]</param>
@@ -449,17 +783,22 @@
     <variable name="Kozie_Rail_Label_1170"><value>$LOCALIZE[13012]</value></variable>
     <variable name="Kozie_Rail_Label_script-skinvariables-multisearch-generated.xml"><value>$LOCALIZE[137]</value></variable>
 
+    <!-- One side menu item. While she is choosing (menu open, Kozie.RailFocus set) the highlight box, bold label and
+         red marker sit on the highlighted item (Kozie.RailFocus holds its action, matched on the window id, or on
+         "match" for search); the page on screen keeps a white icon so she can still see where she is.
+         With the menu closed the page on screen has the red marker. -->
     <include name="Home_Object_VertIcon">
         <param name="visible">True</param>
         <param name="is_power">false</param>
+        <param name="match">kozie_rail_nomatch</param>
         <definition>
             <control type="group">
                 <visible>$PARAM[visible]</visible>
                 <height>72</height>
                 <width>400</width>
                 <control type="group">
-                    <visible>Window.IsVisible($PARAM[window]) + [$PARAM[is_power] | !Window.IsVisible(1170)]</visible>
-                    <!-- open: soft highlight behind the current item; closed: red bar on the left -->
+                    <visible>[$EXP[Kozie_Rail_Choosing] + [String.Contains(Window(Home).Property(Kozie.RailFocus),$PARAM[window]) | String.Contains(Window(Home).Property(Kozie.RailFocus),$PARAM[match])]] | [!$EXP[Kozie_Rail_Choosing] + Window.IsVisible($PARAM[window]) + [$PARAM[is_power] | !Window.IsVisible(1170)]]</visible>
+                    <!-- open: soft highlight and a red marker on the highlighted item; closed: red bar on the left -->
                     <control type="image">
                         <left>16</left>
                         <width>368</width>
@@ -472,14 +811,14 @@
                         <top>18</top>
                         <width>4</width>
                         <height>36</height>
-                        <visible>!!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible))</visible>
                         <texture colordiffuse="fff20d30">common/white.png</texture>
                     </control>
                     <control type="image">
-                        <left>36</left>
-                        <top>16</top>
-                        <width>40</width>
-                        <height>40</height>
+                        <!-- Kozie 1.2: 64 px box (about 29 px glyph), still centred on the 112 px strip -->
+                        <left>24</left>
+                        <top>4</top>
+                        <width>64</width>
+                        <height>64</height>
                         <texture background="true" colordiffuse="main_fg_100">$PARAM[icon]</texture>
                     </control>
                     <control type="label">
@@ -494,13 +833,25 @@
                     </control>
                 </control>
                 <control type="group">
-                    <visible>!Window.IsVisible($PARAM[window]) | [!$PARAM[is_power] + Window.IsVisible(1170)]</visible>
+                    <visible>![[$EXP[Kozie_Rail_Choosing] + [String.Contains(Window(Home).Property(Kozie.RailFocus),$PARAM[window]) | String.Contains(Window(Home).Property(Kozie.RailFocus),$PARAM[match])]] | [!$EXP[Kozie_Rail_Choosing] + Window.IsVisible($PARAM[window]) + [$PARAM[is_power] | !Window.IsVisible(1170)]]]</visible>
                     <control type="image">
-                        <left>36</left>
-                        <top>16</top>
-                        <width>40</width>
-                        <height>40</height>
+                        <!-- Kozie 1.2: 64 px box (about 29 px glyph), still centred on the 112 px strip -->
+                        <left>24</left>
+                        <top>4</top>
+                        <width>64</width>
+                        <height>64</height>
                         <texture background="true" colordiffuse="main_fg_50">$PARAM[icon]</texture>
+                        <visible>!Window.IsVisible($PARAM[window]) | [!$PARAM[is_power] + Window.IsVisible(1170)]</visible>
+                    </control>
+                    <!-- the page on screen while the highlight is elsewhere -->
+                    <control type="image">
+                        <!-- Kozie 1.2: 64 px box (about 29 px glyph), still centred on the 112 px strip -->
+                        <left>24</left>
+                        <top>4</top>
+                        <width>64</width>
+                        <height>64</height>
+                        <texture background="true" colordiffuse="main_fg_100">$PARAM[icon]</texture>
+                        <visible>Window.IsVisible($PARAM[window]) + [$PARAM[is_power] | !Window.IsVisible(1170)]</visible>
                     </control>
                     <control type="label">
                         <left>104</left>
@@ -511,6 +862,18 @@
                         <textcolor>main_fg_70</textcolor>
                         <label>$VAR[Kozie_Rail_Label_$PARAM[window]]</label>
                         <visible>!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible))</visible>
+                        <visible>!Window.IsVisible($PARAM[window]) | [!$PARAM[is_power] + Window.IsVisible(1170)]</visible>
+                    </control>
+                    <control type="label">
+                        <left>104</left>
+                        <width>270</width>
+                        <height>72</height>
+                        <aligny>center</aligny>
+                        <font>font_main</font>
+                        <textcolor>main_fg_100</textcolor>
+                        <label>$VAR[Kozie_Rail_Label_$PARAM[window]]</label>
+                        <visible>!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible))</visible>
+                        <visible>Window.IsVisible($PARAM[window]) + [$PARAM[is_power] | !Window.IsVisible(1170)]</visible>
                     </control>
                 </control>
             </control>

@@ -1,20 +1,34 @@
 # -*- coding: utf-8 -*-
-"""Kozie quick setup (first start, or Kozie Helper > Setup). Rows already work; this only offers
-Trakt (then her lists) and a players pack. Every step can be skipped and run again later."""
+"""Kozie first start (or Kozie Helper > Show the welcome steps again). Home rows already work, so
+the only question is Trakt and which of her lists to show. Everything can be skipped and done
+again later; video sources are left to whoever set Kodi up (Kozie Helper menu)."""
 import xbmcgui
 
-from . import tmdbh, trakt, traktlists
+from . import kodi, rowcopy, trakt, traktlists
 from .text import t, addon
+
+
+def choose_lists():
+    """The Trakt list picker, then remember her choice so a Kozie update can put it back."""
+    done = traktlists.choose()
+    if done:
+        try:
+            rowcopy.remember_home()
+        except OSError:
+            pass
+    return done
 
 
 def run():
     d = xbmcgui.Dialog()
-    if d.yesno(t("kozie"), t("wiz_welcome"), nolabel=t("wiz_later"), yeslabel=t("wiz_connect")):
-        if trakt.sign_in():
-            traktlists.choose()
-        else:
-            d.ok(t("kozie"), t("wiz_signin_failed"))
-    if d.yesno(t("kozie"), t("wiz_pack"), nolabel=t("wiz_no"), yeslabel=t("wiz_yes")):
-        tmdbh.update_players()
-    addon().setSettingBool("wizard_done", True)
-    d.ok(t("kozie"), t("wiz_done"))
+    addon().setSettingBool("wizard_done", True)  # offered once; the menu can run it again
+    yes_first = getattr(xbmcgui, "DLG_YESNO_YES_BTN", None)  # Kodi 20+: OK on "Connect Trakt"
+    kwargs = {"defaultbutton": yes_first} if yes_first is not None else {}
+    if not d.yesno(t("kozie"), t("wiz_welcome"), nolabel=t("wiz_later"), yeslabel=t("wiz_connect"), **kwargs):
+        kodi.notify(t("wiz_later_note"), ms=6000)
+        return
+    if trakt.sign_in():
+        d.ok(t("trakt_title"), t("trakt_done"))
+        choose_lists()
+    else:
+        d.ok(t("kozie"), t("wiz_signin_failed"))

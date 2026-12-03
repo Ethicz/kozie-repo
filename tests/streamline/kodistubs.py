@@ -125,6 +125,7 @@ def install():
     xbmc.log = lambda *a, **k: None
     xbmc.LOGDEBUG, xbmc.LOGINFO, xbmc.LOGWARNING, xbmc.LOGERROR = 0, 1, 2, 3
     xbmc.Monitor = Monitor
+    xbmc.Player = type("Player", (), {"__init__": lambda self, *a, **k: None, "isPlayingVideo": lambda self: False})
     xbmc.executeJSONRPC = lambda s: '{"result": {}}'
     xbmc.sleep = lambda ms: None
     xbmc.getLocalizedString = lambda sid: {16026: "That didn't play"}.get(sid, "")

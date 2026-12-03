@@ -19,9 +19,21 @@
         <onload>SetProperty(WidgetsInitialized,True,1198)</onload>
     </include>
 
+    <!-- Kozie auto-retry (R2 fix 3): about 25 s after Home or a hub opens, reload the rows once if a
+         row shows the retry tile (it finished loading and is empty; no dialog open). One alarm per
+         window visit: it is restarted on load and cancelled on unload. -->
+    <include name="Hub_Kozie_AutoRetry">
+        <onload>CancelAlarm(KozieRowRetry,true)</onload>
+        <onload>AlarmClock(KozieRowRetry,RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-kozie-retry.json,use_rules=True),00:25,silent)</onload>
+        <onunload>CancelAlarm(KozieRowRetry,true)</onunload>
+    </include>
+
     <include name="Hub_Onload">
         <definition>
             <include>Hub_Splash_Onload</include>
+            <include content="Kozie_FocusMemory"><param name="window_id">$PARAM[window_id]</param></include>
+
+            <include>Hub_Kozie_AutoRetry</include>
 
             <include>Action_Blur_Onload</include>
 
@@ -334,6 +346,10 @@
         <control type="group">
             <animation effect="fade" start="0" end="100" delay="399" time="1" condition="!$EXP[Hub_Spotlight_Visible_Expression]">Conditional</animation>
             <animation effect="fade" start="100" end="0" condition="$EXP[Hub_Spotlight_Visible_Expression]">Conditional</animation>
+            <!-- Kozie hero calm: while she holds Left/Right (fast scroll) the title and text fade out
+                 instead of flickering through every card; they come back once the row settles. -->
+            <animation effect="fade" start="100" end="0" time="120" condition="Container($PARAM[id]).Scrolling" reversible="false">Conditional</animation>
+            <animation effect="fade" start="0" end="100" time="200" delay="250" condition="!Container($PARAM[id]).Scrolling" reversible="false">Conditional</animation>
             <control type="group">
                 <include>Home_Slide_Animation</include>
                 <include>Info_Panel_Dimensions</include>
@@ -471,7 +487,7 @@
                 <width>0</width>
                 <height>72</height>
                 <centertop>50%</centertop>
-                <animation effect="zoom" start="100" end="105" time="150" tween="sine" easing="out" center="$PARAM[center],36" reversible="true" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+                <animation effect="zoom" start="100" end="105" time="150" tween="sine" easing="out" center="$PARAM[center],36" reversible="true" condition="Control.HasFocus($PARAM[id]) + !Skin.HasSetting(Kozie.ReduceMotion)">Conditional</animation>
                 <control type="image">
                     <width>$PARAM[pill_w]</width>
                     <height>72</height>
@@ -536,7 +552,7 @@
         </definition>
     </include>
     <variable name="Kozie_Pill_PlayIcon">
-        <value condition="Container(301).ListItem.IsFolder + !String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">special://skin/extras/icons/folder.png</value>
+        <value condition="Container(301).ListItem.IsFolder + !String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">special://skin/extras/icons/indent.png</value>
         <value>special://skin/extras/icons/play.png</value>
     </variable>
     <variable name="Kozie_Pill_InfoIcon">
@@ -621,7 +637,9 @@
                             <param name="label">$VAR[Label_FullscreenWidget_PlayButton]</param>
                             <param name="image">$VAR[Kozie_Pill_PlayIcon]</param>
                             <onclick>SetFocus(301)</onclick>
-                            <onclick condition="!String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">Action(select)</onclick>
+                            <!-- Kozie: a show (folder) opens its title page, like a card does; never a bare folder list -->
+                            <onclick condition="Container(301).ListItem.IsFolder + !String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">Action(Info)</onclick>
+                            <onclick condition="!Container(301).ListItem.IsFolder + !String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">Action(select)</onclick>
                             <onclick condition="String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">Action(play)</onclick>
                             <onclick>SetFocus(311)</onclick>
                             <include content="Hub_Spotlight_Button">
@@ -727,8 +745,9 @@
                 <height>1</height>
                 <left>-1920</left>
 
+                <!-- Kozie: the hero only turns by itself while she is not on it (not after 3 s idle). -->
                 <include content="Defs_AutoScroll">
-                    <param name="condition">[!ControlGroup(310).HasFocus() | System.IdleTime(3)]</param>
+                    <param name="condition">!ControlGroup(310).HasFocus()</param>
                 </include>
 
                 <itemlayout />
@@ -945,8 +964,103 @@
                 </control>
             </control>
 
+            <include condition="Skin.HasSetting(Kozie.DebugRows)">Hub_Kozie_DebugRows</include>
+
         </definition>
     </include>
+
+    <!-- Kozie row debug panel (B9). Off by default: Skin settings > Tools > "Row loading details",
+         or Skin.ToggleSetting(Kozie.DebugRows), then reopen the page. Per row: items, loading,
+         retry tile, hidden. Top lines: TMDb Helper's connection block
+         (ConnectionError.TMDb holds a time stamp while TMDb requests are blocked), the reload
+         stamp and the last auto-retry. -->
+    <include name="Hub_Kozie_DebugRow">
+        <definition>
+            <control type="grouplist">
+                <height>34</height>
+                <orientation>horizontal</orientation>
+                <itemgap>14</itemgap>
+                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+                <control type="label">
+                    <width>auto</width>
+                    <height>34</height>
+                    <font>font_tiny</font>
+                    <textcolor>ffffffff</textcolor>
+                    <label>$PARAM[id]: $INFO[Container($PARAM[id]).NumItems] items</label>
+                </control>
+                <control type="label">
+                    <width>auto</width>
+                    <height>34</height>
+                    <font>font_tiny</font>
+                    <textcolor>ffffd24a</textcolor>
+                    <label>loading</label>
+                    <visible>Container($PARAM[id]).IsUpdating</visible>
+                </control>
+                <control type="label">
+                    <width>auto</width>
+                    <height>34</height>
+                    <font>font_tiny</font>
+                    <textcolor>fff20d30</textcolor>
+                    <label>retry tile</label>
+                    <visible>String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(kozie_retry),true)</visible>
+                </control>
+                <control type="label">
+                    <width>auto</width>
+                    <height>34</height>
+                    <font>font_tiny</font>
+                    <textcolor>ffb7b1b4</textcolor>
+                    <label>hidden</label>
+                    <visible>!Control.IsVisible($PARAM[id])</visible>
+                </control>
+            </control>
+        </definition>
+    </include>
+    <include name="Hub_Kozie_DebugRows">
+        <control type="group">
+            <visible>Skin.HasSetting(Kozie.DebugRows)</visible>
+            <right>20</right>
+            <top>120</top>
+            <width>640</width>
+            <height>500</height>
+            <control type="image">
+                <texture colordiffuse="d0000000">common/white.png</texture>
+            </control>
+            <control type="grouplist">
+                <left>16</left>
+                <top>10</top>
+                <right>16</right>
+                <orientation>vertical</orientation>
+                <control type="label">
+                    <height>34</height>
+                    <font>font_tiny</font>
+                    <textcolor>fff20d30</textcolor>
+                    <label>TMDb blocked: $VAR[Kozie_Debug_TMDbBlocked]</label>
+                </control>
+                <control type="label">
+                    <height>34</height>
+                    <font>font_tiny</font>
+                    <textcolor>ffb7b1b4</textcolor>
+                    <label>reload $INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]  auto-retry $INFO[Window(Home).Property(Kozie.AutoRetried)]</label>
+                </control>
+                <include content="Hub_Kozie_DebugRow"><param name="id">501</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">502</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">503</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">504</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">505</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">506</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">507</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">508</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">509</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">510</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">511</param></include>
+                <include content="Hub_Kozie_DebugRow"><param name="id">512</param></include>
+            </control>
+        </control>
+    </include>
+    <variable name="Kozie_Debug_TMDbBlocked">
+        <value condition="String.IsEmpty(Window(Home).Property(TMDbHelper.ConnectionError.TMDb))">no</value>
+        <value>$INFO[Window(Home).Property(TMDbHelper.ConnectionError.TMDb)]</value>
+    </variable>
 
 
 

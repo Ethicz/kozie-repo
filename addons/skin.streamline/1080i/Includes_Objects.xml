@@ -235,9 +235,15 @@
         </definition>
     </include>
 
+    <!-- Kozie: one badge per card. The indicator circle wins, then the content banner, then one Trakt flag. -->
+    <expression name="Exp_Kozie_ContentBanner">[Skin.HasSetting(Indicator.EpisodeTypeBanner) + String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Property(episode_type))] | [Skin.HasSetting(Indicator.MovieVersionBanner) + String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.VideoVersionName) + ListItem.HasVideoVersions]</expression>
     <include name="Object_TraktOverlays">
         <definition>
             <control type="group">
+                <include content="Object_Indicator_Visible">
+                    <param name="include_type">None</param>
+                </include>
+                <visible>![$EXP[Exp_Kozie_ContentBanner]]</visible>
                 <control type="group">
                     <width>40</width>
                     <height>40</height>
@@ -250,7 +256,7 @@
                     </control>
                 </control>
                 <control type="group">
-                    <animation effect="slide" end="0,48" condition="!String.IsEmpty(ListItem.Property(watchlist_rank)) + Skin.HasSetting(Indicator.TraktWatchlist)">Conditional</animation>
+                    <visible>String.IsEmpty(ListItem.Property(watchlist_rank)) | !Skin.HasSetting(Indicator.TraktWatchlist)</visible>
                     <width>40</width>
                     <height>40</height>
                     <top>12</top>
@@ -1390,7 +1396,7 @@
                 <aspectratio>keep</aspectratio>
                 <texture>special://skin/extras/kozie/wordmark.png</texture>
                 <animation effect="fade" start="0" end="100" time="500" tween="sine" easing="out">WindowOpen</animation>
-                <animation effect="zoom" start="96" end="100" center="auto" time="700" tween="cubic" easing="out">WindowOpen</animation>
+                <animation effect="zoom" start="96" end="100" center="auto" time="700" tween="cubic" easing="out" condition="!Skin.HasSetting(Kozie.ReduceMotion)">WindowOpen</animation>
             </control>
             <control type="label">
                 <centertop>600</centertop>
@@ -1487,10 +1493,15 @@
 
     <include name="Object_ContentBanner">
         <definition>
+            <control type="group">
+            <include content="Object_Indicator_Visible">
+                <param name="include_type">None</param>
+            </include>
             <include content="Object_MovieVersionBanner" condition="Skin.HasSetting(Indicator.MovieVersionBanner)">
             </include>
             <include content="Object_EpisodeTypeBanner" condition="Skin.HasSetting(Indicator.EpisodeTypeBanner)">
             </include>
+            </control>
         </definition>
     </include>
 
@@ -1582,6 +1593,11 @@
         <visible>[$PARAM[playing]] | [$PARAM[episodes]] | [$PARAM[timers]] | [$PARAM[progress]] | [$PARAM[watched]] | [$PARAM[library]] | [$PARAM[collection]]</visible>
     </include>
 
+    <!-- Kozie: true when no indicator circle shows (badges give way to it, one badge per card) -->
+    <include name="Object_Indicator_Visible_None">
+        <visible>![$PARAM[playing]] + ![$PARAM[episodes]] + ![$PARAM[timers]] + ![$PARAM[progress]] + ![$PARAM[watched]] + ![$PARAM[library]] + ![$PARAM[collection]]</visible>
+    </include>
+
     <include name="Object_Indicator_Visible">
         <param name="include_type">All</param>
         <definition>
@@ -1627,7 +1643,11 @@
         <param name="shadow">true</param>
         <param name="backing">true</param>
         <param name="right">25</param>
+        <!-- Kozie: partly watched items get a red bar along the bottom of the art instead of the ring.
+             Off for the small circle layouts (they pass shadow false) and with bar false. -->
+        <param name="bar">true</param>
         <definition>
+            <include content="Object_Kozie_ProgressBar" condition="$PARAM[bar] + $PARAM[shadow]" />
             <control type="group">
                 <nested />
                 <centerbottom>0</centerbottom>
@@ -1638,6 +1658,7 @@
                 <!-- Visibility of Group -->
                 <include content="Object_Indicator_Visible">
                 </include>
+                <include content="Object_Kozie_ProgressBar_GiveWay" condition="$PARAM[bar] + $PARAM[shadow]" />
 
                 <!-- Focused Item -->
                 <include content="Object_Indicator_Selected" condition="$PARAM[selected]">
@@ -1752,6 +1773,33 @@
 
             </control>
         </definition>
+    </include>
+
+    <!-- Kozie skeleton pulse (C6): a slow breathing fade for the placeholder cards that
+         Widget_Busy shows while a row loads (Includes_Widgets.xml, Team B: add
+         <include>Animation_Kozie_SkeletonPulse</include> inside Widget_Busy's grouplist).
+         Reduce motion keeps the placeholders still. -->
+    <include name="Animation_Kozie_SkeletonPulse">
+        <animation effect="fade" start="100" end="55" time="900" tween="sine" easing="inout" pulse="true" condition="!Skin.HasSetting(Kozie.ReduceMotion)">Conditional</animation>
+    </include>
+
+    <!-- Kozie progress bar: a 6 px red bar on a dark track at the bottom of the card art -->
+    <expression name="Exp_Kozie_ProgressBar">!Skin.HasSetting(Indicator.DisableProgress) + !ListItem.IsCollection + [ListItem.IsResumable | Integer.IsGreater(ListItem.PercentPlayed,0)]</expression>
+    <include name="Object_Kozie_ProgressBar">
+        <control type="progress">
+            <left>16</left>
+            <right>16</right>
+            <bottom>14</bottom>
+            <height>6</height>
+            <texturebg colordiffuse="b3000000" border="6,0,6,0">progress/progress-nib.png</texturebg>
+            <midtexture colordiffuse="$VAR[ColorWatchedProgress]" border="6,0,6,0">progress/progress-nib.png</midtexture>
+            <info>ListItem.PercentPlayed</info>
+            <visible>$EXP[Exp_Kozie_ProgressBar]</visible>
+        </control>
+    </include>
+    <!-- The ring would repeat the bar, so the circle hides unless it has something else to say -->
+    <include name="Object_Kozie_ProgressBar_GiveWay">
+        <visible>![$EXP[Exp_Kozie_ProgressBar]] | ListItem.IsPlaying | ListItem.IsRecording | ListItem.HasTimer</visible>
     </include>
 
     <include name="Object_Indicator_List">

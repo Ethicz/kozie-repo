@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kozie: Up Next "Skip intro" / "Skip recap" button (control 3010; Up Next sets the label).
+     OK skips; Back hides it and the video carries on. -->
+<window>
+    <defaultcontrol always="true">3010</defaultcontrol>
+    <include>Animation_FadeIn</include>
+    <include>Animation_FadeOut</include>
+    <controls>
+        <include content="Kozie_Skip_Popup">
+            <param name="id">3010</param>
+            <param name="label">$INFO[Window.Property(label)]</param>
+        </include>
+    </controls>
+</window>

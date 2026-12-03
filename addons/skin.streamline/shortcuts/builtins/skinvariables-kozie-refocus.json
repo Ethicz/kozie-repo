@@ -1,0 +1,30 @@
+{
+    "sums": {
+        "attempts": ["{attempts}", "-1"],
+        "item": ["{position}", "-1"]
+    },
+    "actions": [
+        {
+            "rules": [
+                "Control.HasFocus({control})",
+                "Container({control}).IsUpdating | Integer.IsEqual(Container({control}).NumItems,0)",
+                "{attempts}!=0"
+            ],
+            "value": [
+                "sleep=0.25",
+                "route=run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-kozie-refocus.json&use_rules=True&attempts={attempts}&control={control}&position={position}"
+            ]
+        },
+        {
+            "rules": [
+                "Control.HasFocus({control})",
+                "!Container({control}).IsUpdating",
+                "Integer.IsEqual(Container({control}).CurrentItem,1)",
+                "{item}!=0"
+            ],
+            "value": [
+                "SetFocus({control},{item},absolute)"
+            ]
+        }
+    ]
+}
