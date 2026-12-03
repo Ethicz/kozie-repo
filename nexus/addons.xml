@@ -29,7 +29,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="0.7.0" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="0.8.0" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0"/>
 	</requires>
@@ -61,10 +61,10 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" version="0.6.0" name="Kozie" provider-name="Pixel Slasher (based on Estuary by phil65, Ichabod Fletchman)">
+<addon id="skin.streamline" version="0.7.0" name="Kozie" provider-name="Pixel Slasher (based on Estuary by phil65, Ichabod Fletchman)">
 	<requires>
 		<import addon="xbmc.gui" version="5.16.0"/>
-		<import addon="script.streamline.helper" version="0.7.0"/>
+		<import addon="script.streamline.helper" version="0.8.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<!-- Landscape: tablet, TV and landscape phone. Navigation rail on the left. -->
