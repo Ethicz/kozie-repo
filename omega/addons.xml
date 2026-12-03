@@ -61,7 +61,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" provider-name="Pixel Slasher (based on Arctic Fuse 3 by jurialmunkey)" version="1.0.0">
+<addon id="skin.streamline" name="Kozie" provider-name="Pixel Slasher (based on Arctic Fuse 3 by jurialmunkey)" version="1.0.1">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
 
