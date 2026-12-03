@@ -144,15 +144,31 @@ class TmdbHelperDefaultsTests(unittest.TestCase):
         self.assertEqual(store["sync_provider_scrobbling"], "trakt")
 
 
-class ChooseSourceTests(unittest.TestCase):
-    def test_source_picker_every_time(self):
+class DefaultPlayerTests(unittest.TestCase):
+    """Jimmy's call (Dec 3): use TMDb Helper's default player when one is set."""
+
+    def test_restore_turns_auto_select_back_on_and_keeps_players(self):
         store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
-        store.update({"default_player_provider": True, "default_player_movies": "x.json play_movie",
-                      "default_player_episodes": "x.json play_episode"})
-        self.assertTrue(tmdbh.always_choose_source())
-        self.assertFalse(store["default_player_provider"])
-        self.assertEqual(store["default_player_movies"], "")
+        store.update({"default_player_provider": False, "default_player_movies": "x.json play_movie",
+                      "default_player_episodes": ""})
+        self.assertTrue(tmdbh.restore_default_player())
+        self.assertTrue(store["default_player_provider"])
+        self.assertEqual(store["default_player_movies"], "x.json play_movie")  # never touched
         self.assertEqual(store["default_player_episodes"], "")
+
+    def test_no_code_path_clears_players_any_more(self):
+        self.assertFalse(hasattr(tmdbh, "always_choose_source"))
+
+    def test_has_default_player(self):
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        store.update({"default_player_movies": "x.json play_movie", "default_player_episodes": ""})
+        self.assertTrue(tmdbh.has_default_player("movie"))
+        self.assertFalse(tmdbh.has_default_player("tv"))
+        self.assertFalse(tmdbh.has_default_player("bogus"))
+
+    def test_choose_default_player_only_fixed_kinds(self):
+        self.assertFalse(tmdbh.choose_default_player("movie)|Quit("))
+        self.assertTrue(tmdbh.choose_default_player("tv"))
 
 
 class TraktListsTests(unittest.TestCase):

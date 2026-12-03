@@ -12,6 +12,10 @@ def _state(on):
     return t("state_on") if on else t("state_off")
 
 
+def _player_state(kind):
+    return t("player_set") if tmdbh.has_default_player(kind) else t("player_unset")
+
+
 def big_text(mode="toggle"):
     on = (not appearance.big_text_on()) if mode == "toggle" else mode == "on"
     if appearance.set_big_text(on):
@@ -96,6 +100,8 @@ def show():
             ("export", t("act_export")),
             ("import", t("act_import")),
             ("wizard", t("act_wizard")),
+            ("player_movie", "%s: %s" % (t("act_player_movie"), _player_state("movie"))),
+            ("player_tv", "%s: %s" % (t("act_player_tv"), _player_state("tv"))),
             ("players", t("act_players")),
             ("more", t("act_more")),
         ]
@@ -122,6 +128,10 @@ def show():
         elif key == "wizard":
             wizard.run()
             return
+        elif key == "player_movie":
+            tmdbh.choose_default_player("movie")
+        elif key == "player_tv":
+            tmdbh.choose_default_player("tv")
         elif key == "players":
             tmdbh.update_players()
         elif key == "more":

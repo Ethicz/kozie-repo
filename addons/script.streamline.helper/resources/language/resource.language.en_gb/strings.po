@@ -220,3 +220,19 @@ msgstr ""
 msgctxt "#32072"
 msgid "%s subtitles added."
 msgstr ""
+
+msgctxt "#32073"
+msgid "Default player for movies"
+msgstr ""
+
+msgctxt "#32074"
+msgid "Default player for TV shows"
+msgstr ""
+
+msgctxt "#32075"
+msgid "Chosen"
+msgstr ""
+
+msgctxt "#32076"
+msgid "Not chosen, so you pick each time"
+msgstr ""

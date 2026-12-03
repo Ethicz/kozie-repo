@@ -63,15 +63,30 @@ def use_trakt():
             _set(a, "String", key, "trakt")
 
 
-def always_choose_source():
-    """Show TMDb Helper's source picker every time (she likes to pick the source herself):
-    no automatic provider pick and no default player for movies or episodes."""
+def restore_default_player():
+    """Kozie 1.1-1.2.0 turned TMDb Helper's "Auto-select provider" off so the source list showed
+    every time. Jimmy now wants TMDb Helper's default player used when one is set, so turn it
+    back on, once, but only if it is still off (Kozie never touches the chosen players)."""
     a = _tmdbh()
     if a is None:
         return False
-    _set(a, "Bool", "default_player_provider", False)
-    _set(a, "String", "default_player_movies", "")
-    _set(a, "String", "default_player_episodes", "")
+    if not a.getSettingBool("default_player_provider"):
+        _set(a, "Bool", "default_player_provider", True)
+    return True
+
+
+def has_default_player(kind):
+    """True when a default player is chosen for movies ("movie") or shows ("tv")."""
+    a = _tmdbh()
+    key = {"movie": "default_player_movies", "tv": "default_player_episodes"}.get(kind)
+    return bool(a is not None and key and a.getSettingString(key))
+
+
+def choose_default_player(kind):
+    """Open TMDb Helper's own default-player picker for movies or TV (fixed strings only)."""
+    if kind not in ("movie", "tv"):
+        return False
+    kodi.builtin("RunScript(%s,set_defaultplayer=%s)" % (TMDB_HELPER, kind), wait=True)
     return True
 
 

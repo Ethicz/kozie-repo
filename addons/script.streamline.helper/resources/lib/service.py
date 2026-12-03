@@ -144,9 +144,10 @@ def run():
             # ever reset, rows like Continue Watching would otherwise ask her to "choose a sync provider".
             tmdbh.set_local_defaults()
             addon().setSettingBool("defaults_done", True)
-        if not addon().getSettingBool("pick_source_done") and kodi.has_addon(tmdbh.TMDB_HELPER):
-            if tmdbh.always_choose_source():
-                addon().setSettingBool("pick_source_done", True)
+        # 1.2.2: use TMDb Helper's default player when one is set (undo the old "ask every time")
+        if not addon().getSettingBool("default_player_restored") and kodi.has_addon(tmdbh.TMDB_HELPER):
+            if tmdbh.restore_default_player():
+                addon().setSettingBool("default_player_restored", True)
     except Exception as exc:  # a different TMDb Helper version must never stop the service loop
         xbmc.log("[Kozie] TMDb Helper defaults skipped: %s" % exc, xbmc.LOGWARNING)
     for step in (first_run_steps, voice_hint):
