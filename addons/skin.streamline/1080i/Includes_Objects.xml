@@ -1379,122 +1379,35 @@
         </definition>
     </include>
 
+    <!-- Kozie startup: the two-colour Kozie logo and tagline -->
     <include name="Object_StartUp_Logo">
         <definition>
-            <control type="grouplist">
-                <height>128</height>
-                <centertop>420</centertop>
-                <orientation>vertical</orientation>
-                <align>center</align>
-                <control type="image">
-                    <width>96</width>
-                    <height>96</height>
-                    <centerleft>50%</centerleft>
-                    <aspectratio>keep</aspectratio>
-                    <texture colordiffuse="$VAR[ColorHighlight]">special://skin/extras/icons/kodi.png</texture>
-                </control>
-                <control type="label">
-                    <height>32</height>
-                    <textcolor>main_fg_90</textcolor>
-                    <shadowcolor>main_bg_30</shadowcolor>
-                    <label>KODI</label>
-                    <font>font_logo_large</font>
-                    <align>center</align>
-                </control>
+            <control type="image">
+                <centerleft>50%</centerleft>
+                <centertop>470</centertop>
+                <width>560</width>
+                <height>176</height>
+                <aspectratio>keep</aspectratio>
+                <texture>special://skin/extras/kozie/wordmark.png</texture>
+                <animation effect="fade" start="0" end="100" time="500" tween="sine" easing="out">WindowOpen</animation>
+                <animation effect="zoom" start="96" end="100" center="auto" time="700" tween="cubic" easing="out">WindowOpen</animation>
             </control>
-            <control type="grouplist">
-                <height>80</height>
-                <centertop>540</centertop>
-                <orientation>horizontal</orientation>
-                <itemgap>10</itemgap>
+            <control type="label">
+                <centertop>600</centertop>
+                <height>50</height>
                 <align>center</align>
-                <control type="label">
-                    <aligny>center</aligny>
-                    <align>center</align>
-                    <width>auto</width>
-                    <font>font_title_huge</font>
-                    <textcolor>main_fg_90</textcolor>
-                    <shadowcolor>main_bg_30</shadowcolor>
-                    <label>Arctic</label>
-                </control>
-                <control type="label">
-                    <aligny>center</aligny>
-                    <align>center</align>
-                    <width>auto</width>
-                    <font>font_title_huge</font>
-                    <textcolor>$VAR[ColorHighlight]</textcolor>
-                    <shadowcolor>main_bg_30</shadowcolor>
-                    <label>Fuse</label>
-                </control>
-                <control type="label">
-                    <aligny>center</aligny>
-                    <height>50</height>
-                    <align>center</align>
-                    <width>auto</width>
-                    <font>font_head_bold</font>
-                    <textcolor>$VAR[ColorHighlight]</textcolor>
-                    <shadowcolor>main_bg_30</shadowcolor>
-                    <label>$NUMBER[3]</label>
-                </control>
+                <aligny>center</aligny>
+                <font>font_main</font>
+                <textcolor>b3ffffff</textcolor>
+                <label>Make yourself comfortable.</label>
+                <animation effect="fade" start="0" end="100" time="500" delay="250">WindowOpen</animation>
             </control>
         </definition>
     </include>
 
+    <!-- Kozie: no weather on the startup screen -->
     <include name="Object_StartUp_Weather">
-        <param name="weather_visible">Weather.IsFetched</param>
-        <param name="weather_icon_visible">!String.IsEmpty(Window(Weather).Property(Current.FanartCode))</param>
-        <param name="weather_label_visible">!String.IsEmpty(Window(Weather).Property(Current.Temperature))</param>
-        <param name="weather_description_visible">!String.IsEmpty(Window(Weather).Property(Current.Condition))</param>
-        <param name="weather_icon">$INFO[Window(Weather).Property(Current.FanartCode),resource://resource.images.weathericons.white/,.png]</param>
-        <param name="weather_label">$INFO[Window(Weather).Property(Current.Temperature), [B],[/B]°]</param>
-        <param name="weather_description">$INFO[Window(Weather).Property(Current.Condition)]</param>
-        <definition>
-            <control type="group">
-                <bottom>100</bottom>
-                <height>140</height>
-                <centerleft>50%</centerleft>
-                <width>600</width>
-                <visible>$PARAM[weather_visible]</visible>
-                <animation effect="fade" reversible="false" start="0" end="100" time="300" delay="0">Visible</animation>
-                <control type="grouplist">
-                    <orientation>horizontal</orientation>
-                    <align>center</align>
-                    <height>100</height>
-                    <top>0</top>
-                    <control type="image">
-                        <centertop>50%</centertop>
-                        <width>90</width>
-                        <height>90</height>
-                        <aspectratio>keep</aspectratio>
-                        <texture colordiffuse="main_fg_90">$PARAM[weather_icon]</texture>
-                        <visible>$PARAM[weather_icon_visible]</visible>
-                    </control>
-                    <control type="label">
-                        <left>-10</left>
-                        <label>$PARAM[weather_label]</label>
-                        <width>auto</width>
-                        <height>90</height>
-                        <align>center</align>
-                        <aligny>center</aligny>
-                        <font>font_title_huge</font>
-                        <textcolor>main_fg_90</textcolor>
-                        <shadowcolor>main_bg_30</shadowcolor>
-                        <visible>$PARAM[weather_label_visible]</visible>
-                    </control>
-                </control>
-                <control type="label">
-                    <label>$PARAM[weather_description]</label>
-                    <height>20</height>
-                    <centerbottom>20</centerbottom>
-                    <align>center</align>
-                    <aligny>center</aligny>
-                    <font>font_main</font>
-                    <textcolor>main_fg_90</textcolor>
-                    <shadowcolor>main_bg_30</shadowcolor>
-                    <visible>$PARAM[weather_description_visible]</visible>
-                </control>
-            </control>
-        </definition>
+        <definition />
     </include>
 
     <include name="Object_ProgressLine">

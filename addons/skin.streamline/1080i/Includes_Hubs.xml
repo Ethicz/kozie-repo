@@ -1080,11 +1080,12 @@
                     <include>Animation_StartUp_Offset</include>
                     <include>Object_StartUp_Logo</include>
                     <control type="label">
-                        <centertop>610</centertop>
+                        <centertop>700</centertop>
                         <height>40</height>
                         <aligny>center</aligny>
                         <align>center</align>
-                        <textcolor>main_logo</textcolor>
+                        <font>font_tiny</font>
+                        <textcolor>66ffffff</textcolor>
                         <label>$PARAM[label]...</label>
                     </control>
                 </control>
@@ -1092,7 +1093,7 @@
                     <param name="hasspinner">true</param>
                     <param name="spinspinner">true</param>
                     <param name="spinnervisible">[!Window.IsActive(DialogVolumeBar.xml) | Player.Muted]</param>
-                    <param name="icon">special://skin/extras/icons/kodi.png</param>
+                    <param name="icon">special://skin/extras/kozie/mark.png</param>
                     <param name="haslabel">false</param>
                 </include>
             </control>
@@ -1169,13 +1170,15 @@
     <include name="Hub_ClickActions">
         <param name="condition">true</param>
         <definition>
-            <onclick condition="$PARAM[condition] + Skin.String(HomeSwitcher.$PARAM[window].Type,Custom)">$VAR[Hub_Shortcut_$PARAM[window]]</onclick>
-            <onclick condition="$PARAM[condition] + Skin.String(HomeSwitcher.$PARAM[window].Type,LiveTV)">ActivateWindow(tvchannels)</onclick>
-            <onclick condition="$PARAM[condition] + Skin.String(HomeSwitcher.$PARAM[window].Type,Addons)">ActivateWindow(addonbrowser)</onclick>
-            <onclick condition="$PARAM[condition] + Skin.String(HomeSwitcher.$PARAM[window].Type,NextAired) + Skin.String(HomeSwitcher.$PARAM[window].UpNextMode,library_nextaired)">Skin.SetString(HomeSwitcher.$PARAM[window].UpNextMode,trakt_calendar)</onclick>
-            <onclick condition="$PARAM[condition] + Skin.String(HomeSwitcher.$PARAM[window].Type,NextAired) + Skin.String(HomeSwitcher.$PARAM[window].UpNextMode,trakt_calendar)">Skin.SetString(HomeSwitcher.$PARAM[window].UpNextMode,library_nextaired)</onclick>
-            <onclick condition="$PARAM[condition] + Skin.String(HomeSwitcher.$PARAM[window].Type,NextAired)">SetProperty(ReloadWidgets,1)</onclick>
-            <onclick condition="$PARAM[condition] + Skin.String(HomeSwitcher.$PARAM[window].Type,NextAired)">AlarmClock(resetproperty,ClearProperty(ReloadWidgets),00:00,silent)</onclick>
+            <!-- Kozie side menu: OK goes into the page's rows (no sub-menu, no library list) -->
+            <onclick condition="$PARAM[condition] + Skin.HasSetting(HomeSwitcher.Vertical)">SetFocus(400)</onclick>
+            <onclick condition="$PARAM[condition] + !Skin.HasSetting(HomeSwitcher.Vertical) + Skin.String(HomeSwitcher.$PARAM[window].Type,Custom)">$VAR[Hub_Shortcut_$PARAM[window]]</onclick>
+            <onclick condition="$PARAM[condition] + !Skin.HasSetting(HomeSwitcher.Vertical) + Skin.String(HomeSwitcher.$PARAM[window].Type,LiveTV)">ActivateWindow(tvchannels)</onclick>
+            <onclick condition="$PARAM[condition] + !Skin.HasSetting(HomeSwitcher.Vertical) + Skin.String(HomeSwitcher.$PARAM[window].Type,Addons)">ActivateWindow(addonbrowser)</onclick>
+            <onclick condition="$PARAM[condition] + !Skin.HasSetting(HomeSwitcher.Vertical) + Skin.String(HomeSwitcher.$PARAM[window].Type,NextAired) + Skin.String(HomeSwitcher.$PARAM[window].UpNextMode,library_nextaired)">Skin.SetString(HomeSwitcher.$PARAM[window].UpNextMode,trakt_calendar)</onclick>
+            <onclick condition="$PARAM[condition] + !Skin.HasSetting(HomeSwitcher.Vertical) + Skin.String(HomeSwitcher.$PARAM[window].Type,NextAired) + Skin.String(HomeSwitcher.$PARAM[window].UpNextMode,trakt_calendar)">Skin.SetString(HomeSwitcher.$PARAM[window].UpNextMode,library_nextaired)</onclick>
+            <onclick condition="$PARAM[condition] + !Skin.HasSetting(HomeSwitcher.Vertical) + Skin.String(HomeSwitcher.$PARAM[window].Type,NextAired)">SetProperty(ReloadWidgets,1)</onclick>
+            <onclick condition="$PARAM[condition] + !Skin.HasSetting(HomeSwitcher.Vertical) + Skin.String(HomeSwitcher.$PARAM[window].Type,NextAired)">AlarmClock(resetproperty,ClearProperty(ReloadWidgets),00:00,silent)</onclick>
         </definition>
     </include>
 

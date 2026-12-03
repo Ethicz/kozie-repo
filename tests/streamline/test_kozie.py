@@ -97,6 +97,17 @@ class SkinTests(unittest.TestCase):
         self.assertNotIn("<nested", group)
         self.assertTrue(os.path.isfile(os.path.join(SKIN, "extras", "kozie", "pill.png")))
 
+    def test_no_submenus_and_kozie_startup(self):
+        home = open(os.path.join(SKIN, "1080i", "Includes_Home.xml"), encoding="utf-8").read()
+        vert = home[home.index('<include name="Home_Vert_Movement">'):home.index('<include name="Home_Movement">')]
+        self.assertNotIn("ActivateWindow(1181)", vert)  # Left / Info in the side menu: no sub-menu
+        hubs = open(os.path.join(SKIN, "1080i", "Includes_Hubs.xml"), encoding="utf-8").read()
+        self.assertIn("Skin.HasSetting(HomeSwitcher.Vertical)\">SetFocus(400)</onclick>", hubs)
+        objs = open(os.path.join(SKIN, "1080i", "Includes_Objects.xml"), encoding="utf-8").read()
+        logo = objs[objs.index('<include name="Object_StartUp_Logo">'):objs.index('<include name="Object_StartUp_Weather">')]
+        self.assertIn("extras/kozie/wordmark.png", logo)
+        self.assertNotIn("Arctic", logo)
+
     def test_first_start_applies_preset_without_wizard(self):
         s = open(os.path.join(SKIN, "shortcuts", "skinvariables-startup.json"), encoding="utf-8").read()
         self.assertIn("preset=kozie", s)

@@ -120,16 +120,13 @@
         </definition>
     </include>
 
+    <!-- Kozie: plain Kozie black behind the startup logo (no Arctic Fuse scenes) -->
     <include name="Background_StartUp">
         <param name="colordiffuse">main_back</param>
         <definition>
             <control type="image">
-                <texture colordiffuse="$VAR[ColorBackground]">common/white.png</texture>
+                <texture colordiffuse="ff0b0709">common/white.png</texture>
             </control>
-            <include content="Background_StartUp_Custom" condition="$EXP[Exp_StartUp_CustomImage]">
-                <param name="colordiffuse">$PARAM[colordiffuse]</param>
-            </include>
-            <include condition="!$EXP[Exp_StartUp_CustomImage]">Background_StartUp_SelectedScene</include>
         </definition>
     </include>
 

@@ -1,2 +1,0 @@
-Kozie 1.x is a fork of Arctic Fuse 3 (omega branch) by jurialmunkey. The old generated skin
-(tools/streamline/gen_skin.py, Kozie 0.x) is in this repository's history on main.
