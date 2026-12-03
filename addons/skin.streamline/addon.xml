@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.streamline" name="Kozie" provider-name="Pixel Slasher (based on Arctic Fuse 3 by jurialmunkey)" version="1.2.0">
+<addon id="skin.streamline" name="Kozie" provider-name="Pixel Slasher (based on Arctic Fuse 3 by jurialmunkey)" version="1.2.1">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
 
@@ -24,7 +24,7 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Kozie: streaming-style home, ready to go with TMDb Helper</summary>
-        <description lang="en_GB">Kozie is a streaming-style Kodi skin built on Arctic Fuse 3 by jurialmunkey. It comes set up with movie and TV rows from TMDb Helper; the only thing left to choose is which Trakt lists to show. Works with a remote and with touch. Up Next adds a next-episode countdown for shows in your Kodi library.</description>
+        <description lang="en_GB">Kozie is a streaming-style Kodi skin built on Arctic Fuse 3 by jurialmunkey. It comes set up with movie and TV rows from TMDb Helper; the only thing left to choose is which Trakt lists to show. Works with a remote and with touch. Up Next adds a next-episode countdown (the MoojMidge Up Next fork also covers TMDb Helper playback).</description>
         <platform>all</platform>
         <license>CC BY-NC-SA 4.0</license>
         <source>https://github.com/Ethicz/kozie-repo</source>

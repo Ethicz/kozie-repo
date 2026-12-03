@@ -263,3 +263,19 @@ class UpNextTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UpNextForkTests(unittest.TestCase):
+    """Kozie's Up Next screens must also serve the MoojMidge fork (TMDb Helper playback)."""
+
+    def test_simple_mode_files_match(self):
+        for n in ("upnext", "stillwatching"):
+            a = open(os.path.join(XML, "script-upnext-%s.xml" % n), encoding="utf-8").read()
+            b = open(os.path.join(XML, "script-upnext-%s-simple.xml" % n), encoding="utf-8").read()
+            self.assertEqual(a, b)
+
+    def test_close_label_and_countdown_fallbacks(self):
+        osd = open(os.path.join(XML, "Includes_OSD.xml"), encoding="utf-8").read()
+        self.assertIn('<variable name="Kozie_UpNext_CloseLabel">', osd)
+        self.assertIn("Window.Property(stop_close_label)", osd)
+        self.assertIn("String.IsEmpty(Window.Property(remaining_time))", osd)

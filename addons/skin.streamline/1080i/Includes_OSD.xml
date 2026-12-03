@@ -1402,6 +1402,11 @@
          a big countdown line, the episode, and the two buttons. Focus starts on 3012 (Play next).
          Back is handled by Up Next itself: it closes the popup and the current episode keeps playing.
          Up Next sets the label of 3013 itself ("Close", or "Stop" with its stop-after-close setting). -->
+    <!-- Close, or "Stop" when the Up Next fork is set to stop playback from this button -->
+    <variable name="Kozie_UpNext_CloseLabel">
+        <value condition="!String.IsEmpty(Window.Property(stop_close_label))">$INFO[Window.Property(stop_close_label)]</value>
+        <value>Close</value>
+    </variable>
     <include name="Kozie_UpNext_Popup">
         <param name="heading" />
         <param name="heading_long" />
@@ -1445,7 +1450,8 @@
                         <textcolor>ffffffff</textcolor>
                         <shadowcolor>80000000</shadowcolor>
                         <label>$PARAM[heading]</label>
-                        <visible>!Integer.IsGreater(Window.Property(remaining),59)</visible>
+                        <!-- the MoojMidge Up Next fork (TMDb Helper support) sets no remaining_time: keep seconds then -->
+                        <visible>!Integer.IsGreater(Window.Property(remaining),59) | String.IsEmpty(Window.Property(remaining_time))</visible>
                     </control>
                     <control type="label">
                         <top>0</top>
@@ -1454,7 +1460,7 @@
                         <textcolor>ffffffff</textcolor>
                         <shadowcolor>80000000</shadowcolor>
                         <label>$PARAM[heading_long]</label>
-                        <visible>Integer.IsGreater(Window.Property(remaining),59)</visible>
+                        <visible>Integer.IsGreater(Window.Property(remaining),59) + !String.IsEmpty(Window.Property(remaining_time))</visible>
                     </control>
                     <!-- the show, then season, episode and title -->
                     <control type="label">
@@ -1486,7 +1492,7 @@
                         </include>
                         <include content="Kozie_Popup_Pill">
                             <param name="id">3013</param>
-                            <param name="label">Close</param>
+                            <param name="label">$VAR[Kozie_UpNext_CloseLabel]</param>
                         </include>
                     </control>
                 </control>

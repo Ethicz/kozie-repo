@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kozie: Up Next (service.upnext) "next episode" popup. Focus starts on Play next (3012);
+     3013 closes it; 3014 is the countdown bar; Back closes it and the episode keeps playing. -->
+<window>
+    <defaultcontrol always="true">3012</defaultcontrol>
+    <onload>Dialog.Close(fullscreeninfo,true)</onload>
+    <onload>Dialog.Close(videoosd,true)</onload>
+    <include>Animation_FadeIn</include>
+    <include>Animation_FadeOut</include>
+    <controls>
+        <include content="Kozie_UpNext_Popup">
+            <param name="heading">Next episode in [COLOR fff20d30]$INFO[Window.Property(remaining)][/COLOR] s</param>
+            <param name="heading_long">Next episode in [COLOR fff20d30]$INFO[Window.Property(remaining_time)][/COLOR]</param>
+            <param name="primary_label">Play next</param>
+        </include>
+    </controls>
+</window>
