@@ -102,6 +102,13 @@
 					<visible>false</visible>
 					<control type="toggle"/>
 				</setting>
+				<setting id="subs_margin_base" type="string" label="32000" help="">
+					<level>4</level>
+					<default/>
+					<constraints><allowempty>true</allowempty></constraints>
+					<visible>false</visible>
+					<control type="edit" format="string"/>
+				</setting>
 				<setting id="subs_size17_done" type="boolean" label="32000" help="">
 					<level>4</level>
 					<default>false</default>

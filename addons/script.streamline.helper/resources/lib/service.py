@@ -15,7 +15,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from . import appearance, kodi, rowcopy, subtitles, tmdbh
+from . import appearance, kodi, rowcopy, subtitlelift, subtitles, tmdbh
 from .text import addon, t
 
 SKIN = "skin.streamline"
@@ -136,10 +136,21 @@ class Player(xbmc.Player):
     def __init__(self, monitor):
         super().__init__()
         self.monitor = monitor
+        self._lift_running = False
 
     def onAVStarted(self):
         subtitles.on_playback_started(self.monitor)
         threading.Thread(target=self._cover_fallback, name="kozie-cover", daemon=True).start()
+        if not self._lift_running:
+            self._lift_running = True
+            threading.Thread(target=self._follow_for_lift, name="kozie-subtitle-lift", daemon=True).start()
+
+    def _follow_for_lift(self):
+        # Subtitles sit above the playback bar while it is up (subtitlelift.py).
+        try:
+            subtitlelift.follow_playback(self, self.monitor)
+        finally:
+            self._lift_running = False
 
     def _cover_fallback(self):
         # Safety net: if Kodi never opens the full screen player (an add-on playing in a window, or Back
@@ -222,6 +233,10 @@ def run():
         pass
     try:
         appearance.publish_subtitle_size()
+    except (RuntimeError, ValueError, TypeError):
+        pass
+    try:
+        subtitlelift.restore()  # in case Kodi stopped while subtitles were lifted
     except (RuntimeError, ValueError, TypeError):
         pass
     try:

@@ -49,6 +49,13 @@ These are the review rules. A change that breaks one doesn't merge.
 - Player: icons only, no words under buttons; Audio/Subtitles open on OK in a compact bottom-right
   list (language names, a tick, Off first); subtitle size in the list; calm black start cover.
 - Subtitles: no black box; a4kSubtitles recommended; auto-load when none in her language.
+- Subtitles lift while the player controls are up, to just above them: 13.5% with the bar alone
+  (paused, seeking), 19% with the full controls, back to the viewer's own margin after (Kozie
+  Helper `subtitlelift.py`, measured on Kodi 21 at 1080p). Kodi can't move a line already on
+  screen, so the lift applies from the next line.
+- Buttons: the player's buttons stay circles. Every other button, in every other menu and dialog,
+  is a rounded rectangle with the most rounding it can take (fully rounded ends, radius = half
+  the button's height). One button include, one shape.
 - Plays nothing itself: Play goes to TMDb Helper and whatever player the viewer set up.
 - Kozie Settings is one screen (Kozie Helper's window, restyled to the new tokens).
 - Light on memory: no blur, no preloading off-screen cards, one background image at a time.
@@ -87,6 +94,7 @@ shared layout in M6 instead of bespoke screens.
 - One milestone at a time; each ends with screenshots and a TV check by Jimmy.
 - Commits on `kozie-next` only. `source` and the published repository keep Kozie 1.x until M7.
 - Kozie 1.x gets fixes only, no new features, while Kozie Next is built.
+- Nothing is loaded onto her Shield until Kozie Next is finished: no 1.x releases in the meantime.
 
 ## Status
 
