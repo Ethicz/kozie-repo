@@ -125,14 +125,23 @@ shared layout in M6 instead of bespoke screens.
   (search.py), which keeps the query; no Kodi keyboard involved.
 - The one button shape exists now (Kozie.Key): rounded like the cards, faint white at rest, white
   with dark text under focus.
-- My List opens the Trakt watchlist when signed in, otherwise Kozie's Trakt sign-in. That sign-in
-  asks a yes/no question, which needs M5's dialog; Kodi shows nothing until then.
-- Not done: voice search ("Hold OK to talk" in the concept). Kodi's Android voice input comes
-  through its keyboard window, so it lands with M5's keyboard.
+- My List opens the Trakt watchlist when signed in, otherwise Kozie's Trakt sign-in (its first
+  message now shows in M5's pop-up; checked on the test copy, 4 Dec).
+- Voice search ("Hold OK to talk" in the concept): on Android the remote's microphone types into
+  Kodi's keyboard window, which exists now. The Search page itself has no voice key yet.
 
-**M5 moves first among the dialogs: Kodi crashes without a keyboard window.** Anything that asks
-for text (an add-on's search, a sign-in) opens DialogKeyboard.xml; with none in the skin, Kodi 21
-segfaults (seen on the test copy, 4 Dec). Keyboard and yes/no come before any TV install.
+**M5, first part built (4 Dec 2026):** the two dialogs needed before any TV test.
+- Keyboard (next/screens/keyboard.md): solid screen, 13-key rows filled from Kodi's layouts,
+  Done/Delete/Clear/Cancel down the right, Shift/Caps/Symbols/Space/cursor along the bottom,
+  layout switch, Show password inside the box. Shift, Caps and Symbols show a small red dot
+  while on. Kodi no longer crashes when an add-on asks for text.
+- Pop-up for yes/no, OK and progress (next/screens/dialogs.md): fixed centred panel, content
+  centred in it, text grows to four lines then scrolls, Kodi picks the focused button.
+- Shared button look for real button controls (Kozie.Button.Look, Kozie.Button.Toggle).
+- Checked on the test copy with a throwaway test add-on (not in the repo): every pop-up type,
+  focus in each, typing, Shift/Symbols, password mode.
+- Rest of M5 to do: select list, busy spinner, notification, number pad, context menu,
+  Kozie Settings.
 
 **Known outside problem:** TMDb Helper 6.22.7, on a row whose saved copy is out of date, logs
 "Showing expired widget list" and then returns nothing, and its background refresh never runs.
@@ -163,6 +172,15 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
 - A static item's label that is a bare number is read as a Kodi string id: write `$NUMBER[4]`.
 - `NotifyAll(Kozie,Name)` from the skin reaches a Python `Monitor.onNotification` as sender
   "Kozie", method "Other.Name": fast enough for key presses, no script start each time.
+- A window's `<defaultcontrol>` overrides the focus a Kodi dialog chooses for itself, and if it
+  names a hidden control nothing gets focus (the OK pop-up hides No). Leave it out of
+  DialogConfirm.xml.
+- Kodi reads the first of a repeated tag, so a control that changes the shared look puts its own
+  `<font>` or `<align>` before the `<include>`.
+- Kodi resolves a constant in an "auto" size's text but not in its `min`/`max`, so those numbers
+  live in an include in Tokens.xml (Kozie.Dialog.TextHeight). A test keeps "auto" out of windows.
+- A textbox with an auto height reports its real height, so a grouplist closes up behind it; a
+  grouplist with `<align>center</align>` centres its content along its direction.
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
 

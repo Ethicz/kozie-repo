@@ -73,6 +73,16 @@ class Tokens(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertNotRegex(text, r"\b[0-9A-Fa-f]{8}\b", "use a colour name")
 
+    def test_auto_sizes_live_only_in_tokens(self):
+        # Kodi resolves the "auto" but not a constant in its min/max, so those stay in Tokens.xml.
+        for path in window_files():
+            if path.name == "Tokens.xml":
+                continue
+            for el in ET.parse(path).iter():
+                if el.tag in {"width", "height"}:
+                    with self.subTest(file=path.name, tag=el.tag):
+                        self.assertNotEqual((el.text or "").strip(), "auto")
+
     def test_plain_number_settings_live_only_in_tokens(self):
         for path in window_files():
             if path.name == "Tokens.xml":

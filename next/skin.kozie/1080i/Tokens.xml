@@ -100,6 +100,56 @@
     <constant name="Kozie.Key.WideW">232</constant>
     <constant name="Kozie.Key.WideStep">240</constant>
 
+    <!-- One gap between buttons in a row or column. -->
+    <constant name="Kozie.Gap">8</constant>
+    <!-- The red "on" dot on a toggle key, top-right corner. Size matches tools/make_media.py DOT. -->
+    <constant name="Kozie.Dot">12</constant>
+    <constant name="Kozie.Dot.Inset">8</constant>
+
+    <!-- Keyboard: Kodi's typing dialog. 13 keys wide (the longest Kodi layout row), a column of
+         actions on the right, Shift/Caps/Symbols/Space/cursor along the bottom. Centred. -->
+    <constant name="Kozie.Keyboard.Left">344</constant>
+    <constant name="Kozie.Keyboard.Top">264</constant>
+    <constant name="Kozie.Keyboard.W">1232</constant>
+    <constant name="Kozie.Keyboard.HeadingH">48</constant>
+    <constant name="Kozie.Keyboard.EditTop">64</constant>
+    <constant name="Kozie.Keyboard.EditH">80</constant>
+    <constant name="Kozie.Keyboard.TextLeft">24</constant>
+    <constant name="Kozie.Keyboard.TextW">960</constant>
+    <constant name="Kozie.Keyboard.RevealLeft">1020</constant>
+    <constant name="Kozie.Keyboard.RevealTop">76</constant>
+    <constant name="Kozie.Keyboard.RevealW">200</constant>
+    <constant name="Kozie.Keyboard.RevealH">56</constant>
+    <constant name="Kozie.Keyboard.HintTop">152</constant>
+    <constant name="Kozie.Keyboard.HintH">40</constant>
+    <constant name="Kozie.Keyboard.HintCodeW">160</constant>
+    <constant name="Kozie.Keyboard.HintListLeft">176</constant>
+    <constant name="Kozie.Keyboard.HintListW">1056</constant>
+    <constant name="Kozie.Keyboard.KeysTop">200</constant>
+    <constant name="Kozie.Keyboard.KeysW">928</constant>
+    <constant name="Kozie.Keyboard.Row2Top">144</constant>
+    <constant name="Kozie.Keyboard.Row3Top">216</constant>
+    <constant name="Kozie.Keyboard.ActionsTop">488</constant>
+    <constant name="Kozie.Keyboard.SideLeft">952</constant>
+    <constant name="Kozie.Keyboard.SideW">280</constant>
+    <constant name="Kozie.Keyboard.SideH">280</constant>
+    <constant name="Kozie.Keyboard.ModW">160</constant>
+    <constant name="Kozie.Keyboard.SpaceW">280</constant>
+    <constant name="Kozie.Keyboard.ModDotLeft">140</constant>
+
+    <!-- Dialog: the yes/no, OK and progress pop-up, centred. Its content is a column centred
+         inside the panel; the text grows with what it says, up to four lines, then scrolls. -->
+    <constant name="Kozie.Dialog.Left">480</constant>
+    <constant name="Kozie.Dialog.Top">340</constant>
+    <constant name="Kozie.Dialog.W">960</constant>
+    <constant name="Kozie.Dialog.H">400</constant>
+    <constant name="Kozie.Dialog.Inset">48</constant>
+    <constant name="Kozie.Dialog.InnerW">864</constant>
+    <constant name="Kozie.Dialog.InnerH">304</constant>
+    <constant name="Kozie.Dialog.Space">16</constant>
+    <constant name="Kozie.Dialog.HeadingH">48</constant>
+    <constant name="Kozie.Dialog.ButtonW">264</constant>
+
     <!-- Toast: small panel in the top-right corner for background progress. -->
     <constant name="Kozie.Toast.Left">1392</constant>
     <constant name="Kozie.Toast.Top">48</constant>
@@ -116,9 +166,18 @@
     <!-- Motion, in milliseconds. -->
     <constant name="Kozie.Time.Quick">160</constant>
     <constant name="Kozie.Time.Move">280</constant>
+    <!-- Long dialog text: wait, scroll, wait again before starting over. -->
+    <constant name="Kozie.Time.ReadDelay">3000</constant>
+    <constant name="Kozie.Time.ReadScroll">4000</constant>
+    <constant name="Kozie.Time.ReadRepeat">6000</constant>
 
     <!-- Kodi reads scroll times as plain numbers, not tokens, so the one value lives here. -->
     <include name="Kozie.Scroll">
         <scrolltime tween="cubic" easing="out">280</scrolltime>
+    </include>
+    <!-- Dialog text sized to what it says: one line at least, four at most (then it scrolls).
+         Kodi doesn't resolve constants in an auto height's min/max, so the numbers live here. -->
+    <include name="Kozie.Dialog.TextHeight">
+        <height min="36" max="144">auto</height>
     </include>
 </includes>

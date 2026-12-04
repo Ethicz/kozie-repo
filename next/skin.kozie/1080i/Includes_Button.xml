@@ -46,4 +46,50 @@
             </control>
         </definition>
     </include>
+    <!--
+        Kozie.Button.Look: the same shape for a real button control (dialogs, the keyboard).
+        Goes inside a <control type="button">, "radiobutton" or "edit"; the control sets its size.
+    -->
+    <include name="Kozie.Button.Look">
+        <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texturenofocus>
+        <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texturefocus>
+        <font>Kozie.Button</font>
+        <textcolor>Kozie.Text</textcolor>
+        <focusedcolor>Kozie.Ground</focusedcolor>
+        <align>center</align>
+        <aligny>center</aligny>
+    </include>
+
+    <!--
+        Kozie.Button.Toggle: a key that stays on (Shift, Caps, Symbols). Kodi marks it selected;
+        a small red dot in the top-right corner says so. Red as an accent, never as focus.
+    -->
+    <include name="Kozie.Button.Toggle">
+        <include>Kozie.Button.Look</include>
+        <radioposx>Kozie.Keyboard.ModDotLeft</radioposx>
+        <radioposy>Kozie.Dot.Inset</radioposy>
+        <radiowidth>Kozie.Dot</radiowidth>
+        <radioheight>Kozie.Dot</radioheight>
+        <textureradioonfocus colordiffuse="Kozie.Red">kozie/dot.png</textureradioonfocus>
+        <textureradioonnofocus colordiffuse="Kozie.Red">kozie/dot.png</textureradioonnofocus>
+        <textureradioofffocus/>
+        <textureradiooffnofocus/>
+    </include>
+    <!--
+        Kozie.Keyboard.Key: one letter key. Kodi labels it from the active layout and hides it
+        when the row is shorter, so up/down point at the same column in the next row and Kodi
+        walks past any hidden key in the same direction.
+          id, up, down  control ids
+    -->
+    <include name="Kozie.Keyboard.Key">
+        <definition>
+            <control type="button" id="$PARAM[id]">
+                <width>Kozie.Key.W</width>
+                <height>Kozie.Key.H</height>
+                <onup>$PARAM[up]</onup>
+                <ondown>$PARAM[down]</ondown>
+                <include>Kozie.Button.Look</include>
+            </control>
+        </definition>
+    </include>
 </includes>
