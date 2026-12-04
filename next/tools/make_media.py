@@ -7,10 +7,18 @@ sizes in 1080i/Tokens.xml, so a change there means running this again.
 """
 from pathlib import Path
 
+import math
+
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path(__file__).resolve().parents[1] / "skin.kozie" / "media" / "kozie"
+# Kodi asks the skin for these by name (notifications: info, warning, error), at the media root.
+MEDIA = OUT.parent
+ICON_FONT = Path(__file__).resolve().parents[1] / "skin.kozie" / "fonts" / "fa-solid-900.ttf"
+NOTE_ICONS = {"DefaultIconInfo.png": ("\uf05a", (255, 255, 255)),
+              "DefaultIconWarning.png": ("\uf071", (255, 255, 255)),
+              "DefaultIconError.png": ("\uf057", (242, 13, 48))}   # Kozie red, the one accent
 RADIUS = 8          # the one corner radius: cards, buttons and panels, px at 1080p
 RING = 4            # focus ring thickness
 DOT = 12            # the "on" mark on a toggle key (Shift, Caps, Symbols)
@@ -24,6 +32,7 @@ REST_TOP, REST_BOTTOM = 0.19, 0.06   # fill opacity, top to bottom (darker, Jimm
 EDGE_BASE, EDGE_SHINE = 0.12, 0.62   # border opacity, plus the shine at the very top
 FOCUS_BOTTOM = 222  # focused button: white at the top shading to this grey
 EDGE_BOTTOM = 196   # and a slightly darker lower edge
+SPINNER, SPINNER_WIDTH = 64, 6   # loading spinner size and ring width
 
 
 def rounded(size, radius, outline=0):
@@ -79,6 +88,40 @@ def glass(size, focused):
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGBA")
 
 
+def spinner(size, width):
+    """The loading spinner: three quarters of a ring with round ends; the skin turns it."""
+    w, h = size
+    big = Image.new("L", (w * SCALE, h * SCALE), 0)
+    d = ImageDraw.Draw(big)
+    pad = width * SCALE // 2 + SCALE
+    box = (pad, pad, w * SCALE - 1 - pad, h * SCALE - 1 - pad)
+    d.arc(box, start=0, end=270, fill=255, width=width * SCALE)
+    r = width * SCALE // 2
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    rad = (box[2] - box[0]) / 2 - r
+    for angle in (0, 270):    # round ends
+        x = cx + rad * math.cos(math.radians(angle))
+        y = cy + rad * math.sin(math.radians(angle))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=255)
+    alpha = big.resize(size, Image.LANCZOS)
+    img = Image.new("RGBA", size, (255, 255, 255, 0))
+    img.putalpha(alpha)
+    return img
+
+
+def glyph(char, colour, size=64):
+    """One Font Awesome icon, centred on a clear square."""
+    big = size * SCALE
+    img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    font = ImageFont.truetype(str(ICON_FONT), int(big * 0.8))
+    d = ImageDraw.Draw(img)
+    box = d.textbbox((0, 0), char, font=font)
+    x = (big - (box[2] - box[0])) / 2 - box[0]
+    y = (big - (box[3] - box[1])) / 2 - box[1]
+    d.text((x, y), char, font=font, fill=colour + (255,))
+    return img.resize((size, size), Image.LANCZOS)
+
+
 def gradient(size, horizontal):
     """White fading from opaque to clear: left-to-right, or bottom-to-top."""
     w, h = size
@@ -107,6 +150,9 @@ def main():
     rounded((DOT, DOT), DOT // 2).save(OUT / "dot.png")
     glass(GLASS, focused=False).save(OUT / "button.png")
     glass(GLASS, focused=True).save(OUT / "button-focus.png")
+    spinner((SPINNER, SPINNER), SPINNER_WIDTH).save(OUT / "spinner.png")
+    for name, (char, colour) in NOTE_ICONS.items():
+        glyph(char, colour).save(MEDIA / name)
     gradient((256, 8), horizontal=True).save(OUT / "fade-left.png")
     gradient((8, 256), horizontal=False).save(OUT / "fade-bottom.png")
     print("wrote", sorted(p.name for p in OUT.glob("*.png")))

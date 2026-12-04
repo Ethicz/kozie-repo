@@ -153,3 +153,7 @@ msgstr ""
 msgctxt "#31064"
 msgid "Symbols"
 msgstr ""
+
+msgctxt "#31070"
+msgid "Options"
+msgstr ""

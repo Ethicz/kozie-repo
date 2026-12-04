@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The options menu (hold OK, or the menu key): the same sheet as pick-from-a-list, headed
+    "Options" (from inside the menu Kodi can't see the title it was opened on). Layout notes: next/screens/lists-and-menus.md.
+
+    Ids are Kodi's (xbmc/dialogs/GUIDialogContextMenu.cpp): 996 the list Kodi fills with copies
+    of button 1000 (ids 1001 and up). No 999 on purpose: with that background image Kodi moves the
+    menu next to whatever had focus; without it the sheet stays on the right where it belongs.
+-->
+<window>
+    <defaultcontrol>996</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
+    <controls>
+        <include>Kozie.Sheet.Back</include>
+        <control type="group">
+            <left>Kozie.Sheet.Left</left>
+            <control type="label">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.HeadingTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$LOCALIZE[31070]</label>
+            </control>
+            <control type="button" id="1000">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.ListTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Item.H</height>
+                <font>Kozie.Body</font>
+                <align>left</align>
+                <textoffsetx>Kozie.Item.TextLeft</textoffsetx>
+                <include>Kozie.Button.Look</include>
+            </control>
+            <control type="grouplist" id="996">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.ListTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.ListH</height>
+                <itemgap>Kozie.Gap</itemgap>
+            </control>
+        </control>
+    </controls>
+</window>

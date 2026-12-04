@@ -69,6 +69,10 @@ These are the review rules. A change that breaks one doesn't merge.
   tools/make_media.py (button.png, button-focus.png).
 - Backspace is called Backspace, not Delete (Jimmy, 4 Dec).
 - Plays nothing itself: Play goes to TMDb Helper and whatever player the viewer set up.
+- One look for add-ons (Jimmy, 4 Dec): every add-on that uses Kodi's pop-ups gets Kozie's; one
+  source picker for all of them; add-ons with their own screens restyled one by one (Kodi uses
+  a skin file of the same name), or switched to Kodi's list by Kozie Helper where they allow it.
+- Lists and menus are a sheet from the right; typing is a sheet from the bottom.
 - Kozie Settings is one screen (Kozie Helper's window, restyled to the new tokens).
 - Light on memory: no blur, no preloading off-screen cards, one background image at a time.
 
@@ -147,8 +151,13 @@ shared layout in M6 instead of bespoke screens.
 - Shared button look for real button controls (Kozie.Button.Look, Kozie.Button.Toggle).
 - Checked on the test copy with a throwaway test add-on (not in the repo): every pop-up type,
   focus in each, typing, Shift/Symbols, password mode.
-- Rest of M5 to do: select list, busy spinner, notification, number pad, context menu,
-  Kozie Settings.
+- Second part built (4 Dec 2026): pick from a list and the options menu as a sheet from the
+  right (next/screens/lists-and-menus.md); the detailed list is Kozie's one source picker (any
+  add-on's "Play with" or source list looks the same); loading spinner, notifications, number
+  pad, text viewer (next/screens/dialogs.md). Checked on the test copy with the throwaway test
+  add-on, plus TMDb Helper's real options menu on a poster.
+- Rest of M5 to do: Kozie Settings in the new style; restyling add-on screens that don't use
+  Kodi's pop-ups (one at a time, for the add-ons on her box: waiting on that list from Jimmy).
 
 **Known outside problem:** TMDb Helper 6.22.7, on a row whose saved copy is out of date, logs
 "Showing expired widget list" and then returns nothing, and its background refresh never runs.
@@ -194,6 +203,13 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
   hide Kodi's with a clear text colour and draw a label over it.
 - Kodi 21 maps holding OK in its keyboard to `VoiceRecognizer` already; a keymap section for a
   skin's own window is `window<id>` (window1103 for Custom_1103), Kodi adds 10000 to the id.
+- A list label's `selectedcolor` defaults to clear: a selected item (the current choice, a
+  multi-select pick) shows no text unless every label sets it.
+- Kodi pulses a focused button's texture unless `<pulseonselect>false</pulseonselect>`.
+- The options menu moves itself next to the focused control when the skin has a control 999
+  (its background); leave 999 out to keep it where the skin puts it. Inside it, `ListItem.*`
+  is empty: the menu can't show the title it was opened on.
+- Notifications ask the skin for DefaultIconInfo.png, DefaultIconWarning.png, DefaultIconError.png.
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
 

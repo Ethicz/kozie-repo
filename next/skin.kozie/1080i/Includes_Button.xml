@@ -58,6 +58,8 @@
         <font>Kozie.Button</font>
         <textcolor>Kozie.Text</textcolor>
         <focusedcolor>Kozie.Ground</focusedcolor>
+        <!-- Kodi pulses a focused button's texture by default; Kozie's focus stays still. -->
+        <pulseonselect>false</pulseonselect>
         <align>center</align>
         <aligny>center</aligny>
     </include>
@@ -96,6 +98,229 @@
                 <onup>$PARAM[up]</onup>
                 <ondown>$PARAM[down]</ondown>
                 <include>Kozie.Button.Look</include>
+            </control>
+        </definition>
+    </include>
+    <!--
+        Kozie.Sheet.Motion: a sheet slides in from the right as it opens and back out as it closes.
+        Goes at the top of a window, beside its other window-level tags.
+    -->
+    <include name="Kozie.Sheet.Motion">
+        <animation type="WindowOpen">
+            <effect type="slide" start="Kozie.Sheet.W,0" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out"/>
+        </animation>
+        <animation type="WindowClose">
+            <effect type="slide" start="0,0" end="Kozie.Sheet.W,0" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
+        </animation>
+    </include>
+
+    <!--
+        Kozie.Sheet.Back: the sheet itself, solid ground on the right, its left edge fading into
+        the page so the art behind stays in view.
+    -->
+    <include name="Kozie.Sheet.Back">
+        <control type="image">
+            <left>Kozie.Sheet.FadeLeft</left>
+            <width>Kozie.Sheet.FadeW</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Ground" flipx="true">kozie/fade-left.png</texture>
+        </control>
+        <control type="image">
+            <left>Kozie.Sheet.Left</left>
+            <width>Kozie.Sheet.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
+        </control>
+    </include>
+
+    <!--
+        Kozie.Item: a plain row in a sheet's list. Nothing behind it at rest; the white glass
+        under focus. Label left, Label2 (a detail, e.g. the current choice) right, dim; a tick
+        when Kodi marks the item selected (the current choice, or picked in a multi-select).
+        Every label sets selectedcolor: Kodi draws a selected item's text in it, clear if unset.
+          focused  condition for the focus look
+    -->
+    <include name="Kozie.Item">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Item.H</height>
+                <texture border="Kozie.Panel.Slice">kozie/button-focus.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.TextLeft</left>
+                <width>Kozie.Item.LabelW</width>
+                <height>Kozie.Item.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.TextLeft</left>
+                <width>Kozie.Item.LabelW</width>
+                <height>Kozie.Item.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.Label2Left</left>
+                <width>Kozie.Item.Label2W</width>
+                <height>Kozie.Item.H</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.Label2Left</left>
+                <width>Kozie.Item.Label2W</width>
+                <height>Kozie.Item.H</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.TickLeft</left>
+                <width>Kozie.Item.TickW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>&#xf00c;</label>
+                <visible>ListItem.IsSelected + !$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.TickLeft</left>
+                <width>Kozie.Item.TickW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>&#xf00c;</label>
+                <visible>ListItem.IsSelected + $PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Detail: a source row (the one source picker). The add-on's picture, the name, and
+        its details underneath (quality, size, where from: Label2). Same focus look as Kozie.Item.
+          focused  condition for the focus look
+    -->
+    <include name="Kozie.Detail">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Detail.H</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/button.png</texture>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Detail.H</height>
+                <texture border="Kozie.Panel.Slice">kozie/button-focus.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <left>Kozie.Detail.IconInset</left>
+                <top>Kozie.Detail.IconInset</top>
+                <width>Kozie.Detail.Icon</width>
+                <height>Kozie.Detail.Icon</height>
+                <aspectratio>keep</aspectratio>
+                <texture>$INFO[ListItem.Icon]</texture>
+            </control>
+            <control type="label">
+                <left>Kozie.Detail.TextLeft</left>
+                <top>Kozie.Detail.LabelTop</top>
+                <width>Kozie.Detail.TextW</width>
+                <height>Kozie.Detail.LabelH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Detail.TextLeft</left>
+                <top>Kozie.Detail.LabelTop</top>
+                <width>Kozie.Detail.TextW</width>
+                <height>Kozie.Detail.LabelH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Detail.TextLeft</left>
+                <top>Kozie.Detail.Label2Top</top>
+                <width>Kozie.Detail.TextW</width>
+                <height>Kozie.Detail.LabelH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Detail.TextLeft</left>
+                <top>Kozie.Detail.Label2Top</top>
+                <width>Kozie.Detail.TextW</width>
+                <height>Kozie.Detail.LabelH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.TickLeft</left>
+                <width>Kozie.Item.TickW</width>
+                <height>Kozie.Detail.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>&#xf00c;</label>
+                <visible>ListItem.IsSelected + !$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.TickLeft</left>
+                <width>Kozie.Item.TickW</width>
+                <height>Kozie.Detail.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>&#xf00c;</label>
+                <visible>ListItem.IsSelected + $PARAM[focused]</visible>
             </control>
         </definition>
     </include>

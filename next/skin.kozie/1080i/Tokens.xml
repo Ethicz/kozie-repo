@@ -164,13 +164,96 @@
     <constant name="Kozie.Dialog.HeadingH">48</constant>
     <constant name="Kozie.Dialog.ButtonW">264</constant>
 
+    <!-- Sheet: lists and menus slide in from the right (pick-from-a-list, the options menu),
+         full height, with the page still visible on the left. -->
+    <constant name="Kozie.Sheet.Left">1160</constant>
+    <constant name="Kozie.Sheet.W">760</constant>
+    <constant name="Kozie.Sheet.FadeLeft">840</constant>
+    <constant name="Kozie.Sheet.FadeW">320</constant>
+    <constant name="Kozie.Sheet.Inset">64</constant>
+    <constant name="Kozie.Sheet.InnerW">632</constant>
+    <constant name="Kozie.Sheet.HeadingTop">88</constant>
+    <constant name="Kozie.Sheet.HeadingH">48</constant>
+    <constant name="Kozie.Sheet.CountTop">136</constant>
+    <constant name="Kozie.Sheet.CountH">32</constant>
+    <constant name="Kozie.Sheet.ListTop">192</constant>
+    <constant name="Kozie.Sheet.ListH">720</constant>
+    <constant name="Kozie.Sheet.ButtonsTop">936</constant>
+    <constant name="Kozie.Sheet.ButtonW">200</constant>
+    <!-- A plain row in a sheet: 64 high, 8 apart. -->
+    <constant name="Kozie.Item.H">64</constant>
+    <constant name="Kozie.Item.Step">72</constant>
+    <constant name="Kozie.Item.TextLeft">24</constant>
+    <constant name="Kozie.Item.LabelW">392</constant>
+    <constant name="Kozie.Item.Label2Left">424</constant>
+    <constant name="Kozie.Item.Label2W">144</constant>
+    <constant name="Kozie.Item.TickLeft">576</constant>
+    <constant name="Kozie.Item.TickW">56</constant>
+    <!-- A source row (picture, name, details): 112 high, 8 apart. -->
+    <constant name="Kozie.Detail.H">112</constant>
+    <constant name="Kozie.Detail.Step">120</constant>
+    <constant name="Kozie.Detail.IconInset">16</constant>
+    <constant name="Kozie.Detail.Icon">80</constant>
+    <constant name="Kozie.Detail.TextLeft">112</constant>
+    <constant name="Kozie.Detail.TextW">464</constant>
+    <constant name="Kozie.Detail.LabelTop">16</constant>
+    <constant name="Kozie.Detail.LabelH">40</constant>
+    <constant name="Kozie.Detail.Label2Top">56</constant>
+
+    <!-- Loading spinner: a small dark disc in the middle of the screen. -->
+    <constant name="Kozie.Busy.Left">904</constant>
+    <constant name="Kozie.Busy.Top">484</constant>
+    <constant name="Kozie.Busy.Size">112</constant>
+    <constant name="Kozie.Busy.Inset">24</constant>
+    <constant name="Kozie.Busy.SpinSize">64</constant>
+    <constant name="Kozie.Time.Spin">900</constant>
+
+    <!-- Notification: top right; slides down below the background progress panel when both show. -->
+    <constant name="Kozie.Note.H">112</constant>
+    <constant name="Kozie.Note.Icon">64</constant>
+    <constant name="Kozie.Note.TextLeft">104</constant>
+    <constant name="Kozie.Note.TextW">472</constant>
+    <constant name="Kozie.Note.CaptionTop">18</constant>
+    <constant name="Kozie.Note.TextTop">56</constant>
+    <constant name="Kozie.Note.Below">144</constant>
+
+    <!-- Number pad: PINs, times, jumping to a minute. Centred. -->
+    <constant name="Kozie.Numeric.Left">696</constant>
+    <constant name="Kozie.Numeric.Top">262</constant>
+    <constant name="Kozie.Numeric.W">528</constant>
+    <constant name="Kozie.Numeric.H">556</constant>
+    <constant name="Kozie.Numeric.InnerW">432</constant>
+    <constant name="Kozie.Numeric.DisplayTop">112</constant>
+    <constant name="Kozie.Numeric.DisplayH">80</constant>
+    <constant name="Kozie.Numeric.DisplayLeft">76</constant>
+    <constant name="Kozie.Numeric.DisplayW">280</constant>
+    <constant name="Kozie.Numeric.NextLeft">368</constant>
+    <constant name="Kozie.Numeric.KeysTop">216</constant>
+    <constant name="Kozie.Numeric.KeyW">136</constant>
+    <constant name="Kozie.Numeric.Col1">148</constant>
+    <constant name="Kozie.Numeric.Col2">296</constant>
+    <constant name="Kozie.Numeric.Row1">76</constant>
+    <constant name="Kozie.Numeric.Row2">152</constant>
+    <constant name="Kozie.Numeric.Row3">228</constant>
+
+    <!-- Text viewer: changelogs, add-on descriptions, long messages. Centred. -->
+    <constant name="Kozie.Reader.Left">240</constant>
+    <constant name="Kozie.Reader.Top">100</constant>
+    <constant name="Kozie.Reader.W">1440</constant>
+    <constant name="Kozie.Reader.H">880</constant>
+    <constant name="Kozie.Reader.TextTop">136</constant>
+    <constant name="Kozie.Reader.TextW">1280</constant>
+    <constant name="Kozie.Reader.TextH">680</constant>
+    <constant name="Kozie.Reader.BarLeft">1360</constant>
+    <constant name="Kozie.Reader.BarW">8</constant>
+
     <!-- Toast: small panel in the top-right corner for background progress. -->
-    <constant name="Kozie.Toast.Left">1392</constant>
+    <constant name="Kozie.Toast.Left">1272</constant>
     <constant name="Kozie.Toast.Top">48</constant>
-    <constant name="Kozie.Toast.W">480</constant>
+    <constant name="Kozie.Toast.W">600</constant>
     <constant name="Kozie.Toast.H">128</constant>
     <constant name="Kozie.Toast.Inset">24</constant>
-    <constant name="Kozie.Toast.InnerW">432</constant>
+    <constant name="Kozie.Toast.InnerW">552</constant>
     <constant name="Kozie.Toast.LineH">36</constant>
     <constant name="Kozie.Toast.LineTop">56</constant>
     <constant name="Kozie.Toast.BarTop">100</constant>
