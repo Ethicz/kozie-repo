@@ -5,7 +5,8 @@ query is kept in two Home window properties: Kozie.Search.Query to show, Kozie.S
 in the results row's address. A notification is quick (no script start per key press), so typing
 keeps up with the remote.
 
-Keys: a-z, 0-9, and the words space, del, clear.
+Keys: a-z, 0-9, the words space, del, clear, and apos, dash, amp for ' - & (a builtin's
+arguments can't carry those characters themselves).
 """
 from urllib.parse import quote_plus
 
@@ -17,6 +18,7 @@ QUERY = "Kozie.Search.Query"
 QUERY_URL = "Kozie.Search.QueryUrl"
 MAX_LEN = 60
 LETTERS = set("abcdefghijklmnopqrstuvwxyz0123456789")
+NAMED = {"apos": "'", "dash": "-", "amp": "&"}
 
 
 def apply(query, key):
@@ -31,6 +33,8 @@ def apply(query, key):
         return query + " " if query and not query.endswith(" ") else query
     if key in LETTERS:
         return query + key
+    if key in NAMED:
+        return query + NAMED[key]
     return query
 
 

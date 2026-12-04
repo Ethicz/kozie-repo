@@ -119,18 +119,21 @@ msgctxt "#31043"
 msgid "Clear"
 msgstr ""
 
-msgctxt "#31044"
-msgid "Start typing to search."
-msgstr ""
 
-msgctxt "#31045"
-msgid "Searching…"
-msgstr ""
 
 msgctxt "#31046"
 msgid "No results. Try fewer letters."
 msgstr ""
 
-msgctxt "#31047"
-msgid "Results"
+
+msgctxt "#31048"
+msgid "Trending movies"
+msgstr ""
+
+msgctxt "#31049"
+msgid "Trending shows"
+msgstr ""
+
+msgctxt "#31050"
+msgid "People"
 msgstr ""

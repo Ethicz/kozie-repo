@@ -88,19 +88,17 @@
     <constant name="Kozie.Search.TextW">616</constant>
     <constant name="Kozie.Search.KeysTop">232</constant>
     <constant name="Kozie.Search.KeysW">720</constant>
-    <constant name="Kozie.Search.KeysH">432</constant>
-    <constant name="Kozie.Search.ActionsTop">664</constant>
+    <constant name="Kozie.Search.KeysH">288</constant>
+    <constant name="Kozie.Search.ActionsTop">528</constant>
     <constant name="Kozie.Search.ActionsH">72</constant>
     <constant name="Kozie.Search.ResultsLeft">976</constant>
-    <constant name="Kozie.Search.ResultsTop">176</constant>
-    <constant name="Kozie.Search.ResultsW">832</constant>
-    <constant name="Kozie.Search.ResultsH">904</constant>
-    <constant name="Kozie.Search.LabelTop">120</constant>
-    <constant name="Kozie.Search.LabelH">48</constant>
+    <constant name="Kozie.Search.ResultsTop">120</constant>
+    <constant name="Kozie.Search.ResultsW">944</constant>
+    <constant name="Kozie.Search.ResultsH">960</constant>
     <!-- Keys and buttons: W x H is the button; Step adds the 8 px gap. -->
-    <constant name="Kozie.Key.W">112</constant>
+    <constant name="Kozie.Key.W">64</constant>
     <constant name="Kozie.Key.H">64</constant>
-    <constant name="Kozie.Key.Step">120</constant>
+    <constant name="Kozie.Key.Step">72</constant>
     <constant name="Kozie.Key.StepV">72</constant>
     <constant name="Kozie.Key.WideW">232</constant>
     <constant name="Kozie.Key.WideStep">240</constant>

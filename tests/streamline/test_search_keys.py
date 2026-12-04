@@ -24,6 +24,12 @@ class SearchKeyTests(unittest.TestCase):
             q = search.apply(q, key)
         self.assertEqual(q, "nos f")                       # one space, never two
 
+    def test_punctuation_keys(self):
+        q = ""
+        for key in ("o", "apos", "b", "dash", "w", "amp"):
+            q = search.apply(q, key)
+        self.assertEqual(q, "o'b-w&")
+
     def test_delete_and_clear(self):
         self.assertEqual(search.apply("nosf", "del"), "nos")
         self.assertEqual(search.apply("", "del"), "")

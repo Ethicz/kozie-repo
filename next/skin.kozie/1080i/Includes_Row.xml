@@ -11,6 +11,11 @@
           path     TMDb Helper address, without the widget/reload parts
           card     Poster | Wide | Tile
           caption  true to print titles over the pictures
+          left     where Left from the first card goes (default the rail; Search uses its keys)
+          back     what Back does (default open the rail)
+          keep     true to keep the row in place (faded out) when empty, instead of hiding it.
+                   Kodi only re-reads a list's address while it is on screen, so a row whose
+                   address changes (Search) must never be hidden.
           last     highest row id on the page. Rows use consecutive ids from 5101; a row fades
                    out while a later row (an id above its own, up to last) has focus, so the
                    focused row always reads as the top of the page.
@@ -25,6 +30,9 @@
         <param name="card">Poster</param>
         <param name="caption">false</param>
         <param name="last">5199</param>
+        <param name="keep">false</param>
+        <param name="left">9000</param>
+        <param name="back">SetFocus(9000)</param>
         <definition>
             <control type="label" id="$PARAM[id]0">
                 <width>Kozie.Rows.W</width>
@@ -34,15 +42,17 @@
                 <textcolor>Kozie.Text</textcolor>
                 <label>$PARAM[label]</label>
                 <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])">Conditional</animation>
-                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+                <visible>$PARAM[keep] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+                <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="$PARAM[keep] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating">Conditional</animation>
             </control>
             <control type="list" id="$PARAM[id]">
                 <width>Kozie.Rows.W</width>
                 <height>Kozie.Card.$PARAM[card].ListH</height>
                 <orientation>horizontal</orientation>
-                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
-                <onleft>9000</onleft>
-                <onback>SetFocus(9000)</onback>
+                <visible>$PARAM[keep] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+                <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="$PARAM[keep] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating">Conditional</animation>
+                <onleft>$PARAM[left]</onleft>
+                <onback>$PARAM[back]</onback>
                 <include>Kozie.Scroll</include>
                 <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])">Conditional</animation>
                 <itemlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].H">

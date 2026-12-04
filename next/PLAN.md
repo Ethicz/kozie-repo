@@ -117,8 +117,9 @@ shared layout in M6 instead of bespoke screens.
 - Movies and TV Shows pages (Home layout, own rows), browse grid (Kodi's Videos window: genre
   tiles, My List, any folder), rail in the concept's shape (mark on top; Search, Home, Movies, TV
   Shows, My List, Kozie Settings; opens on the page you are on), warm background, Outfit headings.
-- Search (window 1103), from the concept: its own A-Z / 0-9 keys, Space, Delete, Clear, and results
-  (films, shows, people) updating live as you type. Keys send NotifyAll to Kozie Helper
+- Search (window 1103): a regular QWERTY keyboard (number row, ten straight columns, ' - &), Space,
+  Delete, Clear; results in three rows, Movies, TV Shows and People, updating live as you type, and
+  trending movies and shows before you type (Jimmy asked for a regular keyboard, 4 Dec). Keys send NotifyAll to Kozie Helper
   (search.py), which keeps the query; no Kodi keyboard involved.
 - The one button shape exists now (Kozie.Key): rounded like the cards, faint white at rest, white
   with dark text under focus.
@@ -150,8 +151,10 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
 - `Control.Move(9000,n)` at window load preselects the rail's item without giving it focus.
 - TMDb Helper genre items carry `plugin_category=<Genre>`, which Kodi shows as
   `Container.PluginCategory`; `Container.FolderName` is just the add-on's name.
-- A list loads its content address even while hidden: an address that must not load yet (TMDb
-  Helper search with no query opens the keyboard) has to be blank, not just hidden.
+- A list loads its content address when the window opens even if hidden, so an address that must
+  not load yet (TMDb Helper search with no query opens the keyboard) has to be blank. After that,
+  Kodi only re-reads the address while the list is visible: a row whose address changes must fade
+  out when empty, never hide (Kozie.Row `keep`).
 - A static item's label that is a bare number is read as a Kodi string id: write `$NUMBER[4]`.
 - `NotifyAll(Kozie,Name)` from the skin reaches a Python `Monitor.onNotification` as sender
   "Kozie", method "Other.Name": fast enough for key presses, no script start each time.
