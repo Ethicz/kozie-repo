@@ -83,7 +83,7 @@ class SubtitleStyleTests(unittest.TestCase):
         v = rpc.values
         self.assertEqual(v["subtitles.backgroundtype"], 1)  # soft shadow
         self.assertNotIn(v["subtitles.backgroundtype"], (2, 3))  # never a box
-        self.assertGreaterEqual(v["subtitles.fontsize"], 48)
+        self.assertEqual(v["subtitles.fontsize"], 44)  # 1.7: "Medium" (50 was a little too big)
         self.assertLessEqual(v["subtitles.fontsize"], 52)
         self.assertEqual(v["subtitles.fontsize"] % 2, 0)    # Kodi's step is 2
         self.assertIn(v["subtitles.style"], (1, 3))          # bold
@@ -644,3 +644,53 @@ class FewerLookupsTests(unittest.TestCase):
             self.assertTrue(tmdbh.ALLOWED.fullmatch(key))
         service = open(os.path.join(HELPER, "resources", "lib", "service.py"), encoding="utf-8").read()
         self.assertIn('getSettingBool("fewer_lookups_done")', service)
+
+
+class SubtitleSizeTests(unittest.TestCase):
+    """Kozie 1.7: subtitle size is a choice (Small 38, Medium 44, Large 50, Extra large 56)."""
+
+    def test_named_sizes(self):
+        self.assertEqual(appearance.SUBTITLE_SIZES,
+                         (("Small", 38), ("Medium", 44), ("Large", 50), ("Extra large", 56)))
+        with FakeRPC({"subtitles.fontsize": 50}):
+            self.assertEqual(appearance.subtitle_size(), ("Large", 50))
+        with FakeRPC({"subtitles.fontsize": 47}):
+            self.assertEqual(appearance.subtitle_size()[0], "47 px")
+
+    def test_next_size_wraps(self):
+        with FakeRPC({"subtitles.fontsize": 44}) as rpc:
+            self.assertEqual(appearance.next_subtitle_size(), "Large")
+            self.assertEqual(rpc.values["subtitles.fontsize"], 50)
+            appearance.next_subtitle_size()
+            self.assertEqual(appearance.next_subtitle_size(), "Small")
+            self.assertEqual(rpc.values["subtitles.fontsize"], 38)
+        with FakeRPC({"subtitles.fontsize": 47}) as rpc:  # an in-between size steps to the next one up
+            self.assertEqual(appearance.next_subtitle_size(), "Large")
+
+    def test_only_kozie_sizes_written(self):
+        with FakeRPC({"subtitles.fontsize": 44}):
+            with self.assertRaises(ValueError):
+                appearance.set_subtitle_size(200)
+
+    def test_old_kozie_default_shrinks_once_others_kept(self):
+        with FakeRPC({"subtitles.fontsize": 50}) as rpc:
+            self.assertTrue(appearance.smaller_default_subtitles())
+            self.assertEqual(rpc.values["subtitles.fontsize"], 44)
+        for own in (38, 42, 56, 60):
+            with FakeRPC({"subtitles.fontsize": own}) as rpc:
+                appearance.smaller_default_subtitles()
+                self.assertEqual(rpc.values["subtitles.fontsize"], own)
+        service = open(os.path.join(HELPER, "resources", "lib", "service.py"), encoding="utf-8").read()
+        self.assertIn('_once("subs_size17_done", appearance.smaller_default_subtitles)', service)
+
+    def test_reachable_from_settings_and_player(self):
+        import default
+        self.assertIn("subs_size_next", default.ACTIONS)
+        hub = open(os.path.join(HELPER, "resources", "lib", "hub.py"), encoding="utf-8").read()
+        self.assertIn('_opt("subsize", "Subtitle size"', hub)
+        skin = os.path.join(ROOT, "addons", "skin.streamline", "1080i")
+        osd = open(os.path.join(skin, "Includes_OSD.xml"), encoding="utf-8").read()
+        self.assertIn("RunScript(script.streamline.helper,action=subs_size_next)", osd)
+        self.assertIn("Window(Home).Property(Kozie.SubtitleSize)", osd)
+        subs = open(os.path.join(skin, "Custom_1147_OSD_SubtitleStreams.xml"), encoding="utf-8").read()
+        self.assertIn('<param name="size_row">true</param>', subs)

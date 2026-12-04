@@ -171,7 +171,9 @@ def options(section):
         b, bs = _onoff(appearance.big_text_on())
         c, cs = _onoff(appearance.high_contrast_on())
         m, ms = _onoff(appearance.reduce_motion_on())
-        return [_opt("bigtext", "Bigger text", b, "Makes every word on screen larger. Kodi reloads the screen.", bs),
+        size, _ = appearance.subtitle_size()
+        return [_opt("subsize", "Subtitle size", size, "Small, Medium, Large or Extra large. Also in the player's Subtitles list."),
+                _opt("bigtext", "Bigger text", b, "Makes every word on screen larger. Kodi reloads the screen.", bs),
                 _opt("contrast", "High contrast", c, "Stronger colours for easier reading. Kodi reloads the screen.", cs),
                 _opt("motion", "Reduce motion", m, "Stops sliding and drifting backgrounds.", ms)]
     if section == "more":
@@ -235,6 +237,12 @@ def run(key):
         menu.export_rows()
     elif key == "import":
         menu.import_rows()
+    elif key == "subsize":
+        names = [n for n, _ in appearance.SUBTITLE_SIZES]
+        current, _ = appearance.subtitle_size()
+        i = d.select("Subtitle size", names, preselect=names.index(current) if current in names else 1)
+        if i >= 0:
+            appearance.set_subtitle_size(appearance.SUBTITLE_SIZES[i][1])
     elif key == "bigtext":
         menu.big_text()
     elif key == "contrast":

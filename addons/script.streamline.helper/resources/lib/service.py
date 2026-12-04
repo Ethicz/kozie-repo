@@ -73,6 +73,7 @@ def first_run_steps():
     if kodi.has_addon(tmdbh.TMDB_HELPER):
         _once("threads_done", tmdbh.set_thread_limit)
     _once("subs_style_done", appearance.apply_subtitle_style)
+    _once("subs_size17_done", appearance.smaller_default_subtitles)
     _once("subs_font_done", appearance.apply_subtitle_font)
     _once("parent_item_done", appearance.hide_parent_folder_item)
     try:
@@ -216,6 +217,10 @@ def run():
             xbmc.log("[Kozie] start step %s skipped: %s" % (step.__name__, exc), xbmc.LOGWARNING)
     try:
         look_from_kodi()
+    except (RuntimeError, ValueError, TypeError):
+        pass
+    try:
+        appearance.publish_subtitle_size()
     except (RuntimeError, ValueError, TypeError):
         pass
     try:

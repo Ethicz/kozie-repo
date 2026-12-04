@@ -148,3 +148,39 @@ class RowsTests(unittest.TestCase):
         self.assertIn("Skin.SetBool(Kozie.Preset17)", text)
         self.assertNotIn("Skin.SetBool(TMDbHelper.EnableCrop)", text)
         self.assertIn("Skin.Reset(TMDbHelper.EnableCrop)", text)
+
+
+class CleanStreamPanelTests(unittest.TestCase):
+    """Kozie 1.7.1: Audio/Subtitles lists are one clean line per track."""
+
+    def test_player_lists_use_the_clean_rows(self):
+        row = include_def("OSD_Stream_Row")
+        params = {p.get("name"): p.text for p in row.findall("param")}
+        self.assertEqual(params["layout"], "Kozie_Layout_StreamRow")
+        self.assertEqual(params["list_w"], "osd_kozie_streamrow_w")
+        for name in ("Dialog_DialogProcessInfo.xml", "Custom_1148_OSD_VideoStreams.xml"):
+            self.assertIn('<param name="layout">Layout_StreamRow</param>', skin(name))
+
+    def test_clean_row_has_no_flags_radios_or_tags(self):
+        text = ET.tostring(include_def("Kozie_Layout_StreamRow"), encoding="unicode")
+        for clutter in ("flags/", "check-off", "Object_Tags", "Part_List_Checkmark", "Label_StreamRow_Detail"):
+            self.assertNotIn(clutter, text)
+        self.assertIn("$VAR[Kozie_StreamRow_Name]", text)
+        self.assertIn("$VAR[Kozie_StreamNote]", text)
+
+    def test_language_names(self):
+        text = skin("Includes_Layouts.xml")
+        self.assertIn('String.IsEqual(ListItem.Label,eng) | String.IsEqual(ListItem.Label,en)">English</value>', text)
+        self.assertIn('String.IsEqual(ListItem.Label,kor) | String.IsEqual(ListItem.Label,ko)">Korean</value>', text)
+
+    def test_subtitles_off_row(self):
+        subs = skin("Custom_1147_OSD_SubtitleStreams.xml")
+        self.assertIn('<param name="off_row">true</param>', subs)
+        self.assertIn('<param name="toggle">false</param>', subs)
+        osd = skin("Includes_OSD.xml")
+        self.assertIn("$EXP[Kozie_StreamRow_IsOff] + VideoPlayer.SubtitlesEnabled\">Action(ShowSubtitles)", osd)
+        self.assertIn("+ !$EXP[Kozie_StreamRow_IsOff]\">Runscript(script.skinvariables", osd)
+
+    def test_list_steps_aside_for_the_timing_ruler(self):
+        hide = ET.tostring(include_def("Kozie_OSD_StreamHideForSlider"), encoding="unicode")
+        self.assertIn("!$EXP[Exp_OSD_SliderVisible]", hide)

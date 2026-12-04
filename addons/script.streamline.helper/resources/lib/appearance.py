@@ -10,6 +10,7 @@ import shutil
 
 import xbmc
 import xbmcaddon
+import xbmcgui
 import xbmcvfs
 
 from . import kodi
@@ -21,7 +22,7 @@ SKIN = "skin.streamline"
 # (setting id, Kodi 21 default, Kozie value). Ids and defaults: system/settings/settings.xml.
 # subtitles.backgroundtype: 0 none, 1 shadow, 2 box, 3 square box. Kozie uses 1: a soft drop shadow, never a box.
 SUBTITLES = (
-    ("subtitles.fontsize", 42, 50),
+    ("subtitles.fontsize", 42, 44),               # 1.7: 44 ("Medium"); 1.2-1.6 used 50
     ("subtitles.style", 0, 1),                    # 1 = bold
     ("subtitles.colorpick", "FFFFFFFF", "FFFFFFFF"),
     ("subtitles.bordersize", 25, 25),            # thin outline
@@ -64,6 +65,59 @@ def _same(current, default):
 
 
 # ---------------------------------------------------------------- subtitles
+
+# Kozie 1.7: subtitle size is a choice (Kozie Settings > Look, and the player's Subtitles list).
+# Kodi's own setting subtitles.fontsize (px) is the only thing changed.
+SIZE_SETTING = "subtitles.fontsize"
+SUBTITLE_SIZES = (("Small", 38), ("Medium", 44), ("Large", 50), ("Extra large", 56))
+OLD_KOZIE_SIZE = 50  # what Kozie 1.2-1.6 set on first run
+
+
+def subtitle_size():
+    """(name, px) of the current subtitle size; a size set outside Kozie shows as "<px> px"."""
+    px = get(SIZE_SETTING)
+    for name, value in SUBTITLE_SIZES:
+        if px == value:
+            return name, px
+    return ("%s px" % px if isinstance(px, int) else "Medium"), px
+
+
+def publish_subtitle_size():
+    """The player's Subtitles list shows the current size from this Home property."""
+    name, _ = subtitle_size()
+    xbmcgui.Window(10000).setProperty("Kozie.SubtitleSize", name)
+    return name
+
+
+def set_subtitle_size(px):
+    if px not in [v for _, v in SUBTITLE_SIZES]:
+        raise ValueError("not a Kozie subtitle size: %r" % (px,))
+    done = put(SIZE_SETTING, px)
+    publish_subtitle_size()
+    return done
+
+
+def next_subtitle_size():
+    """One step bigger, wrapping from Extra large back to Small. Returns the new size's name."""
+    _, px = subtitle_size()
+    sizes = [v for _, v in SUBTITLE_SIZES]
+    bigger = [v for v in sizes if isinstance(px, int) and v > px]
+    new = bigger[0] if bigger else sizes[0]
+    if not set_subtitle_size(new):
+        return None
+    return [n for n, v in SUBTITLE_SIZES if v == new][0]
+
+
+def smaller_default_subtitles():
+    """Once (1.7): installs still on the 50 px Kozie set before go to Medium (44). Any other size,
+    including one picked in Kodi's own settings, is left alone. None if Kodi could not be asked."""
+    px = get(SIZE_SETTING)
+    if px is None:
+        return None
+    if px == OLD_KOZIE_SIZE:
+        return set_subtitle_size(44)
+    return True
+
 
 def apply_subtitle_style():
     """Once (first run): set the modern subtitle look on settings still at Kodi's default.

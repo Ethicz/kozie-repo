@@ -30,8 +30,11 @@
                     <param name="slider_value">Player.SubtitleDelay</param>
                     <param name="slider_header">$LOCALIZE[22006]</param>
                     <param name="enabled">[VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled]</param>
-                    <param name="toggle">true</param>
+                    <!-- Kozie 1.7: an "Off" row turns subtitles off; picking a track always turns them on -->
+                    <param name="toggle">false</param>
+                    <param name="off_row">true</param>
                     <param name="download">true</param>
+                    <param name="size_row">true</param>
                 </include>
             </control>
 

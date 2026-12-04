@@ -24,6 +24,8 @@
                     <param name="id">6208</param>
                     <param name="buttonid">6008</param>
                     <param name="header">$LOCALIZE[157]</param>
+                    <param name="layout">Layout_StreamRow</param>
+                    <param name="list_w">osd_streamrow_w</param>
                     <content>
                         <!-- Speed row: laid out like the offset rows (slider property), opening the playback speed ruler -->
                         <item>

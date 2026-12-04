@@ -369,6 +369,11 @@
         </control>
     </include>
 
+    <!-- Kozie 1.7: the list steps aside while the timing ruler is open; the ruler sits in the same corner -->
+    <include name="Kozie_OSD_StreamHideForSlider">
+        <visible>!$EXP[Exp_OSD_SliderVisible]</visible>
+    </include>
+
     <!-- Kozie 1.7: the stream list is invisible until it has focus (see OSD_Stream_Row) -->
     <include name="Kozie_OSD_StreamGate">
         <animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window(Home).Property(Kozie.StreamListOpen))">Conditional</animation>
@@ -381,12 +386,15 @@
         <param name="list_top">420</param>
         <param name="scroll_bottom">260</param>
         <param name="heading_top">350</param>
+        <param name="layout">Kozie_Layout_StreamRow</param>
+        <param name="list_w">osd_kozie_streamrow_w</param>
         <param name="onleft">noop</param>
         <param name="onright">noop</param>
         <param name="scrollbar">61</param>
         <param name="visible_animation">true</param>
         <definition>
             <visible>!Window.IsVisible(DialogSettings.xml) + !$EXP[Exp_OSD_DialogSelect] + !$EXP[Exp_OSD_DialogSubtitles]</visible>
+            <include condition="$PARAM[kozie_gate]">Kozie_OSD_StreamHideForSlider</include>
             <include content="Animation_SlideIn_Dialog">
                 <param name="visible_condition">$PARAM[visible_animation]</param>
                 <param name="windowopen_condition">!$EXP[Exp_OSD_SpotlightBelow]</param>
@@ -415,17 +423,17 @@
             <include content="List_Core">
                 <param name="orientation">vertical</param>
                 <param name="id">$PARAM[id]</param>
-                <param name="item_w">osd_streamrow_w</param>
+                <param name="item_w">$PARAM[list_w]</param>
                 <param name="item_h">osd_streamrow_h</param>
-                <param name="itemlayout_w">osd_streamrow_w</param>
+                <param name="itemlayout_w">$PARAM[list_w]</param>
                 <param name="itemlayout_h">osd_streamrow_h</param>
-                <param name="itemlayout_include">Layout_StreamRow</param>
+                <param name="itemlayout_include">$PARAM[layout]</param>
                 <param name="offset_x">0</param>
                 <param name="offset_y">0</param>
                 <param name="misc">$PARAM[enabled]</param>
                 <param name="preloaditems">0</param>
                 <right>-40</right>
-                <width>osd_streamrow_w</width>
+                <width>$PARAM[list_w]</width>
                 <!-- Kozie 1.7: ends at 820, just above the progress bar (was 180 to 580, the middle of the screen) -->
                 <top>$PARAM[list_top]</top>
                 <height>400</height>
@@ -481,6 +489,31 @@
         </definition>
     </include>
 
+    <!-- Kozie 1.7: subtitle size row after the offset row. OK makes subtitles one size bigger (Extra large wraps to
+         Small); Kozie Helper changes Kodi's subtitle size and keeps Window(Home).Property(Kozie.SubtitleSize) current.
+         It is laid out like the offset row (slider property), but its own onclick runs instead of a slider. -->
+    <!-- Kozie 1.7: "Off" at the top of the Subtitles list, ticked while subtitles are off -->
+    <include name="Kozie_OSD_Stream_OffRow">
+        <content>
+            <item>
+                <label>Off</label>
+                <property name="subsoff">1</property>
+            </item>
+        </content>
+    </include>
+
+    <include name="Kozie_OSD_Stream_SizeRow">
+        <content>
+            <item>
+                <label>$INFO[Window(Home).Property(Kozie.SubtitleSize)]</label>
+                <label2>Subtitle size</label2>
+                <icon>special://skin/extras/icons/text-height.png</icon>
+                <property name="slider">size</property>
+                <property name="script">subs_size_next</property>
+            </item>
+        </content>
+    </include>
+
     <!-- Download row after the offset row, opening Kodi's subtitle search -->
     <include name="OSD_Stream_DownloadRow">
         <content>
@@ -498,11 +531,14 @@
         <param name="enabled">true</param>
         <param name="toggle">false</param>
         <param name="download">false</param>
+        <param name="size_row">false</param>
+        <param name="off_row">false</param>
         <definition>
             <control type="group">
                 <include content="OSD_Stream_Row">
                     <param name="id">$PARAM[id]</param>
                     <param name="header">$PARAM[header]</param>
+                    <include condition="$PARAM[off_row]">Kozie_OSD_Stream_OffRow</include>
                     <param name="buttonid">$PARAM[buttonid]</param>
                     <param name="enabled">$PARAM[enabled]</param>
                     <content>plugin://script.skinvariables?info=get_player_streams&amp;stream_type=$PARAM[stream_type]&amp;reload=$INFO[Window.Property(UID)]</content>
@@ -516,11 +552,14 @@
                             <visible>$PARAM[enabled]</visible>
                         </item>
                     </content>
+                    <include condition="$PARAM[size_row]">Kozie_OSD_Stream_SizeRow</include>
                     <include condition="$PARAM[download]">OSD_Stream_DownloadRow</include>
-                    <onclick condition="!String.IsEmpty(ListItem.Property(slider))">Action($INFO[ListItem.Property(slider)])</onclick>
+                    <onclick condition="!String.IsEmpty(ListItem.Property(slider)) + String.IsEmpty(ListItem.Property(script))">Action($INFO[ListItem.Property(slider)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(script),subs_size_next)">RunScript(script.streamline.helper,action=subs_size_next)</onclick>
                     <onclick condition="!String.IsEmpty(ListItem.Property(window))">ActivateWindow($INFO[ListItem.Property(window)])</onclick>
                     <onclick condition="$PARAM[toggle] + !String.IsEmpty(ListItem.Property(iscurrent))">Action(ShowSubtitles)</onclick>
-                    <onclick condition="![$PARAM[toggle] + !String.IsEmpty(ListItem.Property(iscurrent))] + String.IsEmpty(ListItem.Property(slider)) + String.IsEmpty(ListItem.Property(window))">Runscript(script.skinvariables,$PARAM[method]=$INFO[ListItem.Property(index)],reload_property=UID)</onclick>
+                    <onclick condition="$EXP[Kozie_StreamRow_IsOff] + VideoPlayer.SubtitlesEnabled">Action(ShowSubtitles)</onclick>
+                    <onclick condition="![$PARAM[toggle] + !String.IsEmpty(ListItem.Property(iscurrent))] + String.IsEmpty(ListItem.Property(slider)) + String.IsEmpty(ListItem.Property(window)) + !$EXP[Kozie_StreamRow_IsOff]">Runscript(script.skinvariables,$PARAM[method]=$INFO[ListItem.Property(index)],reload_property=UID)</onclick>
                 </include>
                 <!-- The offset row's value: the delay in milliseconds, for example "+100 ms" -->
                 <include content="Object_Hidden_List">

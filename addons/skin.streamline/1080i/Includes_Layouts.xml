@@ -2851,6 +2851,147 @@
         </definition>
     </include>
 
+    <!-- ==== Kozie 1.7: clean Audio / Subtitles rows ====
+         One line per track: the language's full name, a quiet note (Stereo, 5.1, Forced, CC) and a tick on the one
+         playing. Settings rows (timing, size, download) sit underneath in a smaller, quieter style.
+         No flags, radio circles, codec tags or second detail lines. -->
+    <variable name="Kozie_StreamLanguageName">
+        <value condition="String.IsEqual(ListItem.Label,eng) | String.IsEqual(ListItem.Label,en)">English</value>
+        <value condition="String.IsEqual(ListItem.Label,kor) | String.IsEqual(ListItem.Label,ko)">Korean</value>
+        <value condition="String.IsEqual(ListItem.Label,spa) | String.IsEqual(ListItem.Label,es)">Spanish</value>
+        <value condition="String.IsEqual(ListItem.Label,fre) | String.IsEqual(ListItem.Label,fra) | String.IsEqual(ListItem.Label,fr)">French</value>
+        <value condition="String.IsEqual(ListItem.Label,ger) | String.IsEqual(ListItem.Label,deu) | String.IsEqual(ListItem.Label,de)">German</value>
+        <value condition="String.IsEqual(ListItem.Label,ita) | String.IsEqual(ListItem.Label,it)">Italian</value>
+        <value condition="String.IsEqual(ListItem.Label,por) | String.IsEqual(ListItem.Label,pt)">Portuguese</value>
+        <value condition="String.IsEqual(ListItem.Label,jpn) | String.IsEqual(ListItem.Label,ja)">Japanese</value>
+        <value condition="String.IsEqual(ListItem.Label,chi) | String.IsEqual(ListItem.Label,zho) | String.IsEqual(ListItem.Label,zh) | String.IsEqual(ListItem.Label,cmn)">Chinese</value>
+        <value condition="String.IsEqual(ListItem.Label,yue)">Cantonese</value>
+        <value condition="String.IsEqual(ListItem.Label,rus) | String.IsEqual(ListItem.Label,ru)">Russian</value>
+        <value condition="String.IsEqual(ListItem.Label,ara) | String.IsEqual(ListItem.Label,ar)">Arabic</value>
+        <value condition="String.IsEqual(ListItem.Label,hin) | String.IsEqual(ListItem.Label,hi)">Hindi</value>
+        <value condition="String.IsEqual(ListItem.Label,dut) | String.IsEqual(ListItem.Label,nld) | String.IsEqual(ListItem.Label,nl)">Dutch</value>
+        <value condition="String.IsEqual(ListItem.Label,swe) | String.IsEqual(ListItem.Label,sv)">Swedish</value>
+        <value condition="String.IsEqual(ListItem.Label,nor) | String.IsEqual(ListItem.Label,nob) | String.IsEqual(ListItem.Label,no) | String.IsEqual(ListItem.Label,nb)">Norwegian</value>
+        <value condition="String.IsEqual(ListItem.Label,dan) | String.IsEqual(ListItem.Label,da)">Danish</value>
+        <value condition="String.IsEqual(ListItem.Label,fin) | String.IsEqual(ListItem.Label,fi)">Finnish</value>
+        <value condition="String.IsEqual(ListItem.Label,pol) | String.IsEqual(ListItem.Label,pl)">Polish</value>
+        <value condition="String.IsEqual(ListItem.Label,tur) | String.IsEqual(ListItem.Label,tr)">Turkish</value>
+        <value condition="String.IsEqual(ListItem.Label,gre) | String.IsEqual(ListItem.Label,ell) | String.IsEqual(ListItem.Label,el)">Greek</value>
+        <value condition="String.IsEqual(ListItem.Label,heb) | String.IsEqual(ListItem.Label,he)">Hebrew</value>
+        <value condition="String.IsEqual(ListItem.Label,tha) | String.IsEqual(ListItem.Label,th)">Thai</value>
+        <value condition="String.IsEqual(ListItem.Label,vie) | String.IsEqual(ListItem.Label,vi)">Vietnamese</value>
+        <value condition="String.IsEqual(ListItem.Label,ind) | String.IsEqual(ListItem.Label,id)">Indonesian</value>
+        <value condition="String.IsEqual(ListItem.Label,may) | String.IsEqual(ListItem.Label,msa) | String.IsEqual(ListItem.Label,ms)">Malay</value>
+        <value condition="String.IsEqual(ListItem.Label,fil) | String.IsEqual(ListItem.Label,tgl) | String.IsEqual(ListItem.Label,tl)">Filipino</value>
+        <value condition="String.IsEqual(ListItem.Label,hun) | String.IsEqual(ListItem.Label,hu)">Hungarian</value>
+        <value condition="String.IsEqual(ListItem.Label,cze) | String.IsEqual(ListItem.Label,ces) | String.IsEqual(ListItem.Label,cs)">Czech</value>
+        <value condition="String.IsEqual(ListItem.Label,rum) | String.IsEqual(ListItem.Label,ron) | String.IsEqual(ListItem.Label,ro)">Romanian</value>
+        <value condition="String.IsEqual(ListItem.Label,ukr) | String.IsEqual(ListItem.Label,uk)">Ukrainian</value>
+        <value condition="String.IsEqual(ListItem.Label,tam) | String.IsEqual(ListItem.Label,ta)">Tamil</value>
+        <value condition="String.IsEqual(ListItem.Label,tel) | String.IsEqual(ListItem.Label,te)">Telugu</value>
+        <value condition="String.IsEqual(ListItem.Label,per) | String.IsEqual(ListItem.Label,fas) | String.IsEqual(ListItem.Label,fa)">Persian</value>
+        <value condition="String.IsEqual(ListItem.Label,hrv) | String.IsEqual(ListItem.Label,hr)">Croatian</value>
+        <value condition="String.IsEqual(ListItem.Label,srp) | String.IsEqual(ListItem.Label,sr)">Serbian</value>
+        <value condition="String.IsEqual(ListItem.Label,bul) | String.IsEqual(ListItem.Label,bg)">Bulgarian</value>
+        <value condition="String.IsEqual(ListItem.Label,slo) | String.IsEqual(ListItem.Label,slk) | String.IsEqual(ListItem.Label,sk)">Slovak</value>
+        <value condition="String.IsEqual(ListItem.Label,ice) | String.IsEqual(ListItem.Label,isl) | String.IsEqual(ListItem.Label,is)">Icelandic</value>
+        <value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>
+        <value condition="String.IsEqual(ListItem.Label,und) | String.IsEqual(ListItem.Label,unk) | String.IsEmpty(ListItem.Label)">Unknown</value>
+        <value>$INFO[ListItem.Label,[UPPERCASE],[/UPPERCASE]]</value>
+    </variable>
+    <variable name="Kozie_StreamNote">
+        <value condition="!String.IsEmpty(ListItem.Property(isforced)) + !String.IsEqual(ListItem.Property(isforced),false)">Forced</value>
+        <value condition="!String.IsEmpty(ListItem.Property(isimpaired)) + !String.IsEqual(ListItem.Property(isimpaired),false)">CC</value>
+        <value condition="Integer.IsEqual(ListItem.Property(channels),1)">Mono</value>
+        <value condition="Integer.IsEqual(ListItem.Property(channels),2)">Stereo</value>
+        <value condition="Integer.IsEqual(ListItem.Property(channels),6)">5.1</value>
+        <value condition="Integer.IsEqual(ListItem.Property(channels),8)">7.1</value>
+    </variable>
+    <expression name="Kozie_StreamRow_IsSetting">[!String.IsEmpty(ListItem.Property(slider)) | !String.IsEmpty(ListItem.Property(window))]</expression>
+    <expression name="Kozie_StreamRow_IsOff">!String.IsEmpty(ListItem.Property(subsoff))</expression>
+
+    <include name="Kozie_Layout_StreamRow">
+        <param name="selected">false</param>
+        <param name="misc">true</param>
+        <definition>
+            <control type="group">
+                <width>$PARAM[item_w]</width>
+                <height>$PARAM[item_h]</height>
+                <include content="Object_Control" condition="$PARAM[selected]">
+                    <param name="control">image</param>
+                    <include>Texture_Menu_Highlight_H</include>
+                </include>
+
+                <!-- Tracks and "Off": name on the left, quiet note, tick on the right for the one in use -->
+                <control type="group">
+                    <visible>!$EXP[Kozie_StreamRow_IsSetting]</visible>
+                    <control type="label">
+                        <include condition="$PARAM[selected]">Color_SelectedText</include>
+                        <left>40</left>
+                        <right>200</right>
+                        <aligny>center</aligny>
+                        <font>font_main_bold</font>
+                        <textcolor>main_fg_100</textcolor>
+                        <label>$VAR[Kozie_StreamRow_Name]</label>
+                    </control>
+                    <control type="label">
+                        <include condition="$PARAM[selected]">Color_SelectedText</include>
+                        <right>96</right>
+                        <width>120</width>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>font_tiny</font>
+                        <textcolor>main_fg_50</textcolor>
+                        <label>$VAR[Kozie_StreamNote]</label>
+                        <visible>!$EXP[Kozie_StreamRow_IsOff]</visible>
+                    </control>
+                    <control type="image">
+                        <right>40</right>
+                        <centertop>50%</centertop>
+                        <width>32</width>
+                        <height>32</height>
+                        <texture colordiffuse="main_fg_100">buttons/check-on.png</texture>
+                        <include condition="$PARAM[selected]">Color_SelectedImage</include>
+                        <visible>[!$EXP[Kozie_StreamRow_IsOff] + !String.IsEmpty(ListItem.Property(iscurrent)) + $PARAM[misc]] | [$EXP[Kozie_StreamRow_IsOff] + !VideoPlayer.SubtitlesEnabled]</visible>
+                    </control>
+                </control>
+
+                <!-- Settings rows: quiet label, value on the right -->
+                <control type="group">
+                    <visible>$EXP[Kozie_StreamRow_IsSetting]</visible>
+                    <control type="label">
+                        <include condition="$PARAM[selected]">Color_SelectedText</include>
+                        <left>40</left>
+                        <right>200</right>
+                        <aligny>center</aligny>
+                        <font>font_mini</font>
+                        <textcolor>main_fg_70</textcolor>
+                        <label>$VAR[Kozie_StreamSetting_Label]</label>
+                    </control>
+                    <control type="label">
+                        <include condition="$PARAM[selected]">Color_SelectedText</include>
+                        <right>40</right>
+                        <width>200</width>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>font_mini_bold</font>
+                        <textcolor>main_fg_100</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!String.IsEmpty(ListItem.Property(slider))</visible>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+    <variable name="Kozie_StreamRow_Name">
+        <value condition="$EXP[Kozie_StreamRow_IsOff]">Off</value>
+        <value>$VAR[Kozie_StreamLanguageName]</value>
+    </variable>
+    <variable name="Kozie_StreamSetting_Label">
+        <value condition="!String.IsEmpty(ListItem.Property(slider))">$INFO[ListItem.Label2]</value>
+        <value>$INFO[ListItem.Label]</value>
+    </variable>
+
     <!-- Player stream row: tick, flag or icon, title over the detail, and stream tags or the value on the right.
          misc: condition that the current stream is switched on (subtitles can be off) -->
     <include name="Layout_StreamRow">

@@ -6,12 +6,14 @@
     RunScript(script.streamline.helper,<name>)                   the same, short form
     RunScript(script.streamline.helper,action=bigtext,mode=on)   mode: toggle (default), on, off
                                                                  (also contrast, motion)
+    RunScript(script.streamline.helper,action=subs_size_next)   subtitles one size bigger (wraps to Small)
 
 Only the names in ACTIONS do anything; everything else is ignored."""
 import sys
 
 ACTIONS = ("menu", "settings", "wizard", "traktlists", "trakt", "players", "bigtext", "contrast", "motion",
-           "export", "import", "traktlists_reapply", "rows", "connections", "manage_suite", "playerpack")
+           "export", "import", "traktlists_reapply", "rows", "connections", "manage_suite", "playerpack",
+           "subs_size_next")
 MODES = ("toggle", "on", "off")
 
 
@@ -73,6 +75,12 @@ def main(argv=None):
     if action == "import":
         from resources.lib import menu
         return menu.import_rows()
+    if action == "subs_size_next":
+        from resources.lib import appearance, kodi
+        name = appearance.next_subtitle_size()
+        if name:
+            kodi.notify("Subtitle size: %s" % name, ms=2000)
+        return name
     if action == "traktlists_reapply":
         from resources.lib import rowcopy
         return rowcopy.reapply()
