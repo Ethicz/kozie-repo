@@ -46,16 +46,16 @@ These are the review rules. A change that breaks one doesn't merge.
 - Home rows: Continue Watching, Top 10 TV, Trending Now, Top 10 Movies, New Episodes, K-Dramas, Movie
   Genres; Trakt lists added from Kozie Settings. Posters except Continue Watching and genre tiles.
 - Title page: Information first in the long-press menu; next episode above seasons; watched ticks.
-- Player: icons only, no words under buttons; Audio/Subtitles open on OK in a compact bottom-right
+- Player: icons only, no words under buttons, buttons the same rounded rectangles as everywhere else; Audio/Subtitles open on OK in a compact bottom-right
   list (language names, a tick, Off first); subtitle size in the list; calm black start cover.
 - Subtitles: no black box; a4kSubtitles recommended; auto-load when none in her language.
 - Subtitles lift while the player controls are up, to just above them: 13.5% with the bar alone
   (paused, seeking), 19% with the full controls, back to the viewer's own margin after (Kozie
   Helper `subtitlelift.py`, measured on Kodi 21 at 1080p). Kodi can't move a line already on
   screen, so the lift applies from the next line.
-- Buttons: the player's buttons stay circles. Every other button, in every other menu and dialog,
-  is a rounded rectangle with the most rounding it can take (fully rounded ends, radius = half
-  the button's height). One button include, one shape.
+- Buttons: every button, the player's included, is a rounded rectangle with the same slight
+  rounding as the cards (8 px corners at 1080p). One corner radius for cards, buttons and
+  panels; one button include, one shape.
 - Plays nothing itself: Play goes to TMDb Helper and whatever player the viewer set up.
 - Kozie Settings is one screen (Kozie Helper's window, restyled to the new tokens).
 - Light on memory: no blur, no preloading off-screen cards, one background image at a time.

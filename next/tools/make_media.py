@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[1] / "skin.kozie" / "media" / "kozie"
-RADIUS = 8          # card corner radius, px at 1080p
+RADIUS = 8          # the one corner radius: cards, buttons and panels, px at 1080p
 RING = 4            # focus ring thickness
 CARDS = {"Poster": (192, 288), "Wide": (384, 216), "Tile": (288, 160)}
 SCALE = 4           # draw large, shrink: smooth corners without a blur
@@ -55,7 +55,7 @@ def main():
         rounded(size, RADIUS).save(OUT / f"mask-{name}.png")
     # 9-slice: the skin stretches the middle and keeps the corners (border=16).
     rounded((48, 48), RADIUS + RING, outline=RING).save(OUT / "ring.png")
-    rounded((48, 48), RADIUS * 2).save(OUT / "panel.png")
+    rounded((48, 48), RADIUS).save(OUT / "panel.png")
     gradient((256, 8), horizontal=True).save(OUT / "fade-left.png")
     gradient((8, 256), horizontal=False).save(OUT / "fade-bottom.png")
     print("wrote", sorted(p.name for p in OUT.glob("*.png")))
