@@ -45,7 +45,7 @@ PINs, times, jumping to a minute. Centred panel over the dimmed page:
  [ 1 ][ 2 ][ 3 ]
  [ 4 ][ 5 ][ 6 ]
  [ 7 ][ 8 ][ 9 ]
- [Backspace][ 0 ][ Done ]  Done is the brighter glass
+ [Backspace][ 0 ][ Done ]  Done is the lighter tile
 ```
 
 ## Text viewer (DialogTextViewer.xml)

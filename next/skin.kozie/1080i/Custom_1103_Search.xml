@@ -33,7 +33,7 @@
             <control type="image">
                 <width>Kozie.Search.BoxW</width>
                 <height>Kozie.Search.BoxH</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/button.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
             </control>
             <control type="label">
                 <width>Kozie.Search.BoxIconW</width>

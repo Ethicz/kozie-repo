@@ -17,7 +17,7 @@ helper's look. The same way works for any add-on's own screens.
 ```
 
 - Left: the five sections with Font Awesome icons (Kozie Helper tags each with its key). Dim at
-  rest; the open section keeps a soft glass tile while you are in its options; white under focus.
+  rest; the open section keeps a dark tile while you are in its options; white under focus.
 - Right: the section's name and one line about it, then its options: name, a lighter
   description underneath, and the current setting on the right.
   - On/Off options show a switch, red when on (the one accent on this screen).

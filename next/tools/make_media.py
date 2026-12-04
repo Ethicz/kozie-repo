@@ -9,7 +9,6 @@ from pathlib import Path
 
 import math
 
-import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path(__file__).resolve().parents[1] / "skin.kozie" / "media" / "kozie"
@@ -24,14 +23,6 @@ RING = 4            # focus ring thickness
 DOT = 12            # the "on" mark on a toggle key (Shift, Caps, Symbols)
 CARDS = {"Poster": (192, 288), "Wide": (384, 216), "Tile": (288, 160)}
 SCALE = 4           # draw large, shrink: smooth corners without a blur
-# Glass buttons (opacities before the skin's tint; Kozie.Button takes about 60% of them).
-GLASS = (64, 96)    # tall enough that the shine never squeezes; 9-sliced at 16 px
-GLASS_EDGE = 1.5    # border width, px
-GLASS_SHINE_DEPTH = 0.45  # the top-edge shine fades out by this share of the height
-REST_TOP, REST_BOTTOM = 0.19, 0.06   # fill opacity, top to bottom (darker, Jimmy 4 Dec)
-EDGE_BASE, EDGE_SHINE = 0.12, 0.62   # border opacity, plus the shine at the very top
-FOCUS_BOTTOM = 222  # focused button: white at the top shading to this grey
-EDGE_BOTTOM = 196   # and a slightly darker lower edge
 SPINNER, SPINNER_WIDTH = 64, 6   # loading spinner size and ring width
 SWITCH, KNOB = (64, 36), 28      # on/off switch in Kozie Settings
 
@@ -49,44 +40,6 @@ def rounded(size, radius, outline=0):
     img = Image.new("RGBA", size, (255, 255, 255, 0))
     img.putalpha(alpha)
     return img
-
-
-def _shape(size, radius, inset=0.0):
-    """Coverage (0..1) of a rounded rectangle, drawn large and shrunk for smooth corners."""
-    w, h = size
-    big = Image.new("L", (w * SCALE, h * SCALE), 0)
-    d = ImageDraw.Draw(big)
-    i = round(inset * SCALE)
-    d.rounded_rectangle((i, i, w * SCALE - 1 - i, h * SCALE - 1 - i),
-                        max(radius * SCALE - i, 0), fill=255)
-    return np.asarray(big.resize(size, Image.LANCZOS), dtype=np.float64) / 255.0
-
-
-def glass(size, focused):
-    """The button: a soft top-to-bottom gradient with a thin shine along the top edge.
-
-    At rest it is white at varying opacity, tinted down by the skin (Kozie.Button for an
-    ordinary button, full white for the main action). Focused it is solid white shading to a
-    pale grey, so dark text stays crisp. Kept gentle on purpose: no hard lines, no glare.
-    """
-    w, h = size
-    body = _shape(size, RADIUS)
-    edge = body - _shape(size, RADIUS, inset=GLASS_EDGE)    # the 1.5 px border ring
-    t = np.linspace(0.0, 1.0, h)[:, None]                    # 0 at the top, 1 at the bottom
-    shine = np.clip(1.0 - t / GLASS_SHINE_DEPTH, 0.0, 1.0) ** 1.5
-    img = np.zeros((h, w, 4))
-    if focused:
-        grey = 255 - (255 - FOCUS_BOTTOM) * t ** 1.2         # white at the top, pale grey below
-        grey = grey - (grey - EDGE_BOTTOM) * edge * t        # a touch darker along the lower edge
-        img[..., 0] = img[..., 1] = img[..., 2] = np.broadcast_to(grey, (h, w))
-        img[..., 3] = body * 255
-    else:
-        fill = REST_TOP + (REST_BOTTOM - REST_TOP) * t
-        ring = EDGE_BASE + EDGE_SHINE * shine
-        alpha = 1 - (1 - fill * body) * (1 - ring * edge)
-        img[..., 0] = img[..., 1] = img[..., 2] = 255
-        img[..., 3] = alpha * 255
-    return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGBA")
 
 
 def spinner(size, width):
@@ -149,8 +102,6 @@ def main():
     rounded((48, 48), RADIUS + RING, outline=RING).save(OUT / "ring.png")
     rounded((48, 48), RADIUS).save(OUT / "panel.png")
     rounded((DOT, DOT), DOT // 2).save(OUT / "dot.png")
-    glass(GLASS, focused=False).save(OUT / "button.png")
-    glass(GLASS, focused=True).save(OUT / "button-focus.png")
     spinner((SPINNER, SPINNER), SPINNER_WIDTH).save(OUT / "spinner.png")
     rounded(SWITCH, SWITCH[1] // 2).save(OUT / "switch.png")       # on/off track (a pill)
     rounded((KNOB, KNOB), KNOB // 2).save(OUT / "knob.png")         # its knob

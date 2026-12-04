@@ -24,10 +24,10 @@ Laid out like a real keyboard (Jimmy, 4 Dec).
 
 - Rows step in like a real keyboard; every row ends on the same right edge. Backspace top right,
   Done in the Enter spot, Shift bottom left, a Space bar underneath. Keys are 64 x 56, dark
-  glass, 12 px apart (Jimmy asked for darker keys and more room, 4 Dec).
+  flat tiles, 12 px apart (Jimmy asked for darker keys and more room, 4 Dec).
 - Kodi fills the letters from the layout chosen in Kodi's settings and hides keys a row doesn't
   use; the wide keys close up behind them.
-- Done is the main action: the same glass, brighter at rest.
+- Done is the main action: a lighter tile at rest.
 - Shift, Caps and Symbols stay on until pressed again; a small red dot in the corner says so.
 - Not here on purpose: Cancel (Back cancels), cursor arrows (Left/Right inside the text box move
   the cursor), a language switch (set once in Kodi's settings; Jimmy: unnecessary).

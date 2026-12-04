@@ -48,7 +48,7 @@
                     <left>Kozie.Numeric.DisplayLeft</left>
                     <width>Kozie.Numeric.DisplayW</width>
                     <height>Kozie.Numeric.DisplayH</height>
-                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/button.png</texture>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
                 </control>
                 <control type="label" id="4">
                     <left>Kozie.Numeric.DisplayLeft</left>
@@ -172,8 +172,8 @@
                     <width>Kozie.Numeric.KeyW</width>
                     <height>Kozie.Key.H</height>
                     <label>$LOCALIZE[31060]</label>
-                    <!-- The main action: the glass untinted. Kodi reads the first texturenofocus. -->
-                    <texturenofocus border="Kozie.Panel.Slice">kozie/button.png</texturenofocus>
+                    <!-- The main action: a lighter tile at rest. Kodi reads the first texturenofocus. -->
+                    <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/panel.png</texturenofocus>
                     <include>Kozie.Button.Look</include>
                     <onup>19</onup><onleft>10</onleft>
                 </control>
