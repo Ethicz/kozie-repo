@@ -65,7 +65,7 @@ These are the review rules. A change that breaks one doesn't merge.
   rounding as the cards (8 px corners at 1080p). One corner radius for cards, buttons and
   panels; one button include, one shape.
 - Buttons are soft glass, not flat (Jimmy, 4 Dec): a gentle top-to-bottom gradient with a thin
-  shine along the top edge, never harsh. Focused: white shading to pale grey. Drawn by
+  shine along the top edge, never harsh, kept dark at rest. Focused: white shading to pale grey. Drawn by
   tools/make_media.py (button.png, button-focus.png).
 - Backspace is called Backspace, not Delete (Jimmy, 4 Dec).
 - Plays nothing itself: Play goes to TMDb Helper and whatever player the viewer set up.
@@ -137,8 +137,8 @@ shared layout in M6 instead of bespoke screens.
 **M5, first part built (4 Dec 2026):** the two dialogs needed before any TV test.
 - Keyboard (next/screens/keyboard.md): a sheet that slides up from the bottom with the page
   still visible above it, laid out like a real keyboard (Backspace top right, Done in the Enter
-  spot, Shift bottom left, Space bar), glass buttons, no Cancel, cursor or language buttons
-  (Jimmy, 4 Dec). Kodi no longer crashes when an add-on asks for text.
+  spot, Shift bottom left, Space bar), dark glass keys with 12 px between them, no Cancel,
+  cursor or language buttons (Jimmy, 4 Dec). Kodi no longer crashes when an add-on asks for text.
 - Voice: holding OK in the keyboard starts Android speech-to-text (Kodi's own keymap); holding
   OK on the Search page opens the keyboard already listening (Kozie Helper keymap, installed only
   while skin.kozie is the skin). Needs the TV check: Linux has no speech engine.

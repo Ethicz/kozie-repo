@@ -101,7 +101,7 @@
                     <width>Kozie.Keyboard.W</width>
                     <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
-                    <itemgap>Kozie.Gap</itemgap>
+                    <itemgap>Kozie.Keyboard.Gap</itemgap>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="100"/><param name="up" value="312"/><param name="down" value="120"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="101"/><param name="up" value="312"/><param name="down" value="121"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="102"/><param name="up" value="312"/><param name="down" value="122"/></include>
@@ -129,7 +129,7 @@
                     <width>Kozie.Keyboard.W</width>
                     <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
-                    <itemgap>Kozie.Gap</itemgap>
+                    <itemgap>Kozie.Keyboard.Gap</itemgap>
                     <control type="radiobutton" id="304">
                         <width>Kozie.Keyboard.SymbolsW</width>
                         <height>Kozie.Keyboard.KeyH</height>
@@ -157,7 +157,7 @@
                     <width>Kozie.Keyboard.W</width>
                     <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
-                    <itemgap>Kozie.Gap</itemgap>
+                    <itemgap>Kozie.Keyboard.Gap</itemgap>
                     <control type="radiobutton" id="303">
                         <width>Kozie.Keyboard.CapsW</width>
                         <height>Kozie.Keyboard.KeyH</height>
@@ -196,7 +196,7 @@
                     <width>Kozie.Keyboard.W</width>
                     <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
-                    <itemgap>Kozie.Gap</itemgap>
+                    <itemgap>Kozie.Keyboard.Gap</itemgap>
                     <control type="radiobutton" id="302">
                         <width>Kozie.Keyboard.ShiftW</width>
                         <height>Kozie.Keyboard.KeyH</height>

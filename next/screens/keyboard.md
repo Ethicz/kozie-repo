@@ -10,8 +10,8 @@ Laid out like a real keyboard (Jimmy, 4 Dec).
 ```
  0                                                                                    1920
  |  (page stays visible: hero, rows, or live results)                                   |
- |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ soft fade into the sheet ~~~~~~~~~~~~~~~~~~~~~~~~~~~~  | 424
- |          412                                                 1508                     | 584
+ |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ soft fade into the sheet ~~~~~~~~~~~~~~~~~~~~~~~~~~~~  | 408
+ |          386                                                   1534                     | 568
  |          Search for a movie                                                           |
  |          [ dune|                                       (Show password) ]              |
  |          [1][2][3][4][5][6][7][8][9][0][-][=][`][ Backspace ]                         |
@@ -23,7 +23,8 @@ Laid out like a real keyboard (Jimmy, 4 Dec).
 ```
 
 - Rows step in like a real keyboard; every row ends on the same right edge. Backspace top right,
-  Done in the Enter spot, Shift bottom left, a Space bar underneath. Keys are 64 x 56.
+  Done in the Enter spot, Shift bottom left, a Space bar underneath. Keys are 64 x 56, dark
+  glass, 12 px apart (Jimmy asked for darker keys and more room, 4 Dec).
 - Kodi fills the letters from the layout chosen in Kodi's settings and hides keys a row doesn't
   use; the wide keys close up behind them.
 - Done is the main action: the same glass, brighter at rest.
