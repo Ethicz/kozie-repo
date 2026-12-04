@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Five text styles and one icon font. A screen picks a style by name; sizes live only here. -->
+<fonts>
+    <fontset id="Default" idloc="31390">
+        <!-- Kodi falls back to font13 for its own messages, so it mirrors Kozie.Body. -->
+        <font><name>font13</name><filename>Inter-Regular.ttf</filename><size>28</size></font>
+        <font><name>Kozie.Display</name><filename>Inter-Bold.ttf</filename><size>64</size></font>
+        <font><name>Kozie.Heading</name><filename>Inter-Bold.ttf</filename><size>30</size></font>
+        <font><name>Kozie.Body</name><filename>Inter-Regular.ttf</filename><size>28</size></font>
+        <font><name>Kozie.Meta</name><filename>Inter-Bold.ttf</filename><size>24</size></font>
+        <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>32</size></font>
+    </fontset>
+</fonts>

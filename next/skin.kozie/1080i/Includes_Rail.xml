@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Kozie.Rail: the left menu. Icons only until it has focus; then it widens,
+        shows labels, and darkens the page behind it. Up/Down moves, OK opens,
+        Right or Back returns to the rows.
+        M2 adds Search, TV Shows, Movies and My List once their pages exist.
+    -->
+    <include name="Kozie.Rail">
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Scrim">kozie/fade-left.png</texture>
+            <visible>Control.HasFocus(9000)</visible>
+            <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+        </control>
+        <control type="image">
+            <left>Kozie.Rail.MarkLeft</left>
+            <top>Kozie.Rail.MarkTop</top>
+            <width>Kozie.Rail.Mark</width>
+            <height>Kozie.Rail.Mark</height>
+            <aspectratio>keep</aspectratio>
+            <texture>kozie/mark.png</texture>
+        </control>
+        <control type="list" id="9000">
+            <top>Kozie.Rail.Top</top>
+            <width>Kozie.Rail.OpenW</width>
+            <height>Kozie.Rail.ListH</height>
+            <orientation>vertical</orientation>
+            <onright>5000</onright>
+            <onback>SetFocus(5000)</onback>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.Rail.OpenW" height="Kozie.Rail.ItemH">
+                <include content="Kozie.Rail.Item">
+                    <param name="color" value="Kozie.TextDim"/>
+                </include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Rail.OpenW" height="Kozie.Rail.ItemH">
+                <include content="Kozie.Rail.Item">
+                    <param name="color" value="Kozie.Text"/>
+                </include>
+            </focusedlayout>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31001]</label>
+                    <property name="glyph">&#xf015;</property>
+                    <onclick>SetFocus(5000)</onclick>
+                </item>
+                <item>
+                    <label>$LOCALIZE[31002]</label>
+                    <property name="glyph">&#xf013;</property>
+                    <onclick>RunScript(script.streamline.helper,action=settings)</onclick>
+                </item>
+            </content>
+        </control>
+    </include>
+
+    <include name="Kozie.Rail.Item">
+        <param name="color"/>
+        <definition>
+            <control type="label">
+                <width>Kozie.Rail.IconW</width>
+                <height>Kozie.Rail.ItemH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>$PARAM[color]</textcolor>
+                <label>$INFO[ListItem.Property(glyph)]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Rail.IconW</left>
+                <width>Kozie.Rail.LabelW</width>
+                <height>Kozie.Rail.ItemH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>$PARAM[color]</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>Control.HasFocus(9000)</visible>
+                <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+            </control>
+        </definition>
+    </include>
+</includes>

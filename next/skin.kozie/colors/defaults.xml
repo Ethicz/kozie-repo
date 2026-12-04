@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every colour Kozie uses. Screens refer to these names, never to hex values. -->
+<colors>
+    <color name="Kozie.Red">FFF20D30</color>
+    <color name="Kozie.Black">FF000000</color>
+    <color name="Kozie.Text">FFFFFFFF</color>
+    <color name="Kozie.TextDim">B3FFFFFF</color>
+    <color name="Kozie.Surface">FF1F1F1F</color>
+    <color name="Kozie.Scrim">D9000000</color>
+    <color name="Kozie.Track">4DFFFFFF</color>
+</colors>

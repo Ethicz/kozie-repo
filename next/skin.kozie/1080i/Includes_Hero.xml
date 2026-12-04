@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Kozie.Hero: the focused title, big, at the top of the page.
+        It reads ListItem with no container id, which Kodi points at whichever list has
+        focus. It shows only for films and shows: not for the rail (also a list) or
+        genre tiles, which have nothing to feature.
+    -->
+    <include name="Kozie.Hero">
+        <control type="group">
+            <visible>$EXP[Kozie.Hero.HasTitle]</visible>
+            <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+            <control type="image">
+                <left>Kozie.Hero.ArtLeft</left>
+                <width>Kozie.Hero.ArtW</width>
+                <height>Kozie.Hero.ArtH</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Move</fadetime>
+                <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+            </control>
+            <control type="image">
+                <left>Kozie.Hero.ArtLeft</left>
+                <width>Kozie.Hero.FadeW</width>
+                <height>Kozie.Hero.ArtH</height>
+                <texture colordiffuse="Kozie.Black">kozie/fade-left.png</texture>
+            </control>
+            <control type="image">
+                <left>Kozie.Hero.ArtLeft</left>
+                <top>Kozie.Hero.FadeTop</top>
+                <width>Kozie.Hero.ArtW</width>
+                <height>Kozie.Hero.FadeH</height>
+                <texture colordiffuse="Kozie.Black">kozie/fade-bottom.png</texture>
+            </control>
+            <control type="group">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Hero.TextTop</top>
+                <control type="image">
+                    <width>Kozie.Hero.TextW</width>
+                    <height>Kozie.Hero.LogoH</height>
+                    <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                    <fadetime>Kozie.Time.Quick</fadetime>
+                    <texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+                </control>
+                <control type="label">
+                    <width>Kozie.Hero.TextW</width>
+                    <height>Kozie.Hero.LogoH</height>
+                    <aligny>bottom</aligny>
+                    <wrapmultiline>true</wrapmultiline>
+                    <font>Kozie.Display</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[ListItem.Title]</label>
+                    <visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+                </control>
+            </control>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Hero.MetaTop</top>
+                <width>Kozie.Hero.TextW</width>
+                <height>Kozie.Hero.MetaH</height>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Hero.Meta]</label>
+            </control>
+            <control type="textbox">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Hero.PlotTop</top>
+                <width>Kozie.Hero.TextW</width>
+                <height>Kozie.Hero.PlotH</height>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Plot]</label>
+            </control>
+        </control>
+    </include>
+
+    <expression name="Kozie.Hero.HasTitle">String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)</expression>
+
+    <!-- Year, age rating and genres, joined by dots, skipping whatever is missing. -->
+    <variable name="Kozie.Hero.Meta">
+        <value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]$INFO[ListItem.Mpaa,  ·  ]$INFO[ListItem.Genre,  ·  ]</value>
+        <value condition="!String.IsEmpty(ListItem.Mpaa)">$INFO[ListItem.Mpaa]$INFO[ListItem.Genre,  ·  ]</value>
+        <value>$INFO[ListItem.Genre]</value>
+    </variable>
+</includes>

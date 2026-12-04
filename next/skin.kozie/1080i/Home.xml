@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Home: the hero, the seven Kozie rows, and the rail.
+    Ids: 5000 rows column, 5101-5107 rows (51010-51070 their headings), 9000 rail.
+-->
+<window>
+    <defaultcontrol always="true">5000</defaultcontrol>
+    <!--
+        TMDb Helper answers a row whose saved copy is out of date with that old copy (or,
+        on some rows, an error) and refreshes it in the background. Its own reload signal
+        only fires after playback, so Kozie asks every row once more, 10 s after Home first
+        opens. The answer comes from TMDb Helper's saved copy, so it is quick.
+    -->
+    <onload condition="String.IsEmpty(Window(Home).Property(Kozie.Rows.Retry))">AlarmClock(KozieRowsRetry,SetProperty(Kozie.Rows.Retry,1,Home),00:10,silent)</onload>
+    <backgroundcolor>Kozie.Black</backgroundcolor>
+    <controls>
+        <include>Kozie.Hero</include>
+        <control type="grouplist" id="5000">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Rows.Top</top>
+            <width>Kozie.Rows.W</width>
+            <height>Kozie.Rows.H</height>
+            <orientation>vertical</orientation>
+            <include>Kozie.Scroll</include>
+            <include content="Kozie.Row">
+                <param name="id" value="5101"/>
+                <param name="label" value="$LOCALIZE[31010]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=sync_currentlywatching&amp;tmdb_type=both"/>
+                <param name="card" value="Wide"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5102"/>
+                <param name="label" value="$LOCALIZE[31011]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=trending_day&amp;tmdb_type=tv"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5103"/>
+                <param name="label" value="$LOCALIZE[31012]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5104"/>
+                <param name="label" value="$LOCALIZE[31013]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=trending_day&amp;tmdb_type=movie"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5105"/>
+                <param name="label" value="$LOCALIZE[31014]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=on_the_air&amp;tmdb_type=tv"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5106"/>
+                <param name="label" value="$LOCALIZE[31015]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;with_original_language=ko"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5107"/>
+                <param name="label" value="$LOCALIZE[31016]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=genres&amp;tmdb_type=movie"/>
+                <param name="card" value="Tile"/>
+                <param name="caption" value="true"/>
+            </include>
+        </control>
+        <include>Kozie.Rail</include>
+    </controls>
+</window>

@@ -14,8 +14,9 @@ not ours. Kozie Next is written by us, line by line, for the screens Kozie actua
 
 These are the review rules. A change that breaks one doesn't merge.
 
-1. **Design system first.** Every size, gap, colour and font comes from a named token in one file
-   (`1080i/Tokens.xml`). No raw numbers or hex values in screens.
+1. **Design system first.** Sizes, positions and times are named tokens in `1080i/Tokens.xml`;
+   colours are named in `colors/defaults.xml`; text styles in `1080i/Font.xml`. No raw numbers or
+   hex values in screens. Images are drawn by `tools/make_media.py`, not hand-edited.
 2. **One way to do each thing.** One card, one row, one button, one focus style, one dialog frame,
    each a single include with documented parameters. A second variant needs a stated reason.
 3. **Drawn before coded.** Each screen gets a sketch (sizes on the 8 px grid, focus order, what Back
@@ -23,9 +24,12 @@ These are the review rules. A change that breaks one doesn't merge.
 4. **Small and readable.** A window file stays under about 400 lines; an include does one job. Names
    say what a thing is (`Kozie.Card.Poster`, not `Object_Thing_2`).
 5. **Comments say why, not what.**
-6. **No dead code.** Nothing unused ships; a test checks every include and variable is referenced.
-7. **Tested.** Structure tests (XML parses, ids unique per window, every focusable control has
-   navigation, tokens only), plus screenshots on the Kodi 21 test copy for every screen, at 1080p.
+6. **No dead code.** Nothing unused ships; a test checks every token, include, variable, colour
+   and font is referenced.
+7. **Tested.** `next/tests/test_structure.py` enforces rules 1 and 6 plus: XML parses, ids unique
+   per window, every string, colour, font and image exists, card tokens match the drawn masks,
+   and the skin stays out of the published repository. Plus screenshots on the Kodi 21 test copy
+   for every screen, at 1080p.
 8. **Checked on the real TV** before a milestone counts as done.
 
 ## Fixed decisions (carried over, not reopened)
@@ -62,7 +66,7 @@ These are the review rules. A change that breaks one doesn't merge.
 
 | # | Milestone | Screens | Done when |
 | --- | --- | --- | --- |
-| M1 | Foundation | Tokens, fonts, Startup, Home (rail, hero, rows) | Home works by remote and touch on the TV |
+| M1 | Foundation | Tokens, fonts, Home (rail, hero, rows), background progress | Home works by remote and touch on the TV |
 | M2 | Browsing | Movies, TV Shows, Search (voice hint), genre pages | All rail pages reachable, rows load top-first |
 | M3 | Title page | Movie and show info, seasons, episodes, cast | Play, My List, Trailer, Episodes, More work |
 | M4 | Player | Video OSD, seek bar, pickers, start cover, Up Next | Feature parity with Kozie 1.8 player |
@@ -78,6 +82,30 @@ shared layout in M6 instead of bespoke screens.
 - One milestone at a time; each ends with screenshots and a TV check by Jimmy.
 - Commits on `kozie-next` only. `source` and the published repository keep Kozie 1.x until M7.
 - Kozie 1.x gets fixes only, no new features, while Kozie Next is built.
+
+## Status
+
+**M1, built (4 Dec 2026), waiting on a TV check:**
+- Tokens, colours, fonts, strings, generated images.
+- Home: hero for the focused film or show (logo or title, year, rating, genres, plot, fan art);
+  the seven rows (posters; Continue Watching wide with a progress bar; genre tiles); rows above
+  the focused one fade so it reads as the top; empty rows hide and Up/Down skips them.
+- Rail: Home and Kozie Settings; widens with labels and darkens the page when focused.
+- Background progress panel (top right). Add-ons fail their task without it, so it moved up from M5.
+- Rows ask TMDb Helper once more 10 s after Home first opens (see below).
+
+**Known outside problem:** TMDb Helper 6.22.7, on a row whose saved copy is out of date, logs
+"Showing expired widget list" and then returns nothing, and its background refresh never runs.
+On the test copy New Episodes and K-Dramas stay empty for this reason. It affects the current
+Kozie skin the same way. To look into separately; not a Kozie Next bug.
+
+**Kodi facts learned (keep):**
+- Skin strings load from `language/`, not `resources/language/`.
+- A grouplist links Up/Down by control id and overwrites numeric `onup`/`ondown`; a control
+  without an id breaks the chain. Give headings ids; Kodi then passes through them and hidden rows.
+- `SendClick` does not fire a hidden button's `onclick`; `AlarmClock` with `mm:ss` works.
+- A list draws its selected item's focused layout even without focus; gate focus styling on
+  `Control.HasFocus(list)`.
 
 ## Risk to watch
 

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Kozie.Row: a heading and a sideways list of cards, filled by TMDb Helper.
+        Both go straight into Home's rows column, which stacks them, scrolls, and links
+        Up/Down from each control to the next. The heading's id is the row id with a 0
+        on the end: it can't take focus, but with an id Kodi passes through it (and
+        through hidden rows) to the next list.
+          id       list id, unique in the window
+          label    heading text
+          path     TMDb Helper address, without the widget/reload parts
+          card     Poster | Wide | Tile
+          caption  true to print titles over the pictures
+          column   id of the column holding the rows (rows above the focused one fade out,
+                   so the focused row always reads as the top of the page)
+        The row hides itself once it has loaded with nothing in it.
+        Kozie.Rows.Retry changes once, soon after start (see Home.xml), which makes every
+        row ask TMDb Helper again.
+    -->
+    <include name="Kozie.Row">
+        <param name="id"/>
+        <param name="label"/>
+        <param name="path"/>
+        <param name="card">Poster</param>
+        <param name="caption">false</param>
+        <param name="column">5000</param>
+        <definition>
+            <control type="label" id="$PARAM[id]0">
+                <width>Kozie.Rows.W</width>
+                <height>Kozie.Row.LabelH</height>
+                <aligny>top</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$PARAM[label]</label>
+                <animation effect="fade" end="0" time="Kozie.Time.Quick" condition="ControlGroup($PARAM[column]).HasFocus() + Integer.IsGreater(System.CurrentControlID,$PARAM[id])">Conditional</animation>
+                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+            </control>
+            <control type="list" id="$PARAM[id]">
+                <width>Kozie.Rows.W</width>
+                <height>Kozie.Card.$PARAM[card].ListH</height>
+                <orientation>horizontal</orientation>
+                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+                <onleft>9000</onleft>
+                <onback>SetFocus(9000)</onback>
+                <include>Kozie.Scroll</include>
+                <animation effect="fade" end="0" time="Kozie.Time.Quick" condition="ControlGroup($PARAM[column]).HasFocus() + Integer.IsGreater(System.CurrentControlID,$PARAM[id])">Conditional</animation>
+                <itemlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].H">
+                    <include content="Kozie.Card">
+                        <param name="card" value="$PARAM[card]"/>
+                        <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
+                        <param name="caption" value="$PARAM[caption]"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].H">
+                    <include content="Kozie.Card">
+                        <param name="card" value="$PARAM[card]"/>
+                        <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
+                        <param name="caption" value="$PARAM[caption]"/>
+                        <param name="focused" value="Control.HasFocus($PARAM[id])"/>
+                    </include>
+                </focusedlayout>
+                <content target="videos">$PARAM[path]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</content>
+            </control>
+        </definition>
+    </include>
+</includes>

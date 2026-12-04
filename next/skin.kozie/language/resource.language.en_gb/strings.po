@@ -1,0 +1,45 @@
+# Kozie Next, English. Skin strings use ids 31000-31999.
+msgid ""
+msgstr ""
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Rail
+msgctxt "#31001"
+msgid "Home"
+msgstr ""
+
+msgctxt "#31002"
+msgid "Kozie Settings"
+msgstr ""
+
+# Home rows
+msgctxt "#31010"
+msgid "Continue Watching"
+msgstr ""
+
+msgctxt "#31011"
+msgid "Top 10 TV Shows Today"
+msgstr ""
+
+msgctxt "#31012"
+msgid "Trending Now"
+msgstr ""
+
+msgctxt "#31013"
+msgid "Top 10 Movies Today"
+msgstr ""
+
+msgctxt "#31014"
+msgid "New Episodes"
+msgstr ""
+
+msgctxt "#31015"
+msgid "K-Dramas"
+msgstr ""
+
+msgctxt "#31016"
+msgid "Movie Genres"
+msgstr ""

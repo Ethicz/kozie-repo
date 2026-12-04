@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Every size and position Kozie uses, on an 8 px grid at 1080p.
+    Screens use these names, never raw numbers (0 is the one exception).
+    Card sizes must match tools/make_media.py, which draws their corner masks.
+-->
+<includes>
+    <!-- Page: the rail sits on the left, content starts just right of it. -->
+    <constant name="Kozie.Screen.W">1920</constant>
+    <constant name="Kozie.Screen.H">1080</constant>
+    <constant name="Kozie.Page.Left">136</constant>
+
+    <!-- Rail: one list, wide enough for labels; they only show while it has focus. -->
+    <constant name="Kozie.Rail.OpenW">360</constant>
+    <constant name="Kozie.Rail.Top">344</constant>
+    <constant name="Kozie.Rail.ItemH">72</constant>
+    <constant name="Kozie.Rail.ListH">432</constant>
+    <constant name="Kozie.Rail.IconW">96</constant>
+    <constant name="Kozie.Rail.LabelW">240</constant>
+    <constant name="Kozie.Rail.Mark">48</constant>
+    <constant name="Kozie.Rail.MarkLeft">24</constant>
+    <constant name="Kozie.Rail.MarkTop">48</constant>
+
+    <!-- Hero: the focused title, large, above the rows. -->
+    <constant name="Kozie.Hero.ArtLeft">640</constant>
+    <constant name="Kozie.Hero.ArtW">1280</constant>
+    <constant name="Kozie.Hero.ArtH">720</constant>
+    <constant name="Kozie.Hero.FadeW">480</constant>
+    <constant name="Kozie.Hero.FadeH">320</constant>
+    <constant name="Kozie.Hero.FadeTop">400</constant>
+    <constant name="Kozie.Hero.TextTop">152</constant>
+    <constant name="Kozie.Hero.TextW">760</constant>
+    <constant name="Kozie.Hero.LogoH">200</constant>
+    <constant name="Kozie.Hero.MetaTop">376</constant>
+    <constant name="Kozie.Hero.MetaH">40</constant>
+    <constant name="Kozie.Hero.PlotTop">424</constant>
+    <constant name="Kozie.Hero.PlotH">104</constant>
+
+    <!-- Rows: scroll up under the hero. Width runs to the screen edge so cards bleed off it. -->
+    <constant name="Kozie.Rows.Top">600</constant>
+    <constant name="Kozie.Rows.W">1784</constant>
+    <constant name="Kozie.Rows.H">480</constant>
+    <constant name="Kozie.Row.LabelH">56</constant>
+
+    <!-- Cards: W x H is the picture; Step adds the gap beside it; ListH adds the gap below. -->
+    <constant name="Kozie.Card.Poster.W">192</constant>
+    <constant name="Kozie.Card.Poster.H">288</constant>
+    <constant name="Kozie.Card.Poster.Step">208</constant>
+    <constant name="Kozie.Card.Poster.ListH">320</constant>
+    <constant name="Kozie.Card.Wide.W">384</constant>
+    <constant name="Kozie.Card.Wide.H">216</constant>
+    <constant name="Kozie.Card.Wide.Step">400</constant>
+    <constant name="Kozie.Card.Wide.ListH">248</constant>
+    <constant name="Kozie.Card.Tile.W">288</constant>
+    <constant name="Kozie.Card.Tile.H">160</constant>
+    <constant name="Kozie.Card.Tile.Step">304</constant>
+    <constant name="Kozie.Card.Tile.ListH">192</constant>
+    <constant name="Kozie.Card.Inset">16</constant>
+    <constant name="Kozie.Card.Progress">6</constant>
+    <constant name="Kozie.Card.Poster.BarTop">266</constant>
+    <constant name="Kozie.Card.Poster.BarW">160</constant>
+    <constant name="Kozie.Card.Wide.BarTop">194</constant>
+    <constant name="Kozie.Card.Wide.BarW">352</constant>
+    <constant name="Kozie.Card.Tile.BarTop">138</constant>
+    <constant name="Kozie.Card.Tile.BarW">256</constant>
+    <!-- ring.png corners that must not stretch -->
+    <constant name="Kozie.Ring.Slice">16</constant>
+
+    <!-- Toast: small panel in the top-right corner for background progress. -->
+    <constant name="Kozie.Toast.Left">1392</constant>
+    <constant name="Kozie.Toast.Top">48</constant>
+    <constant name="Kozie.Toast.W">480</constant>
+    <constant name="Kozie.Toast.H">128</constant>
+    <constant name="Kozie.Toast.Inset">24</constant>
+    <constant name="Kozie.Toast.InnerW">432</constant>
+    <constant name="Kozie.Toast.LineH">36</constant>
+    <constant name="Kozie.Toast.LineTop">56</constant>
+    <constant name="Kozie.Toast.BarTop">100</constant>
+    <!-- panel.png corners that must not stretch -->
+    <constant name="Kozie.Panel.Slice">16</constant>
+
+    <!-- Motion, in milliseconds. -->
+    <constant name="Kozie.Time.Quick">160</constant>
+    <constant name="Kozie.Time.Move">280</constant>
+
+    <!-- Kodi reads scroll times as plain numbers, not tokens, so the one value lives here. -->
+    <include name="Kozie.Scroll">
+        <scrolltime tween="cubic" easing="out">280</scrolltime>
+    </include>
+</includes>
