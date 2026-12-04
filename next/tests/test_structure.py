@@ -72,6 +72,14 @@ class Tokens(unittest.TestCase):
                 with self.subTest(file=path.name, tag=el.tag):
                     self.assertNotIn(el.tag, PLAIN_NUMBER_TAGS)
 
+    def test_fades_that_set_an_end_also_set_a_start(self):
+        # Kodi's fade starts at 0 unless told otherwise, so end="0" alone hides a control for good.
+        for path in XML.glob("*.xml"):
+            for el in ET.parse(path).iter("animation"):
+                if el.get("effect") == "fade" and "end" in el.attrib:
+                    with self.subTest(file=path.name, condition=el.get("condition")):
+                        self.assertIn("start", el.attrib)
+
     def test_card_tokens_match_the_drawn_masks(self):
         constants = {c.get("name"): c.text for c in ET.parse(XML / "Tokens.xml").iter("constant")}
         for card, (w, h) in load_media_tool().CARDS.items():

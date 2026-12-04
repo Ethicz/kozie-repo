@@ -106,6 +106,10 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
 - `SendClick` does not fire a hidden button's `onclick`; `AlarmClock` with `mm:ss` works.
 - A list draws its selected item's focused layout even without focus; gate focus styling on
   `Control.HasFocus(list)`.
+- A fade starts at 0 unless `start` is given: `end="0"` alone leaves the control hidden for good
+  once it has run. A test now requires `start` whenever `end` is set.
+- Avoid `ControlGroup(x).HasFocus` in fade conditions: for one frame during a focus move it can
+  disagree with `System.CurrentControlID`.
 
 ## Risk to watch
 

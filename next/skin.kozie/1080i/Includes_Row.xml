@@ -11,8 +11,9 @@
           path     TMDb Helper address, without the widget/reload parts
           card     Poster | Wide | Tile
           caption  true to print titles over the pictures
-          column   id of the column holding the rows (rows above the focused one fade out,
-                   so the focused row always reads as the top of the page)
+          last     highest row id on the page. Rows use consecutive ids from 5101; a row fades
+                   out while a later row (an id above its own, up to last) has focus, so the
+                   focused row always reads as the top of the page.
         The row hides itself once it has loaded with nothing in it.
         Kozie.Rows.Retry changes once, soon after start (see Home.xml), which makes every
         row ask TMDb Helper again.
@@ -23,7 +24,7 @@
         <param name="path"/>
         <param name="card">Poster</param>
         <param name="caption">false</param>
-        <param name="column">5000</param>
+        <param name="last">5199</param>
         <definition>
             <control type="label" id="$PARAM[id]0">
                 <width>Kozie.Rows.W</width>
@@ -32,7 +33,7 @@
                 <font>Kozie.Heading</font>
                 <textcolor>Kozie.Text</textcolor>
                 <label>$PARAM[label]</label>
-                <animation effect="fade" end="0" time="Kozie.Time.Quick" condition="ControlGroup($PARAM[column]).HasFocus() + Integer.IsGreater(System.CurrentControlID,$PARAM[id])">Conditional</animation>
+                <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])">Conditional</animation>
                 <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
             </control>
             <control type="list" id="$PARAM[id]">
@@ -43,7 +44,7 @@
                 <onleft>9000</onleft>
                 <onback>SetFocus(9000)</onback>
                 <include>Kozie.Scroll</include>
-                <animation effect="fade" end="0" time="Kozie.Time.Quick" condition="ControlGroup($PARAM[column]).HasFocus() + Integer.IsGreater(System.CurrentControlID,$PARAM[id])">Conditional</animation>
+                <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])">Conditional</animation>
                 <itemlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].H">
                     <include content="Kozie.Card">
                         <param name="card" value="$PARAM[card]"/>
