@@ -45,8 +45,8 @@
                     <param name="onclick">$VAR[Kozie_OSD_Subtitles_OnClick]</param>
                     <param name="onup">SetFocus(6207)</param>
                     <param name="icon">special://skin/extras/icons/quote.png</param>
-                    <param name="label">$VAR[Label_OSD_SubtitlesLanguage]</param>
-                    <param name="iconoffset_condition">[VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage)]</param>
+                    <param name="label"></param>
+                    <param name="iconoffset_condition">false</param>
                     <param name="button_7">true</param>
                 </include>
             </control>

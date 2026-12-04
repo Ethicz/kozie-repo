@@ -791,7 +791,8 @@
         <value condition="Player.Forwarding | Player.Rewinding">$VAR[Label_OSD_SeekSpeed]</value>
         <value condition="[Player.Seeking | Player.HasPerformedSeek(3)] + !String.IsEmpty(Player.SeekOffset)">$LOCALIZE[773]$INFO[Player.SeekOffset, ,]</value>
         <value condition="Player.Seeking + String.IsEmpty(Player.SeekOffset)">$LOCALIZE[773]$INFO[Player.SeekStepSize, ,]</value>
-        <value condition="Player.Caching">$LOCALIZE[439] $INFO[Player.CacheLevel,,%]</value>
+        <!-- Kozie: a full cache says nothing useful; paused after a seek should read "Paused" -->
+        <value condition="Player.Caching + Integer.IsLess(Player.CacheLevel,100)">$LOCALIZE[439] $INFO[Player.CacheLevel,,%]</value>
         <value condition="!String.IsEmpty(Player.PlaySpeed) + !String.IsEqual(Player.PlaySpeed,1.00) + !String.IsEqual(Player.PlaySpeed,0.00)">$INFO[Player.PlaySpeed,$LOCALIZE[31071] ,x]</value>
         <value condition="!String.IsEmpty(Player.Chapter) + !String.IsEqual(Player.Chapter,00) + !String.IsEmpty(Player.ChapterCount) + !String.IsEqual(Player.ChapterCount,00) + [Player.Seeking | Player.HasPerformedSeek(3) | Integer.IsEqual(System.CurrentControlID,8200)]">$INFO[Player.Chapter,$LOCALIZE[21396] ,]$INFO[Player.ChapterCount, / ,]$INFO[Player.ChapterName, - ,]</value>
         <value condition="Player.Paused">$LOCALIZE[112]</value>
@@ -1404,9 +1405,6 @@
         <value>$INFO[ListItem.Label2]</value>
     </variable>
 
-    <variable name="Label_OSD_SubtitlesLanguage">
-        <value condition="VideoPlayer.SubtitlesEnabled">$INFO[VideoPlayer.SubtitlesLanguage,[UPPERCASE],[/UPPERCASE]]</value>
-    </variable>
 
     <variable name="Label_OSD_PVR_Recording">
         <value condition="PVR.IsRecordingPlayingChannel">$LOCALIZE[31160]</value>

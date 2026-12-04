@@ -21,7 +21,8 @@
 
 
     <variable name="Furniture_Header_Right_Temperature">
-        <value condition="!Skin.HasSetting(Header.DisableWeather)">$INFO[Weather.Temperature]</value>
+        <!-- Kozie: only once a weather service has a reading; otherwise Kodi returns just the unit ("°F") -->
+        <value condition="!Skin.HasSetting(Header.DisableWeather) + Weather.IsFetched + !String.IsEmpty(Weather.Location)">$INFO[Weather.Temperature]</value>
     </variable>
     <include name="Furniture_Header_Right">
         <control type="group">

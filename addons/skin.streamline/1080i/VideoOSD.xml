@@ -136,7 +136,7 @@
                         <!-- Button 6 -->
                         <control type="button" id="6006">
                             <include>Defs_OSD_Button</include>
-                            <label>$INFO[VideoPlayer.AudioLanguage,[UPPERCASE],[/UPPERCASE]]</label>
+                            <!-- Kozie: icons only; the list above shows the language -->
                             <onup>ActivateWindow(1146)</onup>
                             <onfocus>ActivateWindow(1146)</onfocus>
                             <onclick>ActivateWindow(osdaudiosettings)</onclick>
@@ -146,13 +146,13 @@
                             <param name="id">6006</param>
                             <param name="groupid">6106</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="iconoffset_condition">!String.IsEmpty(VideoPlayer.AudioLanguage)</param>
+                            <param name="iconoffset_condition">false</param>
                         </include>
 
                         <!-- Button 7 -->
                         <control type="button" id="6007">
                             <include>Defs_OSD_Button</include>
-                            <label>$VAR[Label_OSD_SubtitlesLanguage]</label>
+                            <!-- Kozie: icons only; the list above shows the language -->
                             <onup>ActivateWindow(1147)</onup>
                             <onfocus>ActivateWindow(1147)</onfocus>
                             <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
@@ -162,7 +162,7 @@
                             <param name="id">6007</param>
                             <param name="groupid">6107</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="iconoffset_condition">[VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage)]</param>
+                            <param name="iconoffset_condition">false</param>
                         </include>
 
                         <!-- Button 8 -->
