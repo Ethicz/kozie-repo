@@ -8,18 +8,21 @@
     <!-- Page: the rail sits on the left, content starts just right of it. -->
     <constant name="Kozie.Screen.W">1920</constant>
     <constant name="Kozie.Screen.H">1080</constant>
-    <constant name="Kozie.Page.Left">136</constant>
+    <constant name="Kozie.Page.Left">176</constant>
 
-    <!-- Rail: one list, wide enough for labels; they only show while it has focus. -->
-    <constant name="Kozie.Rail.OpenW">360</constant>
-    <constant name="Kozie.Rail.Top">344</constant>
+    <!-- Rail: the Kozie mark, then one list of icon tiles; labels show only while it has focus. -->
+    <constant name="Kozie.Rail.W">112</constant>
+    <constant name="Kozie.Rail.OpenW">376</constant>
+    <constant name="Kozie.Rail.Top">132</constant>
     <constant name="Kozie.Rail.ItemH">72</constant>
-    <constant name="Kozie.Rail.ListH">432</constant>
-    <constant name="Kozie.Rail.IconW">96</constant>
+    <constant name="Kozie.Rail.ListH">504</constant>
+    <constant name="Kozie.Rail.Tile">56</constant>
+    <constant name="Kozie.Rail.TileLeft">28</constant>
+    <constant name="Kozie.Rail.TileTop">8</constant>
     <constant name="Kozie.Rail.LabelW">240</constant>
-    <constant name="Kozie.Rail.Mark">48</constant>
-    <constant name="Kozie.Rail.MarkLeft">24</constant>
-    <constant name="Kozie.Rail.MarkTop">48</constant>
+    <constant name="Kozie.Rail.Mark">52</constant>
+    <constant name="Kozie.Rail.MarkLeft">30</constant>
+    <constant name="Kozie.Rail.MarkTop">40</constant>
 
     <!-- Hero: the focused title, large, above the rows. -->
     <constant name="Kozie.Hero.ArtLeft">640</constant>
@@ -38,7 +41,7 @@
 
     <!-- Rows: scroll up under the hero. Width runs to the screen edge so cards bleed off it. -->
     <constant name="Kozie.Rows.Top">600</constant>
-    <constant name="Kozie.Rows.W">1784</constant>
+    <constant name="Kozie.Rows.W">1744</constant>
     <constant name="Kozie.Rows.H">480</constant>
     <constant name="Kozie.Row.LabelH">56</constant>
 
@@ -65,6 +68,16 @@
     <constant name="Kozie.Card.Tile.BarW">256</constant>
     <!-- ring.png corners that must not stretch -->
     <constant name="Kozie.Ring.Slice">16</constant>
+
+    <!-- Browse grid: the page title, a count, then posters eight across. -->
+    <constant name="Kozie.Grid.TitleTop">56</constant>
+    <constant name="Kozie.Grid.TitleH">80</constant>
+    <constant name="Kozie.Grid.CountTop">136</constant>
+    <constant name="Kozie.Grid.CountH">40</constant>
+    <constant name="Kozie.Grid.Top">200</constant>
+    <constant name="Kozie.Grid.W">1664</constant>
+    <constant name="Kozie.Grid.H">880</constant>
+    <constant name="Kozie.Card.Poster.StepV">320</constant>
 
     <!-- Toast: small panel in the top-right corner for background progress. -->
     <constant name="Kozie.Toast.Left">1392</constant>

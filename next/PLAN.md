@@ -39,8 +39,14 @@ These are the review rules. A change that breaks one doesn't merge.
 
 ## Fixed decisions (carried over, not reopened)
 
-- Netflix-style: black background, red brand (#F20D30), left icon rail with Kozie logo, rows of cards,
-  big title art on Home and title pages. Kozie branding and icons, tagline "Make yourself comfortable."
+- Netflix-style: warm near-black background (#0B0709), red brand (#F20D30), left icon rail with Kozie
+  logo, rows of cards, big title art on Home and title pages. Kozie branding and icons, tagline
+  "Make yourself comfortable." Visual reference: Jimmy's "Kozie Skin Concept" design canvas
+  (https://claude.ai/artifact/JHfy8Kk9T3WBMAyvQAiHBF): rail, Home, Search, title pages, player,
+  profiles, setup. A look to follow, not code to copy.
+- Red is an accent, not a highlight: the logo, progress bars, small markers. Focus is white; the
+  page you are on is a soft white tile. No red tiles, glows or red focus states (Jimmy, 4 Dec).
+- Type: Outfit for headings and buttons, Inter for reading text.
 - Remote first, touch never hurts it. Rail moves on Up/Down, opens on OK/Right. Back never asks.
   Hold Back goes Home. No sub-menus.
 - Home rows: Continue Watching, Top 10 TV, Trending Now, Top 10 Movies, New Episodes, K-Dramas, Movie
@@ -107,6 +113,14 @@ shared layout in M6 instead of bespoke screens.
 - Background progress panel (top right). Add-ons fail their task without it, so it moved up from M5.
 - Rows ask TMDb Helper once more 10 s after Home first opens (see below).
 
+**M2, in progress (4 Dec 2026):**
+- Built: Movies and TV Shows pages (Home layout, own rows), browse grid (Kodi's Videos window: genre
+  tiles, My List, any folder), rail in the concept's shape (mark on top; Home, Movies, TV Shows, My
+  List, Kozie Settings; opens on the page you are on), warm background, Outfit headings.
+- My List opens the Trakt watchlist when signed in, otherwise Kozie's Trakt sign-in. That sign-in
+  asks a yes/no question, which needs M5's dialog; Kodi shows nothing until then.
+- Left: Search. It needs Kodi's on-screen keyboard window, so the keyboard moves up from M5.
+
 **Known outside problem:** TMDb Helper 6.22.7, on a row whose saved copy is out of date, logs
 "Showing expired widget list" and then returns nothing, and its background refresh never runs.
 On the test copy New Episodes and K-Dramas stay empty for this reason. It affects the current
@@ -121,6 +135,11 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
   `Control.HasFocus(list)`.
 - A fade starts at 0 unless `start` is given: `end="0"` alone leaves the control hidden for good
   once it has run. A test now requires `start` whenever `end` is set.
+- `<variable>` must live in an include file; Kodi ignores one written in a window file.
+- Static list items take `<onclick condition="...">`, several per item.
+- `Control.Move(9000,n)` at window load preselects the rail's item without giving it focus.
+- TMDb Helper genre items carry `plugin_category=<Genre>`, which Kodi shows as
+  `Container.PluginCategory`; `Container.FolderName` is just the add-on's name.
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
 

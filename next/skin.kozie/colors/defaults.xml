@@ -2,10 +2,12 @@
 <!-- Every colour Kozie uses. Screens refer to these names, never to hex values. -->
 <colors>
     <color name="Kozie.Red">FFF20D30</color>
-    <color name="Kozie.Black">FF000000</color>
+    <color name="Kozie.Ground">FF0B0709</color>
     <color name="Kozie.Text">FFFFFFFF</color>
     <color name="Kozie.TextDim">B3FFFFFF</color>
     <color name="Kozie.Surface">FF1F1F1F</color>
     <color name="Kozie.Scrim">D9000000</color>
     <color name="Kozie.Track">4DFFFFFF</color>
+    <!-- The page you are on, in the rail: a soft white tile. Red stays an accent, not a highlight. -->
+    <color name="Kozie.Current">1FFFFFFF</color>
 </colors>

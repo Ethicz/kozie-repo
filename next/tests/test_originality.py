@@ -36,6 +36,7 @@ THIRD_PARTY_FONTS = {
     "Inter-Regular.ttf": "Inter-OFL.txt",
     "Inter-Bold.ttf": "Inter-OFL.txt",
     "fa-solid-900.ttf": "FontAwesome-OFL.txt",
+    "Outfit-SemiBold.ttf": "Outfit-OFL.txt",
 }
 
 
@@ -62,7 +63,8 @@ class NoArcticFuseCode(unittest.TestCase):
                 if len(text) < self.tool.MIN_LEN or text in KODI_ONE_WAY:
                     continue
                 with self.subTest(file=path.name, line=number):
-                    self.assertNotIn(self.tool.fingerprint(text), self.af3, text)
+                    self.assertFalse(self.tool.fingerprint(text) in self.af3,
+                                     "matches an Arctic Fuse 3 line: " + text)
 
     def test_every_allowed_line_is_still_used(self):
         # Keeps the list honest: an exception with nothing to excuse gets removed.

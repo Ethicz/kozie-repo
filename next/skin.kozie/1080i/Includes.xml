@@ -6,4 +6,5 @@
     <include file="Includes_Row.xml"/>
     <include file="Includes_Hero.xml"/>
     <include file="Includes_Rail.xml"/>
+    <include file="Includes_Page.xml"/>
 </includes>

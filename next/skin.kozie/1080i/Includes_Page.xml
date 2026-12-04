@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Kozie.Page.Column: the rows column shared by Home, Movies and TV Shows.
+        Put Kozie.Row includes inside the call; they land where <nested/> is.
+        Id 5000; rows use 5101 upwards (see Includes_Row.xml).
+    -->
+    <include name="Kozie.Page.Column">
+        <definition>
+            <control type="grouplist" id="5000">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Rows.Top</top>
+                <width>Kozie.Rows.W</width>
+                <height>Kozie.Rows.H</height>
+                <orientation>vertical</orientation>
+                <include>Kozie.Scroll</include>
+                <nested/>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Page.Open: what every rows page does as it opens.
+          rail  position of this page in the rail (Home 0, Movies 1, TV Shows 2), so Left lands
+                on the page you are on, not on Home
+        Then the row retry. TMDb Helper answers a row whose saved copy is out of date with that old
+        copy (or, on some rows, an error) and refreshes it in the background. Its own reload
+        signal only fires after playback, so Kozie asks every row once more, 10 s after the first
+        page opens. The answer comes from TMDb Helper's saved copy, so it is quick.
+    -->
+    <include name="Kozie.Page.Open">
+        <param name="rail">0</param>
+        <definition>
+            <onload>Control.Move(9000,$PARAM[rail])</onload>
+            <onload condition="String.IsEmpty(Window(Home).Property(Kozie.Rows.Retry))">AlarmClock(KozieRowsRetry,SetProperty(Kozie.Rows.Retry,1,Home),00:10,silent)</onload>
+        </definition>
+    </include>
+
+    <!-- Browse grid (MyVideoNav.xml) title: what was opened, never an add-on's name. -->
+    <variable name="Kozie.Browse.Title">
+        <value condition="!String.IsEmpty(Container.PluginCategory)">$INFO[Container.PluginCategory]</value>
+        <value condition="!String.IsEmpty(Container(50).ListItem.TVShowTitle)">$INFO[Container(50).ListItem.TVShowTitle]</value>
+        <value condition="!String.StartsWith(Container.FolderPath,plugin://)">$INFO[Container.FolderName]</value>
+    </variable>
+</includes>

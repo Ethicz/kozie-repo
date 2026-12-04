@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Browse grid: Kodi's Videos window. Genre tiles, My List and any folder from a row open
+    here (see next/screens/browse.md). Back goes up a folder; Kodi handles that itself.
+    Ids: 50 the grid (Kodi's view id), 9000 rail.
+-->
+<window>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <controls>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.TitleTop</top>
+            <width>Kozie.Grid.W</width>
+            <height>Kozie.Grid.TitleH</height>
+            <font>Kozie.Display</font>
+            <textcolor>Kozie.Text</textcolor>
+            <label>$VAR[Kozie.Browse.Title]</label>
+        </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.CountTop</top>
+            <width>Kozie.Grid.W</width>
+            <height>Kozie.Grid.CountH</height>
+            <font>Kozie.Meta</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <label>$INFO[Container(50).NumItems,, $LOCALIZE[31030]]</label>
+            <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+        </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Grid.W</width>
+            <height>Kozie.Grid.TitleH</height>
+            <font>Kozie.Body</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <label>$LOCALIZE[31031]</label>
+            <visible>Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating</visible>
+        </control>
+        <control type="panel" id="50">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Grid.W</width>
+            <height>Kozie.Grid.H</height>
+            <orientation>vertical</orientation>
+            <onleft>9000</onleft>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.Card.Poster.Step" height="Kozie.Card.Poster.StepV">
+                <include content="Kozie.Card">
+                    <param name="card" value="Poster"/>
+                    <param name="art" value="$VAR[Kozie.Art.Poster]"/>
+                </include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Card.Poster.Step" height="Kozie.Card.Poster.StepV">
+                <include content="Kozie.Card">
+                    <param name="card" value="Poster"/>
+                    <param name="art" value="$VAR[Kozie.Art.Poster]"/>
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+        </control>
+        <include content="Kozie.Rail">
+            <param name="current" value="browse"/>
+            <param name="content" value="50"/>
+            <param name="back" value="SetFocus(50)"/>
+        </include>
+    </controls>
+</window>

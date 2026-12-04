@@ -22,14 +22,14 @@
                 <left>Kozie.Hero.ArtLeft</left>
                 <width>Kozie.Hero.FadeW</width>
                 <height>Kozie.Hero.ArtH</height>
-                <texture colordiffuse="Kozie.Black">kozie/fade-left.png</texture>
+                <texture colordiffuse="Kozie.Ground">kozie/fade-left.png</texture>
             </control>
             <control type="image">
                 <left>Kozie.Hero.ArtLeft</left>
                 <top>Kozie.Hero.FadeTop</top>
                 <width>Kozie.Hero.ArtW</width>
                 <height>Kozie.Hero.FadeH</height>
-                <texture colordiffuse="Kozie.Black">kozie/fade-bottom.png</texture>
+                <texture colordiffuse="Kozie.Ground">kozie/fade-bottom.png</texture>
             </control>
             <control type="group">
                 <left>Kozie.Page.Left</left>

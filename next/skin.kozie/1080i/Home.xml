@@ -5,23 +5,11 @@
 -->
 <window>
     <defaultcontrol always="true">5000</defaultcontrol>
-    <!--
-        TMDb Helper answers a row whose saved copy is out of date with that old copy (or,
-        on some rows, an error) and refreshes it in the background. Its own reload signal
-        only fires after playback, so Kozie asks every row once more, 10 s after Home first
-        opens. The answer comes from TMDb Helper's saved copy, so it is quick.
-    -->
-    <onload condition="String.IsEmpty(Window(Home).Property(Kozie.Rows.Retry))">AlarmClock(KozieRowsRetry,SetProperty(Kozie.Rows.Retry,1,Home),00:10,silent)</onload>
-    <backgroundcolor>Kozie.Black</backgroundcolor>
+    <include>Kozie.Page.Open</include>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
         <include>Kozie.Hero</include>
-        <control type="grouplist" id="5000">
-            <left>Kozie.Page.Left</left>
-            <top>Kozie.Rows.Top</top>
-            <width>Kozie.Rows.W</width>
-            <height>Kozie.Rows.H</height>
-            <orientation>vertical</orientation>
-            <include>Kozie.Scroll</include>
+        <include content="Kozie.Page.Column">
             <include content="Kozie.Row">
                 <param name="id" value="5101"/>
                 <param name="label" value="$LOCALIZE[31010]"/>
@@ -60,7 +48,10 @@
                 <param name="card" value="Tile"/>
                 <param name="caption" value="true"/>
             </include>
-        </control>
-        <include>Kozie.Rail</include>
+        </include>
+        <include content="Kozie.Rail">
+            <param name="current" value="home"/>
+            <param name="back" value="SetFocus(5000)"/>
+        </include>
     </controls>
 </window>

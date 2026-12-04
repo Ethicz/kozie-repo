@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Movies: the Home layout with its own rows (see next/screens/movies-tv.md).
+    Ids: 5000 rows column, 5101-5106 rows, 9000 rail.
+-->
+<window type="window" id="1101">
+    <defaultcontrol always="true">5000</defaultcontrol>
+    <include content="Kozie.Page.Open">
+        <param name="rail" value="1"/>
+    </include>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <controls>
+        <include>Kozie.Hero</include>
+        <include content="Kozie.Page.Column">
+            <include content="Kozie.Row">
+                <param name="id" value="5101"/>
+                <param name="label" value="$LOCALIZE[31020]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5102"/>
+                <param name="label" value="$LOCALIZE[31021]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=popular&amp;tmdb_type=movie"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5103"/>
+                <param name="label" value="$LOCALIZE[31022]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=now_playing&amp;tmdb_type=movie"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5104"/>
+                <param name="label" value="$LOCALIZE[31023]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=upcoming&amp;tmdb_type=movie"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5105"/>
+                <param name="label" value="$LOCALIZE[31024]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=top_rated&amp;tmdb_type=movie"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5106"/>
+                <param name="label" value="$LOCALIZE[31025]"/>
+                <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=genres&amp;tmdb_type=movie"/>
+                <param name="card" value="Tile"/>
+                <param name="caption" value="true"/>
+            </include>
+        </include>
+        <include content="Kozie.Rail">
+            <param name="current" value="movies"/>
+        </include>
+    </controls>
+</window>
