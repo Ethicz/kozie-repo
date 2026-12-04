@@ -14,6 +14,11 @@ not ours. Kozie Next is written by us, line by line, for the screens Kozie actua
 
 These are the review rules. A change that breaks one doesn't merge.
 
+0. **None of their code.** Nothing is copied from Arctic Fuse or any other skin.
+   `next/tests/test_originality.py` checks every line against a fingerprint of Arctic Fuse 3
+   (hashes only) and fails on any match. The only exceptions are listed in that test with a
+   reason: five one-line Kodi idioms written independently, and the Inter and Font Awesome
+   fonts (third-party, open licence, licence files included).
 1. **Design system first.** Sizes, positions and times are named tokens in `1080i/Tokens.xml`;
    colours are named in `colors/defaults.xml`; text styles in `1080i/Font.xml`. No raw numbers or
    hex values in screens. Images are drawn by `tools/make_media.py`, not hand-edited.
