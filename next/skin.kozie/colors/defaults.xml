@@ -10,4 +10,6 @@
     <color name="Kozie.Track">4DFFFFFF</color>
     <!-- The page you are on, in the rail: a soft white tile. Red stays an accent, not a highlight. -->
     <color name="Kozie.Current">1FFFFFFF</color>
+    <!-- Resting buttons and keys: a faint white tile. -->
+    <color name="Kozie.Button">14FFFFFF</color>
 </colors>

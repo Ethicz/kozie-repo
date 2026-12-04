@@ -6,7 +6,7 @@
 <window type="window" id="1102">
     <defaultcontrol always="true">5000</defaultcontrol>
     <include content="Kozie.Page.Open">
-        <param name="rail" value="2"/>
+        <param name="rail" value="3"/>
     </include>
     <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>

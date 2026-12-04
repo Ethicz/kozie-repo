@@ -27,6 +27,10 @@ msgctxt "#31005"
 msgid "My List"
 msgstr ""
 
+msgctxt "#31006"
+msgid "Search"
+msgstr ""
+
 # Home rows
 msgctxt "#31010"
 msgid "Continue Watching"
@@ -96,4 +100,37 @@ msgstr ""
 
 msgctxt "#31031"
 msgid "Nothing here yet."
+msgstr ""
+
+# Search page
+msgctxt "#31040"
+msgid "Movies, shows and people"
+msgstr ""
+
+msgctxt "#31041"
+msgid "Space"
+msgstr ""
+
+msgctxt "#31042"
+msgid "Delete"
+msgstr ""
+
+msgctxt "#31043"
+msgid "Clear"
+msgstr ""
+
+msgctxt "#31044"
+msgid "Start typing to search."
+msgstr ""
+
+msgctxt "#31045"
+msgid "Searching…"
+msgstr ""
+
+msgctxt "#31046"
+msgid "No results. Try fewer letters."
+msgstr ""
+
+msgctxt "#31047"
+msgid "Results"
 msgstr ""

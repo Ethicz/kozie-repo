@@ -2,13 +2,12 @@
 <includes>
     <!--
         Kozie.Rail: the left menu, on every page.
-          current  which page this is: home, movies, tv (none on the browse grid)
+          current  which page this is: search, home, movies, tv (none on the browse grid)
           content  id to return to with Right or Back on Home (the page's rows or grid)
           back     what Back does on the rail: Home closes it, other pages go Home
         Icons only until it has focus; then it widens, shows labels and darkens the page.
         Focus is a white tile; the page you are on a soft one. Red is kept for accents.
         Pages switch in place (ReplaceWindow), so Back never walks a trail of pages.
-        Search arrives with the on-screen keyboard.
     -->
     <include name="Kozie.Rail">
         <param name="current"/>
@@ -55,6 +54,12 @@
                     </include>
                 </focusedlayout>
                 <content>
+                    <item>
+                        <label>$LOCALIZE[31006]</label>
+                        <property name="glyph">&#xf002;</property>
+                        <property name="page">search</property>
+                        <onclick>ReplaceWindow(1103)</onclick>
+                    </item>
                     <item>
                         <label>$LOCALIZE[31001]</label>
                         <property name="glyph">&#xf015;</property>

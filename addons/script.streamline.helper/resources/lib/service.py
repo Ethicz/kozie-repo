@@ -15,7 +15,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from . import appearance, kodi, rowcopy, subtitlelift, subtitles, tmdbh
+from . import appearance, kodi, rowcopy, search, subtitlelift, subtitles, tmdbh
 from .text import addon, t
 
 SKIN = "skin.streamline"
@@ -124,6 +124,10 @@ class Monitor(xbmc.Monitor):
     def __init__(self):
         super().__init__()
         self.player = Player(self)
+
+    def onNotification(self, sender, method, data):
+        # Kozie Next's Search page keyboard (search.py).
+        search.on_notification(sender, method)
 
     def onSettingsChanged(self):
         try:

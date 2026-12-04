@@ -21,7 +21,7 @@
 
     <!--
         Kozie.Page.Open: what every rows page does as it opens.
-          rail  position of this page in the rail (Home 0, Movies 1, TV Shows 2), so Left lands
+          rail  position of this page in the rail (Search 0, Home 1, Movies 2, TV Shows 3), so Left lands
                 on the page you are on, not on Home
         Then the row retry. TMDb Helper answers a row whose saved copy is out of date with that old
         copy (or, on some rows, an error) and refreshes it in the background. Its own reload
@@ -29,7 +29,7 @@
         page opens. The answer comes from TMDb Helper's saved copy, so it is quick.
     -->
     <include name="Kozie.Page.Open">
-        <param name="rail">0</param>
+        <param name="rail">1</param>
         <definition>
             <onload>Control.Move(9000,$PARAM[rail])</onload>
             <onload condition="String.IsEmpty(Window(Home).Property(Kozie.Rows.Retry))">AlarmClock(KozieRowsRetry,SetProperty(Kozie.Rows.Retry,1,Home),00:10,silent)</onload>
@@ -41,5 +41,21 @@
         <value condition="!String.IsEmpty(Container.PluginCategory)">$INFO[Container.PluginCategory]</value>
         <value condition="!String.IsEmpty(Container(50).ListItem.TVShowTitle)">$INFO[Container(50).ListItem.TVShowTitle]</value>
         <value condition="!String.StartsWith(Container.FolderPath,plugin://)">$INFO[Container.FolderName]</value>
+    </variable>
+
+    <!--
+        Search page results address. Blank until something is typed: asked with no query, TMDb Helper
+        opens Kodi's keyboard instead, and a list loads its address even while hidden.
+    -->
+    <variable name="Kozie.Search.Path">
+        <value condition="!String.IsEmpty(Window(Home).Property(Kozie.Search.QueryUrl))">plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=multi&amp;query=$INFO[Window(Home).Property(Kozie.Search.QueryUrl)]&amp;widget=true</value>
+    </variable>
+
+    <!-- Search page (Custom_1103_Search.xml) heading over the results. -->
+    <variable name="Kozie.Search.Status">
+        <value condition="String.IsEmpty(Window(Home).Property(Kozie.Search.QueryUrl))">$LOCALIZE[31044]</value>
+        <value condition="Container(7100).IsUpdating">$LOCALIZE[31045]</value>
+        <value condition="Integer.IsEqual(Container(7100).NumItems,0)">$LOCALIZE[31046]</value>
+        <value>$LOCALIZE[31047]</value>
     </variable>
 </includes>

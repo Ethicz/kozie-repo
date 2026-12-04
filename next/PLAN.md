@@ -113,13 +113,23 @@ shared layout in M6 instead of bespoke screens.
 - Background progress panel (top right). Add-ons fail their task without it, so it moved up from M5.
 - Rows ask TMDb Helper once more 10 s after Home first opens (see below).
 
-**M2, in progress (4 Dec 2026):**
-- Built: Movies and TV Shows pages (Home layout, own rows), browse grid (Kodi's Videos window: genre
-  tiles, My List, any folder), rail in the concept's shape (mark on top; Home, Movies, TV Shows, My
-  List, Kozie Settings; opens on the page you are on), warm background, Outfit headings.
+**M2, built (4 Dec 2026), waiting on a TV check:**
+- Movies and TV Shows pages (Home layout, own rows), browse grid (Kodi's Videos window: genre
+  tiles, My List, any folder), rail in the concept's shape (mark on top; Search, Home, Movies, TV
+  Shows, My List, Kozie Settings; opens on the page you are on), warm background, Outfit headings.
+- Search (window 1103), from the concept: its own A-Z / 0-9 keys, Space, Delete, Clear, and results
+  (films, shows, people) updating live as you type. Keys send NotifyAll to Kozie Helper
+  (search.py), which keeps the query; no Kodi keyboard involved.
+- The one button shape exists now (Kozie.Key): rounded like the cards, faint white at rest, white
+  with dark text under focus.
 - My List opens the Trakt watchlist when signed in, otherwise Kozie's Trakt sign-in. That sign-in
   asks a yes/no question, which needs M5's dialog; Kodi shows nothing until then.
-- Left: Search. It needs Kodi's on-screen keyboard window, so the keyboard moves up from M5.
+- Not done: voice search ("Hold OK to talk" in the concept). Kodi's Android voice input comes
+  through its keyboard window, so it lands with M5's keyboard.
+
+**M5 moves first among the dialogs: Kodi crashes without a keyboard window.** Anything that asks
+for text (an add-on's search, a sign-in) opens DialogKeyboard.xml; with none in the skin, Kodi 21
+segfaults (seen on the test copy, 4 Dec). Keyboard and yes/no come before any TV install.
 
 **Known outside problem:** TMDb Helper 6.22.7, on a row whose saved copy is out of date, logs
 "Showing expired widget list" and then returns nothing, and its background refresh never runs.
@@ -140,6 +150,11 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
 - `Control.Move(9000,n)` at window load preselects the rail's item without giving it focus.
 - TMDb Helper genre items carry `plugin_category=<Genre>`, which Kodi shows as
   `Container.PluginCategory`; `Container.FolderName` is just the add-on's name.
+- A list loads its content address even while hidden: an address that must not load yet (TMDb
+  Helper search with no query opens the keyboard) has to be blank, not just hidden.
+- A static item's label that is a bare number is read as a Kodi string id: write `$NUMBER[4]`.
+- `NotifyAll(Kozie,Name)` from the skin reaches a Python `Monitor.onNotification` as sender
+  "Kozie", method "Other.Name": fast enough for key presses, no script start each time.
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
 

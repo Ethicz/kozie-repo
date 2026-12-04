@@ -79,6 +79,32 @@
     <constant name="Kozie.Grid.H">880</constant>
     <constant name="Kozie.Card.Poster.StepV">320</constant>
 
+    <!-- Search: query box and keys on the left, results on the right. -->
+    <constant name="Kozie.Search.BoxTop">120</constant>
+    <constant name="Kozie.Search.BoxH">80</constant>
+    <constant name="Kozie.Search.BoxW">712</constant>
+    <constant name="Kozie.Search.BoxIconW">72</constant>
+    <constant name="Kozie.Search.TextLeft">72</constant>
+    <constant name="Kozie.Search.TextW">616</constant>
+    <constant name="Kozie.Search.KeysTop">232</constant>
+    <constant name="Kozie.Search.KeysW">720</constant>
+    <constant name="Kozie.Search.KeysH">432</constant>
+    <constant name="Kozie.Search.ActionsTop">664</constant>
+    <constant name="Kozie.Search.ActionsH">72</constant>
+    <constant name="Kozie.Search.ResultsLeft">976</constant>
+    <constant name="Kozie.Search.ResultsTop">176</constant>
+    <constant name="Kozie.Search.ResultsW">832</constant>
+    <constant name="Kozie.Search.ResultsH">904</constant>
+    <constant name="Kozie.Search.LabelTop">120</constant>
+    <constant name="Kozie.Search.LabelH">48</constant>
+    <!-- Keys and buttons: W x H is the button; Step adds the 8 px gap. -->
+    <constant name="Kozie.Key.W">112</constant>
+    <constant name="Kozie.Key.H">64</constant>
+    <constant name="Kozie.Key.Step">120</constant>
+    <constant name="Kozie.Key.StepV">72</constant>
+    <constant name="Kozie.Key.WideW">232</constant>
+    <constant name="Kozie.Key.WideStep">240</constant>
+
     <!-- Toast: small panel in the top-right corner for background progress. -->
     <constant name="Kozie.Toast.Left">1392</constant>
     <constant name="Kozie.Toast.Top">48</constant>

@@ -56,8 +56,17 @@ class Tokens(unittest.TestCase):
                         values.append((f"{el.tag}@{attr}", el.attrib[attr]))
                 for where, value in values:
                     with self.subTest(file=path.name, where=where, value=value):
-                        self.assertTrue(value == "0" or value.startswith("Kozie."),
+                        self.assertTrue(value == "0" or value.startswith(("Kozie.", "$PARAM[")),
                                         "use a token from Tokens.xml")
+
+    def test_size_params_are_tokens(self):
+        # A size handed in as $PARAM[w] / $PARAM[h] must itself be a token, at the default and every call.
+        for path in window_files():
+            for el in ET.parse(path).iter("param"):
+                if el.get("name") in {"w", "h"}:
+                    value = el.get("value", el.text or "")
+                    with self.subTest(file=path.name, param=el.get("name"), value=value):
+                        self.assertTrue(value.startswith("Kozie."), "use a token from Tokens.xml")
 
     def test_no_raw_colours_outside_the_palette(self):
         for name, text in all_xml_text().items():

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Kozie.Key: the one button shape, used as a list layout (keys, the Search page's actions,
+        later every list of buttons). A rounded rectangle with the cards' corners: a faint white
+        tile at rest, solid white with dark text under focus. Red is never a focus colour.
+          w, h     size tokens
+          focused  condition for the focus look (a list's focusedlayout passes "this list has focus")
+    -->
+    <include name="Kozie.Key">
+        <param name="w">Kozie.Key.W</param>
+        <param name="h">Kozie.Key.H</param>
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+</includes>
