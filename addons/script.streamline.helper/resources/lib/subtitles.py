@@ -118,6 +118,50 @@ def fetch(is_episode):
     return True
 
 
+# ---------------------------------------------------------------- a4kSubtitles
+# Kozie recommends a4kSubtitles. The Kozie Repository carries a4kSubtitles' own feed, so Kodi can
+# install it from there (Kodi asks to confirm). Once it is installed it becomes Kodi's default movie
+# and TV subtitle service, but only where no service was chosen yet.
+A4K = "service.subtitles.a4ksubtitles"
+
+
+def a4k_installed():
+    return kodi.cond("System.AddonIsEnabled(%s)" % A4K)
+
+
+def install_a4k():
+    """Ask Kodi to install a4kSubtitles (Kodi shows its own confirmation)."""
+    if a4k_installed():
+        return True
+    kodi.builtin("UpdateAddonRepos", wait=True)
+    kodi.builtin("InstallAddon(%s)" % A4K, wait=True)
+    return a4k_installed()
+
+
+def use_a4k_by_default():
+    """Make a4kSubtitles Kodi's default movie and TV subtitle service where none is set.
+    None (try again later) while a4kSubtitles isn't installed; True once done."""
+    if not a4k_installed():
+        return None
+    for name in ("subtitles.movie", "subtitles.tv"):
+        if not _setting(name):
+            try:
+                kodi.jsonrpc("Settings.SetSettingValue", {"setting": name, "value": A4K})
+            except RuntimeError:
+                return None
+    return True
+
+
+def offer_a4k():
+    """End of setup: recommend a4kSubtitles once if it isn't installed."""
+    if a4k_installed() or addon().getSettingBool("a4k_offered"):
+        return
+    addon().setSettingBool("a4k_offered", True)
+    if xbmcgui.Dialog().yesno(t("kozie"), t("a4k_offer"), nolabel=t("wiz_later"), yeslabel=t("a4k_install")):
+        if install_a4k():
+            use_a4k_by_default()
+
+
 def _should_run():
     if not addon().getSettingBool("auto_subtitles"):
         return None

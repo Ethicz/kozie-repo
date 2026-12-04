@@ -23,7 +23,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ADDONS = os.path.normpath(os.path.join(HERE, "..", "..", "addons"))
-SHIP = ["repository.kozie", "script.streamline.helper", "skin.streamline", "plugin.video.kozie"]
+SHIP = ["repository.kozie", "script.streamline.helper", "skin.streamline"]
 TARGETS = {  # folder: (label, xbmc.gui version the skin requires there)
     "omega": ("Kodi 21 (Omega) and newer", "5.17.0"),
 }
@@ -129,6 +129,10 @@ def build_target(out, target):
         copy_assets(addon_id, xml, zdir)
         body = re.sub(r"^<\?xml[^>]*\?>\s*", "", xml.strip())
         entries.append(body)
+    zips = os.path.join(base, "zips")
+    for old in os.listdir(zips):  # an add-on no longer shipped leaves the repository completely
+        if old not in SHIP and os.path.isdir(os.path.join(zips, old)):
+            shutil.rmtree(os.path.join(zips, old))
     listing = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<addons>\n' + "\n".join(entries) + "\n</addons>\n"
     with open(os.path.join(base, "addons.xml"), "w", encoding="utf-8") as f:
         f.write(listing)

@@ -55,10 +55,7 @@ jobs:
               with zipfile.ZipFile(path) as z:
                   assert z.testzip() is None
                   assert ET.fromstring(z.read(f'{aid}/addon.xml')).attrib['version'] == version
-                  if aid == 'plugin.video.kozie':
-                      settings = ET.fromstring(z.read(f'{aid}/resources/settings.xml'))
-                      assert settings.find(".//setting[@id='premiumize_client_id']/default").text == '166434506'
-          assert any(a.attrib['id'] == 'plugin.video.kozie' for a in addons)
+          assert {a.attrib['id'] for a in addons} == {'repository.kozie', 'script.streamline.helper', 'skin.streamline'}
           PY
       - name: Publish compiled add-ons to main
         env:

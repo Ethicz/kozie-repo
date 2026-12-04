@@ -210,7 +210,7 @@ msgid "High contrast isn't in this version of Kozie yet. Update Kozie, then try 
 msgstr ""
 
 msgctxt "#32070"
-msgid "Kozie can't find subtitles yet. Add a subtitle source in Settings > Player > Language."
+msgid "No subtitle service yet. Open Kozie Settings > Playing > Subtitles to add a4kSubtitles."
 msgstr ""
 
 msgctxt "#32071"
@@ -355,4 +355,12 @@ msgstr ""
 
 msgctxt "#32106"
 msgid "Kozie couldn't save that change. Restart Kodi and try again."
+msgstr ""
+
+msgctxt "#32150"
+msgid "Want subtitles to appear by themselves?[CR][CR]Kozie recommends a4kSubtitles. When a movie or episode has no subtitles in your language, Kozie finds and loads them for you.[CR][CR]Choose Add a4kSubtitles. Kodi asks you to confirm."
+msgstr ""
+
+msgctxt "#32151"
+msgid "Add a4kSubtitles"
 msgstr ""

@@ -15,7 +15,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from . import appearance, kodi, players, rowcopy, subtitles, tmdbh
+from . import appearance, kodi, rowcopy, subtitles, tmdbh
 from .text import addon, t
 
 SKIN = "skin.streamline"
@@ -74,6 +74,7 @@ def first_run_steps():
         _once("threads_done", tmdbh.set_thread_limit)
     _once("subs_style_done", appearance.apply_subtitle_style)
     _once("subs_size17_done", appearance.smaller_default_subtitles)
+    _once("subs_a4k_done", subtitles.use_a4k_by_default)
     _once("subs_font_done", appearance.apply_subtitle_font)
     _once("parent_item_done", appearance.hide_parent_folder_item)
     try:
@@ -224,12 +225,8 @@ def run():
     except (RuntimeError, ValueError, TypeError):
         pass
     try:
-        players.register()
-        from . import playerpack
-        root,dest,ledger=playerpack.paths()
-        if ledger.exists():
-            entries=playerpack.catalog(root); state=playerpack.load_state(ledger)
-            playerpack.reconcile(entries,set(state),dest,ledger)
+        from . import cleanup
+        cleanup.run()
     except (OSError,RuntimeError,ValueError,TypeError,KeyError):
         pass
     settled = 0

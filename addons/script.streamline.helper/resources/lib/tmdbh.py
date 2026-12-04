@@ -143,6 +143,25 @@ def has_default_player(kind):
     return bool(a is not None and key and a.getSettingString(key))
 
 
+def clear_default_players_using(filenames):
+    """Clear TMDb Helper's default movie/episode player when it points at one of these player files
+    (TMDb Helper stores "<file>.json <mode>"). Used when Kozie retires files it once installed."""
+    a = _tmdbh()
+    if a is None:
+        return 0
+    names = set(filenames)
+    cleared = 0
+    for key in ("default_player_movies", "default_player_episodes"):
+        try:
+            value = a.getSettingString(key)
+        except (RuntimeError, TypeError):
+            continue
+        if value and value.split(" ", 1)[0] in names:
+            _set(a, "String", key, "")
+            cleared += 1
+    return cleared
+
+
 def choose_default_player(kind):
     """Open TMDb Helper's own default-player picker for movies or TV (fixed strings only)."""
     if kind not in ("movie", "tv"):

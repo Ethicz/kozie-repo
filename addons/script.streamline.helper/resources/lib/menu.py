@@ -3,7 +3,7 @@
 import xbmcgui
 import xbmc
 
-from . import appearance, kodi, rowcopy, rows, tmdbh, trakt, wizard
+from . import appearance, rowcopy, rows, tmdbh, trakt, wizard
 from .text import t, addon
 
 HELPER = "script.streamline.helper"
@@ -103,7 +103,6 @@ def classic():
     d = xbmcgui.Dialog()
     while True:
         items = [
-            ("media", "Media & services"),
             ("suite", "Manage Kozie installation"),
             ("connections", "Players & connected services"),
             ("rows", t("act_rows")),
@@ -117,7 +116,6 @@ def classic():
             ("wizard", t("act_wizard")),
             ("player_movie", "%s: %s" % (t("act_player_movie"), _player_state("movie"))),
             ("player_tv", "%s: %s" % (t("act_player_tv"), _player_state("tv"))),
-            ("pack", "Manage compatible players"),
             ("players", t("act_players")),
             ("more", t("act_more")),
         ]
@@ -125,15 +123,7 @@ def classic():
         if pick < 0:
             return
         key = items[pick][0]
-        if key == "media":
-            if not kodi.playback_enabled():
-                d.ok(t("kozie"), "Kozie Playback is not installed or is turned off. You can add it from the Kozie repository in Kodi's add-on browser.")
-                continue
-            from . import players
-            try: players.register()
-            except (OSError,RuntimeError,ValueError): pass
-            xbmc.executebuiltin("RunScript(plugin.video.kozie,manage)", wait=True)
-        elif key == "suite":
+        if key == "suite":
             from . import suite
             suite.show()
         elif key == "connections":
@@ -164,9 +154,6 @@ def classic():
             tmdbh.choose_default_player("movie")
         elif key == "player_tv":
             tmdbh.choose_default_player("tv")
-        elif key == "pack":
-            from . import playerpack
-            playerpack.show()
         elif key == "players":
             tmdbh.update_players()
         elif key == "more":

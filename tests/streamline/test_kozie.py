@@ -2,6 +2,7 @@
 """Kozie 1.0 (Arctic Fuse 3 base) checks: skin metadata and preset, and the slim Kozie Helper."""
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -18,7 +19,7 @@ import kodistubs  # noqa: E402
 
 kodistubs.install()
 
-from resources.lib import players, tmdbh, traktlists  # noqa: E402
+from resources.lib import cleanup, tmdbh, traktlists  # noqa: E402
 
 # Add-ons Kodi's official Omega repository doesn't have, other than the ones the Kozie
 # repository points at (jurialmunkey's Omega folder) and Kozie's own helper.
@@ -204,29 +205,93 @@ class TraktListsTests(unittest.TestCase):
             traktlists._home_path = real
 
 
-class PlayersCleanupTests(unittest.TestCase):
-    """players.register() (old name cleanup) installs Kozie's own player and never removes or
-    rewrites any other player file."""
+class PlayerFileCleanupTests(unittest.TestCase):
+    """Old player files Kozie Helper wrote are removed only when unchanged; nothing else is touched."""
 
-    def test_registers_own_player_and_keeps_others(self):
-        xbmcvfs = players.xbmcvfs  # the module players uses, even if stubs were reinstalled
-        tmp = tempfile.mkdtemp()
-        for name in ("kozie.plugin.video.crackle.json", "gplayers.custom.json"):
-            open(os.path.join(tmp, name), "w").write("{}")
-        real = xbmcvfs.translatePath
-        real_bundled = players._bundled
-        xbmcvfs.translatePath = lambda p: tmp if p == players.FOLDER else real(p)
-        players._bundled = lambda: open(os.path.join(HELPER, "resources", players.NAME), "rb").read()
-        kodistubs.CONDITIONS["System.AddonIsEnabled(plugin.video.kozie)"] = True
+    def setUp(self):
+        from pathlib import Path
+        self.tmp = Path(tempfile.mkdtemp())
+        self.folder = self.tmp / "players"
+        self.folder.mkdir()
+        self.ledger = self.tmp / "ledger.json"
+
+    def tearDown(self):
+        shutil.rmtree(str(self.tmp), ignore_errors=True)
+
+    def test_removes_only_unchanged_kozie_files(self):
+        listed = {"direct.a.json": b'{"a":1}', "direct.b.json": b'{"b":1}'}
+        for name, data in listed.items():
+            (self.folder / name).write_bytes(data)
+        self.ledger.write_text(json.dumps({n: cleanup.digest(d) for n, d in listed.items()}))
+        (self.folder / "direct.b.json").write_text('{"edited": true}')
+        (self.folder / "mine.json").write_text("{}")
+        (self.folder / "kozie.playback.json").write_text('{"edited": true}')
+        removed = cleanup.tidy(self.folder, self.ledger)
+        self.assertEqual(removed, ["direct.a.json"])
+        self.assertEqual(sorted(p.name for p in self.folder.iterdir()),
+                         ["direct.b.json", "kozie.playback.json", "mine.json"])
+        self.assertFalse(self.ledger.exists())
+        self.assertEqual(cleanup.tidy(self.folder, self.ledger), [])  # nothing left to do
+
+    def test_known_shipped_file_removed_when_unchanged(self):
+        name, hashes = next(iter(cleanup.KNOWN.items()))
+        real = cleanup.digest
+        cleanup.digest = lambda data: next(iter(hashes)) if data == b"shipped" else real(data)
         try:
-            self.assertEqual(players.cleanup(), 1)  # old name still works
-            self.assertEqual(players.register(), 0)  # already current
+            (self.folder / name).write_bytes(b"shipped")
+            self.assertEqual(cleanup.tidy(self.folder, self.ledger), [name])
         finally:
-            xbmcvfs.translatePath = real
-            players._bundled = real_bundled
-            kodistubs.CONDITIONS.pop("System.AddonIsEnabled(plugin.video.kozie)", None)
-        self.assertEqual(sorted(os.listdir(tmp)), ["gplayers.custom.json", "kozie.playback.json",
-                                                   "kozie.plugin.video.crackle.json"])
+            cleanup.digest = real
+
+    def test_refuses_symlinks_and_bad_ledgers(self):
+        outside = self.tmp / "outside.json"
+        outside.write_bytes(b"x")
+        (self.folder / "direct.c.json").symlink_to(outside)
+        self.ledger.write_text(json.dumps({"direct.c.json": cleanup.digest(b"x")}))
+        cleanup.tidy(self.folder, self.ledger)
+        self.assertTrue((self.folder / "direct.c.json").is_symlink())
+        self.assertEqual(outside.read_bytes(), b"x")
+        for bad in ('[]', '{"../evil.json": "%s"}' % ("0" * 64), '{"a.json": "nothex"}'):
+            self.ledger.write_text(bad)
+            with self.assertRaises(ValueError, msg=bad):
+                cleanup.tidy(self.folder, self.ledger)
+
+    def test_default_players_pointing_at_removed_files_are_cleared(self):
+        kodistubs.Addon.STORE.pop(tmdbh.TMDB_HELPER, None)
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        store["default_player_movies"] = "direct.a.json play_movie"
+        store["default_player_episodes"] = "mine.json play_episode"
+        self.assertEqual(tmdbh.clear_default_players_using(["direct.a.json"]), 1)
+        self.assertEqual(store["default_player_movies"], "")
+        self.assertEqual(store["default_player_episodes"], "mine.json play_episode")
+
+
+class NoBuiltInSourcesTests(unittest.TestCase):
+    """1.8: Kozie ships no playback add-on, no player files for other add-ons, and no source hooks."""
+
+    def test_nothing_left_in_the_package(self):
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "addons", "plugin.video.kozie")))
+        self.assertFalse(os.path.exists(os.path.join(HELPER, "resources", "playerpack")))
+        for addon in ("script.streamline.helper", "skin.streamline", "repository.kozie"):
+            for dirpath, _, files in os.walk(os.path.join(ROOT, "addons", addon)):
+                for f in files:
+                    if not f.endswith((".py", ".xml", ".po", ".json")) or f == "cleanup.py":
+                        continue
+                    text = open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore").read().lower()
+                    for word in ("plugin.video.kozie", "kozie playback", "premiumize", "real-debrid",
+                                 "debrid", "scraper", "compatible players", "torrent"):
+                        if word == "scraper" and f.startswith("script-cu-lrclyrics"):
+                            continue  # the lyrics add-on's own word for its lyric sources
+                        self.assertNotIn(word, text, (f, word))
+
+    def test_builder_ships_only_kozie(self):
+        text = open(os.path.join(ROOT, "tools", "streamline", "make_repo.py"), encoding="utf-8").read()
+        self.assertIn('SHIP = ["repository.kozie", "script.streamline.helper", "skin.streamline"]', text)
+
+    def test_repository_carries_a4k_feed(self):
+        text = open(os.path.join(ROOT, "addons", "repository.kozie", "addon.xml"), encoding="utf-8").read()
+        self.assertIn("https://raw.githubusercontent.com/newt-sc/a4kSubtitles/master/packages/addons.xml", text)
+        self.assertNotIn("jellyfin", text.lower())
 
 
 class HelperPackageTests(unittest.TestCase):

@@ -115,7 +115,12 @@ STRINGS = {
     "contrast_missing": (32061, "High contrast isn't in this version of Kozie yet. Update Kozie, then try again."),
 
     # Subtitles while watching
-    "subs_no_source": (32070, "Kozie can't find subtitles yet. Add a subtitle source in Settings > Player > Language."),
+    "subs_no_source": (32070, "No subtitle service yet. Open Kozie Settings > Playing > Subtitles to add a4kSubtitles."),
+    "a4k_offer": (32150, "Want subtitles to appear by themselves?[CR][CR]"
+                         "Kozie recommends a4kSubtitles. When a movie or episode has no subtitles in your "
+                         "language, Kozie finds and loads them for you.[CR][CR]"
+                         "Choose Add a4kSubtitles. Kodi asks you to confirm."),
+    "a4k_install": (32151, "Add a4kSubtitles"),
     "subs_not_found": (32071, "No %s subtitles found for this video."),
     "subs_added": (32072, "%s subtitles added."),
 }

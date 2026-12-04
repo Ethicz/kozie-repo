@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.kozie" name="Kozie Repository" version="1.3.0" provider-name="Pixel Slasher">
+<addon id="repository.kozie" name="Kozie Repository" version="1.4.0" provider-name="Pixel Slasher">
 	<extension point="xbmc.addon.repository" name="Kozie Repository">
 		<!-- Kodi 21 (Omega) and newer -->
 		<dir minversion="21.0.0">
@@ -16,6 +16,12 @@
 			<checksum>https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips/addons.xml.md5</checksum>
 			<datadir zip="true">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips/</datadir>
 		</dir>
+		<!-- a4kSubtitles, Kozie's recommended subtitle service, from its authors' own feed -->
+		<dir minversion="21.0.0">
+			<info>https://raw.githubusercontent.com/newt-sc/a4kSubtitles/master/packages/addons.xml</info>
+			<checksum>https://raw.githubusercontent.com/newt-sc/a4kSubtitles/master/packages/addons.xml.crc</checksum>
+			<datadir>https://github.com/newt-sc/a4kSubtitles/archive</datadir>
+		</dir>
 		<dir minversion="21.90.901">
 			<info compressed="false">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/piers/zips/addons.xml</info>
 			<checksum>https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/piers/zips/addons.xml.md5</checksum>
@@ -24,7 +30,7 @@
 	</extension>
 	<extension point="xbmc.addon.metadata">
 		<summary lang="en_GB">Kozie: the skin, its helper and updates</summary>
-		<description lang="en_GB">Installs and updates Kozie (a streaming-style skin built on Arctic Fuse 3) and Kozie Helper, plus the Arctic Fuse helper add-ons from jurialmunkey. Served over HTTPS.</description>
+		<description lang="en_GB">Installs and updates Kozie (a streaming-style skin built on Arctic Fuse 3) and Kozie Helper, plus the Arctic Fuse helper add-ons from jurialmunkey and a4kSubtitles from its authors. Served over HTTPS.</description>
 		<platform>all</platform>
 		<license>GPL-2.0-or-later</license>
 		<source>https://github.com/Ethicz/kozie-repo</source>

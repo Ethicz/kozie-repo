@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<addon id="plugin.video.kozie" name="Kozie Playback" version="0.4.0" provider-name="Pixel Slasher">
- <requires><import addon="xbmc.python" version="3.0.1"/></requires>
- <extension point="xbmc.python.pluginsource" library="default.py"><provides>video</provides></extension>
- <extension point="xbmc.python.script" library="script.py"/>
- <extension point="xbmc.addon.metadata"><summary lang="en_GB">Kozie Playback</summary><description lang="en_GB">Optional public-domain and authorized personal media playback.</description><platform>all</platform><license>GPL-3.0-or-later</license><assets><icon>icon.png</icon></assets></extension>
-</addon>

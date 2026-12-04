@@ -87,7 +87,7 @@ class Window:
 
 
 class WindowXMLDialog:
-    """Base for custom dialogs (Kozie Playback's source picker); does nothing here."""
+    """Base for custom dialogs (Kozie Settings); does nothing here."""
 
     def __init__(self, *args, **kwargs):
         pass
