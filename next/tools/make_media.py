@@ -33,6 +33,7 @@ EDGE_BASE, EDGE_SHINE = 0.12, 0.62   # border opacity, plus the shine at the ver
 FOCUS_BOTTOM = 222  # focused button: white at the top shading to this grey
 EDGE_BOTTOM = 196   # and a slightly darker lower edge
 SPINNER, SPINNER_WIDTH = 64, 6   # loading spinner size and ring width
+SWITCH, KNOB = (64, 36), 28      # on/off switch in Kozie Settings
 
 
 def rounded(size, radius, outline=0):
@@ -151,6 +152,8 @@ def main():
     glass(GLASS, focused=False).save(OUT / "button.png")
     glass(GLASS, focused=True).save(OUT / "button-focus.png")
     spinner((SPINNER, SPINNER), SPINNER_WIDTH).save(OUT / "spinner.png")
+    rounded(SWITCH, SWITCH[1] // 2).save(OUT / "switch.png")       # on/off track (a pill)
+    rounded((KNOB, KNOB), KNOB // 2).save(OUT / "knob.png")         # its knob
     for name, (char, colour) in NOTE_ICONS.items():
         glyph(char, colour).save(MEDIA / name)
     gradient((256, 8), horizontal=True).save(OUT / "fade-left.png")

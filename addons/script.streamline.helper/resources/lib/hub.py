@@ -173,6 +173,7 @@ class Hub(xbmcgui.WindowXMLDialog):
         for key, label, about, icon in SECTIONS:
             li = xbmcgui.ListItem(label)
             li.setArt({"icon": ICON % icon})
+            li.setProperty("section", key)   # Kozie Next picks its own icon from this
             items.append(li)
         menu = self.getControl(100)
         menu.reset()
@@ -233,6 +234,8 @@ class Hub(xbmcgui.WindowXMLDialog):
             return
         run(key)
         self.fill(keep=True)
+        # Refilling the focused list can drop focus to the sections; stay on the option.
+        self.setFocusId(200)
 
 
 def open_hub(section=0):

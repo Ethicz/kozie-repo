@@ -87,7 +87,7 @@ class NoArcticFuseFiles(unittest.TestCase):
 
     def test_images_are_ours(self):
         # make_media.py draws them all, except the Kozie mark.
-        drawn = {"white.png", "ring.png", "panel.png", "dot.png", "button.png", "button-focus.png", "spinner.png",
+        drawn = {"white.png", "ring.png", "panel.png", "dot.png", "button.png", "button-focus.png", "spinner.png", "switch.png", "knob.png",
                  "fade-left.png", "fade-bottom.png"}
         drawn |= {f"mask-{card}.png" for card in ("Poster", "Wide", "Tile")}
         drawn |= {"DefaultIconInfo.png", "DefaultIconWarning.png", "DefaultIconError.png"}

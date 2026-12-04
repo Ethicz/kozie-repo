@@ -13,4 +13,6 @@
     <!-- Resting buttons, keys and the rail's current page: the glass image (button.png) at about
          60%. The main action (Done) shows it untinted. Red stays an accent, not a highlight. -->
     <color name="Kozie.Button">99FFFFFF</color>
+    <!-- An off switch's track on a focused (white) row, where the usual faint white would vanish. -->
+    <color name="Kozie.TrackOnLight">400B0709</color>
 </colors>

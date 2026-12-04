@@ -247,6 +247,43 @@
     <constant name="Kozie.Reader.BarLeft">1360</constant>
     <constant name="Kozie.Reader.BarW">8</constant>
 
+    <!-- Kozie Settings (Kozie Helper's screen, restyled here): sections on the left, the open
+         section's options on the right, each with its description and current setting. -->
+    <constant name="Kozie.Settings.TitleTop">88</constant>
+    <constant name="Kozie.Settings.TitleH">80</constant>
+    <constant name="Kozie.Settings.MenuTop">232</constant>
+    <constant name="Kozie.Settings.MenuW">400</constant>
+    <constant name="Kozie.Settings.MenuH">504</constant>
+    <constant name="Kozie.Settings.GlyphW">64</constant>
+    <constant name="Kozie.Settings.MenuTextLeft">72</constant>
+    <constant name="Kozie.Settings.MenuTextW">312</constant>
+    <constant name="Kozie.Settings.PanelLeft">704</constant>
+    <constant name="Kozie.Settings.PanelW">1120</constant>
+    <constant name="Kozie.Settings.SectionTop">112</constant>
+    <constant name="Kozie.Settings.SectionH">48</constant>
+    <constant name="Kozie.Settings.AboutTop">160</constant>
+    <constant name="Kozie.Settings.AboutH">40</constant>
+    <constant name="Kozie.Settings.ListH">784</constant>
+    <constant name="Kozie.Option.H">104</constant>
+    <constant name="Kozie.Option.Step">112</constant>
+    <constant name="Kozie.Option.TextLeft">32</constant>
+    <constant name="Kozie.Option.TextW">760</constant>
+    <constant name="Kozie.Option.LabelTop">16</constant>
+    <constant name="Kozie.Option.LabelH">40</constant>
+    <constant name="Kozie.Option.DescTop">56</constant>
+    <constant name="Kozie.Option.DescH">32</constant>
+    <constant name="Kozie.Option.ValueLeft">808</constant>
+    <constant name="Kozie.Option.ValueW">280</constant>
+    <!-- The on/off switch: sizes match tools/make_media.py (SWITCH, KNOB). -->
+    <constant name="Kozie.Switch.W">64</constant>
+    <constant name="Kozie.Switch.H">36</constant>
+    <constant name="Kozie.Switch.Left">1024</constant>
+    <constant name="Kozie.Switch.Top">34</constant>
+    <constant name="Kozie.Knob">28</constant>
+    <constant name="Kozie.Knob.Top">38</constant>
+    <constant name="Kozie.Knob.OffLeft">1028</constant>
+    <constant name="Kozie.Knob.OnLeft">1056</constant>
+
     <!-- Toast: small panel in the top-right corner for background progress. -->
     <constant name="Kozie.Toast.Left">1272</constant>
     <constant name="Kozie.Toast.Top">48</constant>

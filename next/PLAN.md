@@ -100,7 +100,7 @@ These are the review rules. A change that breaks one doesn't merge.
 | M4 | Player | Video OSD, seek bar, pickers, start cover, Up Next | Feature parity with Kozie 1.8 player |
 | M5 | Dialogs | Select, Yes/No, OK, Busy, Notification, Keyboard, Context menu, Kozie Settings | Every common dialog in the Kozie style |
 | M6 | Kodi's own windows | Settings, Add-on browser, File manager, Profiles ("Who's watching?") | Usable and on-brand, not redesigned |
-| M7 | Switch | Kozie Helper migration, repo release as `skin.kozie` | Her TV runs Kozie Next; old skin retired |
+| M7 | Switch | Kozie Helper migration (incl. Bigger text, High contrast and Reduce motion for Kozie Next: a large font set, a high-contrast colour file, the motion setting honoured), repo release as `skin.kozie` | Her TV runs Kozie Next; old skin retired |
 
 Windows Kodi requires but Kozie doesn't feature (music, pictures, games, PVR guide) get one plain,
 shared layout in M6 instead of bespoke screens.
@@ -156,8 +156,12 @@ shared layout in M6 instead of bespoke screens.
   add-on's "Play with" or source list looks the same); loading spinner, notifications, number
   pad, text viewer (next/screens/dialogs.md). Checked on the test copy with the throwaway test
   add-on, plus TMDb Helper's real options menu on a poster.
-- Rest of M5 to do: Kozie Settings in the new style; restyling add-on screens that don't use
-  Kodi's pop-ups (one at a time, for the add-ons on her box: waiting on that list from Jimmy).
+- Kozie Settings restyled (4 Dec 2026, next/screens/settings.md): sections left, options right
+  with descriptions, switches for On/Off (red when on), values as text. Kozie Next ships its own
+  KozieSettings.xml, which Kodi uses instead of Kozie Helper's; the current Kozie is unchanged.
+  Kozie Helper: sections carry a key for the icons; focus stays on an option after it runs.
+- Rest of M5 to do: restyling add-on screens that don't use Kodi's pop-ups (one at a time, for
+  the add-ons on her box: waiting on that list from Jimmy).
 
 **Known outside problem:** TMDb Helper 6.22.7, on a row whose saved copy is out of date, logs
 "Showing expired widget list" and then returns nothing, and its background refresh never runs.
@@ -210,6 +214,10 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
   (its background); leave 999 out to keep it where the skin puts it. Inside it, `ListItem.*`
   is empty: the menu can't show the title it was opened on.
 - Notifications ask the skin for DefaultIconInfo.png, DefaultIconWarning.png, DefaultIconError.png.
+- An add-on's own screen (WindowXML / WindowXMLDialog) is replaced by a skin file of the same
+  name in the skin's 1080i folder. Kozie Next does this for Kozie Settings.
+- Refilling a focused list from Python can drop focus to the window's default control; set
+  focus back afterwards.
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
 

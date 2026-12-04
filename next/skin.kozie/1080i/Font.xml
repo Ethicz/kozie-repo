@@ -10,6 +10,7 @@
         <font><name>Kozie.Button</name><filename>Outfit-SemiBold.ttf</filename><size>28</size></font>
         <font><name>Kozie.Body</name><filename>Inter-Regular.ttf</filename><size>28</size></font>
         <font><name>Kozie.Meta</name><filename>Inter-Bold.ttf</filename><size>24</size></font>
+        <font><name>Kozie.Small</name><filename>Inter-Regular.ttf</filename><size>24</size></font>
         <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>32</size></font>
     </fontset>
 </fonts>

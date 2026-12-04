@@ -157,3 +157,7 @@ msgstr ""
 msgctxt "#31070"
 msgid "Options"
 msgstr ""
+
+msgctxt "#31071"
+msgid "Settings"
+msgstr ""

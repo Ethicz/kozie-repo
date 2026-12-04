@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!-- Kozie Settings' section icons, by the key Kozie Helper puts on each section. -->
+    <variable name="Kozie.Settings.Glyph">
+        <value condition="String.IsEqual(ListItem.Property(section),accounts)">&#xf2bd;</value>
+        <value condition="String.IsEqual(ListItem.Property(section),playing)">&#xf144;</value>
+        <value condition="String.IsEqual(ListItem.Property(section),rows)">&#xf03a;</value>
+        <value condition="String.IsEqual(ListItem.Property(section),look)">&#xf53f;</value>
+        <value>&#xf013;</value>
+    </variable>
+
+    <!--
+        Kozie.Settings.Section: one section in the left list. Dim at rest; a soft glass tile on
+        the open section while you are in its options; white glass under focus.
+          focused  this row has focus
+          current  this row is the open section and the options have focus
+    -->
+    <include name="Kozie.Settings.Section">
+        <param name="focused">false</param>
+        <param name="current">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Settings.MenuW</width>
+                <height>Kozie.Item.H</height>
+                <texture border="Kozie.Panel.Slice">kozie/button-focus.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>Kozie.Settings.MenuW</width>
+                <height>Kozie.Item.H</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/button.png</texture>
+                <visible>$PARAM[current]</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.Settings.GlyphW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$VAR[Kozie.Settings.Glyph]</label>
+                <visible>!$PARAM[focused] + !$PARAM[current]</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.Settings.GlyphW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$VAR[Kozie.Settings.Glyph]</label>
+                <visible>$PARAM[current]</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.Settings.GlyphW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$VAR[Kozie.Settings.Glyph]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Settings.MenuTextLeft</left>
+                <width>Kozie.Settings.MenuTextW</width>
+                <height>Kozie.Item.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused] + !$PARAM[current]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Settings.MenuTextLeft</left>
+                <width>Kozie.Settings.MenuTextW</width>
+                <height>Kozie.Item.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[current]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Settings.MenuTextLeft</left>
+                <width>Kozie.Settings.MenuTextW</width>
+                <height>Kozie.Item.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Settings.Option: one option. Name, and its description underneath. On the right
+        the current setting: a switch for On/Off (red when on, the one accent here), otherwise
+        the value as text (red when it needs attention, Kozie Helper's "warn").
+          focused  this row has focus
+    -->
+    <include name="Kozie.Settings.Option">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Settings.PanelW</width>
+                <height>Kozie.Option.H</height>
+                <texture border="Kozie.Panel.Slice">kozie/button-focus.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Option.TextLeft</left>
+                <top>Kozie.Option.LabelTop</top>
+                <width>Kozie.Option.TextW</width>
+                <height>Kozie.Option.LabelH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Option.TextLeft</left>
+                <top>Kozie.Option.LabelTop</top>
+                <width>Kozie.Option.TextW</width>
+                <height>Kozie.Option.LabelH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Option.TextLeft</left>
+                <top>Kozie.Option.DescTop</top>
+                <width>Kozie.Option.TextW</width>
+                <height>Kozie.Option.DescH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[ListItem.Property(desc)]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Option.TextLeft</left>
+                <top>Kozie.Option.DescTop</top>
+                <width>Kozie.Option.TextW</width>
+                <height>Kozie.Option.DescH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Property(desc)]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Option.ValueLeft</left>
+                <width>Kozie.Option.ValueW</width>
+                <height>Kozie.Option.H</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>!$PARAM[focused] + !String.IsEqual(ListItem.Label2,On) + !String.IsEqual(ListItem.Label2,Off) + !String.IsEqual(ListItem.Property(state),warn)</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Option.ValueLeft</left>
+                <width>Kozie.Option.ValueW</width>
+                <height>Kozie.Option.H</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>$PARAM[focused] + !String.IsEqual(ListItem.Label2,On) + !String.IsEqual(ListItem.Label2,Off) + !String.IsEqual(ListItem.Property(state),warn)</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Option.ValueLeft</left>
+                <width>Kozie.Option.ValueW</width>
+                <height>Kozie.Option.H</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Red</textcolor>
+                <selectedcolor>Kozie.Red</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>!String.IsEqual(ListItem.Label2,On) + !String.IsEqual(ListItem.Label2,Off) + String.IsEqual(ListItem.Property(state),warn)</visible>
+            </control>
+            <control type="image">
+                <left>Kozie.Switch.Left</left>
+                <top>Kozie.Switch.Top</top>
+                <width>Kozie.Switch.W</width>
+                <height>Kozie.Switch.H</height>
+                <texture colordiffuse="Kozie.Red">kozie/switch.png</texture>
+                <visible>String.IsEqual(ListItem.Label2,On)</visible>
+            </control>
+            <control type="image">
+                <left>Kozie.Switch.Left</left>
+                <top>Kozie.Switch.Top</top>
+                <width>Kozie.Switch.W</width>
+                <height>Kozie.Switch.H</height>
+                <texture colordiffuse="Kozie.Track">kozie/switch.png</texture>
+                <visible>String.IsEqual(ListItem.Label2,Off) + !$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <left>Kozie.Switch.Left</left>
+                <top>Kozie.Switch.Top</top>
+                <width>Kozie.Switch.W</width>
+                <height>Kozie.Switch.H</height>
+                <texture colordiffuse="Kozie.TrackOnLight">kozie/switch.png</texture>
+                <visible>String.IsEqual(ListItem.Label2,Off) + $PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <left>Kozie.Knob.OnLeft</left>
+                <top>Kozie.Knob.Top</top>
+                <width>Kozie.Knob</width>
+                <height>Kozie.Knob</height>
+                <texture colordiffuse="Kozie.Text">kozie/knob.png</texture>
+                <visible>String.IsEqual(ListItem.Label2,On)</visible>
+            </control>
+            <control type="image">
+                <left>Kozie.Knob.OffLeft</left>
+                <top>Kozie.Knob.Top</top>
+                <width>Kozie.Knob</width>
+                <height>Kozie.Knob</height>
+                <texture colordiffuse="Kozie.Text">kozie/knob.png</texture>
+                <visible>String.IsEqual(ListItem.Label2,Off)</visible>
+            </control>
+        </definition>
+    </include>
+</includes>
