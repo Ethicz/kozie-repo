@@ -8,14 +8,19 @@
     Ids are Kodi's (xbmc/dialogs/GUIDialogKeyboardGeneric.cpp):
       100-172  letter keys, 20 per row (row r, column c = 100 + 20r + c); Kodi labels and hides them
       311 heading, 312 text box, 313/314 Chinese input hints, 310 Show/Hide for passwords
-      300 Done, 8 Delete, 32 Space, 308 Clear, 302 Shift, 303 Caps, 304 Symbols,
-      309 layout (its label is the layout's name)
+      300 Done, 8 Backspace, 32 Space, 308 Clear, 302 Shift, 303 Caps, 304 Symbols
     Not used: 301 Cancel (Back cancels), 305/306 cursor (Left/Right in the text box move it),
-    307 IP address. Kodi does nothing when a control is missing.
-    400-403 key rows, 410 actions, 430 modifiers: ours.
+    307 IP address, 309 layout switch (the layout is set once in Kodi's settings).
+    Kodi does nothing when a control is missing.
+    400-403 key rows: ours.
+
+    Voice: on Android, holding OK in this window starts Kodi's speech-to-text (Kodi's own keymap
+    maps a long press of OK to VoiceRecognizer here) and the words land in the text box.
 -->
 <window>
     <defaultcontrol>120</defaultcontrol>
+    <!-- Start on q each time, not on the last key from the previous visit. -->
+    <onload>SetFocus(120)</onload>
     <animation type="WindowOpen">
         <effect type="slide" start="0,Kozie.Keyboard.SheetH" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out"/>
     </animation>
@@ -88,94 +93,15 @@
                 <include>Kozie.Button.Look</include>
                 <onleft>312</onleft>
                 <onup>312</onup>
-                <ondown>300</ondown>
-            </control>
-            <control type="grouplist" id="430">
-                <top>Kozie.Keyboard.KeysTop</top>
-                <width>Kozie.Keyboard.SideW</width>
-                <height>Kozie.Keyboard.SideH</height>
-                <itemgap>Kozie.Gap</itemgap>
-                <onup>312</onup>
-                <control type="radiobutton" id="302">
-                    <width>Kozie.Keyboard.SideW</width>
-                    <height>Kozie.Key.H</height>
-                    <label>$LOCALIZE[31062]</label>
-                    <include>Kozie.Button.Toggle</include>
-                    <onright>100</onright>
-                </control>
-                <control type="radiobutton" id="303">
-                    <width>Kozie.Keyboard.SideW</width>
-                    <height>Kozie.Key.H</height>
-                    <label>$LOCALIZE[31063]</label>
-                    <include>Kozie.Button.Toggle</include>
-                    <onright>120</onright>
-                </control>
-                <control type="radiobutton" id="304">
-                    <width>Kozie.Keyboard.SideW</width>
-                    <height>Kozie.Key.H</height>
-                    <label>$LOCALIZE[31064]</label>
-                    <include>Kozie.Button.Toggle</include>
-                    <onright>140</onright>
-                </control>
-                <control type="button" id="309">
-                    <width>Kozie.Keyboard.SideW</width>
-                    <height>Kozie.Key.H</height>
-                    <!-- Kodi writes the layout's full name here ("English QWERTY"), too long for a
-                         key. Its text is hidden; the labels below the column draw "Language" and
-                         the heading row shows the name. -->
-                    <textcolor>Kozie.Clear</textcolor>
-                    <focusedcolor>Kozie.Clear</focusedcolor>
-                    <include>Kozie.Button.Look</include>
-                    <onright>160</onright>
-                </control>
+                <ondown>8</ondown>
             </control>
             <control type="group">
-                <top>Kozie.Keyboard.KeysTop</top>
-                <control type="label">
-                    <top>Kozie.Keyboard.LangTop</top>
-                    <width>Kozie.Keyboard.SideW</width>
-                    <height>Kozie.Key.H</height>
-                    <align>center</align>
-                    <aligny>center</aligny>
-                    <font>Kozie.Button</font>
-                    <textcolor>Kozie.Text</textcolor>
-                    <label>$LOCALIZE[31065]</label>
-                    <visible>!Control.HasFocus(309)</visible>
-                </control>
-                <control type="label">
-                    <top>Kozie.Keyboard.LangTop</top>
-                    <width>Kozie.Keyboard.SideW</width>
-                    <height>Kozie.Key.H</height>
-                    <align>center</align>
-                    <aligny>center</aligny>
-                    <font>Kozie.Button</font>
-                    <textcolor>Kozie.Ground</textcolor>
-                    <label>$LOCALIZE[31065]</label>
-                    <visible>Control.HasFocus(309)</visible>
-                </control>
-            </control>
-            <control type="label">
-                <left>Kozie.Keyboard.LayoutLeft</left>
-                <top>Kozie.Keyboard.HeadingTop</top>
-                <width>Kozie.Keyboard.LayoutW</width>
-                <height>Kozie.Keyboard.HeadingH</height>
-                <align>right</align>
-                <aligny>center</aligny>
-                <font>Kozie.Meta</font>
-                <textcolor>Kozie.TextDim</textcolor>
-                <label>$INFO[Control.GetLabel(309)]</label>
-            </control>
-            <control type="group">
-                <left>Kozie.Keyboard.KeysLeft</left>
                 <top>Kozie.Keyboard.KeysTop</top>
                 <control type="grouplist" id="400">
-                    <top>0</top>
-                    <width>Kozie.Keyboard.KeysW</width>
-                    <height>Kozie.Key.H</height>
+                    <width>Kozie.Keyboard.W</width>
+                    <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
                     <itemgap>Kozie.Gap</itemgap>
-                    <onleft>302</onleft>
-                    <onright>300</onright>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="100"/><param name="up" value="312"/><param name="down" value="120"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="101"/><param name="up" value="312"/><param name="down" value="121"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="102"/><param name="up" value="312"/><param name="down" value="122"/></include>
@@ -189,15 +115,29 @@
                     <include content="Kozie.Keyboard.Key"><param name="id" value="110"/><param name="up" value="312"/><param name="down" value="130"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="111"/><param name="up" value="312"/><param name="down" value="131"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="112"/><param name="up" value="312"/><param name="down" value="132"/></include>
+                    <control type="button" id="8">
+                        <width>Kozie.Keyboard.BackW</width>
+                        <height>Kozie.Keyboard.KeyH</height>
+                        <label>$LOCALIZE[31042]</label>
+                        <include>Kozie.Button.Look</include>
+                        <onup>312</onup>
+                        <ondown>132</ondown>
+                    </control>
                 </control>
                 <control type="grouplist" id="401">
-                    <top>Kozie.Key.StepV</top>
-                    <width>Kozie.Keyboard.KeysW</width>
-                    <height>Kozie.Key.H</height>
+                    <top>Kozie.Keyboard.Row1Top</top>
+                    <width>Kozie.Keyboard.W</width>
+                    <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
                     <itemgap>Kozie.Gap</itemgap>
-                    <onleft>303</onleft>
-                    <onright>8</onright>
+                    <control type="radiobutton" id="304">
+                        <width>Kozie.Keyboard.SymbolsW</width>
+                        <height>Kozie.Keyboard.KeyH</height>
+                        <label>$LOCALIZE[31064]</label>
+                        <include content="Kozie.Button.Toggle"><param name="dot" value="Kozie.Keyboard.SymbolsDot"/></include>
+                        <onup>100</onup>
+                        <ondown>303</ondown>
+                    </control>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="120"/><param name="up" value="100"/><param name="down" value="140"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="121"/><param name="up" value="101"/><param name="down" value="141"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="122"/><param name="up" value="102"/><param name="down" value="142"/></include>
@@ -209,17 +149,23 @@
                     <include content="Kozie.Keyboard.Key"><param name="id" value="128"/><param name="up" value="108"/><param name="down" value="148"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="129"/><param name="up" value="109"/><param name="down" value="149"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="130"/><param name="up" value="110"/><param name="down" value="150"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="131"/><param name="up" value="111"/><param name="down" value="151"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="132"/><param name="up" value="112"/><param name="down" value="152"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="131"/><param name="up" value="111"/><param name="down" value="300"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="132"/><param name="up" value="112"/><param name="down" value="300"/></include>
                 </control>
                 <control type="grouplist" id="402">
                     <top>Kozie.Keyboard.Row2Top</top>
-                    <width>Kozie.Keyboard.KeysW</width>
-                    <height>Kozie.Key.H</height>
+                    <width>Kozie.Keyboard.W</width>
+                    <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
                     <itemgap>Kozie.Gap</itemgap>
-                    <onleft>304</onleft>
-                    <onright>32</onright>
+                    <control type="radiobutton" id="303">
+                        <width>Kozie.Keyboard.CapsW</width>
+                        <height>Kozie.Keyboard.KeyH</height>
+                        <label>$LOCALIZE[31063]</label>
+                        <include content="Kozie.Button.Toggle"><param name="dot" value="Kozie.Keyboard.CapsDot"/></include>
+                        <onup>304</onup>
+                        <ondown>302</ondown>
+                    </control>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="140"/><param name="up" value="120"/><param name="down" value="160"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="141"/><param name="up" value="121"/><param name="down" value="161"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="142"/><param name="up" value="122"/><param name="down" value="162"/></include>
@@ -230,69 +176,65 @@
                     <include content="Kozie.Keyboard.Key"><param name="id" value="147"/><param name="up" value="127"/><param name="down" value="167"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="148"/><param name="up" value="128"/><param name="down" value="168"/></include>
                     <include content="Kozie.Keyboard.Key"><param name="id" value="149"/><param name="up" value="129"/><param name="down" value="169"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="150"/><param name="up" value="130"/><param name="down" value="170"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="151"/><param name="up" value="131"/><param name="down" value="171"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="152"/><param name="up" value="132"/><param name="down" value="172"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="150"/><param name="up" value="130"/><param name="down" value="308"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="151"/><param name="up" value="131"/><param name="down" value="308"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="152"/><param name="up" value="132"/><param name="down" value="308"/></include>
+                    <control type="button" id="300">
+                        <width>Kozie.Keyboard.DoneW</width>
+                        <height>Kozie.Keyboard.KeyH</height>
+                        <label>$LOCALIZE[31060]</label>
+                        <!-- The main action: the same glass untinted, so brighter at rest. Kodi reads
+                             the first texturenofocus. -->
+                        <texturenofocus border="Kozie.Panel.Slice">kozie/button.png</texturenofocus>
+                        <include>Kozie.Button.Look</include>
+                        <onup>132</onup>
+                        <ondown>308</ondown>
+                    </control>
                 </control>
                 <control type="grouplist" id="403">
                     <top>Kozie.Keyboard.Row3Top</top>
-                    <width>Kozie.Keyboard.KeysW</width>
-                    <height>Kozie.Key.H</height>
+                    <width>Kozie.Keyboard.W</width>
+                    <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
                     <itemgap>Kozie.Gap</itemgap>
-                    <onleft>309</onleft>
-                    <onright>308</onright>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="160"/><param name="up" value="140"/><param name="down" value="160"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="161"/><param name="up" value="141"/><param name="down" value="161"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="162"/><param name="up" value="142"/><param name="down" value="162"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="163"/><param name="up" value="143"/><param name="down" value="163"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="164"/><param name="up" value="144"/><param name="down" value="164"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="165"/><param name="up" value="145"/><param name="down" value="165"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="166"/><param name="up" value="146"/><param name="down" value="166"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="167"/><param name="up" value="147"/><param name="down" value="167"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="168"/><param name="up" value="148"/><param name="down" value="168"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="169"/><param name="up" value="149"/><param name="down" value="169"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="170"/><param name="up" value="150"/><param name="down" value="170"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="171"/><param name="up" value="151"/><param name="down" value="171"/></include>
-                    <include content="Kozie.Keyboard.Key"><param name="id" value="172"/><param name="up" value="152"/><param name="down" value="172"/></include>
-                </control>
-            </control>
-            <control type="grouplist" id="410">
-                <left>Kozie.Keyboard.RightLeft</left>
-                <top>Kozie.Keyboard.KeysTop</top>
-                <width>Kozie.Keyboard.SideW</width>
-                <height>Kozie.Keyboard.SideH</height>
-                <itemgap>Kozie.Gap</itemgap>
-                <onup>310</onup>
-                <control type="button" id="300">
-                    <width>Kozie.Keyboard.SideW</width>
-                    <height>Kozie.Key.H</height>
-                    <label>$LOCALIZE[31060]</label>
-                    <!-- The main action: a brighter tile at rest. Kodi reads the first texturenofocus. -->
-                    <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Track">kozie/panel.png</texturenofocus>
-                    <include>Kozie.Button.Look</include>
-                    <onleft>112</onleft>
-                </control>
-                <control type="button" id="8">
-                    <width>Kozie.Keyboard.SideW</width>
-                    <height>Kozie.Key.H</height>
-                    <label>$LOCALIZE[31042]</label>
-                    <include>Kozie.Button.Look</include>
-                    <onleft>132</onleft>
+                    <control type="radiobutton" id="302">
+                        <width>Kozie.Keyboard.ShiftW</width>
+                        <height>Kozie.Keyboard.KeyH</height>
+                        <label>$LOCALIZE[31062]</label>
+                        <include content="Kozie.Button.Toggle"><param name="dot" value="Kozie.Keyboard.ShiftDot"/></include>
+                        <onup>303</onup>
+                        <ondown>32</ondown>
+                    </control>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="160"/><param name="up" value="140"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="161"/><param name="up" value="141"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="162"/><param name="up" value="142"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="163"/><param name="up" value="143"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="164"/><param name="up" value="144"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="165"/><param name="up" value="145"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="166"/><param name="up" value="146"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="167"/><param name="up" value="147"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="168"/><param name="up" value="148"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="169"/><param name="up" value="149"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="170"/><param name="up" value="150"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="171"/><param name="up" value="151"/><param name="down" value="32"/></include>
+                    <include content="Kozie.Keyboard.Key"><param name="id" value="172"/><param name="up" value="152"/><param name="down" value="32"/></include>
+                    <control type="button" id="308">
+                        <width>Kozie.Keyboard.ClearW</width>
+                        <height>Kozie.Keyboard.KeyH</height>
+                        <label>$LOCALIZE[31043]</label>
+                        <include>Kozie.Button.Look</include>
+                        <onup>300</onup>
+                        <ondown>32</ondown>
+                    </control>
                 </control>
                 <control type="button" id="32">
-                    <width>Kozie.Keyboard.SideW</width>
-                    <height>Kozie.Key.H</height>
+                    <left>Kozie.Keyboard.SpaceLeft</left>
+                    <top>Kozie.Keyboard.SpaceTop</top>
+                    <width>Kozie.Keyboard.SpaceW</width>
+                    <height>Kozie.Keyboard.KeyH</height>
                     <label>$LOCALIZE[31041]</label>
                     <include>Kozie.Button.Look</include>
-                    <onleft>152</onleft>
-                </control>
-                <control type="button" id="308">
-                    <width>Kozie.Keyboard.SideW</width>
-                    <height>Kozie.Key.H</height>
-                    <label>$LOCALIZE[31043]</label>
-                    <include>Kozie.Button.Look</include>
-                    <onleft>172</onleft>
+                    <onup>164</onup>
                 </control>
             </control>
         </control>

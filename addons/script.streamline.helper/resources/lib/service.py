@@ -52,6 +52,9 @@ def _install_keymap():
     elif os.path.exists(target):
         os.remove(target)
         changed = True
+    # Kozie Next: hold OK on the Search page to talk (only while skin.kozie is the skin).
+    if search.sync_voice_keymap(xbmcvfs.translatePath(addon().getAddonInfo("path"))):
+        changed = True
     if changed:
         kodi.builtin("Action(reloadkeymaps)")
 
@@ -126,8 +129,8 @@ class Monitor(xbmc.Monitor):
         self.player = Player(self)
 
     def onNotification(self, sender, method, data):
-        # Kozie Next's Search page keyboard (search.py).
-        search.on_notification(sender, method)
+        # Kozie Next's Search page keyboard and voice search (search.py).
+        search.on_notification(sender, method, t("voice_heading"))
 
     def onSettingsChanged(self):
         try:

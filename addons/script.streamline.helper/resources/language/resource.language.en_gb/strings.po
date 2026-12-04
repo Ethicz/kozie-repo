@@ -364,3 +364,7 @@ msgstr ""
 msgctxt "#32151"
 msgid "Add a4kSubtitles"
 msgstr ""
+
+msgctxt "#32160"
+msgid "Say a movie, show or person"
+msgstr ""

@@ -121,6 +121,9 @@ STRINGS = {
                          "language, Kozie finds and loads them for you.[CR][CR]"
                          "Choose Add a4kSubtitles. Kodi asks you to confirm."),
     "a4k_install": (32151, "Add a4kSubtitles"),
+
+    # Kozie Next: voice search (hold OK on the Search page)
+    "voice_heading": (32160, "Say a movie, show or person"),
     "subs_not_found": (32071, "No %s subtitles found for this video."),
     "subs_added": (32072, "%s subtitles added."),
 }

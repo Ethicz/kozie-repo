@@ -64,6 +64,10 @@ These are the review rules. A change that breaks one doesn't merge.
 - Buttons: every button, the player's included, is a rounded rectangle with the same slight
   rounding as the cards (8 px corners at 1080p). One corner radius for cards, buttons and
   panels; one button include, one shape.
+- Buttons are soft glass, not flat (Jimmy, 4 Dec): a gentle top-to-bottom gradient with a thin
+  shine along the top edge, never harsh. Focused: white shading to pale grey. Drawn by
+  tools/make_media.py (button.png, button-focus.png).
+- Backspace is called Backspace, not Delete (Jimmy, 4 Dec).
 - Plays nothing itself: Play goes to TMDb Helper and whatever player the viewer set up.
 - Kozie Settings is one screen (Kozie Helper's window, restyled to the new tokens).
 - Light on memory: no blur, no preloading off-screen cards, one background image at a time.
@@ -120,7 +124,7 @@ shared layout in M6 instead of bespoke screens.
   tiles, My List, any folder), rail in the concept's shape (mark on top; Search, Home, Movies, TV
   Shows, My List, Kozie Settings; opens on the page you are on), warm background, Outfit headings.
 - Search (window 1103): a regular QWERTY keyboard (number row, ten straight columns, ' - &), Space,
-  Delete, Clear; results in three rows, Movies, TV Shows and People, updating live as you type, and
+  Backspace, Clear; results in three rows, Movies, TV Shows and People, updating live as you type, and
   trending movies and shows before you type (Jimmy asked for a regular keyboard, 4 Dec). Keys send NotifyAll to Kozie Helper
   (search.py), which keeps the query; no Kodi keyboard involved.
 - The one button shape exists now (Kozie.Key): rounded like the cards, faint white at rest, white
@@ -132,11 +136,12 @@ shared layout in M6 instead of bespoke screens.
 
 **M5, first part built (4 Dec 2026):** the two dialogs needed before any TV test.
 - Keyboard (next/screens/keyboard.md): a sheet that slides up from the bottom with the page
-  still visible above it (Jimmy, 4 Dec; first version was a full screen). Compact centred grid
-  modelled on the best TV keyboards: Shift/Caps/Symbols/Language on the left, 13-key rows from
-  Kodi's layouts, Done/Delete/Space/Clear on the right, Done brighter as the main action, Show
-  password inside the box, red dot on a modifier that is on. No Cancel or cursor buttons.
-  Kodi no longer crashes when an add-on asks for text.
+  still visible above it, laid out like a real keyboard (Backspace top right, Done in the Enter
+  spot, Shift bottom left, Space bar), glass buttons, no Cancel, cursor or language buttons
+  (Jimmy, 4 Dec). Kodi no longer crashes when an add-on asks for text.
+- Voice: holding OK in the keyboard starts Android speech-to-text (Kodi's own keymap); holding
+  OK on the Search page opens the keyboard already listening (Kozie Helper keymap, installed only
+  while skin.kozie is the skin). Needs the TV check: Linux has no speech engine.
 - Pop-up for yes/no, OK and progress (next/screens/dialogs.md): fixed centred panel, content
   centred in it, text grows to four lines then scrolls, Kodi picks the focused button.
 - Shared button look for real button controls (Kozie.Button.Look, Kozie.Button.Toggle).
@@ -187,6 +192,8 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
   each comma-separated part.
 - Kodi overwrites some buttons' labels (the keyboard's layout button). To show different text,
   hide Kodi's with a clear text colour and draw a label over it.
+- Kodi 21 maps holding OK in its keyboard to `VoiceRecognizer` already; a keymap section for a
+  skin's own window is `window<id>` (window1103 for Custom_1103), Kodi adds 10000 to the id.
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
 

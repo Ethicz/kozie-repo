@@ -9,13 +9,13 @@ From the concept canvas's Search board: keys on the left, results on the right, 
  |  |   [Q][W][E][R][T][Y][U][I][O][P]  TV Shows (Trending shows)
  |  |   [A][S][D][F][G][H][J][K][L]['] [poster][poster][poster][poster]...
  |  |   [Z][X][C][V][B][N][M][-][&]     People
- |  |   [ Space ][ Delete ][ Clear ]    [photo][photo]...
+ |  |   [ Space ][ Backspace ][ Clear ]    [photo][photo]...
  +--+--------------------------------------------------------------------+ 1080
 ```
 
 - Keys: a regular QWERTY board in ten straight columns (Up and Down keep the column), 64 x 64,
   8 px gaps, rounded like the cards. Focus is white with dark text; the rest a faint white tile.
-  Below them Space, Delete, Clear.
+  Below them Space, Backspace, Clear.
 - Results: three rows, Movies, TV Shows and People, refreshed as the query changes. Before you type,
   Trending movies and Trending shows. A row with no matches fades out but stays in place (Kodi only
   re-reads a list's address while it is on screen); if all three are empty: "No results. Try

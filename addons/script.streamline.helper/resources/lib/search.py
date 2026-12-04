@@ -7,10 +7,18 @@ keeps up with the remote.
 
 Keys: a-z, 0-9, the words space, del, clear, and apos, dash, amp for ' - & (a builtin's
 arguments can't carry those characters themselves).
+
+Voice: holding OK on the Search page sends NotifyAll(Kozie,SearchVoice) (keymap
+resources/keymaps/kozie_next_voice.xml). Kozie Helper opens Kodi's keyboard and starts Kodi's
+speech-to-text in it (Android); what she says lands in the box, and Done searches for it.
 """
+import os
+import threading
 from urllib.parse import quote_plus
 
+import xbmc
 import xbmcgui
+import xbmcvfs
 
 SENDER = "Kozie"
 PREFIX = "SearchKey_"
@@ -19,6 +27,10 @@ QUERY_URL = "Kozie.Search.QueryUrl"
 MAX_LEN = 60
 LETTERS = set("abcdefghijklmnopqrstuvwxyz0123456789")
 NAMED = {"apos": "'", "dash": "-", "amp": "&"}
+VOICE = "SearchVoice"
+NEXT_SKIN = "skin.kozie"
+VOICE_KEYMAP = "kozie_next_voice.xml"
+KEYBOARD_WAIT = 40          # tenths of a second to wait for the keyboard to open
 
 
 def apply(query, key):
@@ -38,6 +50,69 @@ def apply(query, key):
     return query
 
 
+def spoken(text):
+    """What she said, as a query: one space between words, lower case like the keys, not too long."""
+    return " ".join((text or "").split()).lower()[:MAX_LEN]
+
+
+def set_query(query):
+    home = xbmcgui.Window(10000)
+    home.setProperty(QUERY, query)
+    home.setProperty(QUERY_URL, quote_plus(query.strip()))
+
+
+def is_voice(sender, method):
+    return sender == SENDER and method.split(".", 1)[-1] == VOICE
+
+
+def _listen_when_open():
+    """Start speech-to-text once the keyboard is on screen (the action only works there)."""
+    monitor = xbmc.Monitor()
+    for _ in range(KEYBOARD_WAIT):
+        if xbmc.getCondVisibility("Window.IsActive(virtualkeyboard)"):
+            xbmc.executebuiltin("Action(VoiceRecognizer)")
+            return
+        if monitor.waitForAbort(0.1):
+            return
+
+
+def voice_search(heading):
+    if xbmc.getSkinDir() != NEXT_SKIN:
+        return
+    keyboard = xbmc.Keyboard(xbmcgui.Window(10000).getProperty(QUERY), heading)
+    threading.Thread(target=_listen_when_open, daemon=True).start()
+    keyboard.doModal()
+    if keyboard.isConfirmed():
+        set_query(spoken(keyboard.getText()))
+
+
+def sync_voice_keymap(addon_path):
+    """Install the hold-OK keymap while Kozie Next is the skin; remove it otherwise.
+    Returns True when the file changed (the caller reloads Kodi's keymaps)."""
+    target_dir = xbmcvfs.translatePath("special://profile/keymaps/")
+    target = os.path.join(target_dir, VOICE_KEYMAP)
+    if xbmc.getSkinDir() != NEXT_SKIN:
+        if os.path.exists(target):
+            os.remove(target)
+            return True
+        return False
+    with open(os.path.join(addon_path, "resources", "keymaps", VOICE_KEYMAP), "rb") as f:
+        new = f.read()
+    try:
+        with open(target, "rb") as f:
+            if f.read() == new:
+                return False
+    except OSError:
+        pass
+    if not xbmcvfs.exists(target_dir):
+        xbmcvfs.mkdirs(target_dir)
+    tmp = target + ".tmp"
+    with open(tmp, "wb") as f:
+        f.write(new)
+    os.replace(tmp, target)
+    return True
+
+
 def key_from(sender, method):
     """'Other.SearchKey_a' from sender Kozie -> 'a'; anything else -> None."""
     if sender != SENDER:
@@ -46,12 +121,13 @@ def key_from(sender, method):
     return name[len(PREFIX):] if name.startswith(PREFIX) else None
 
 
-def on_notification(sender, method):
+def on_notification(sender, method, heading=""):
+    if is_voice(sender, method):
+        # Its own thread: the keyboard waits for her, and the service must keep listening.
+        threading.Thread(target=voice_search, args=(heading,), daemon=True).start()
+        return True
     key = key_from(sender, method)
     if key is None:
         return False
-    home = xbmcgui.Window(10000)
-    query = apply(home.getProperty(QUERY), key)
-    home.setProperty(QUERY, query)
-    home.setProperty(QUERY_URL, quote_plus(query.strip()))
+    set_query(apply(xbmcgui.Window(10000).getProperty(QUERY), key))
     return True

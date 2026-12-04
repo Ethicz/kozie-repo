@@ -112,7 +112,7 @@ msgid "Space"
 msgstr ""
 
 msgctxt "#31042"
-msgid "Delete"
+msgid "Backspace"
 msgstr ""
 
 msgctxt "#31043"
@@ -152,8 +152,4 @@ msgstr ""
 
 msgctxt "#31064"
 msgid "Symbols"
-msgstr ""
-
-msgctxt "#31065"
-msgid "Language"
 msgstr ""

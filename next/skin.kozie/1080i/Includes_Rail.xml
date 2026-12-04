@@ -107,7 +107,7 @@
                 <top>Kozie.Rail.TileTop</top>
                 <width>Kozie.Rail.Tile</width>
                 <height>Kozie.Rail.Tile</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice">kozie/button-focus.png</texture>
                 <visible>$PARAM[focused]</visible>
             </control>
             <control type="image">
@@ -115,7 +115,7 @@
                 <top>Kozie.Rail.TileTop</top>
                 <width>Kozie.Rail.Tile</width>
                 <height>Kozie.Rail.Tile</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Current">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/button.png</texture>
                 <visible>!$PARAM[focused] + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
             </control>
             <!-- Icon: dark on the focus tile, white on the page you are on, dim elsewhere. -->

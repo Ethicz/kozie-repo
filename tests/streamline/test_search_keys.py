@@ -48,9 +48,60 @@ class SearchKeyTests(unittest.TestCase):
         self.assertIsNone(search.key_from("someone", "Other.SearchKey_a"))
         self.assertIsNone(search.key_from("Kozie", "Other.Something"))
 
+    def test_spoken_words_become_a_query(self):
+        self.assertEqual(search.spoken("  The   Office "), "the office")
+        self.assertEqual(search.spoken(None), "")
+        self.assertEqual(len(search.spoken("word " * 40)), search.MAX_LEN)
+
+    def test_voice_notification(self):
+        self.assertTrue(search.is_voice("Kozie", "Other.SearchVoice"))
+        self.assertFalse(search.is_voice("someone", "Other.SearchVoice"))
+        self.assertFalse(search.is_voice("Kozie", "Other.SearchKey_a"))
+        self.assertIsNone(search.key_from("Kozie", "Other.SearchVoice"))   # not a key press
+
+    def test_voice_keymap_holds_ok_on_the_search_page_only(self):
+        import xml.etree.ElementTree as ET
+        root = ET.parse(os.path.join(HELPER, "resources", "keymaps", search.VOICE_KEYMAP)).getroot()
+        sections = [el.tag for el in root]
+        self.assertEqual(sections, ["window1103"])          # Custom_1103_Search.xml, nowhere else
+        keys = root.find("window1103/keyboard")
+        for el in keys:
+            self.assertEqual(el.get("mod"), "longpress")       # a short OK still types
+            self.assertEqual(el.text, "NotifyAll(Kozie,SearchVoice)")
+        self.assertEqual(sorted(el.tag for el in keys), ["enter", "return"])
+
+    def test_voice_keymap_only_installed_for_kozie_next(self):
+        import tempfile
+        import xbmc
+        import xbmcvfs
+        with tempfile.TemporaryDirectory() as tmp:
+            old_skin, old_path = xbmc.getSkinDir, xbmcvfs.translatePath
+            xbmcvfs.translatePath = lambda p: os.path.join(tmp, "keymaps") + os.sep
+            target = os.path.join(tmp, "keymaps", search.VOICE_KEYMAP)
+            try:
+                xbmc.getSkinDir = lambda: "skin.streamline"
+                self.assertFalse(search.sync_voice_keymap(HELPER))
+                self.assertFalse(os.path.exists(target))
+                xbmc.getSkinDir = lambda: "skin.kozie"
+                self.assertTrue(search.sync_voice_keymap(HELPER))
+                self.assertTrue(os.path.exists(target))
+                self.assertFalse(search.sync_voice_keymap(HELPER))   # unchanged: no keymap reload
+                xbmc.getSkinDir = lambda: "skin.streamline"
+                self.assertTrue(search.sync_voice_keymap(HELPER))
+                self.assertFalse(os.path.exists(target))
+            finally:
+                xbmc.getSkinDir, xbmcvfs.translatePath = old_skin, old_path
+
+    def test_search_page_number_matches_the_keymap(self):
+        skin = os.path.join(HELPER, "..", "..", "next", "skin.kozie", "1080i", "Custom_1103_Search.xml")
+        with open(skin, encoding="utf-8") as f:
+            self.assertIn('id="1103"', f.read())
+
     def test_service_listens(self):
         with open(os.path.join(HELPER, "resources", "lib", "service.py"), encoding="utf-8") as f:
-            self.assertIn("search.on_notification(sender, method)", f.read())
+            text = f.read()
+        self.assertIn("search.on_notification(sender, method, ", text)
+        self.assertIn("search.sync_voice_keymap(", text)
 
 
 if __name__ == "__main__":

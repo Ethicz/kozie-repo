@@ -10,10 +10,7 @@
     <!-- The hero art's darkening, behind text: the ground colour, slightly see-through. -->
     <color name="Kozie.Shade">EB0B0709</color>
     <color name="Kozie.Track">4DFFFFFF</color>
-    <!-- The page you are on, in the rail: a soft white tile. Red stays an accent, not a highlight. -->
-    <color name="Kozie.Current">1FFFFFFF</color>
-    <!-- Resting buttons and keys: a faint white tile. -->
-    <color name="Kozie.Button">14FFFFFF</color>
-    <!-- Hides text Kodi forces onto a control, where the skin draws its own label instead. -->
-    <color name="Kozie.Clear">00FFFFFF</color>
+    <!-- Resting buttons, keys and the rail's current page: the glass image (button.png) at about
+         60%. The main action (Done) shows it untinted. Red stays an accent, not a highlight. -->
+    <color name="Kozie.Button">99FFFFFF</color>
 </colors>

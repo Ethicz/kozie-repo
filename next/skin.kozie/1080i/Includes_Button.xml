@@ -2,8 +2,10 @@
 <includes>
     <!--
         Kozie.Key: the one button shape, used as a list layout (keys, the Search page's actions,
-        later every list of buttons). A rounded rectangle with the cards' corners: a faint white
-        tile at rest, solid white with dark text under focus. Red is never a focus colour.
+        later every list of buttons). A rounded rectangle with the cards' corners, in soft glass:
+        a gentle top-to-bottom gradient with a thin shine along the top edge (button.png), white
+        shading to pale grey with dark text under focus (button-focus.png). Both are drawn by
+        tools/make_media.py. Red is never a focus colour.
           w, h     size tokens
           focused  condition for the focus look (a list's focusedlayout passes "this list has focus")
     -->
@@ -15,13 +17,13 @@
             <control type="image">
                 <width>$PARAM[w]</width>
                 <height>$PARAM[h]</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/button.png</texture>
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="image">
                 <width>$PARAM[w]</width>
                 <height>$PARAM[h]</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice">kozie/button-focus.png</texture>
                 <visible>$PARAM[focused]</visible>
             </control>
             <control type="label">
@@ -51,8 +53,8 @@
         Goes inside a <control type="button">, "radiobutton" or "edit"; the control sets its size.
     -->
     <include name="Kozie.Button.Look">
-        <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texturenofocus>
-        <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texturefocus>
+        <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/button.png</texturenofocus>
+        <texturefocus border="Kozie.Panel.Slice">kozie/button-focus.png</texturefocus>
         <font>Kozie.Button</font>
         <textcolor>Kozie.Text</textcolor>
         <focusedcolor>Kozie.Ground</focusedcolor>
@@ -63,18 +65,23 @@
     <!--
         Kozie.Button.Toggle: a key that stays on (Shift, Caps, Symbols). Kodi marks it selected;
         a small red dot in the top-right corner says so. Red as an accent, never as focus.
+          dot  where the dot sits, from the key's left edge (a token: key width less 20)
     -->
     <include name="Kozie.Button.Toggle">
-        <include>Kozie.Button.Look</include>
-        <radioposx>Kozie.Keyboard.ModDotLeft</radioposx>
-        <radioposy>Kozie.Dot.Inset</radioposy>
-        <radiowidth>Kozie.Dot</radiowidth>
-        <radioheight>Kozie.Dot</radioheight>
-        <textureradioonfocus colordiffuse="Kozie.Red">kozie/dot.png</textureradioonfocus>
-        <textureradioonnofocus colordiffuse="Kozie.Red">kozie/dot.png</textureradioonnofocus>
-        <textureradioofffocus/>
-        <textureradiooffnofocus/>
+        <param name="dot"/>
+        <definition>
+            <include>Kozie.Button.Look</include>
+            <radioposx>$PARAM[dot]</radioposx>
+            <radioposy>Kozie.Dot.Inset</radioposy>
+            <radiowidth>Kozie.Dot</radiowidth>
+            <radioheight>Kozie.Dot</radioheight>
+            <textureradioonfocus colordiffuse="Kozie.Red">kozie/dot.png</textureradioonfocus>
+            <textureradioonnofocus colordiffuse="Kozie.Red">kozie/dot.png</textureradioonnofocus>
+            <textureradioofffocus/>
+            <textureradiooffnofocus/>
+        </definition>
     </include>
+
     <!--
         Kozie.Keyboard.Key: one letter key. Kodi labels it from the active layout and hides it
         when the row is shorter, so up/down point at the same column in the next row and Kodi
@@ -85,7 +92,7 @@
         <definition>
             <control type="button" id="$PARAM[id]">
                 <width>Kozie.Key.W</width>
-                <height>Kozie.Key.H</height>
+                <height>Kozie.Keyboard.KeyH</height>
                 <onup>$PARAM[up]</onup>
                 <ondown>$PARAM[down]</ondown>
                 <include>Kozie.Button.Look</include>
