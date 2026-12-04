@@ -77,7 +77,6 @@
                         "!Skin.HasSetting(DefaultConfig.InitDone)"],
                     "value": [
                         "Skin.SetBool(TMDbHelper.EnableData)",
-                        "Skin.SetBool(TMDbHelper.EnableCrop)",
                         "Skin.SetBool(TMDbHelper.Service)",
                         "Skin.SetString(Background.DialogImage,Adaptive)",
                         "Skin.SetString(Background.Image,special://skin/extras/backgrounds/blur/onyx_blur.jpg)",
@@ -89,6 +88,7 @@
                         "Skin.SetBool(HomeSwitcher.Vertical)",
                         "RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-setupwizard-preset.json,use_rules=True,preset=kozie)",
                         "Skin.SetBool(Kozie.Preset12)",
+                        "Skin.SetBool(Kozie.Preset17)",
                         "Skin.SetBool(DefaultConfig.InitDone)"
                     ]
                 }],
@@ -109,9 +109,26 @@
                     "value": "Skin.SetBool(Kozie.Preset12)"
                 }],
                 [{
+                    "rules": [
+                        "!Skin.HasSetting(Kozie.Preset17)",
+                        "Skin.HasSetting(DefaultConfig.InitDone)",
+                        "String.IsEqual(Skin.String(SetupWizard.WidgetGroup),kozie)"],
+                    "value": [
+                        "route=copy_menufolder=special://profile/addon_data/script.skinvariables/nodes/{SkinFolder}/&skin={SkinFolder}.kozie16&force=True",
+                        "route=copy_menufolder=special://skin/shortcuts/presets/kozie/&skin={SkinFolder}&force=True",
+                        "Skin.SetString(Shortcuts.RebuildDateTime,{Date}_{Time})",
+                        "RunScript(script.streamline.helper,action=traktlists_reapply)"
+                    ]
+                }],
+                [{
+                    "rules": ["!Skin.HasSetting(Kozie.Preset17)"],
+                    "value": "Skin.SetBool(Kozie.Preset17)"
+                }],
+                [{
                     "rules": ["!Skin.HasSetting(Kozie.Lite17)"],
                     "value": [
                         "Skin.Reset(TMDbHelper.EnableBlur)",
+                        "Skin.Reset(TMDbHelper.EnableCrop)",
                         "Skin.SetBool(Kozie.Lite17)"
                     ]
                 }],

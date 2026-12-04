@@ -117,3 +117,34 @@ class TagTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RowsTests(unittest.TestCase):
+    PRESET = os.path.join(SKIN, "shortcuts", "presets", "kozie")
+
+    def rows(self, name):
+        with open(os.path.join(self.PRESET, name), encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_home_has_seven_rows(self):
+        rows = self.rows("skinvariables-shortcut-homewidgets.json")
+        self.assertEqual([r["label"] for r in rows], [
+            "Continue Watching", "Top 10 TV Shows Today", "Trending Now", "Top 10 Movies Today",
+            "New Episodes", "K-Dramas", "Movie Genres"])
+
+    def test_wide_cards_only_where_they_earn_it(self):
+        for name in ("skinvariables-shortcut-homewidgets.json", "skinvariables-shortcut-1101widgets.json",
+                     "skinvariables-shortcut-1102widgets.json"):
+            for r in self.rows(name):
+                style = r.get("widget_style", "")
+                self.assertNotEqual(style, "", (name, r["label"]))  # blank means wide cards
+                if style == "Landscape":
+                    self.assertTrue("Continue" in r["label"] or "Genres" in r["label"], (name, r["label"]))
+
+    def test_existing_installs_get_the_new_rows_once(self):
+        text = read(SKIN, "shortcuts", "skinvariables-startup.json")
+        self.assertIn('"!Skin.HasSetting(Kozie.Preset17)"', text)
+        self.assertIn("&skin={SkinFolder}.kozie16&force=True", text)
+        self.assertIn("Skin.SetBool(Kozie.Preset17)", text)
+        self.assertNotIn("Skin.SetBool(TMDbHelper.EnableCrop)", text)
+        self.assertIn("Skin.Reset(TMDbHelper.EnableCrop)", text)

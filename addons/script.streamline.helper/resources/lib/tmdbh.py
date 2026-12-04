@@ -17,7 +17,8 @@ LOCAL = {"watched": "kodi", "collection": "kodi", "scrobbling": "kodi", "watchli
 
 # The only TMDb Helper settings Kozie may change (plan acceptance criterion 6).
 ALLOWED = re.compile(r"^(sync_provider_(watched|watchlist|collection|scrobbling)"
-                     r"|default_player_(provider|movies|episodes)|max_threads|genre_fanart|artwork_quality)$")
+                     r"|default_player_(provider|movies|episodes)|max_threads|genre_fanart|artwork_quality"
+                     r"|artwork_quality_poster|use_online_ratings)$")
 # Thread limit: TMDb Helper's default 0 means "unlimited". On the Shield, Home starts three
 # list calls at once and each one opens a thread per item, which can trip TMDb Helper's
 # connection guard and leave every row empty ("No Results"). 10 keeps rows quick and safe.
@@ -81,6 +82,33 @@ def artwork_medium():
         current = ARTWORK_DEFAULT
     if current == ARTWORK_DEFAULT:
         _set(a, "Int", "artwork_quality", ARTWORK_MEDIUM)
+    return True
+
+
+# Kozie 1.7: posters show 217 x 310 on a 1080p screen, so "Low" (342 wide) is still sharp and about half
+# the memory of "Medium" (500). -1 is TMDb Helper's "same as the default quality".
+POSTER_FOLLOW_DEFAULT = -1
+POSTER_LOW = 3
+
+
+def fewer_lookups():
+    """Once, each only if still at TMDb Helper's default: posters Low, and no online ratings lookups
+    (OMDb, MDbList, Trakt ratings fetched for every highlighted title; TMDb's own rating stays)."""
+    a = _tmdbh()
+    if a is None:
+        return False
+    try:
+        poster = a.getSettingInt("artwork_quality_poster")
+    except (RuntimeError, TypeError, ValueError):
+        poster = POSTER_FOLLOW_DEFAULT
+    if poster == POSTER_FOLLOW_DEFAULT:
+        _set(a, "Int", "artwork_quality_poster", POSTER_LOW)
+    try:
+        online = a.getSettingBool("use_online_ratings")
+    except (RuntimeError, TypeError, ValueError):
+        online = True
+    if online:
+        _set(a, "Bool", "use_online_ratings", False)
     return True
 
 

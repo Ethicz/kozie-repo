@@ -11,7 +11,8 @@
         "label": "Trending Now",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=trending_week&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
+        "target": "videos",
+        "widget_style": "Poster"
     },
     {
         "label": "Genres",
@@ -24,7 +25,8 @@
         "label": "New Episodes",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=on_the_air&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
+        "target": "videos",
+        "widget_style": "Poster"
     },
     {
         "label": "K-Dramas",
@@ -51,18 +53,21 @@
         "label": "Crime TV Shows",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=80&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
+        "target": "videos",
+        "widget_style": "Poster"
     },
     {
         "label": "TV Comedies",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=35&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
+        "target": "videos",
+        "widget_style": "Poster"
     },
     {
         "label": "TV Dramas",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&with_genres=18&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
+        "target": "videos",
+        "widget_style": "Poster"
     }
 ]

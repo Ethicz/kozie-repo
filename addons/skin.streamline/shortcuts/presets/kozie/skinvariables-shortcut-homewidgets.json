@@ -18,7 +18,8 @@
         "label": "Trending Now",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=trending_week&tmdb_type=movie&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
+        "target": "videos",
+        "widget_style": "Poster"
     },
     {
         "label": "Top 10 Movies Today",
@@ -29,24 +30,11 @@
         "widget_limit": "10"
     },
     {
-        "label": "Movie Genres",
-        "icon": "",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=genres&tmdb_type=movie&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos",
-        "widget_style": "Landscape"
-    },
-    {
-        "label": "Popular on TV",
-        "icon": "",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=popular&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos",
-        "widget_style": "Poster"
-    },
-    {
         "label": "New Episodes",
         "icon": "",
         "path": "plugin://plugin.video.themoviedb.helper/?info=on_the_air&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
+        "target": "videos",
+        "widget_style": "Poster"
     },
     {
         "label": "K-Dramas",
@@ -56,15 +44,10 @@
         "widget_style": "Poster"
     },
     {
-        "label": "Comedies",
+        "label": "Movie Genres",
         "icon": "",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=35&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
-    },
-    {
-        "label": "Family Movie Night",
-        "icon": "",
-        "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&with_genres=10751&with_id=True&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
-        "target": "videos"
+        "path": "plugin://plugin.video.themoviedb.helper/?info=genres&tmdb_type=movie&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "target": "videos",
+        "widget_style": "Landscape"
     }
 ]

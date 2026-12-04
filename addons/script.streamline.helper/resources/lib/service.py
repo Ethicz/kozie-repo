@@ -198,6 +198,10 @@ def run():
         if not addon().getSettingBool("artwork_medium_done"):
             if tmdbh.artwork_medium():
                 addon().setSettingBool("artwork_medium_done", True)
+        # 1.7: smaller posters and no extra ratings lookups for every highlighted title
+        if not addon().getSettingBool("fewer_lookups_done"):
+            if tmdbh.fewer_lookups():
+                addon().setSettingBool("fewer_lookups_done", True)
 
     if kodi.has_addon(tmdbh.TMDB_HELPER):
         for step in (tmdbh_defaults, genre_tiles, default_player, lighter_pictures):

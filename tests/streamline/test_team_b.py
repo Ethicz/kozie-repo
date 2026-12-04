@@ -51,7 +51,8 @@ class PresetTests(unittest.TestCase):
         self.assertLessEqual(len(home), 10)
         self.assertEqual(labels[0], "Continue Watching")
         self.assertEqual(labels[1:4], ["Top 10 TV Shows Today", "Trending Now", "Top 10 Movies Today"])
-        for want in ("Movie Genres", "New Episodes", "Popular on TV", "Family Movie Night", "Comedies", "K-Dramas"):
+        # 1.7: Home trimmed to 7 rows; Popular, Comedies and Family Movie Night live on the Movies/TV pages
+        for want in ("Movie Genres", "New Episodes", "K-Dramas"):
             self.assertIn(want, labels)
         # Jimmy (Dec 3): genre tiles instead of In Cinemas, no upcoming movies
         self.assertFalse([w for w in home if "info=now_playing" in w["path"] or "info=upcoming" in w["path"]])

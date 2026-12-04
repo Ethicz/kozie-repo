@@ -614,3 +614,33 @@ class ArtworkQualityTests(unittest.TestCase):
         self.assertIn('getSettingBool("artwork_medium_done")', service)
         settings = open(os.path.join(HELPER, "resources", "settings.xml"), encoding="utf-8").read()
         self.assertIn('<setting id="artwork_medium_done" type="boolean"', settings)
+
+
+class FewerLookupsTests(unittest.TestCase):
+    """Kozie 1.7: posters Low and no online ratings lookups, each only if still at TMDb Helper's default."""
+
+    def setUp(self):
+        _int_api()
+        kodistubs.Addon.STORE.pop(tmdbh.TMDB_HELPER, None)
+
+    def test_defaults_become_lighter(self):
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        store["artwork_quality_poster"] = -1
+        store["use_online_ratings"] = True
+        self.assertTrue(tmdbh.fewer_lookups())
+        self.assertEqual(store["artwork_quality_poster"], 3)
+        self.assertFalse(store["use_online_ratings"])
+
+    def test_own_choices_kept(self):
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        store["artwork_quality_poster"] = 1
+        store["use_online_ratings"] = False
+        tmdbh.fewer_lookups()
+        self.assertEqual(store["artwork_quality_poster"], 1)
+        self.assertFalse(store["use_online_ratings"])
+
+    def test_allowlisted_and_run_once(self):
+        for key in ("artwork_quality_poster", "use_online_ratings"):
+            self.assertTrue(tmdbh.ALLOWED.fullmatch(key))
+        service = open(os.path.join(HELPER, "resources", "lib", "service.py"), encoding="utf-8").read()
+        self.assertIn('getSettingBool("fewer_lookups_done")', service)
