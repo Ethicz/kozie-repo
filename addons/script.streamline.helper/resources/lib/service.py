@@ -9,7 +9,10 @@ While running: Bigger text / High contrast / Less movement follow Kozie Helper's
 While playing: fetches missing subtitles (setting)."""
 import os
 
+import threading
+
 import xbmc
+import xbmcgui
 import xbmcvfs
 
 from . import appearance, kodi, players, rowcopy, subtitles, tmdbh
@@ -112,6 +115,9 @@ def look_to_kodi():
         appearance.set_reduce_motion(want_still)
 
 
+COVER_MAX_SECONDS = 12
+
+
 class Monitor(xbmc.Monitor):
     def __init__(self):
         super().__init__()
@@ -131,6 +137,31 @@ class Player(xbmc.Player):
 
     def onAVStarted(self):
         subtitles.on_playback_started(self.monitor)
+        threading.Thread(target=self._cover_fallback, name="kozie-cover", daemon=True).start()
+
+    def _cover_fallback(self):
+        # Safety net: if Kodi never opens the full screen player (an add-on playing in a window, or Back
+        # pressed during start-up), lift the start cover after a few seconds so the menus are usable.
+        if self.monitor.waitForAbort(COVER_MAX_SECONDS):
+            return
+        if xbmc.getCondVisibility("Player.HasVideo"):
+            xbmcgui.Window(10000).setProperty("Kozie.PlayerShown", "1")
+
+    # Kozie 1.7: the skin's start cover (Custom_1196) and quiet seek bar key off these two properties.
+    # Clear them when playback is stopped, so the next video starts calmly even if Home never reloads
+    # (for example when Stop returns to the title page).
+    def _player_gone(self):
+        xbmc.executebuiltin("CancelAlarm(KozieSettle,true)")
+        home = xbmcgui.Window(10000)
+        home.clearProperty("Kozie.PlayerShown")
+        home.clearProperty("Kozie.PlayerSettled")
+
+    def onPlayBackStopped(self):
+        self._player_gone()
+
+    # Not on PlayBackEnded: the next episode of a playlist starts straight after it and must not get the cover.
+    def onPlayBackError(self):
+        self._player_gone()
 
 
 def run():
@@ -162,8 +193,14 @@ def run():
             if tmdbh.restore_default_player():
                 addon().setSettingBool("default_player_restored", True)
 
+    def lighter_pictures():
+        # 1.7: TMDb Helper pictures sized for a 1080p TV instead of original files (memory)
+        if not addon().getSettingBool("artwork_medium_done"):
+            if tmdbh.artwork_medium():
+                addon().setSettingBool("artwork_medium_done", True)
+
     if kodi.has_addon(tmdbh.TMDB_HELPER):
-        for step in (tmdbh_defaults, genre_tiles, default_player):
+        for step in (tmdbh_defaults, genre_tiles, default_player, lighter_pictures):
             try:  # each on its own: one failing step (another TMDb Helper version) can't block the rest
                 step()
             except Exception as exc:

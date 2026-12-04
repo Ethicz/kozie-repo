@@ -3,9 +3,11 @@
     <zorder>0</zorder>
     <visible>Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)</visible>
 
-    <visible>[Player.Paused + [!$EXP[Exp_OSD_DelayInfo_Timing] | !Skin.String(OSD.AutoOnPause,Hide)]] | Player.Caching | Player.Seeking | Player.HasPerformedSeek(2) | Player.Forwarding | Player.Rewinding | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml) | Window.IsActive(script-jellyfin-skip.xml) | Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(1143) | Window.IsActive(1144) | Window.IsActive(1145) | Window.IsActive(1146) | Window.IsActive(1147) | Window.IsActive(1148) | Window.IsActive(1149) | Window.IsActive(1152) | Window.IsVisible(videobookmarks) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(DialogPlayerProcessInfo.xml) | $EXP[Exp_OSD_DialogSelect] | $EXP[Exp_OSD_DialogSubtitles] | [Window.IsVisible(script-cu-lrclyrics-main.xml) + Player.ShowInfo]</visible>
+    <visible>[Player.Paused + [!$EXP[Exp_OSD_DelayInfo_Timing] | !Skin.String(OSD.AutoOnPause,Hide)]] | [[Player.Caching | Player.Seeking | Player.HasPerformedSeek(2)] + [!String.IsEmpty(Window(Home).Property(Kozie.PlayerSettled)) | !Player.HasVideo]] | Player.Forwarding | Player.Rewinding | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml) | Window.IsActive(script-jellyfin-skip.xml) | Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(1143) | Window.IsActive(1144) | Window.IsActive(1145) | Window.IsActive(1146) | Window.IsActive(1147) | Window.IsActive(1148) | Window.IsActive(1149) | Window.IsActive(1152) | Window.IsVisible(videobookmarks) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(DialogPlayerProcessInfo.xml) | $EXP[Exp_OSD_DialogSelect] | $EXP[Exp_OSD_DialogSubtitles] | [Window.IsVisible(script-cu-lrclyrics-main.xml) + Player.ShowInfo]</visible>
 
     <visible>!Player.HasGame</visible>
+    <!-- Kozie 1.7: buffering and the resume jump only bring the bar up once the player has settled (4 s after it
+         opens, see VideoFullScreen.xml), so the start of a video doesn't flash the bar on and off -->
 
     <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
     <animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
@@ -41,7 +43,7 @@
 
                     <include content="OSD_CastInfo_HintText">
                         <param name="label">$VAR[Label_OSD_HintText]</param>
-                        <!-- Kozie: not under the player buttons, which now carry their own words -->
+                        <!-- Kozie: no hint words under the player buttons -->
                         <param name="visible">[Window.IsVisible(1140) | Window.IsVisible(1141) | Window.IsVisible(videobookmarks)] + [!Window.IsVisible(1141) | Skin.String(VideoOSD.PersonCredits.CastCrew,cast)]</param>
                     </include>
 

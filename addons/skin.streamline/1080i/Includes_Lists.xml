@@ -848,7 +848,8 @@
         <param name="orientation">horizontal</param>
         <param name="control">list</param>
         <param name="id" />
-        <param name="preloaditems">2</param>
+        <!-- Kozie 1.7: 0, rows load only the cards on screen (each preloaded card holds a full-size picture in memory) -->
+        <param name="preloaditems">0</param>
         <param name="tween">quadratic</param>
         <!-- Kozie: 250 ms keeps rows quick on the Shield (R1 #11, #25) -->
         <param name="scrolltime">250</param>

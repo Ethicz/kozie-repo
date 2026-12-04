@@ -78,7 +78,6 @@
                     "value": [
                         "Skin.SetBool(TMDbHelper.EnableData)",
                         "Skin.SetBool(TMDbHelper.EnableCrop)",
-                        "Skin.SetBool(TMDbHelper.EnableBlur)",
                         "Skin.SetBool(TMDbHelper.Service)",
                         "Skin.SetString(Background.DialogImage,Adaptive)",
                         "Skin.SetString(Background.Image,special://skin/extras/backgrounds/blur/onyx_blur.jpg)",
@@ -108,6 +107,13 @@
                 [{
                     "rules": ["!Skin.HasSetting(Kozie.Preset12)"],
                     "value": "Skin.SetBool(Kozie.Preset12)"
+                }],
+                [{
+                    "rules": ["!Skin.HasSetting(Kozie.Lite17)"],
+                    "value": [
+                        "Skin.Reset(TMDbHelper.EnableBlur)",
+                        "Skin.SetBool(Kozie.Lite17)"
+                    ]
                 }],
                 [{
                     "rules": ["!Skin.HasSetting(Kozie.CardOpensInfo)"],

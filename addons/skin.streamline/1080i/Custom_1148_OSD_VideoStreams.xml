@@ -4,6 +4,7 @@
     <defaultcontrol always="true">6008</defaultcontrol>
     <!-- Runs after the open animation is queued, so a switch from another stream dialog still skips it -->
     <onload>ClearProperty(OSD.StreamSwitch,home)</onload>
+    <onunload>ClearProperty(Kozie.StreamListOpen,Home)</onunload>
 
     <controls>
 
@@ -22,6 +23,7 @@
                 <include content="OSD_Stream_Row">
                     <param name="id">6208</param>
                     <param name="buttonid">6008</param>
+                    <param name="header">$LOCALIZE[157]</param>
                     <content>
                         <!-- Speed row: laid out like the offset rows (slider property), opening the playback speed ruler -->
                         <item>
@@ -43,9 +45,6 @@
                 </include>
             </control>
 
-            <include content="OSD_Stream_Spotlight">
-                <param name="header">$LOCALIZE[157]</param>
-            </include>
 
             <control type="group">
                 <visible>!$EXP[Exp_OSD_SliderVisible]</visible>

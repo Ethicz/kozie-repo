@@ -369,8 +369,18 @@
         </control>
     </include>
 
+    <!-- Kozie 1.7: the stream list is invisible until it has focus (see OSD_Stream_Row) -->
+    <include name="Kozie_OSD_StreamGate">
+        <animation effect="fade" start="100" end="0" time="0" condition="String.IsEmpty(Window(Home).Property(Kozie.StreamListOpen))">Conditional</animation>
+    </include>
+
     <include name="OSD_Stream_Row">
         <param name="enabled">true</param>
+        <param name="header" />
+        <param name="kozie_gate">true</param>
+        <param name="list_top">420</param>
+        <param name="scroll_bottom">260</param>
+        <param name="heading_top">350</param>
         <param name="onleft">noop</param>
         <param name="onright">noop</param>
         <param name="scrollbar">61</param>
@@ -382,14 +392,24 @@
                 <param name="windowopen_condition">!$EXP[Exp_OSD_SpotlightBelow]</param>
             </include>
             <animation effect="fade" start="100" end="0" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,0)">Conditional</animation>
+            <!-- Kozie 1.7: the list loads when Audio/Subtitles is highlighted but only shows once OK or Up moves into it,
+                 so moving along the buttons no longer pops a panel up. Faded rather than hidden, so it can still take focus. -->
+            <include condition="$PARAM[kozie_gate]">Kozie_OSD_StreamGate</include>
 
             <control type="group">
                 <include content="OSD_Stream_ListSlide">
                     <param name="id">$PARAM[id]</param>
                 </include>
-                <include content="DialogSettings_OSD_Heading">
-                    <param name="list">$PARAM[id]</param>
-                </include>
+                <!-- Kozie 1.7: the list's name ("Audio", "Subtitles") right above it, instead of the big title mid-screen -->
+                <control type="label">
+                    <top>$PARAM[heading_top]</top>
+                    <height>50</height>
+                    <align>right</align>
+                    <aligny>center</aligny>
+                    <font>font_main_bold</font>
+                    <textcolor>main_fg_100</textcolor>
+                    <label>$PARAM[header]</label>
+                </control>
             </control>
 
             <include content="List_Core">
@@ -406,13 +426,16 @@
                 <param name="preloaditems">0</param>
                 <right>-40</right>
                 <width>osd_streamrow_w</width>
-                <top>180</top>
+                <!-- Kozie 1.7: ends at 820, just above the progress bar (was 180 to 580, the middle of the screen) -->
+                <top>$PARAM[list_top]</top>
                 <height>400</height>
                 <pagecontrol>$PARAM[scrollbar]</pagecontrol>
                 <ondown>$PARAM[buttonid]</ondown>
                 <onup>noop</onup>
                 <onleft>$PARAM[onleft]</onleft>
                 <onright>$PARAM[onright]</onright>
+                <onfocus>SetProperty(Kozie.StreamListOpen,1,Home)</onfocus>
+                <onunfocus>ClearProperty(Kozie.StreamListOpen,Home)</onunfocus>
                 <include content="OSD_Stream_ListSlide">
                     <param name="id">$PARAM[id]</param>
                 </include>
@@ -421,8 +444,8 @@
 
             <include content="DialogSettings_OSD_Scrollbar">
                 <param name="id">$PARAM[scrollbar]</param>
-                <top>180</top>
-                <bottom>500</bottom>
+                <top>$PARAM[list_top]</top>
+                <bottom>$PARAM[scroll_bottom]</bottom>
                 <centerright>-60</centerright>
             </include>
         </definition>
@@ -479,6 +502,7 @@
             <control type="group">
                 <include content="OSD_Stream_Row">
                     <param name="id">$PARAM[id]</param>
+                    <param name="header">$PARAM[header]</param>
                     <param name="buttonid">$PARAM[buttonid]</param>
                     <param name="enabled">$PARAM[enabled]</param>
                     <content>plugin://script.skinvariables?info=get_player_streams&amp;stream_type=$PARAM[stream_type]&amp;reload=$INFO[Window.Property(UID)]</content>
@@ -504,70 +528,14 @@
                     <content>plugin://script.skinvariables?info=get_delay_label&amp;value=$INFO[$PARAM[slider_value]]</content>
                 </include>
             </control>
-            <include content="OSD_Stream_Spotlight">
-                <param name="header">$PARAM[header]</param>
-            </include>
         </definition>
     </include>
 
     <!-- ==== Kozie player controls (Team D) ==== -->
-    <!-- A word under an OSD button, so every control says what it does. White when focused. -->
-    <include name="Kozie_OSD_Caption">
-        <control type="label">
-            <centerleft>-40</centerleft>
-            <top>82</top>
-            <width>200</width>
-            <height>34</height>
-            <align>center</align>
-            <aligny>center</aligny>
-            <font>font_mini_bold</font>
-            <textcolor>b3ffffff</textcolor>
-            <shadowcolor>80000000</shadowcolor>
-            <label>$PARAM[caption]</label>
-            <visible>!Control.HasFocus($PARAM[id])</visible>
-        </control>
-        <control type="label">
-            <centerleft>-40</centerleft>
-            <top>82</top>
-            <width>200</width>
-            <height>34</height>
-            <align>center</align>
-            <aligny>center</aligny>
-            <font>font_mini_bold</font>
-            <textcolor>ffffffff</textcolor>
-            <shadowcolor>80000000</shadowcolor>
-            <label>$PARAM[caption]</label>
-            <visible>Control.HasFocus($PARAM[id])</visible>
-        </control>
-    </include>
-
     <!-- Kozie shows six controls: Play/Pause, Skip back, Next episode (or Skip ahead), Stop, Audio, Subtitles.
          Info and Picture settings (slots 5 and 8) come back with the skin bool Kozie.OSD.AllButtons. -->
     <expression name="Kozie_OSD_AllButtons">[Skin.HasSetting(Kozie.OSD.AllButtons)]</expression>
     <expression name="Kozie_OSD_HasChapters">[!String.IsEmpty(Player.Chapter) + !String.IsEqual(Player.Chapter,00) + !String.IsEmpty(Player.ChapterCount) + !String.IsEqual(Player.ChapterCount,00)]</expression>
-
-    <variable name="Kozie_OSD_Caption_6001">
-        <value condition="Player.Paused | Player.Forwarding | Player.Rewinding">Play</value>
-        <value>Pause</value>
-    </variable>
-    <variable name="Kozie_OSD_Caption_6002">
-        <value condition="VideoPlayer.Content(livetv)">Guide</value>
-        <value condition="!$EXP[Kozie_OSD_HasChapters] + Integer.IsGreater(VideoPlayer.PlaylistPosition,1) + Integer.IsGreater(VideoPlayer.PlaylistLength,1)">Previous</value>
-        <value>Skip back</value>
-    </variable>
-    <variable name="Kozie_OSD_Caption_6003">
-        <value condition="VideoPlayer.Content(livetv)">Record</value>
-        <value condition="$EXP[Kozie_OSD_HasChapters] + !String.IsEqual(Player.Chapter,Player.ChapterCount)">Skip ahead</value>
-        <value condition="Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength) + VideoPlayer.Content(episodes)">Next episode</value>
-        <value condition="Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)">Next</value>
-        <value condition="Integer.IsLess(Player.TimeRemaining(mins),10) + VideoPlayer.Content(episodes)">Next episode</value>
-        <value>Skip ahead</value>
-    </variable>
-    <variable name="Kozie_OSD_Caption_6004"><value>Stop</value></variable>
-    <variable name="Kozie_OSD_Caption_6005"><value>Info</value></variable>
-    <variable name="Kozie_OSD_Caption_6006"><value>Audio</value></variable>
-    <variable name="Kozie_OSD_Caption_6007"><value>Subtitles</value></variable>
-    <variable name="Kozie_OSD_Caption_6008"><value>Picture</value></variable>
 
     <variable name="Kozie_OSD_Audio_OnClick">
         <value condition="Integer.IsGreater(Container(6206).NumItems,0)">SetFocus(6206)</value>
@@ -577,15 +545,6 @@
         <value condition="Integer.IsGreater(Container(6207).NumItems,0)">SetFocus(6207)</value>
         <value>ActivateWindow(osdsubtitlesettings)</value>
     </variable>
-
-    <!-- Empty space after the right-hand buttons, so the last word under them is not clipped.
-         It has an id so Left/Right can pass through it. -->
-    <include name="Kozie_OSD_Caption_EndSpace">
-        <control type="group" id="6199">
-            <width>36</width>
-            <height>80</height>
-        </control>
-    </include>
 
     <!-- Left/Right wrap between the two button groups, skipping the slots that are hidden. -->
     <include name="Kozie_OSD_LeftGroup_Navigation">
@@ -604,8 +563,6 @@
         <param name="icon_colordiffuse">main_fg_70</param>
         <param name="iconoffset_condition">false</param>
         <param name="itemgap_mod">-</param>
-        <param name="caption" />
-        <param name="caption_include">false</param>
         <definition>
             <control type="group" id="$PARAM[groupid]">
                 <animation effect="fade" start="100" end="30" condition="!Control.IsEnabled($PARAM[id])" reversible="false">Conditional</animation>
@@ -613,11 +570,6 @@
                 <width>0</width>
                 <!-- Kozie: a hidden button takes its icon (and the icon's place) with it -->
                 <visible>Control.IsVisible($PARAM[id])</visible>
-                <include content="Kozie_OSD_Caption" condition="$PARAM[caption_include]">
-                    <param name="id">$PARAM[id]</param>
-                    <param name="caption">$PARAM[caption]</param>
-                    <param name="size">$PARAM[size]</param>
-                </include>
                 <control type="group">
                     <animation effect="slide" start="0" end="0,-8" condition="$PARAM[iconoffset_condition]">Conditional</animation>
                     <left>-$PARAM[size]</left>
@@ -1201,8 +1153,6 @@
                 <param name="groupid">610$PARAM[id]</param>
                 <param name="itemgap">osd_itemgap</param>
                 <param name="iconoffset_condition">$PARAM[iconoffset_condition]</param>
-                <param name="caption_include">true</param>
-                <param name="caption">$VAR[Kozie_OSD_Caption_600$PARAM[id]]</param>
             </include>
         </definition>
     </include>
@@ -1362,7 +1312,6 @@
                     <param name="iconoffset_condition">$PARAM[iconoffset_condition]</param>
                 </include>
 
-                <include>Kozie_OSD_Caption_EndSpace</include>
             </control>
         </definition>
     </include>

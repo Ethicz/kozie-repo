@@ -4,6 +4,7 @@
     <defaultcontrol always="true">6007</defaultcontrol>
     <!-- Runs after the open animation is queued, so a switch from another stream dialog still skips it -->
     <onload>ClearProperty(OSD.StreamSwitch,home)</onload>
+    <onunload>ClearProperty(Kozie.StreamListOpen,Home)</onunload>
 
     <controls>
 

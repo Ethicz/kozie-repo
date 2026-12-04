@@ -41,6 +41,11 @@
                     <param name="buttonid">noop</param>
                     <param name="scrollbar">$PARAM[id]1</param>
                     <param name="visible_animation">false</param>
+                    <!-- Kozie 1.7: the player info keeps its original place and is always shown -->
+                    <param name="kozie_gate">false</param>
+                    <param name="list_top">180</param>
+                    <param name="scroll_bottom">500</param>
+                    <param name="heading_top">120</param>
                     <param name="onleft">$PARAM[onleft]</param>
                     <param name="onright">$PARAM[onright]</param>
                     <onclick>RunScript(script.skinvariables,run_dialog=ok,"heading=$INFO[Container($PARAM[id]).ListItem.Label]","message=$INFO[Container($PARAM[id]).ListItem.Property(hint)]$INFO[Container($PARAM[id]).ListItem.Property(sub),[CR],]")</onclick>

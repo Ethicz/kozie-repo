@@ -96,7 +96,7 @@
                 <height>$PARAM[height]</height>
                 <focusposition>0</focusposition>
                 <movement>0</movement>
-                <preloaditems>2</preloaditems>
+                <preloaditems>0</preloaditems>
                 <width>720</width>
                 <!-- <onclick>RunScript(script.skinvariables,run_selectfocusdialog=$PARAM[id],"header=$VAR[Label_CategorySelectList]")</onclick> -->
                 <scrolltime tween="quadratic">0</scrolltime>

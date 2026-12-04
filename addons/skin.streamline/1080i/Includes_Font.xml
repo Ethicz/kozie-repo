@@ -212,6 +212,19 @@
                 <style>uppercase</style>
                 <size>$PARAM[size_hint]</size>
             </font>
+            <!-- Kozie 1.7: tag text (DEFAULT, AAC, 5.1, HD...) in Inter Bold, the font the _lines box outlines are
+                 measured from. In Outfit the boxes no longer lined up with the letters. -->
+            <font>
+                <name>font_hint_bold_tag</name>
+                <filename>Inter-Bold.ttf</filename>
+                <style>uppercase</style>
+                <size>$PARAM[size_hint]</size>
+            </font>
+            <font>
+                <name>font_tiny_bold_tag</name>
+                <filename>Inter-Bold.ttf</filename>
+                <size>$PARAM[size_tiny]</size>
+            </font>
             <font>
                 <name>font_hint_bold_lines</name>
                 <filename>$PARAM[font_bold_lines]</filename>

@@ -46,8 +46,6 @@
                             <param name="id">6001</param>
                             <param name="groupid">6101</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="caption_include">true</param>
-                            <param name="caption">$VAR[Kozie_OSD_Caption_6001]</param>
                         </include>
 
                         <!-- Button 2 -->
@@ -63,16 +61,12 @@
                             <param name="id">6002</param>
                             <param name="groupid">6102</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="caption_include">true</param>
-                            <param name="caption">$VAR[Kozie_OSD_Caption_6002]</param>
                         </include>
                         <include content="OSD_Button_Icon_Overlay" condition="VideoPlayer.Content(livetv)">
                             <param name="icon">special://skin/extras/icons/list.png</param>
                             <param name="id">6002</param>
                             <param name="groupid">6102</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="caption_include">true</param>
-                            <param name="caption">$VAR[Kozie_OSD_Caption_6002]</param>
                         </include>
 
                         <!-- Button 3 -->
@@ -89,16 +83,12 @@
                             <param name="id">6003</param>
                             <param name="groupid">6103</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="caption_include">true</param>
-                            <param name="caption">$VAR[Kozie_OSD_Caption_6003]</param>
                         </include>
                         <include content="OSD_Button_Icon_Overlay" condition="VideoPlayer.Content(livetv)">
                             <param name="icon">special://skin/extras/icons/record-vinyl.png</param>
                             <param name="id">6003</param>
                             <param name="groupid">6103</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="caption_include">true</param>
-                            <param name="caption">$VAR[Kozie_OSD_Caption_6003]</param>
                             <param name="iconoffset_condition">[PVR.IsRecordingPlayingChannel + PVR.CanRecordPlayingChannel]</param>
                         </include>
 
@@ -113,8 +103,6 @@
                             <param name="id">6004</param>
                             <param name="groupid">6104</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="caption_include">true</param>
-                            <param name="caption">$VAR[Kozie_OSD_Caption_6004]</param>
                         </include>
                     </control>
 
@@ -143,8 +131,6 @@
                             <param name="id">6005</param>
                             <param name="groupid">6105</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="caption_include">true</param>
-                            <param name="caption">$VAR[Kozie_OSD_Caption_6005]</param>
                         </include>
 
                         <!-- Button 6 -->
@@ -160,8 +146,6 @@
                             <param name="id">6006</param>
                             <param name="groupid">6106</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="caption_include">true</param>
-                            <param name="caption">$VAR[Kozie_OSD_Caption_6006]</param>
                             <param name="iconoffset_condition">!String.IsEmpty(VideoPlayer.AudioLanguage)</param>
                         </include>
 
@@ -178,8 +162,6 @@
                             <param name="id">6007</param>
                             <param name="groupid">6107</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="caption_include">true</param>
-                            <param name="caption">$VAR[Kozie_OSD_Caption_6007]</param>
                             <param name="iconoffset_condition">[VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage)]</param>
                         </include>
 
@@ -196,11 +178,7 @@
                             <param name="id">6008</param>
                             <param name="groupid">6108</param>
                             <param name="itemgap">osd_itemgap</param>
-                            <param name="caption_include">true</param>
-                            <param name="caption">$VAR[Kozie_OSD_Caption_6008]</param>
                         </include>
-                        <!-- Kozie: room for the last button's word, so "Subtitles" is never cut off -->
-                        <include>Kozie_OSD_Caption_EndSpace</include>
                     </control>
                 </control>
 

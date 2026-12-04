@@ -82,10 +82,11 @@ class FilesTests(unittest.TestCase):
             for exp in re.findall(r"\$EXP\[(Kozie_[A-Za-z0-9_]+)\]", text):
                 self.assertTrue(exp in expressions, "%s uses missing expression %s" % (name, exp))
 
-    def test_osd_caption_variables_for_every_slot(self):
-        variables = definitions("variable")
-        for slot in range(6001, 6009):
-            self.assertIn("Kozie_OSD_Caption_%d" % slot, variables)
+    def test_no_words_under_player_buttons(self):
+        """1.7: icons only under the player; no caption labels anywhere in the OSD."""
+        for name in ("VideoOSD.xml", "Includes_OSD.xml", "Custom_1146_OSD_AudioStreams.xml",
+                     "Custom_1147_OSD_SubtitleStreams.xml"):
+            self.assertNotIn("Kozie_OSD_Caption", read(name))
 
 
 class TitlePageTests(unittest.TestCase):
@@ -195,16 +196,6 @@ class PlayerTests(unittest.TestCase):
             if b.get("id") in ("6005", "6008"):
                 self.assertEqual(b.find("visible").text, "$EXP[Kozie_OSD_AllButtons]")
 
-    def test_every_control_has_a_word(self):
-        text = read("VideoOSD.xml")
-        for slot in ("6001", "6002", "6003", "6004", "6006", "6007"):
-            self.assertIn("$VAR[Kozie_OSD_Caption_%s]" % slot, text)
-        captions = {v.get("name"): [x.text for x in v.findall("value")] for v in parse("Includes_OSD.xml").iter("variable")}
-        self.assertIn("Next episode", captions["Kozie_OSD_Caption_6003"])
-        self.assertEqual(captions["Kozie_OSD_Caption_6006"], ["Audio"])
-        self.assertEqual(captions["Kozie_OSD_Caption_6007"], ["Subtitles"])
-        self.assertEqual(captions["Kozie_OSD_Caption_6001"], ["Play", "Pause"])
-
     def test_navigation_skips_hidden_slots(self):
         left = [c for c in self.osd.iter("control") if c.get("id") == "6091"][0]
         self.assertEqual(left.find("include").text, "Kozie_OSD_LeftGroup_Navigation")
@@ -217,11 +208,6 @@ class PlayerTests(unittest.TestCase):
         group = ET.tostring(include_def("OSD_CustomDialog_GroupList"), encoding="unicode")
         self.assertEqual(group.count("<param name=\"slot_visible\">$EXP[Kozie_OSD_AllButtons]</param>"), 4)
         self.assertIn("Kozie_OSD_LeftGroup_Navigation", group)
-
-    def test_last_word_not_clipped(self):
-        self.assertIn("<include>Kozie_OSD_Caption_EndSpace</include>", read("VideoOSD.xml"))
-        spacer = include_def("Kozie_OSD_Caption_EndSpace").find("control")
-        self.assertEqual(spacer.get("id"), "6199")  # an id, so Left/Right can pass through it
 
     def test_ok_on_audio_and_subtitles_opens_the_list(self):
         self.assertIn("$VAR[Kozie_OSD_Audio_OnClick]", read("Custom_1146_OSD_AudioStreams.xml"))

@@ -17,7 +17,7 @@ LOCAL = {"watched": "kodi", "collection": "kodi", "scrobbling": "kodi", "watchli
 
 # The only TMDb Helper settings Kozie may change (plan acceptance criterion 6).
 ALLOWED = re.compile(r"^(sync_provider_(watched|watchlist|collection|scrobbling)"
-                     r"|default_player_(provider|movies|episodes)|max_threads|genre_fanart)$")
+                     r"|default_player_(provider|movies|episodes)|max_threads|genre_fanart|artwork_quality)$")
 # Thread limit: TMDb Helper's default 0 means "unlimited". On the Shield, Home starts three
 # list calls at once and each one opens a thread per item, which can trip TMDb Helper's
 # connection guard and leave every row empty ("No Results"). 10 keeps rows quick and safe.
@@ -61,6 +61,27 @@ def use_trakt():
         key = "sync_provider_%s" % cap
         if a.getSettingString(key) in ("", "kodi", "never"):
             _set(a, "String", key, "trakt")
+
+
+# Kozie 1.7: TMDb Helper's default picture quality is "Highest" (0): original files, often 4K, for
+# backgrounds, landscape cards and logos. Kodi decodes each one and keeps it in memory while it is on
+# screen. "Medium" (2) is made for a 1080p TV: backgrounds 1280 wide, cards 780, posters 500, logos 500.
+ARTWORK_DEFAULT = 0
+ARTWORK_MEDIUM = 2
+
+
+def artwork_medium():
+    """Once: Highest -> Medium picture quality, only if it is still on TMDb Helper's default."""
+    a = _tmdbh()
+    if a is None:
+        return False
+    try:
+        current = a.getSettingInt("artwork_quality")
+    except (RuntimeError, TypeError, ValueError):
+        current = ARTWORK_DEFAULT
+    if current == ARTWORK_DEFAULT:
+        _set(a, "Int", "artwork_quality", ARTWORK_MEDIUM)
+    return True
 
 
 def restore_default_player():

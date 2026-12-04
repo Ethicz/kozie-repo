@@ -34,6 +34,9 @@
             <include content="Kozie_FocusMemory"><param name="window_id">$PARAM[window_id]</param></include>
 
             <include>Hub_Kozie_AutoRetry</include>
+            <!-- Kozie 1.7: nothing playing, so the next video starts under the black cover (Custom_1196) -->
+            <onload condition="!Player.HasMedia">ClearProperty(Kozie.PlayerShown,Home)</onload>
+            <onload condition="!Player.HasMedia">ClearProperty(Kozie.PlayerSettled,Home)</onload>
 
             <include>Action_Blur_Onload</include>
 
@@ -732,7 +735,7 @@
         <param name="window">Home</param>
         <definition>
             <control type="wraplist" id="301">
-                <preloaditems>2</preloaditems>
+                <preloaditems>0</preloaditems>
                 <onfocus>SetProperty(TMDbHelper.WidgetContainer,301,$PARAM[window])</onfocus>
                 <onfocus>ClearProperty(Background.ShowOverlay,Home)</onfocus>
                 <onfocus>ClearProperty(Background.HideArtwork)</onfocus>

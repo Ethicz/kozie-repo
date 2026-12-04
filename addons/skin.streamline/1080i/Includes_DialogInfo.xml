@@ -204,7 +204,7 @@
             <orientation>horizontal</orientation>
             <focusposition>0</focusposition>
             <movement>2</movement>
-            <preloaditems>2</preloaditems>
+            <preloaditems>1</preloaditems>
             <scrolltime tween="quadratic">400</scrolltime>
             <include content="DialogInfo_ArtworkNavigation">
                 <param name="leftcontrol">8000</param>

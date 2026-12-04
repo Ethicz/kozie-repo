@@ -580,3 +580,37 @@ class GenreArtOffTests(unittest.TestCase):
         self.assertTrue(tmdbh.genre_pictures_off())
         self.assertFalse(store["genre_fanart"])
         self.assertFalse(hasattr(tmdbh, "genre_pictures_on"))
+
+
+class ArtworkQualityTests(unittest.TestCase):
+    """Kozie 1.7: TMDb Helper pictures sized for a 1080p TV (Highest -> Medium), never over a user choice."""
+
+    def setUp(self):
+        _int_api()
+        kodistubs.Addon.STORE.pop(tmdbh.TMDB_HELPER, None)
+
+    def test_highest_becomes_medium(self):
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        store["artwork_quality"] = 0
+        self.assertTrue(tmdbh.artwork_medium())
+        self.assertEqual(store["artwork_quality"], 2)
+
+    def test_unset_becomes_medium(self):
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        self.assertTrue(tmdbh.artwork_medium())
+        self.assertEqual(store["artwork_quality"], 2)
+
+    def test_own_choice_kept(self):
+        store = kodistubs.Addon(tmdbh.TMDB_HELPER).settings
+        for own in (1, 3, 4):
+            store["artwork_quality"] = own
+            tmdbh.artwork_medium()
+            self.assertEqual(store["artwork_quality"], own)
+
+    def test_allowlisted_and_run_once(self):
+        self.assertTrue(tmdbh.ALLOWED.fullmatch("artwork_quality"))
+        self.assertFalse(tmdbh.ALLOWED.fullmatch("artwork_quality_fanart"))
+        service = open(os.path.join(HELPER, "resources", "lib", "service.py"), encoding="utf-8").read()
+        self.assertIn('getSettingBool("artwork_medium_done")', service)
+        settings = open(os.path.join(HELPER, "resources", "settings.xml"), encoding="utf-8").read()
+        self.assertIn('<setting id="artwork_medium_done" type="boolean"', settings)

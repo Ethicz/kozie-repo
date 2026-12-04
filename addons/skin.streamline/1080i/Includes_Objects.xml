@@ -219,7 +219,7 @@
                     <include condition="$PARAM[selected]">Color_SelectedText</include>
                     <align>$PARAM[align]</align>
                     <aligny>center</aligny>
-                    <font>$PARAM[font]</font>
+                    <font>$PARAM[font]_tag</font>
                     <textcolor>$PARAM[textcolor]</textcolor>
                     <label>$PARAM[label]</label>
                 </control>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
     <onload>ClearProperty(OSDRelaunchFullscreen,Home)</onload>
+    <!-- Kozie 1.7: the player is on screen; the start cover (Custom_1196) can go. The seek bar ignores the
+         start-up buffering and resume jump for the first 4 seconds (Kozie.PlayerSettled, DialogSeekBar.xml). -->
+    <onload>SetProperty(Kozie.PlayerShown,1,Home)</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(Kozie.PlayerSettled))">AlarmClock(KozieSettle,SetProperty(Kozie.PlayerSettled,1,Home),00:04,silent)</onload>
     <controls>
         <control type="grouplist" id="0">
             <orientation>vertical</orientation>

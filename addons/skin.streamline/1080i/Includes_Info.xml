@@ -488,7 +488,7 @@
         <definition>
             <control type="group">
                 <include content="Info_Line_Tags_Grouplist">
-                    <param name="font">$PARAM[font]</param>
+                    <param name="font">$PARAM[font]_tag</param>
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="dbtype">$PARAM[dbtype]</param>
                     <param name="player">$PARAM[player]</param>
