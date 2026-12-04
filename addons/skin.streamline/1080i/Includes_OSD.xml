@@ -602,6 +602,9 @@
         <param name="icon_colordiffuse">main_fg_70</param>
         <param name="iconoffset_condition">false</param>
         <param name="itemgap_mod">-</param>
+        <!-- Kozie: true while this button's list is open above it; the main controls show the
+             button's white circle underneath, so the icon must be the dark one too -->
+        <param name="open_condition">false</param>
         <definition>
             <control type="group" id="$PARAM[groupid]">
                 <animation effect="fade" start="100" end="30" condition="!Control.IsEnabled($PARAM[id])" reversible="false">Conditional</animation>
@@ -618,14 +621,14 @@
                         <height>$PARAM[size]</height>
                         <width>$PARAM[size]</width>
                         <texture colordiffuse="$PARAM[icon_colordiffuse]" flipx="$PARAM[flipx]">$PARAM[icon]</texture>
-                        <visible>!Control.HasFocus($PARAM[id])</visible>
+                        <visible>!Control.HasFocus($PARAM[id]) + ![$PARAM[open_condition]]</visible>
                     </control>
                     <control type="image">
                         <bordersize>$PARAM[bordersize]</bordersize>
                         <height>$PARAM[size]</height>
                         <width>$PARAM[size]</width>
                         <texture colordiffuse="$VAR[ColorSelected]" flipx="$PARAM[flipx]">$PARAM[icon]</texture>
-                        <visible>Control.HasFocus($PARAM[id])</visible>
+                        <visible>Control.HasFocus($PARAM[id]) | [$PARAM[open_condition]]</visible>
                     </control>
                 </control>
             </control>
@@ -1192,6 +1195,7 @@
                 <param name="groupid">610$PARAM[id]</param>
                 <param name="itemgap">osd_itemgap</param>
                 <param name="iconoffset_condition">$PARAM[iconoffset_condition]</param>
+                <param name="open_condition">Control.HasFocus(620$PARAM[id])</param>
             </include>
         </definition>
     </include>

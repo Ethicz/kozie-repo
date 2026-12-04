@@ -73,11 +73,10 @@ def main(argv=None):
         from resources.lib import menu
         return menu.import_rows()
     if action == "subs_size_next":
-        from resources.lib import appearance, kodi
-        name = appearance.next_subtitle_size()
-        if name:
-            kodi.notify("Subtitle size: %s" % name, ms=2000)
-        return name
+        # No pop-up: the Subtitle size row in the list already shows the new size, and a
+        # notification there lands on top of the list and the player controls.
+        from resources.lib import appearance
+        return appearance.next_subtitle_size()
     if action == "traktlists_reapply":
         from resources.lib import rowcopy
         return rowcopy.reapply()

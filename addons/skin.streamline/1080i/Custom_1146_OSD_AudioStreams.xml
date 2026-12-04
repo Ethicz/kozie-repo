@@ -39,8 +39,8 @@
                     <param name="onclick">$VAR[Kozie_OSD_Audio_OnClick]</param>
                     <param name="onup">SetFocus(6206)</param>
                     <param name="icon">special://skin/extras/icons/volume.png</param>
-                    <param name="label">$INFO[VideoPlayer.AudioLanguage,[UPPERCASE],[/UPPERCASE]]</param>
-                    <param name="iconoffset_condition">!String.IsEmpty(VideoPlayer.AudioLanguage)</param>
+                    <param name="label"></param>
+                    <param name="iconoffset_condition">false</param>
                     <param name="button_6">true</param>
                 </include>
             </control>

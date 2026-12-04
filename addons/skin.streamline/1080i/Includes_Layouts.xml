@@ -2899,7 +2899,10 @@
         <value condition="String.IsEqual(ListItem.Label,und) | String.IsEqual(ListItem.Label,unk) | String.IsEmpty(ListItem.Label)">Unknown</value>
         <value>$INFO[ListItem.Label,[UPPERCASE],[/UPPERCASE]]</value>
     </variable>
+    <!-- Kozie: the track's own title (Label2) names commentary and audio-description tracks -->
     <variable name="Kozie_StreamNote">
+        <value condition="String.Contains(ListItem.Label2,commentary)">Commentary</value>
+        <value condition="String.Contains(ListItem.Label2,descri)">Described</value>
         <value condition="!String.IsEmpty(ListItem.Property(isforced)) + !String.IsEqual(ListItem.Property(isforced),false)">Forced</value>
         <value condition="!String.IsEmpty(ListItem.Property(isimpaired)) + !String.IsEqual(ListItem.Property(isimpaired),false)">CC</value>
         <value condition="Integer.IsEqual(ListItem.Property(channels),1)">Mono</value>
@@ -2928,7 +2931,7 @@
                     <control type="label">
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
                         <left>40</left>
-                        <right>200</right>
+                        <right>272</right>
                         <aligny>center</aligny>
                         <font>font_main_bold</font>
                         <textcolor>main_fg_100</textcolor>
@@ -2937,7 +2940,7 @@
                     <control type="label">
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
                         <right>96</right>
-                        <width>120</width>
+                        <width>168</width>
                         <align>right</align>
                         <aligny>center</aligny>
                         <font>font_tiny</font>
@@ -2950,7 +2953,8 @@
                         <centertop>50%</centertop>
                         <width>32</width>
                         <height>32</height>
-                        <texture colordiffuse="main_fg_100">buttons/check-on.png</texture>
+                        <!-- Kozie: no tint on the texture itself, so the highlighted row's dark tint applies -->
+                        <texture>buttons/check-on.png</texture>
                         <include condition="$PARAM[selected]">Color_SelectedImage</include>
                         <visible>[!$EXP[Kozie_StreamRow_IsOff] + !String.IsEmpty(ListItem.Property(iscurrent)) + $PARAM[misc]] | [$EXP[Kozie_StreamRow_IsOff] + !VideoPlayer.SubtitlesEnabled]</visible>
                     </control>
