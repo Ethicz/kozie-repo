@@ -1,8 +1,5 @@
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
-Inter-Bold-Lines.ttf and Inter-Unicode-Bold-Lines.ttf are modified versions of Inter Bold
-with every glyph outline replaced by box lines, for drawing outlined text tags.
-
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://scripts.sil.org/OFL
