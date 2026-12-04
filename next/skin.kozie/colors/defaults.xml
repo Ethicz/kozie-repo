@@ -14,4 +14,6 @@
     <color name="Kozie.Current">1FFFFFFF</color>
     <!-- Resting buttons and keys: a faint white tile. -->
     <color name="Kozie.Button">14FFFFFF</color>
+    <!-- Hides text Kodi forces onto a control, where the skin draws its own label instead. -->
+    <color name="Kozie.Clear">00FFFFFF</color>
 </colors>

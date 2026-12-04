@@ -106,36 +106,42 @@
     <constant name="Kozie.Dot">12</constant>
     <constant name="Kozie.Dot.Inset">8</constant>
 
-    <!-- Keyboard: Kodi's typing dialog. 13 keys wide (the longest Kodi layout row), a column of
-         actions on the right, Shift/Caps/Symbols/Space/cursor along the bottom. Centred. -->
-    <constant name="Kozie.Keyboard.Left">344</constant>
-    <constant name="Kozie.Keyboard.Top">264</constant>
-    <constant name="Kozie.Keyboard.W">1232</constant>
-    <constant name="Kozie.Keyboard.HeadingH">48</constant>
+    <!-- Keyboard: Kodi's typing dialog, a sheet that slides up from the bottom so the page stays
+         visible above it. One centred block: modifiers on the left, 13 keys wide (the longest
+         Kodi layout row), actions on the right. -->
+    <constant name="Kozie.Keyboard.SheetTop">608</constant>
+    <constant name="Kozie.Keyboard.SheetH">472</constant>
+    <constant name="Kozie.Keyboard.FadeTop">448</constant>
+    <constant name="Kozie.Keyboard.FadeH">160</constant>
+    <constant name="Kozie.Keyboard.Left">272</constant>
+    <constant name="Kozie.Keyboard.W">1376</constant>
+    <constant name="Kozie.Keyboard.HeadingTop">24</constant>
+    <constant name="Kozie.Keyboard.HeadingH">32</constant>
+    <constant name="Kozie.Keyboard.HeadingW">480</constant>
+    <constant name="Kozie.Keyboard.HintLeft">496</constant>
+    <constant name="Kozie.Keyboard.HintCodeW">120</constant>
+    <constant name="Kozie.Keyboard.HintListLeft">632</constant>
+    <constant name="Kozie.Keyboard.HintListW">368</constant>
+    <constant name="Kozie.Keyboard.LayoutLeft">1016</constant>
+    <constant name="Kozie.Keyboard.LayoutW">360</constant>
+    <constant name="Kozie.Keyboard.LangTop">216</constant>
     <constant name="Kozie.Keyboard.EditTop">64</constant>
-    <constant name="Kozie.Keyboard.EditH">80</constant>
+    <constant name="Kozie.Keyboard.EditH">64</constant>
     <constant name="Kozie.Keyboard.TextLeft">24</constant>
-    <constant name="Kozie.Keyboard.TextW">960</constant>
-    <constant name="Kozie.Keyboard.RevealLeft">1020</constant>
-    <constant name="Kozie.Keyboard.RevealTop">76</constant>
+    <constant name="Kozie.Keyboard.TextW">1128</constant>
+    <constant name="Kozie.Keyboard.RevealLeft">1168</constant>
+    <constant name="Kozie.Keyboard.RevealTop">72</constant>
     <constant name="Kozie.Keyboard.RevealW">200</constant>
-    <constant name="Kozie.Keyboard.RevealH">56</constant>
-    <constant name="Kozie.Keyboard.HintTop">152</constant>
-    <constant name="Kozie.Keyboard.HintH">40</constant>
-    <constant name="Kozie.Keyboard.HintCodeW">160</constant>
-    <constant name="Kozie.Keyboard.HintListLeft">176</constant>
-    <constant name="Kozie.Keyboard.HintListW">1056</constant>
-    <constant name="Kozie.Keyboard.KeysTop">200</constant>
+    <constant name="Kozie.Keyboard.RevealH">48</constant>
+    <constant name="Kozie.Keyboard.KeysTop">152</constant>
+    <constant name="Kozie.Keyboard.KeysLeft">224</constant>
     <constant name="Kozie.Keyboard.KeysW">928</constant>
     <constant name="Kozie.Keyboard.Row2Top">144</constant>
     <constant name="Kozie.Keyboard.Row3Top">216</constant>
-    <constant name="Kozie.Keyboard.ActionsTop">488</constant>
-    <constant name="Kozie.Keyboard.SideLeft">952</constant>
-    <constant name="Kozie.Keyboard.SideW">280</constant>
+    <constant name="Kozie.Keyboard.SideW">200</constant>
     <constant name="Kozie.Keyboard.SideH">280</constant>
-    <constant name="Kozie.Keyboard.ModW">160</constant>
-    <constant name="Kozie.Keyboard.SpaceW">280</constant>
-    <constant name="Kozie.Keyboard.ModDotLeft">140</constant>
+    <constant name="Kozie.Keyboard.RightLeft">1176</constant>
+    <constant name="Kozie.Keyboard.ModDotLeft">180</constant>
 
     <!-- Dialog: the yes/no, OK and progress pop-up, centred. Its content is a column centred
          inside the panel; the text grows with what it says, up to four lines, then scrolls. -->

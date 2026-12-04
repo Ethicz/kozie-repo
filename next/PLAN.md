@@ -131,10 +131,12 @@ shared layout in M6 instead of bespoke screens.
   Kodi's keyboard window, which exists now. The Search page itself has no voice key yet.
 
 **M5, first part built (4 Dec 2026):** the two dialogs needed before any TV test.
-- Keyboard (next/screens/keyboard.md): solid screen, 13-key rows filled from Kodi's layouts,
-  Done/Delete/Clear/Cancel down the right, Shift/Caps/Symbols/Space/cursor along the bottom,
-  layout switch, Show password inside the box. Shift, Caps and Symbols show a small red dot
-  while on. Kodi no longer crashes when an add-on asks for text.
+- Keyboard (next/screens/keyboard.md): a sheet that slides up from the bottom with the page
+  still visible above it (Jimmy, 4 Dec; first version was a full screen). Compact centred grid
+  modelled on the best TV keyboards: Shift/Caps/Symbols/Language on the left, 13-key rows from
+  Kodi's layouts, Done/Delete/Space/Clear on the right, Done brighter as the main action, Show
+  password inside the box, red dot on a modifier that is on. No Cancel or cursor buttons.
+  Kodi no longer crashes when an add-on asks for text.
 - Pop-up for yes/no, OK and progress (next/screens/dialogs.md): fixed centred panel, content
   centred in it, text grows to four lines then scrolls, Kodi picks the focused button.
 - Shared button look for real button controls (Kozie.Button.Look, Kozie.Button.Toggle).
@@ -181,6 +183,10 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
   live in an include in Tokens.xml (Kozie.Dialog.TextHeight). A test keeps "auto" out of windows.
 - A textbox with an auto height reports its real height, so a grouplist closes up behind it; a
   grouplist with `<align>center</align>` centres its content along its direction.
+- A WindowOpen slide takes constants in `start`/`end` ("0,Kozie.Keyboard.SheetH"): Kodi resolves
+  each comma-separated part.
+- Kodi overwrites some buttons' labels (the keyboard's layout button). To show different text,
+  hide Kodi's with a clear text colour and draw a label over it.
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
 

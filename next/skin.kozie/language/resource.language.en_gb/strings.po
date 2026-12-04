@@ -142,10 +142,6 @@ msgctxt "#31060"
 msgid "Done"
 msgstr ""
 
-msgctxt "#31061"
-msgid "Cancel"
-msgstr ""
-
 msgctxt "#31062"
 msgid "Shift"
 msgstr ""
@@ -156,4 +152,8 @@ msgstr ""
 
 msgctxt "#31064"
 msgid "Symbols"
+msgstr ""
+
+msgctxt "#31065"
+msgid "Language"
 msgstr ""
