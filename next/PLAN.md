@@ -44,6 +44,8 @@ These are the review rules. A change that breaks one doesn't merge.
   "Make yourself comfortable." Visual reference: Jimmy's "Kozie Skin Concept" design canvas
   (https://claude.ai/artifact/JHfy8Kk9T3WBMAyvQAiHBF): rail, Home, Search, title pages, player,
   profiles, setup. A look to follow, not code to copy.
+- Full screen: the focused title's art fills the whole screen behind Home, Movies, TV Shows and
+  Search, darkening to the left and bottom as in the concept (Jimmy, 4 Dec).
 - Red is an accent, not a highlight: the logo, progress bars, small markers. Focus is white; the
   page you are on is a soft white tile. No red tiles, glows or red focus states (Jimmy, 4 Dec).
 - Type: Outfit for headings and buttons, Inter for reading text.
@@ -148,7 +150,10 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
   once it has run. A test now requires `start` whenever `end` is set.
 - `<variable>` must live in an include file; Kodi ignores one written in a window file.
 - Static list items take `<onclick condition="...">`, several per item.
-- `Control.Move(9000,n)` at window load preselects the rail's item without giving it focus.
+- `Control.Move(id,n)` is relative to where the list already is: to preselect an item every time,
+  use `SetFocus(id,n,absolute)`.
+- A page kept in memory comes back with its old scroll; focus restored alone can sit on a row that
+  is scrolled away. Kozie.Page.Open refocuses through the rail and nudges the column.
 - TMDb Helper genre items carry `plugin_category=<Genre>`, which Kodi shows as
   `Container.PluginCategory`; `Container.FolderName` is just the add-on's name.
 - A list loads its content address when the window opens even if hidden, so an address that must

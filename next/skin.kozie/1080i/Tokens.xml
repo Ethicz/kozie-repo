@@ -24,13 +24,10 @@
     <constant name="Kozie.Rail.MarkLeft">30</constant>
     <constant name="Kozie.Rail.MarkTop">40</constant>
 
-    <!-- Hero: the focused title, large, above the rows. -->
-    <constant name="Kozie.Hero.ArtLeft">640</constant>
-    <constant name="Kozie.Hero.ArtW">1280</constant>
-    <constant name="Kozie.Hero.ArtH">720</constant>
-    <constant name="Kozie.Hero.FadeW">480</constant>
-    <constant name="Kozie.Hero.FadeH">320</constant>
-    <constant name="Kozie.Hero.FadeTop">400</constant>
+    <!-- Hero: the focused title, large, over its fan art filling the screen. -->
+    <constant name="Kozie.Hero.FadeW">1440</constant>
+    <constant name="Kozie.Hero.FadeH">600</constant>
+    <constant name="Kozie.Hero.FadeTop">480</constant>
     <constant name="Kozie.Hero.TextTop">152</constant>
     <constant name="Kozie.Hero.TextW">760</constant>
     <constant name="Kozie.Hero.LogoH">200</constant>

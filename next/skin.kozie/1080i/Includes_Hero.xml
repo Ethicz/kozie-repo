@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
     <!--
-        Kozie.Hero: the focused title, big, at the top of the page.
+        Kozie.Hero: the focused title, big, at the top of the page, over its fan art filling the
+        whole screen. The art darkens to the left (behind the text) and to the bottom (behind
+        the rows), as in the concept.
         It reads ListItem with no container id, which Kodi points at whichever list has
         focus. It shows only for films and shows: not for the rail (also a list) or
         genre tiles, which have nothing to feature.
@@ -11,23 +13,20 @@
             <visible>$EXP[Kozie.Hero.HasTitle]</visible>
             <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
             <control type="image">
-                <left>Kozie.Hero.ArtLeft</left>
-                <width>Kozie.Hero.ArtW</width>
-                <height>Kozie.Hero.ArtH</height>
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
                 <aspectratio>scale</aspectratio>
                 <fadetime>Kozie.Time.Move</fadetime>
                 <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
             </control>
             <control type="image">
-                <left>Kozie.Hero.ArtLeft</left>
                 <width>Kozie.Hero.FadeW</width>
-                <height>Kozie.Hero.ArtH</height>
-                <texture colordiffuse="Kozie.Ground">kozie/fade-left.png</texture>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Shade">kozie/fade-left.png</texture>
             </control>
             <control type="image">
-                <left>Kozie.Hero.ArtLeft</left>
                 <top>Kozie.Hero.FadeTop</top>
-                <width>Kozie.Hero.ArtW</width>
+                <width>Kozie.Screen.W</width>
                 <height>Kozie.Hero.FadeH</height>
                 <texture colordiffuse="Kozie.Ground">kozie/fade-bottom.png</texture>
             </control>

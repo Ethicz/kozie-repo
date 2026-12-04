@@ -23,6 +23,9 @@
         Kozie.Page.Open: what every rows page does as it opens.
           rail  position of this page in the rail (Search 0, Home 1, Movies 2, TV Shows 3), so Left lands
                 on the page you are on, not on Home
+        Then focus goes back to the rows: Kodi keeps a page in memory with its old scroll, and focus
+        restored on its own can land on a row scrolled out of view. Focusing the rail, then the rows,
+        then the Control.Move nudge brings you back to the row you were on, in view (tested 4 Dec).
         Then the row retry. TMDb Helper answers a row whose saved copy is out of date with that old
         copy (or, on some rows, an error) and refreshes it in the background. Its own reload
         signal only fires after playback, so Kozie asks every row once more, 10 s after the first
@@ -31,7 +34,9 @@
     <include name="Kozie.Page.Open">
         <param name="rail">1</param>
         <definition>
-            <onload>Control.Move(9000,$PARAM[rail])</onload>
+            <onload>SetFocus(9000,$PARAM[rail],absolute)</onload>
+            <onload>SetFocus(5000)</onload>
+            <onload>Control.Move(5000,-99)</onload>
             <onload condition="String.IsEmpty(Window(Home).Property(Kozie.Rows.Retry))">AlarmClock(KozieRowsRetry,SetProperty(Kozie.Rows.Retry,1,Home),00:10,silent)</onload>
         </definition>
     </include>

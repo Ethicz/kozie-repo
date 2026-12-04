@@ -4,7 +4,7 @@
     Ids: 5000 rows column, 5101-5106 rows, 9000 rail.
 -->
 <window type="window" id="1101">
-    <defaultcontrol always="true">5000</defaultcontrol>
+    <defaultcontrol>5000</defaultcontrol>
     <include content="Kozie.Page.Open">
         <param name="rail" value="2"/>
     </include>

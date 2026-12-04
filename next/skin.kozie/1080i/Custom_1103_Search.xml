@@ -13,6 +13,20 @@
     <onload>Control.Move(9000,0)</onload>
     <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
+        <!-- The focused result's art fills the screen, dimmed under the keys (as in the concept). -->
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <aspectratio>scale</aspectratio>
+            <fadetime>Kozie.Time.Move</fadetime>
+            <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+        </control>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Shade">kozie/white.png</texture>
+            <visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+        </control>
         <control type="group">
             <left>Kozie.Page.Left</left>
             <top>Kozie.Search.BoxTop</top>

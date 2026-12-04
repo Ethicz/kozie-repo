@@ -4,7 +4,7 @@
     Ids: 5000 rows column, 5101-5107 rows (51010-51070 their headings), 9000 rail.
 -->
 <window>
-    <defaultcontrol always="true">5000</defaultcontrol>
+    <defaultcontrol>5000</defaultcontrol>
     <include>Kozie.Page.Open</include>
     <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
