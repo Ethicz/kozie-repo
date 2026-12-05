@@ -23,7 +23,7 @@ SKIN = "skin.streamline"
 # (setting id, Kodi 21 default, Kozie value). Ids and defaults: system/settings/settings.xml.
 # subtitles.backgroundtype: 0 none, 1 shadow, 2 box, 3 square box. Kozie uses 1: a soft drop shadow, never a box.
 SUBTITLES = (
-    ("subtitles.fontsize", 42, 44),               # 1.7: 44 ("Medium"); 1.2-1.6 used 50
+    ("subtitles.fontsize", 42, 30),               # 2.0: 30 ("Medium"); 1.7-1.8 used 44, 1.2-1.6 50
     ("subtitles.style", 0, 1),                    # 1 = bold
     ("subtitles.colorpick", "FFFFFFFF", "FFFFFFFF"),
     ("subtitles.bordersize", 25, 0),             # no outline
@@ -72,7 +72,9 @@ def _same(current, default):
 # Kozie 1.7: subtitle size is a choice (Kozie Settings > Look, and the player's Subtitles list).
 # Kodi's own setting subtitles.fontsize (px) is the only thing changed.
 SIZE_SETTING = "subtitles.fontsize"
-SUBTITLE_SIZES = (("Small", 38), ("Medium", 44), ("Large", 50), ("Extra large", 56))
+SUBTITLE_SIZES = (("Small", 26), ("Medium", 30), ("Large", 36), ("Extra large", 42))
+# Kozie 1.7-2.0.0 sizes (Jimmy, 5 Dec 2026: "too big even on its smallest"), moved over once.
+OLD_SIZES = {38: 26, 44: 30, 50: 36, 56: 42}
 OLD_KOZIE_SIZE = 50  # what Kozie 1.2-1.6 set on first run
 
 
@@ -111,6 +113,17 @@ def next_subtitle_size():
     return [n for n, v in SUBTITLE_SIZES if v == new][0]
 
 
+def smaller_subtitles_2():
+    """Once (2.0.1): a box on one of Kozie's earlier sizes moves to the same step of the new,
+    smaller ones. A size picked outside Kozie is left alone. None if Kodi could not be asked."""
+    px = get(SIZE_SETTING)
+    if px is None:
+        return None
+    if px in OLD_SIZES:
+        return set_subtitle_size(OLD_SIZES[px])
+    return True
+
+
 def smaller_default_subtitles():
     """Once (1.7): installs still on the 50 px Kozie set before go to Medium (44). Any other size,
     including one picked in Kodi's own settings, is left alone. None if Kodi could not be asked."""
@@ -118,7 +131,7 @@ def smaller_default_subtitles():
     if px is None:
         return None
     if px == OLD_KOZIE_SIZE:
-        return set_subtitle_size(44)
+        return put(SIZE_SETTING, 44)   # 1.7's Medium; smaller_subtitles_2 then moves it on
     return True
 
 

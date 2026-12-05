@@ -78,6 +78,7 @@ def first_run_steps():
     _once("subs_style_done", appearance.apply_subtitle_style)
     _once("subs_plain_done", appearance.apply_plain_subtitles)
     _once("subs_size17_done", appearance.smaller_default_subtitles)
+    _once("subs_size2_done", appearance.smaller_subtitles_2)
     _once("subs_a4k_done", subtitles.use_a4k_by_default)
     _once("subs_font_done", appearance.apply_subtitle_font)
     _once("parent_item_done", appearance.hide_parent_folder_item)
@@ -156,6 +157,9 @@ class Player(xbmc.Player):
     def onAVStarted(self):
         subtitles.on_playback_started(self.monitor)
         threading.Thread(target=self._cover_fallback, name="kozie-cover", daemon=True).start()
+        # Subtitles picked in Kodi's own list get the same tidying as Kozie's (subtitles.py).
+        threading.Thread(target=subtitles.watch_downloads, args=(self, self.monitor),
+                         name="kozie-subtitle-tidy", daemon=True).start()
         if not self._lift_running:
             self._lift_running = True
             threading.Thread(target=self._follow_for_lift, name="kozie-subtitle-lift", daemon=True).start()

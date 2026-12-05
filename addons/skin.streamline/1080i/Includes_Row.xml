@@ -15,8 +15,6 @@
                    as Kozie.Slot's does)
           card     Poster | Wide | Tile
           caption  true to print titles over the pictures
-          title    true to print each title along the bottom of its card
-          titletext  what that title says (see Kozie.Card)
           names    true to print names and characters under the pictures (cast)
           play     condition under which OK plays the card instead (Kozie.Slot: Continue
                    Watching and other rows Kozie Helper marks as playing)
@@ -42,8 +40,6 @@
         <param name="path"/>
         <param name="card">Poster</param>
         <param name="caption">false</param>
-        <param name="title">false</param>
-        <param name="titletext">$VAR[Kozie.Card.Title]</param>
         <param name="names">false</param>
         <param name="click">Action(Info)</param>
         <param name="play">false</param>
@@ -82,8 +78,6 @@
                         <param name="card" value="$PARAM[card]"/>
                         <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
                         <param name="caption" value="$PARAM[caption]"/>
-                        <param name="title" value="$PARAM[title]"/>
-                        <param name="titletext" value="$PARAM[titletext]"/>
                         <param name="names" value="$PARAM[names]"/>
                     </include>
                 </itemlayout>
@@ -92,8 +86,6 @@
                         <param name="card" value="$PARAM[card]"/>
                         <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
                         <param name="caption" value="$PARAM[caption]"/>
-                        <param name="title" value="$PARAM[title]"/>
-                        <param name="titletext" value="$PARAM[titletext]"/>
                         <param name="names" value="$PARAM[names]"/>
                         <param name="focused" value="Control.HasFocus($PARAM[id])"/>
                     </include>
@@ -137,7 +129,6 @@
                 <param name="tail" value=""/>
                 <param name="keep" value="[!String.IsEmpty(Skin.String(Kozie.$PARAM[page].$PARAM[n].Wide)) + !String.IsEmpty(Window(Home).Property(Kozie.Rows.Wake))]"/>
                 <param name="card" value="Wide"/>
-                <param name="title" value="true"/>
                 <param name="play" value="String.IsEqual(Skin.String(Kozie.$PARAM[page].$PARAM[n].Plays),true)"/>
             </include>
             <include content="Kozie.Row">

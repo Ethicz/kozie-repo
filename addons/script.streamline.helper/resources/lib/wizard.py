@@ -42,7 +42,8 @@ def apply_defaults():
     """Kozie's settings, where they are still Kodi's defaults. Returns nothing; each step is
     safe to run again."""
     steps = [appearance.apply_subtitle_style, appearance.apply_plain_subtitles,
-             appearance.smaller_default_subtitles, appearance.apply_subtitle_font,
+             appearance.smaller_default_subtitles, appearance.smaller_subtitles_2,
+             appearance.apply_subtitle_font,
              appearance.ok_opens_title_page, appearance.hide_parent_folder_item,
              subtitles.use_a4k_by_default, homerows.publish_all]
     if kodi.has_addon(tmdbh.TMDB_HELPER):

@@ -27,7 +27,9 @@
             <height>Kozie.Screen.H</height>
             <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
         </control>
-        <include>Kozie.Hero</include>
+        <include content="Kozie.Hero">
+            <param name="name" value="$VAR[Kozie.Info.Name]"/>
+        </include>
 
         <include content="Kozie.Page.Column">
             <param name="up" value="9001"/>
@@ -36,8 +38,6 @@
                 <param name="label" value="$VAR[Kozie.Info.SeasonLabel]"/>
                 <param name="path" value="$VAR[Kozie.Info.Episodes]"/>
                 <param name="card" value="Wide"/>
-                <param name="title" value="true"/>
-                <param name="titletext" value="$VAR[Kozie.Card.Episode]"/>
                 <param name="click" value="PlayMedia($ESCINFO[ListItem.FileNameAndPath])"/>
                 <!-- Its address changes with the season, so it must stay on screen (see Kozie.Row). -->
                 <param name="keep" value="$EXP[Kozie.Info.IsShow]"/>
@@ -48,7 +48,6 @@
                 <param name="id" value="5102"/>
                 <param name="label" value="$LOCALIZE[31094]"/>
                 <param name="path" value="$VAR[Kozie.Info.Seasons]"/>
-                <param name="title" value="true"/>
                 <param name="click" value="SetProperty(Kozie.Season,$INFO[ListItem.Season],movieinformation)"/>
                 <param name="left" value="5102"/>
                 <param name="back" value="SetFocus(9001)"/>

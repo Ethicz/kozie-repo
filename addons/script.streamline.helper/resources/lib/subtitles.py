@@ -7,7 +7,9 @@ Uses Kodi's own subtitle add-on protocol (the same calls Kodi's subtitle search 
     <result path>(&action=download)  ->  a listing whose items are the subtitle files
 Your choices in Settings > Player > Language decide the service and the languages.
 """
+import os
 import threading
+import time
 from urllib.parse import quote
 
 import xbmc
@@ -136,6 +138,73 @@ def _tidy(path):
         return path
     loaded = sublines.rewrap_file(local, folder, line_limit())
     return loaded if loaded != local else path
+
+
+# ---------------------------------------------------------------- picked from Kodi's Subtitles list
+# Subtitles picked by hand in Kodi's Subtitles window bypass fetch() above: Kodi saves the file to
+# its temp folder (or the subtitle folder, or beside the video) and loads it itself. While a video
+# plays, Kozie looks for a file saved there since it started; if it needs tidying (split cues that
+# would read bottom to top, lines over the limit) the tidied copy is loaded in its place.
+
+def _download_folders(playing):
+    folders = []
+    for spec in ("special://temp/", "special://subtitles/"):
+        try:
+            folders.append(xbmcvfs.translatePath(spec))
+        except RuntimeError:
+            pass
+    if playing and "://" not in playing:
+        folders.append(os.path.dirname(playing))
+    out = []
+    for f in folders:
+        if f and not f.startswith("special://") and os.path.isdir(f) and f not in out:
+            out.append(f)
+    return out
+
+
+def new_downloads(folders, since, seen):
+    """SubRip files directly in folders, saved at or after since, not yet in seen (path, mtime)."""
+    found = []
+    for folder in folders:
+        try:
+            names = os.listdir(folder)
+        except OSError:
+            continue
+        for name in names:
+            if not name.lower().endswith(".srt"):
+                continue
+            path = os.path.join(folder, name)
+            try:
+                mtime = os.path.getmtime(path)
+            except OSError:
+                continue
+            if mtime >= since and (path, mtime) not in seen:
+                seen.add((path, mtime))
+                found.append(path)
+    return found
+
+
+def watch_downloads(player, monitor):
+    """Runs on its own thread for one video (service.Player.onAVStarted)."""
+    since = time.time() - 1
+    seen = set()
+    try:
+        playing = player.getPlayingFile()
+        tidy = xbmcvfs.translatePath("special://temp/kozie-subs/")
+    except RuntimeError:
+        return
+    folders = _download_folders(playing)
+    while not monitor.waitForAbort(1):
+        try:
+            if not player.isPlayingVideo() or player.getPlayingFile() != playing:
+                return
+        except RuntimeError:
+            return
+        for path in new_downloads(folders, since, seen):
+            loaded = sublines.rewrap_file(path, tidy, line_limit())
+            if loaded != path:
+                player.setSubtitles(loaded)
+                player.showSubtitles(True)
 
 
 # ---------------------------------------------------------------- a4kSubtitles

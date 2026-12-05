@@ -6,20 +6,16 @@
           art      picture to show
           focused  condition for the white ring; a list's focusedlayout passes "this list
                    has focus", since Kodi draws the selected card even in a list without it
-          caption  true to print the title over the picture (genre tiles)
-          title    true to print the title along the bottom, over a soft shade (Continue
-                   Watching and episodes: stills carry no title of their own)
-          titletext  what that title says (default the film or show; episodes pass their own)
+          caption  true to print the title over the picture (genre tiles, which have no other)
           names    true to print the name and, under it, the character (cast photos)
-        A watched title carries a tick in the top-right corner.
+        A watched title carries a tick in the top-right corner. Cards print no titles of their
+        own: the focused card's title is in the hero, under the logo (Kozie.Hero).
     -->
     <include name="Kozie.Card">
         <param name="card"/>
         <param name="art"/>
         <param name="focused">false</param>
         <param name="caption">false</param>
-        <param name="title">false</param>
-        <param name="titletext">$VAR[Kozie.Card.Title]</param>
         <param name="names">false</param>
         <definition>
             <!-- Shown until the picture loads, and for titles that have none. -->
@@ -35,7 +31,7 @@
                 <align>center</align>
                 <aligny>center</aligny>
                 <wrapmultiline>true</wrapmultiline>
-                <font>Kozie.Title</font>
+                <font>Kozie.CardTitle</font>
                 <textcolor>Kozie.Text</textcolor>
                 <label>$INFO[ListItem.Label]</label>
                 <visible>!$PARAM[caption] + !$EXP[Kozie.Card.IsNextPage]</visible>
@@ -83,29 +79,10 @@
                     <textoffsetx>Kozie.Card.Inset</textoffsetx>
                     <align>center</align>
                     <aligny>center</aligny>
-                    <font>Kozie.Title</font>
+                    <font>Kozie.CardTitle</font>
                     <textcolor>Kozie.Text</textcolor>
+                    <shadowcolor>Kozie.TextShadow</shadowcolor>
                     <label>$INFO[ListItem.Label]</label>
-                </control>
-            </control>
-            <control type="group">
-                <visible>$PARAM[title]</visible>
-                <control type="image">
-                    <top>Kozie.Card.$PARAM[card].ShadeTop</top>
-                    <width>Kozie.Card.$PARAM[card].W</width>
-                    <height>Kozie.Card.$PARAM[card].ShadeH</height>
-                    <texture colordiffuse="Kozie.Scrim">kozie/fade-bottom.png</texture>
-                </control>
-                <control type="label">
-                    <top>Kozie.Card.$PARAM[card].TitleTop</top>
-                    <width>Kozie.Card.$PARAM[card].W</width>
-                    <height>Kozie.Card.TitleH</height>
-                    <textoffsetx>Kozie.Card.Inset</textoffsetx>
-                    <align>center</align>
-                    <aligny>center</aligny>
-                    <font>Kozie.Title</font>
-                    <textcolor>Kozie.Text</textcolor>
-                    <label>$PARAM[titletext]</label>
                 </control>
             </control>
             <!-- How far into a title she is. Hidden until it has been started. -->
@@ -170,17 +147,6 @@
 
     <!-- TMDb Helper's "Next page" item, the last card of a long list. -->
     <expression name="Kozie.Card.IsNextPage">String.EndsWith(ListItem.Art(icon),nextpage.png)</expression>
-
-    <!-- A card's own title: an episode reads as its show. -->
-    <variable name="Kozie.Card.Title">
-        <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
-        <value>$INFO[ListItem.Title]</value>
-    </variable>
-
-    <!-- An episode on the title page: its number and name. -->
-    <variable name="Kozie.Card.Episode">
-        <value>$INFO[ListItem.Episode,E,  ]$INFO[ListItem.Title]</value>
-    </variable>
 
     <!-- Which picture each card shape prefers, best first. -->
     <variable name="Kozie.Art.Poster">

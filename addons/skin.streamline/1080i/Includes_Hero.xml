@@ -3,9 +3,11 @@
     <!--
         Kozie.Hero: the focused title, big, at the top of the page, over its fan art filling the
         whole screen. The art darkens to the left (behind the text) and to the bottom (behind
-        the rows). A small red word says what it is (Movie, Series, Episode); then the logo, or
-        the title in big capitals when there is no logo; year, rating, genres and running time;
-        the plot.
+        the rows). On it: the logo, or the title in big capitals when there is no logo; the name
+        of the focused card under it (cards print no titles of their own); year, rating, genres
+        and running time; the plot.
+          name  that name line (default Kozie.Hero.Name; the title page passes Kozie.Info.Name,
+                as its ListItem never follows the rows). Empty: no line, and the logo is taller.
         It reads ListItem with no container id, which Kodi points at whichever list has
         focus. It shows only for films and shows: not for the rail (also a list) or
         genre tiles, which have nothing to feature.
@@ -50,83 +52,118 @@
     </include>
 
     <include name="Kozie.Hero">
-        <control type="group">
-            <visible>$EXP[Kozie.Hero.HasTitle]</visible>
-            <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
-            <control type="image">
-                <width>Kozie.Screen.W</width>
-                <height>Kozie.Screen.H</height>
-                <aspectratio>scale</aspectratio>
-                <fadetime>Kozie.Time.Move</fadetime>
-                <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
-            </control>
-            <control type="image">
-                <width>Kozie.Screen.W</width>
-                <height>Kozie.Screen.H</height>
-                <texture colordiffuse="Kozie.Dim">kozie/white.png</texture>
-            </control>
-            <control type="image">
-                <width>Kozie.Hero.FadeW</width>
-                <height>Kozie.Screen.H</height>
-                <texture colordiffuse="Kozie.Shade">kozie/fade-left.png</texture>
-            </control>
-            <control type="image">
-                <top>Kozie.Hero.FadeTop</top>
-                <width>Kozie.Screen.W</width>
-                <height>Kozie.Hero.FadeH</height>
-                <texture colordiffuse="Kozie.Ground">kozie/fade-bottom.png</texture>
-            </control>
-            <control type="label">
-                <left>Kozie.Page.Left</left>
-                <top>Kozie.Hero.KickerTop</top>
-                <width>Kozie.Hero.TextW</width>
-                <height>Kozie.Hero.KickerH</height>
-                <aligny>center</aligny>
-                <font>Kozie.Meta</font>
-                <textcolor>Kozie.Red</textcolor>
-                <label>[UPPERCASE]$VAR[Kozie.Hero.Kind][/UPPERCASE]</label>
-            </control>
+        <param name="name">$VAR[Kozie.Hero.Name]</param>
+        <definition>
             <control type="group">
-                <left>Kozie.Page.Left</left>
-                <top>Kozie.Hero.TextTop</top>
+                <visible>$EXP[Kozie.Hero.HasTitle]</visible>
+                <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
                 <control type="image">
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Screen.H</height>
+                    <aspectratio>scale</aspectratio>
+                    <fadetime>Kozie.Time.Move</fadetime>
+                    <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+                </control>
+                <control type="image">
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Dim">kozie/white.png</texture>
+                </control>
+                <control type="image">
+                    <width>Kozie.Hero.FadeW</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Shade">kozie/fade-left.png</texture>
+                </control>
+                <control type="image">
+                    <top>Kozie.Hero.FadeTop</top>
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Hero.FadeH</height>
+                    <texture colordiffuse="Kozie.Ground">kozie/fade-bottom.png</texture>
+                </control>
+                <!-- The logo: full height alone, shorter with the name line under it. -->
+                <control type="group">
+                    <left>Kozie.Page.Left</left>
+                    <top>Kozie.Hero.TextTop</top>
+                    <visible>String.IsEmpty(Control.GetLabel(5096))</visible>
+                    <control type="image">
+                        <width>Kozie.Hero.TextW</width>
+                        <height>Kozie.Hero.LogoH</height>
+                        <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                        <fadetime>Kozie.Time.Quick</fadetime>
+                        <texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+                    </control>
+                    <control type="label">
+                        <width>Kozie.Hero.TextW</width>
+                        <height>Kozie.Hero.LogoH</height>
+                        <aligny>bottom</aligny>
+                        <wrapmultiline>true</wrapmultiline>
+                        <font>Kozie.Hero</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <label>[UPPERCASE]$INFO[ListItem.Title][/UPPERCASE]</label>
+                        <visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+                    </control>
+                </control>
+                <control type="group">
+                    <left>Kozie.Page.Left</left>
+                    <top>Kozie.Hero.TextTop</top>
+                    <visible>!String.IsEmpty(Control.GetLabel(5096))</visible>
+                    <control type="image">
+                        <width>Kozie.Hero.TextW</width>
+                        <height>Kozie.Hero.LogoShortH</height>
+                        <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                        <fadetime>Kozie.Time.Quick</fadetime>
+                        <texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+                    </control>
+                    <control type="label">
+                        <width>Kozie.Hero.TextW</width>
+                        <height>Kozie.Hero.LogoShortH</height>
+                        <aligny>bottom</aligny>
+                        <wrapmultiline>true</wrapmultiline>
+                        <font>Kozie.Hero</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <label>[UPPERCASE]$INFO[ListItem.Title][/UPPERCASE]</label>
+                        <visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+                    </control>
+                </control>
+                <control type="label" id="5096">
+                    <left>Kozie.Page.Left</left>
+                    <top>Kozie.Hero.NameTop</top>
                     <width>Kozie.Hero.TextW</width>
-                    <height>Kozie.Hero.LogoH</height>
-                    <aspectratio align="left" aligny="bottom">keep</aspectratio>
-                    <fadetime>Kozie.Time.Quick</fadetime>
-                    <texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+                    <height>Kozie.Hero.NameH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Title</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$PARAM[name]</label>
                 </control>
                 <control type="label">
+                    <left>Kozie.Page.Left</left>
+                    <top>Kozie.Hero.MetaTop</top>
+                    <width>Kozie.Hero.MetaW</width>
+                    <height>Kozie.Hero.MetaH</height>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$VAR[Kozie.Hero.Meta]$VAR[Kozie.Hero.Runtime]</label>
+                </control>
+                <control type="textbox">
+                    <left>Kozie.Page.Left</left>
+                    <top>Kozie.Hero.PlotTop</top>
                     <width>Kozie.Hero.TextW</width>
-                    <height>Kozie.Hero.LogoH</height>
-                    <aligny>bottom</aligny>
-                    <wrapmultiline>true</wrapmultiline>
-                    <font>Kozie.Hero</font>
-                    <textcolor>Kozie.Text</textcolor>
-                    <label>[UPPERCASE]$INFO[ListItem.Title][/UPPERCASE]</label>
-                    <visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+                    <height>Kozie.Hero.PlotH</height>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$INFO[ListItem.Plot]</label>
                 </control>
             </control>
-            <control type="label">
-                <left>Kozie.Page.Left</left>
-                <top>Kozie.Hero.MetaTop</top>
-                <width>Kozie.Hero.MetaW</width>
-                <height>Kozie.Hero.MetaH</height>
-                <font>Kozie.Body</font>
-                <textcolor>Kozie.TextDim</textcolor>
-                <label>$VAR[Kozie.Hero.Meta]$VAR[Kozie.Hero.Runtime]</label>
-            </control>
-            <control type="textbox">
-                <left>Kozie.Page.Left</left>
-                <top>Kozie.Hero.PlotTop</top>
-                <width>Kozie.Hero.TextW</width>
-                <height>Kozie.Hero.PlotH</height>
-                <font>Kozie.Body</font>
-                <textcolor>Kozie.TextDim</textcolor>
-                <label>$INFO[ListItem.Plot]</label>
-            </control>
-        </control>
+        </definition>
     </include>
+
+    <!-- The focused card's name under the logo: an episode's number and name, a season's name,
+         a film's or show's title (only under a logo: without one the title is already there). -->
+    <variable name="Kozie.Hero.Name">
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode, E]$INFO[ListItem.Title,  •  ]</value>
+        <value condition="String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.Label]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Title]</value>
+    </variable>
 
     <expression name="Kozie.Hero.HasTitle">String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)</expression>
 
@@ -147,10 +184,4 @@
         <value>$INFO[ListItem.Duration(mins),  •  ,m]</value>
     </variable>
 
-    <!-- The small red word above the title: what kind of title this is. -->
-    <variable name="Kozie.Hero.Kind">
-        <value condition="String.IsEqual(ListItem.DBType,movie)">$LOCALIZE[31080]</value>
-        <value condition="String.IsEqual(ListItem.DBType,episode)">$LOCALIZE[31082]</value>
-        <value>$LOCALIZE[31081]</value>
-    </variable>
 </includes>

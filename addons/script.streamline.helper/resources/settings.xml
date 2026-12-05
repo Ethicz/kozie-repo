@@ -209,6 +209,12 @@
 					<visible>false</visible>
 					<control type="toggle"/>
 				</setting>
+				<setting id="subs_size2_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
 			</group>
 		</category>
 	</section>

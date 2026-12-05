@@ -16,6 +16,7 @@
         <font><name>Kozie.Small</name><filename>InterDisplay-Regular.ttf</filename><size>26</size></font>
         <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>30</size></font>
         <font><name>Kozie.IconLarge</name><filename>fa-solid-900.ttf</filename><size>48</size></font>
+        <font><name>Kozie.CardTitle</name><filename>InterDisplay-SemiBold.ttf</filename><size>24</size></font>
     </fontset>
     <!-- Bigger text (Kozie Settings > Look): every style a fifth larger, same fonts. -->
     <fontset id="Large" idloc="31392">
@@ -30,6 +31,7 @@
         <font><name>Kozie.Small</name><filename>InterDisplay-Regular.ttf</filename><size>32</size></font>
         <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>36</size></font>
         <font><name>Kozie.IconLarge</name><filename>fa-solid-900.ttf</filename><size>58</size></font>
+        <font><name>Kozie.CardTitle</name><filename>InterDisplay-SemiBold.ttf</filename><size>28</size></font>
     </fontset>
     <!--
         Korean, Japanese, Chinese and other scripts Inter doesn't draw (K-Drama titles, cast names):
@@ -49,5 +51,6 @@
         <font><name>Kozie.Small</name><filename>arial.ttf</filename><size>26</size></font>
         <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>30</size></font>
         <font><name>Kozie.IconLarge</name><filename>fa-solid-900.ttf</filename><size>48</size></font>
+        <font><name>Kozie.CardTitle</name><filename>arial.ttf</filename><size>24</size><style>bold</style></font>
     </fontset>
 </fonts>

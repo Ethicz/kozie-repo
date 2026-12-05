@@ -21,8 +21,8 @@
     <constant name="Kozie.Rail.TileH">60</constant>
     <constant name="Kozie.Rail.OpenTileW">326</constant>
     <constant name="Kozie.Rail.Marker">6</constant>
-    <constant name="Kozie.Rail.MarkerTop">25</constant>
-    <constant name="Kozie.Rail.MarkerH">36</constant>
+    <constant name="Kozie.Rail.MarkerTop">6</constant>
+    <constant name="Kozie.Rail.MarkerH">48</constant>
     <constant name="Kozie.Rail.LabelLeft">110</constant>
     <constant name="Kozie.Rail.LabelW">230</constant>
     <constant name="Kozie.Rail.OpenW">374</constant>
@@ -36,11 +36,12 @@
     <constant name="Kozie.Hero.FadeW">1440</constant>
     <constant name="Kozie.Hero.FadeH">600</constant>
     <constant name="Kozie.Hero.FadeTop">480</constant>
-    <constant name="Kozie.Hero.KickerTop">72</constant>
-    <constant name="Kozie.Hero.KickerH">36</constant>
     <constant name="Kozie.Hero.TextTop">112</constant>
     <constant name="Kozie.Hero.TextW">760</constant>
     <constant name="Kozie.Hero.LogoH">196</constant>
+    <constant name="Kozie.Hero.LogoShortH">144</constant>
+    <constant name="Kozie.Hero.NameTop">266</constant>
+    <constant name="Kozie.Hero.NameH">44</constant>
     <!-- The details line runs wider than the plot: genres and seasons make it long. -->
     <constant name="Kozie.Hero.MetaW">1200</constant>
     <constant name="Kozie.Hero.MetaTop">324</constant>
@@ -90,13 +91,6 @@
     <constant name="Kozie.Card.RoleTop">332</constant>
     <constant name="Kozie.Card.RoleH">32</constant>
     <constant name="Kozie.Card.Inset">16</constant>
-    <constant name="Kozie.Card.TitleH">44</constant>
-    <constant name="Kozie.Card.Poster.ShadeTop">168</constant>
-    <constant name="Kozie.Card.Poster.ShadeH">120</constant>
-    <constant name="Kozie.Card.Poster.TitleTop">236</constant>
-    <constant name="Kozie.Card.Wide.ShadeTop">96</constant>
-    <constant name="Kozie.Card.Wide.ShadeH">120</constant>
-    <constant name="Kozie.Card.Wide.TitleTop">144</constant>
     <constant name="Kozie.Card.Progress">6</constant>
     <constant name="Kozie.Card.Poster.BarTop">266</constant>
     <constant name="Kozie.Card.Poster.BarW">160</constant>

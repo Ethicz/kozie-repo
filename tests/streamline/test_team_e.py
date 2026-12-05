@@ -83,7 +83,7 @@ class SubtitleStyleTests(unittest.TestCase):
         v = rpc.values
         self.assertEqual(v["subtitles.backgroundtype"], 1)  # soft shadow
         self.assertNotIn(v["subtitles.backgroundtype"], (2, 3))  # never a box
-        self.assertEqual(v["subtitles.fontsize"], 44)  # 1.7: "Medium" (50 was a little too big)
+        self.assertEqual(v["subtitles.fontsize"], 30)  # 2.0.1: "Medium" (44 was too big)
         self.assertLessEqual(v["subtitles.fontsize"], 52)
         self.assertEqual(v["subtitles.fontsize"] % 2, 0)    # Kodi's step is 2
         self.assertIn(v["subtitles.style"], (1, 3))          # bold
@@ -642,21 +642,30 @@ class SubtitleSizeTests(unittest.TestCase):
 
     def test_named_sizes(self):
         self.assertEqual(appearance.SUBTITLE_SIZES,
-                         (("Small", 38), ("Medium", 44), ("Large", 50), ("Extra large", 56)))
-        with FakeRPC({"subtitles.fontsize": 50}):
-            self.assertEqual(appearance.subtitle_size(), ("Large", 50))
+                         (("Small", 26), ("Medium", 30), ("Large", 36), ("Extra large", 42)))
+        with FakeRPC({"subtitles.fontsize": 36}):
+            self.assertEqual(appearance.subtitle_size(), ("Large", 36))
         with FakeRPC({"subtitles.fontsize": 47}):
             self.assertEqual(appearance.subtitle_size()[0], "47 px")
 
     def test_next_size_wraps(self):
-        with FakeRPC({"subtitles.fontsize": 44}) as rpc:
+        with FakeRPC({"subtitles.fontsize": 30}) as rpc:
             self.assertEqual(appearance.next_subtitle_size(), "Large")
-            self.assertEqual(rpc.values["subtitles.fontsize"], 50)
+            self.assertEqual(rpc.values["subtitles.fontsize"], 36)
             appearance.next_subtitle_size()
             self.assertEqual(appearance.next_subtitle_size(), "Small")
-            self.assertEqual(rpc.values["subtitles.fontsize"], 38)
-        with FakeRPC({"subtitles.fontsize": 47}) as rpc:  # an in-between size steps to the next one up
+            self.assertEqual(rpc.values["subtitles.fontsize"], 26)
+        with FakeRPC({"subtitles.fontsize": 33}) as rpc:  # an in-between size steps to the next one up
             self.assertEqual(appearance.next_subtitle_size(), "Large")
+
+    def test_earlier_kozie_sizes_move_down_once(self):
+        for old, new in ((38, 26), (44, 30), (50, 36), (56, 42)):
+            with FakeRPC({"subtitles.fontsize": old}) as rpc:
+                self.assertTrue(appearance.smaller_subtitles_2())
+                self.assertEqual(rpc.values["subtitles.fontsize"], new)
+        with FakeRPC({"subtitles.fontsize": 47}) as rpc:  # someone's own size: left alone
+            self.assertTrue(appearance.smaller_subtitles_2())
+            self.assertEqual(rpc.values["subtitles.fontsize"], 47)
 
     def test_only_kozie_sizes_written(self):
         with FakeRPC({"subtitles.fontsize": 44}):

@@ -8,6 +8,8 @@
 <colors>
     <color name="Kozie.Red">FFE62E42</color>
     <color name="Kozie.Ground">FF0B0D10</color>
+    <!-- The soft shadow under words printed over pictures (card titles). -->
+    <color name="Kozie.TextShadow">D9000000</color>
     <!-- A tag's black end inside a row (POV's source quality). -->
     <color name="Kozie.Black">FF000000</color>
     <color name="Kozie.Text">FFF6F6F7</color>

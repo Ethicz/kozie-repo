@@ -16,6 +16,13 @@
         <value condition="$EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
         <value>plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
     </variable>
+    <!-- The hero's name line (Kozie.Hero): the episode or season with focus, else the title's own. -->
+    <variable name="Kozie.Info.Name">
+        <value condition="Control.HasFocus(5101)">$INFO[Container(5101).ListItem.Season,S]$INFO[Container(5101).ListItem.Episode, E]$INFO[Container(5101).ListItem.Title,  •  ]</value>
+        <value condition="Control.HasFocus(5102)">$INFO[Container(5102).ListItem.Label]</value>
+        <value>$VAR[Kozie.Hero.Name]</value>
+    </variable>
+
     <variable name="Kozie.Info.Episodes">
         <value condition="$EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[Window(movieinformation).Property(Kozie.Season)]</value>
     </variable>

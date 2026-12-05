@@ -104,3 +104,55 @@ class PlainLook(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SplitCueTests(unittest.TestCase):
+    """Jimmy, 5 Dec 2026: two-line subtitles read bottom to top. Some files split one subtitle
+    into two cues with the same timing, and players stack the second cue above the first."""
+
+    SPLIT = ("1\r\n00:00:01,000 --> 00:00:03,000\r\nHi, how are you,\r\n\r\n"
+             "2\r\n00:00:01,001 --> 00:00:03,000\r\nwhat have you been up to?\r\n\r\n"
+             "3\r\n00:00:04,000 --> 00:00:05,000\r\nFine.\r\n")
+
+    def test_split_cues_join_in_reading_order(self):
+        new, changed = sublines.rewrap_srt(self.SPLIT)
+        self.assertEqual(changed, 1)
+        self.assertIn("00:00:01,000 --> 00:00:03,000\nHi, how are you,\nwhat have you been up to?\n", new)
+        self.assertTrue(new.startswith("1\n"))
+        self.assertIn("\n\n2\n00:00:04,000 --> 00:00:05,000\nFine.\n", new)
+
+    def test_joined_even_with_line_length_off(self):
+        _, changed = sublines.rewrap_srt(self.SPLIT, 0)
+        self.assertEqual(changed, 1)
+
+    def test_back_to_back_cues_stay_apart(self):
+        src = ("1\n00:00:01,000 --> 00:00:02,000\nOne.\n\n"
+               "2\n00:00:02,000 --> 00:00:03,000\nTwo.\n")
+        new, changed = sublines.rewrap_srt(src)
+        self.assertEqual(changed, 0)
+        self.assertEqual(new.count("-->"), 2)
+
+    def test_tidy_file_written_for_split_cues(self):
+        import tempfile, os
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, "Film.en.srt")
+            with open(src, "w", encoding="utf-8") as f:
+                f.write(self.SPLIT)
+            out = sublines.rewrap_file(src, os.path.join(d, "tidy"), 0)
+            self.assertNotEqual(out, src)
+            with open(out, encoding="utf-8") as f:
+                self.assertEqual(f.read().count("-->"), 2)
+
+
+class PickedByHandTests(unittest.TestCase):
+    def test_only_files_saved_since_the_video_started(self):
+        from resources.lib import subtitles
+        with tempfile.TemporaryDirectory() as d:
+            old = os.path.join(d, "Old.en.srt")
+            new = os.path.join(d, "TempSubtitle.en.srt")
+            for p in (old, new, os.path.join(d, "notes.txt")):
+                open(p, "w").close()
+            os.utime(old, (1000, 1000))
+            seen = set()
+            self.assertEqual(subtitles.new_downloads([d], 2000, seen), [new])
+            self.assertEqual(subtitles.new_downloads([d], 2000, seen), [])   # once only
