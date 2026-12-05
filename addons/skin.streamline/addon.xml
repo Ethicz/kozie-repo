@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.streamline" name="Kozie" version="2.0.3" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.0.4" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
         <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
-        <import addon="script.streamline.helper" version="2.0.3"/>
+        <import addon="script.streamline.helper" version="2.0.4"/>
         <import addon="script.kozie.backup" version="1.0.0"/>
         <import addon="service.upnext" version="1.4.1"/>
     </requires>
@@ -17,7 +17,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.0.3: centred choice lists, nine browse views, season page with all seasons, Trakt code screen never cut short, setup waits for each step, TMDb scores, tidier settings.</news>
+        <news>Kozie 2.0.4: a Stop button in the player, English audio and subtitles first, lighter pictures for smoother scrolling, and a picture cache tidied every few days.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>

@@ -448,6 +448,18 @@ skin so good that Kodi would want it in the repository". Patterns only; no code 
   would each need their own submission. The POV and Seren screens would have to go from an
   official edition.
 
+## Kozie 2.0.4 (5 Dec 2026)
+
+- A Stop button in the player, between Play and the 10-second jumps.
+- Once: English first for audio and subtitles (locale.audiolanguage, locale.subtitlelanguage),
+  and English among the subtitle download languages (upkeep.english_first).
+- Once: picture sizes for smooth scrolling in advancedsettings.xml (imageres 540, fanartres 720),
+  merged into her own file, which is saved once as advancedsettings.xml.kozie-backup. Kodi uses
+  them from its next start.
+- Every three days, an hour after start or hourly after that and only while nothing plays,
+  Kodi forgets pictures it hasn't shown for three days (Textures.RemoveTexture; it stops if a
+  video starts). Kozie Settings > More > Clear picture cache does it now.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

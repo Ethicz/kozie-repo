@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kozie 2: hold OK on the Search page to search by voice. Installed by Kozie Helper only while
+     Kozie 2 (skin.streamline) is the skin, and removed otherwise (the current Kozie has a different
+     page with the same number).
+
+     Kodi already turns holding OK in its own keyboard into speech-to-text on Android. The Search
+     page has its own keys, so holding OK there tells Kozie Helper, which opens the keyboard
+     already listening (search.py). A short press is still OK. -->
+<keymap>
+  <window1103>
+    <keyboard>
+      <return mod="longpress">NotifyAll(Kozie,SearchVoice)</return>
+      <enter mod="longpress">NotifyAll(Kozie,SearchVoice)</enter>
+    </keyboard>
+  </window1103>
+</keymap>

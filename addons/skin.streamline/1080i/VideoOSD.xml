@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
     The player controls (OK or Menu while a video plays). What is playing and the time at the top,
-    the bar, then icon buttons: play or pause, back and forward 10 seconds on the left; Audio,
+    the bar, then icon buttons: play or pause, stop, back and forward 10 seconds on the left; Audio,
     Subtitles and the next episode on the right. Down opens the chapters. Layout and behaviour:
     next/screens/player.md.
 
-    Ids are ours: 9100 left buttons (9101-9103), 9200 right buttons (9201-9203); for touch, 9900
+    Ids are ours: 9100 left buttons (9101 play, 9104 stop, 9102-9103 seek), 9200 right buttons (9201-9203); for touch, 9900
     (tap the picture to put the controls away) and 9901 (tap or drag the bar to jump). Audio and
     Subtitles open Kozie Helper's track list (tracks.py), drawn by script-kozie-tracks.xml.
 -->
@@ -57,6 +57,12 @@
                     <param name="id" value="9101"/>
                     <param name="glyph" value="$VAR[Kozie.Player.PlayGlyph]"/>
                     <onclick>PlayerControl(Play)</onclick>
+                </include>
+                <!-- Stop: back to where she started the video from. -->
+                <include content="Kozie.Player.Button">
+                    <param name="id" value="9104"/>
+                    <param name="glyph" value="&#xf04d;"/>
+                    <onclick>PlayerControl(Stop)</onclick>
                 </include>
                 <include content="Kozie.Player.Button">
                     <param name="id" value="9102"/>

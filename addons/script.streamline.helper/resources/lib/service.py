@@ -8,14 +8,14 @@ versions added, and offers quick setup the first time Kozie's Home appears.
 While running: Bigger text / High contrast / Less movement follow Kozie Helper's settings.
 While playing: fetches missing subtitles (setting)."""
 import os
-
 import threading
+import time
 
 import xbmc
 import xbmcgui
 import xbmcvfs
 
-from . import appearance, homerows, kodi, rowcopy, search, subtitlelift, subtitles, tmdbh
+from . import appearance, homerows, kodi, rowcopy, search, subtitlelift, subtitles, tmdbh, upkeep
 from .text import addon, t
 
 SKIN = "skin.streamline"
@@ -84,6 +84,8 @@ def first_run_steps():
     _once("parent_item_done", appearance.hide_parent_folder_item)
     _once("ok_info_done", appearance.ok_opens_title_page)
     _once("contrast_lower_done", appearance.lowercase_contrast_file)
+    _once("english_done", upkeep.english_first)
+    _once("pictures_done", upkeep.lighter_pictures)
     try:
         rowcopy.remember_once()
     except OSError:
@@ -209,6 +211,17 @@ class Player(xbmc.Player):
         self._player_gone()
 
 
+def _tidy_pictures_if_due(monitor):
+    """Every few days, while nothing plays: let go of pictures Kodi hasn't shown for a while
+    (upkeep.py). Its own thread, so the service keeps listening."""
+    now = time.time()
+    if not upkeep.due(addon().getSetting("pictures_tidied"), now) or kodi.cond("Player.HasMedia"):
+        return
+    addon().setSetting("pictures_tidied", str(int(now)))
+    threading.Thread(target=upkeep.tidy_pictures, kwargs={"monitor": monitor},
+                     name="kozie-picture-tidy", daemon=True).start()
+
+
 def run():
     monitor = Monitor()
     try:
@@ -277,9 +290,13 @@ def run():
     except (OSError,RuntimeError,ValueError,TypeError,KeyError):
         pass
     settled = 0
+    tick = 0
     while not monitor.abortRequested():
         if monitor.waitForAbort(1):
             break
+        tick += 1
+        if tick % 3600 == 60:   # a minute after start, then hourly: tidy pictures if it's time
+            _tidy_pictures_if_due(monitor)
         if addon().getSettingBool("wizard2_done") or xbmc.getSkinDir() != SKIN:
             continue
         # Kozie 2's setup wizard, once (also after the update from Kozie 1), when Home has

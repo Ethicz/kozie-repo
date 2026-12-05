@@ -772,3 +772,15 @@ msgstr ""
 msgctxt "#32398"
 msgid "You're signed in. Choose which Trakt lists show on Home in Home rows."
 msgstr ""
+
+msgctxt "#32399"
+msgid "Clear picture cache"
+msgstr ""
+
+msgctxt "#32400"
+msgid "Kozie does this every few days. Pictures come back as you browse."
+msgstr ""
+
+msgctxt "#32401"
+msgid "Removed %d saved pictures"
+msgstr ""

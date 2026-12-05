@@ -88,6 +88,7 @@ def options(section):
         out = [_opt("wizard", t("hub_53"), "", t("hub_54")),
                _opt("suite", t("hub_57"), "", t("hub_58"))]
         out.append(_opt("backup", t("hub_61"), "", t("hub_62")))
+        out.append(_opt("pictures", t("pictures_clear"), "", t("pictures_clear_desc")))
         return out
     if section == "kodi":
         return [_opt("kodi_settings", t("hub_63"), "", t("hub_64")),
@@ -162,6 +163,10 @@ def run(key):
         xbmc.executebuiltin("ActivateWindow(settings)")
     elif key == "addons":
         xbmc.executebuiltin("ActivateWindow(addonbrowser)")
+    elif key == "pictures":
+        from . import upkeep
+        removed = upkeep.tidy_pictures(days=upkeep.CLEAR_NOW_DAYS)
+        kodi.notify(t("pictures_cleared") % removed, t("pictures_clear"))
     elif key == "backup":
         if kodi.has_addon("script.kozie.backup"):
             xbmc.executebuiltin("RunScript(script.kozie.backup)")

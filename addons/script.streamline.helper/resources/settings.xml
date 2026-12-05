@@ -182,6 +182,25 @@
 					<visible>false</visible>
 					<control type="toggle"/>
 				</setting>
+				<setting id="english_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+				<setting id="pictures_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+				<setting id="pictures_tidied" type="string" label="32000" help="">
+					<level>4</level>
+					<default></default>
+					<constraints><allowempty>true</allowempty></constraints>
+					<visible>false</visible>
+					<control type="edit" format="string"/>
+				</setting>
 			</group>
 		</category>
 	</section>
