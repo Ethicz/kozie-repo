@@ -353,6 +353,26 @@ across Kozie Next and the Seren theme:
 - Screenshot pack recaptured (rig/bin/pack.sh). Rig note: TMDb can't be reached live from the
   rig, so the browse grid shot uses a cached listing.
 
+## Kozie Backup (4 Dec 2026, late)
+
+Jimmy: "a backup plugin for Kozie, so we can save all of the TMDb settings". A separate add-on,
+`addons/script.kozie.backup` ("Kozie Backup"), also reached from Kozie Settings > More > Back up
+or restore. Not in the repository builder's SHIP list yet: it ships when Jimmy says.
+- Saves one .zip: the settings and small files of the Kozie add-ons installed (Kozie Helper and
+  its rows, both Kozie skins, TMDb Helper with its players, its sync modules, Skin Variables, Up
+  Next, a4kSubtitles, POV, Seren), Kodi's subtitle, language and look settings (nothing tied to
+  one box), and favourites. Never caches, databases, pictures or logs.
+- Sign-ins (Trakt and TMDb tokens, API keys, debrid tokens, passwords, PINs) are left out unless
+  chosen ("Leave out" is the default and has focus); left-out values are blanked and listed, and
+  a restore keeps the box's own.
+- Restore checks the file first (a Kozie backup, not too big, every path inside a listed
+  add-on's data or favourites.xml; anything else refuses the whole file), saves what the box
+  has now for Undo, sets running add-ons' settings through Kodi and the skin's through Skin.*
+  so nothing is written back over them, then offers to restart Kodi.
+- Saves to any folder Kodi can write (USB, network share), with the newest 3 also kept on the
+  box. Tests: tests/backup. Checked on the test copy: backup built, a TMDb Helper setting changed
+  and restored.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

@@ -1,0 +1,122 @@
+# Kodi Media Center language file
+# Addon Name: Kozie Backup
+# Addon id: script.kozie.backup
+msgid ""
+msgstr ""
+"Project-Id-Version: script.kozie.backup\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+
+msgctxt "#32000"
+msgid "Kozie Backup"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Back up now"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Restore from a backup"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Undo the last restore"
+msgstr ""
+
+msgctxt "#32004"
+msgid "None of Kozie's add-ons are installed, so there is nothing to back up."
+msgstr ""
+
+msgctxt "#32005"
+msgid "What to back up"
+msgstr ""
+
+msgctxt "#32006"
+msgid "Sign-ins"
+msgstr ""
+
+msgctxt "#32007"
+msgid "Trakt, TMDb and streaming service sign-ins and API keys can go in the backup too, so a restore needs no signing in again. Anyone with the file could use them, so keep it private. Most people leave them out."
+msgstr ""
+
+msgctxt "#32008"
+msgid "Leave out"
+msgstr ""
+
+msgctxt "#32009"
+msgid "Include"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Where to save the backup"
+msgstr ""
+
+msgctxt "#32011"
+msgid "The backup couldn't be saved there. Try another folder."
+msgstr ""
+
+msgctxt "#32012"
+msgid "Saved \"%s\" in %s (%d add-ons)."
+msgstr ""
+
+msgctxt "#32013"
+msgid "Sign-ins were left out."
+msgstr ""
+
+msgctxt "#32014"
+msgid "Sign-ins are in this file: keep it private."
+msgstr ""
+
+msgctxt "#32015"
+msgid "Choose a Kozie backup"
+msgstr ""
+
+msgctxt "#32016"
+msgid "This isn't a Kozie backup, or it is damaged. Nothing was changed."
+msgstr ""
+
+msgctxt "#32017"
+msgid "Backup from %s.[CR]Restores: %s, and %d of Kodi's settings.[CR]What this box has now is saved first, so you can undo."
+msgstr ""
+
+msgctxt "#32018"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#32019"
+msgid "Restore"
+msgstr ""
+
+msgctxt "#32020"
+msgid "Restored."
+msgstr ""
+
+msgctxt "#32021"
+msgid "Not restored: %s."
+msgstr ""
+
+msgctxt "#32022"
+msgid "Restart Kodi now so every add-on picks it up?"
+msgstr ""
+
+msgctxt "#32023"
+msgid "Later"
+msgstr ""
+
+msgctxt "#32024"
+msgid "Restart"
+msgstr ""
+
+msgctxt "#32025"
+msgid "There is no restore to undo on this box."
+msgstr ""
+
+msgctxt "#32026"
+msgid "Put back this box's settings from before the restore (saved %s)?"
+msgstr ""
+
+msgctxt "#32027"
+msgid "Done. Restart Kodi so every add-on picks it up."
+msgstr ""
