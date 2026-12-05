@@ -140,21 +140,23 @@
         Every label sets selectedcolor: Kodi draws a selected item's text in it, clear if unset.
           focused  condition for the focus look
           labelw, label2left, label2w  how the row splits between the label and the detail
+          w        the row's width (default a sheet's)
     -->
     <include name="Kozie.Item">
         <param name="focused">false</param>
+        <param name="w">Kozie.Sheet.InnerW</param>
         <param name="labelw">Kozie.Item.LabelW</param>
         <param name="label2left">Kozie.Item.Label2Left</param>
         <param name="label2w">Kozie.Item.Label2W</param>
         <definition>
             <control type="image">
-                <width>Kozie.Sheet.InnerW</width>
+                <width>$PARAM[w]</width>
                 <height>Kozie.Item.H</height>
                 <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="image">
-                <width>Kozie.Sheet.InnerW</width>
+                <width>$PARAM[w]</width>
                 <height>Kozie.Item.H</height>
                 <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
                 <visible>$PARAM[focused]</visible>

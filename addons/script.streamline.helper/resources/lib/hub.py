@@ -94,6 +94,8 @@ def options(section):
                _opt("connections", "Players and connected services", "", "What is installed and working."),
                _opt("suite", "Manage Kozie installation", "", "Check for updates, repair or remove Kozie.")]
         out.append(_opt("helper_settings", "All Kozie Helper settings", "", "Every setting, in Kodi's settings screen."))
+        out.append(_opt("kodi_settings", "Kodi settings", "", "Kodi's own settings: picture, sound, network and more."))
+        out.append(_opt("addons", "Add-ons", "", "Install, update or set up add-ons."))
         return out
     return []
 
@@ -160,6 +162,10 @@ def run(key):
         suite.show()
     elif key == "helper_settings":
         xbmcaddon.Addon(HELPER).openSettings()
+    elif key == "kodi_settings":
+        xbmc.executebuiltin("ActivateWindow(settings)")
+    elif key == "addons":
+        xbmc.executebuiltin("ActivateWindow(addonbrowser)")
 
 
 class Hub(xbmcgui.WindowXMLDialog):

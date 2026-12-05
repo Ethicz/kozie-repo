@@ -249,3 +249,131 @@ msgstr ""
 msgctxt "#31110"
 msgid "Stop"
 msgstr ""
+
+msgctxt "#31111"
+msgid "OK"
+msgstr ""
+
+msgctxt "#31112"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#31113"
+msgid "Defaults"
+msgstr ""
+
+msgctxt "#31119"
+msgid "Kodi settings"
+msgstr ""
+
+msgctxt "#31120"
+msgid "Player"
+msgstr ""
+
+msgctxt "#31121"
+msgid "Playing videos, subtitles and languages"
+msgstr ""
+
+msgctxt "#31122"
+msgid "Media"
+msgstr ""
+
+msgctxt "#31123"
+msgid "Libraries, video lists and sources"
+msgstr ""
+
+msgctxt "#31124"
+msgid "Interface"
+msgstr ""
+
+msgctxt "#31125"
+msgid "Skin, language and region, screensaver"
+msgstr ""
+
+msgctxt "#31126"
+msgid "System"
+msgstr ""
+
+msgctxt "#31127"
+msgid "Screen, sound, remote and power"
+msgstr ""
+
+msgctxt "#31128"
+msgid "Services"
+msgstr ""
+
+msgctxt "#31129"
+msgid "Network, web control, sharing"
+msgstr ""
+
+msgctxt "#31130"
+msgid "Add-ons"
+msgstr ""
+
+msgctxt "#31131"
+msgid "Install, update or set up add-ons"
+msgstr ""
+
+msgctxt "#31132"
+msgid "Profiles"
+msgstr ""
+
+msgctxt "#31133"
+msgid "Who's watching, and each person's own setup"
+msgstr ""
+
+msgctxt "#31134"
+msgid "File manager"
+msgstr ""
+
+msgctxt "#31135"
+msgid "Copy, move and delete files and folders"
+msgstr ""
+
+msgctxt "#31136"
+msgid "System information"
+msgstr ""
+
+msgctxt "#31137"
+msgid "Version, storage, network and hardware"
+msgstr ""
+
+msgctxt "#31138"
+msgid "Event log"
+msgstr ""
+
+msgctxt "#31139"
+msgid "What Kodi has been doing"
+msgstr ""
+
+msgctxt "#31140"
+msgid "Auto-update"
+msgstr ""
+
+msgctxt "#31141"
+msgid "add-ons"
+msgstr ""
+
+msgctxt "#31142"
+msgid "Settings"
+msgstr ""
+
+msgctxt "#31143"
+msgid "Update"
+msgstr ""
+
+msgctxt "#31144"
+msgid "Needs"
+msgstr ""
+
+msgctxt "#31150"
+msgid "Who's watching?"
+msgstr ""
+
+msgctxt "#31151"
+msgid "File manager"
+msgstr ""
+
+msgctxt "#31152"
+msgid "items"
+msgstr ""

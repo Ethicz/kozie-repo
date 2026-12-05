@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Kozie.Form: Kodi's own settings pages, in Kozie Settings' layout: the mark and the page's
+        title with a rule under it, categories as tiles on the left, the settings as rows on the
+        right (name left, value right, switches for on/off), the focused setting's help at the
+        bottom, and the page's buttons at the top right.
+        Used by DialogAddonSettings.xml (any add-on's settings), SettingsCategory.xml (Kodi's
+        settings) and DialogSettings.xml (Kodi's smaller settings dialogs).
+
+        Ids are Kodi's (xbmc/settings/windows/GUIControlSettings.h, dialogs/GUIDialogSettingsBase.cpp):
+        2 title, 3 categories, 5 settings, 6 help; 7-15 the templates Kodi copies for each
+        category and setting (button, switch, option picker, category, separator, text, slider,
+        heading, colour); 28 OK, 29 Cancel, 30 the page's own button (Defaults).
+          categories  false on dialogs without categories (the settings then start at the left)
+          buttons     the page's buttons, placed in the top-right row (<nested/>)
+    -->
+    <include name="Kozie.Form">
+        <param name="categories">true</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
+            </control>
+            <control type="image">
+                <left>Kozie.Rail.MarkLeft</left>
+                <top>Kozie.Rail.MarkTop</top>
+                <width>Kozie.Rail.Mark</width>
+                <height>Kozie.Rail.Mark</height>
+                <aspectratio>keep</aspectratio>
+                <texture>kozie/mark.png</texture>
+            </control>
+            <control type="label" id="2">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Settings.TitleTop</top>
+                <width>Kozie.Form.ButtonsLeft</width>
+                <height>Kozie.Settings.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Display</font>
+                <textcolor>Kozie.Text</textcolor>
+            </control>
+            <control type="grouplist" id="9001">
+                <left>Kozie.Form.ButtonsLeft</left>
+                <top>Kozie.Form.ButtonsTop</top>
+                <width>Kozie.Form.ButtonsW</width>
+                <height>Kozie.Key.H</height>
+                <orientation>horizontal</orientation>
+                <align>right</align>
+                <itemgap>Kozie.Item.Gap</itemgap>
+                <ondown>5</ondown>
+                <nested/>
+            </control>
+            <control type="image">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Settings.RuleTop</top>
+                <width>Kozie.Settings.RuleW</width>
+                <height>Kozie.Settings.Rule</height>
+                <texture colordiffuse="Kozie.Edge">kozie/white.png</texture>
+            </control>
+            <control type="group">
+                <visible>$PARAM[categories]</visible>
+                <control type="grouplist" id="3">
+                    <left>Kozie.Page.Left</left>
+                    <top>Kozie.Form.ListTop</top>
+                    <width>Kozie.Settings.MenuW</width>
+                    <height>Kozie.Form.MenuH</height>
+                    <itemgap>Kozie.Item.Gap</itemgap>
+                    <onright>5</onright>
+                    <onup>9001</onup>
+                </control>
+                <control type="image">
+                    <left>Kozie.Settings.SplitLeft</left>
+                    <top>Kozie.Settings.SplitTop</top>
+                    <width>Kozie.Settings.Rule</width>
+                    <height>Kozie.Settings.SplitH</height>
+                    <texture colordiffuse="Kozie.Edge">kozie/white.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <left>Kozie.Settings.PanelLeft</left>
+                <animation effect="slide" end="-490,0" time="0" condition="!$PARAM[categories]">Conditional</animation>
+                <control type="grouplist" id="5">
+                    <top>Kozie.Form.ListTop</top>
+                    <width>Kozie.Settings.PanelW</width>
+                    <height>Kozie.Form.ListH</height>
+                    <itemgap>Kozie.Form.Gap</itemgap>
+                    <onleft>3</onleft>
+                    <onup>9001</onup>
+                    <include>Kozie.Scroll</include>
+                </control>
+                <control type="textbox" id="6">
+                    <top>Kozie.Form.DescTop</top>
+                    <width>Kozie.Settings.PanelW</width>
+                    <height>Kozie.Form.DescH</height>
+                    <font>Kozie.Small</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                </control>
+            </control>
+            <include>Kozie.Form.Templates</include>
+        </definition>
+    </include>
+
+    <!-- What Kodi copies: one of each, hidden until copied. Rows are tiles like Kozie's lists:
+         raised at rest, white with dark text under focus. -->
+    <include name="Kozie.Form.Templates">
+        <control type="button" id="7">
+            <width>Kozie.Settings.PanelW</width>
+            <height>Kozie.Form.RowH</height>
+            <align>left</align>
+            <font>Kozie.Body</font>
+            <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
+            <include>Kozie.Button.Look</include>
+        </control>
+        <control type="radiobutton" id="8">
+            <width>Kozie.Settings.PanelW</width>
+            <height>Kozie.Form.RowH</height>
+            <align>left</align>
+            <font>Kozie.Body</font>
+            <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
+            <radioposx>Kozie.Form.SwitchLeft</radioposx>
+            <radiowidth>Kozie.Form.SwitchW</radiowidth>
+            <radioheight>Kozie.Form.SwitchH</radioheight>
+            <textureradioonfocus>kozie/switch-on.png</textureradioonfocus>
+            <textureradioonnofocus>kozie/switch-on.png</textureradioonnofocus>
+            <textureradioofffocus>kozie/switch-off.png</textureradioofffocus>
+            <textureradiooffnofocus>kozie/switch-off.png</textureradiooffnofocus>
+            <include>Kozie.Button.Look</include>
+        </control>
+        <control type="spincontrolex" id="9">
+            <width>Kozie.Settings.PanelW</width>
+            <height>Kozie.Form.RowH</height>
+            <align>left</align>
+            <font>Kozie.Body</font>
+            <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
+            <spinwidth>Kozie.Form.Arrow</spinwidth>
+            <spinheight>Kozie.Form.Arrow</spinheight>
+            <textureup colordiffuse="Kozie.TextDim">kozie/chevron-right.png</textureup>
+            <texturedown colordiffuse="Kozie.TextDim">kozie/chevron-left.png</texturedown>
+            <textureupfocus colordiffuse="Kozie.Ground">kozie/chevron-right.png</textureupfocus>
+            <texturedownfocus colordiffuse="Kozie.Ground">kozie/chevron-left.png</texturedownfocus>
+            <textureupdisabled colordiffuse="Kozie.Edge">kozie/chevron-right.png</textureupdisabled>
+            <texturedowndisabled colordiffuse="Kozie.Edge">kozie/chevron-left.png</texturedowndisabled>
+            <include>Kozie.Button.Look</include>
+        </control>
+        <control type="button" id="10">
+            <width>Kozie.Settings.MenuW</width>
+            <height>Kozie.Settings.ItemH</height>
+            <align>left</align>
+            <font>Kozie.Title</font>
+            <textoffsetx>Kozie.Settings.MenuTextLeft</textoffsetx>
+            <include>Kozie.Button.Look</include>
+        </control>
+        <control type="image" id="11">
+            <width>Kozie.Settings.PanelW</width>
+            <height>Kozie.Form.SepH</height>
+            <texture colordiffuse="Kozie.Edge">kozie/white.png</texture>
+        </control>
+        <control type="edit" id="12">
+            <width>Kozie.Settings.PanelW</width>
+            <height>Kozie.Form.RowH</height>
+            <align>left</align>
+            <font>Kozie.Body</font>
+            <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
+            <include>Kozie.Button.Look</include>
+        </control>
+        <control type="sliderex" id="13">
+            <width>Kozie.Settings.PanelW</width>
+            <height>Kozie.Form.RowH</height>
+            <align>left</align>
+            <font>Kozie.Body</font>
+            <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
+            <sliderwidth>Kozie.Form.SliderW</sliderwidth>
+            <sliderheight>Kozie.Form.Nib</sliderheight>
+            <!-- Only the track's middle stretches: its rounded ends meet the knob as drawn. -->
+            <texturesliderbar border="Kozie.Form.SliderEnd,0,Kozie.Form.SliderEnd,0" colordiffuse="Kozie.ButtonMain">kozie/slider.png</texturesliderbar>
+            <textureslidernib>kozie/slider-knob.png</textureslidernib>
+            <textureslidernibfocus>kozie/slider-knob.png</textureslidernibfocus>
+            <include>Kozie.Button.Look</include>
+        </control>
+        <control type="label" id="14">
+            <width>Kozie.Settings.PanelW</width>
+            <height>Kozie.Form.GroupH</height>
+            <aligny>bottom</aligny>
+            <font>Kozie.Meta</font>
+            <textcolor>Kozie.TextDim</textcolor>
+        </control>
+        <control type="colorbutton" id="15">
+            <width>Kozie.Settings.PanelW</width>
+            <height>Kozie.Form.RowH</height>
+            <align>left</align>
+            <font>Kozie.Body</font>
+            <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
+            <colorwidth>Kozie.Form.Colour</colorwidth>
+            <colorheight>Kozie.Form.Colour</colorheight>
+            <colorposx>Kozie.Form.SwitchLeft</colorposx>
+            <include>Kozie.Button.Look</include>
+        </control>
+    </include>
+
+    <!-- One tile in Kodi's settings menu (Settings.xml): raised at rest, white under focus. -->
+    <include name="Kozie.Hub.Tile">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Hub.TileW</width>
+                <height>Kozie.Hub.TileH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>Kozie.Hub.TileW</width>
+                <height>Kozie.Hub.TileH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="group">
+                <visible>!$PARAM[focused]</visible>
+                <include content="Kozie.Hub.Words">
+                    <param name="colour" value="Kozie.Text"/>
+                    <param name="dim" value="Kozie.TextDim"/>
+                </include>
+            </control>
+            <control type="group">
+                <visible>$PARAM[focused]</visible>
+                <include content="Kozie.Hub.Words">
+                    <param name="colour" value="Kozie.Ground"/>
+                    <param name="dim" value="Kozie.Ground"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="Kozie.Hub.Words">
+        <param name="colour"/>
+        <param name="dim"/>
+        <definition>
+            <control type="label">
+                <left>Kozie.Hub.IconInset</left>
+                <top>Kozie.Hub.IconInset</top>
+                <width>Kozie.Hub.Icon</width>
+                <height>Kozie.Hub.Icon</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.IconLarge</font>
+                <textcolor>$PARAM[colour]</textcolor>
+                <label>$INFO[ListItem.Property(glyph)]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Hub.TextLeft</left>
+                <top>Kozie.Hub.NameTop</top>
+                <width>Kozie.Hub.TextW</width>
+                <height>Kozie.Hub.NameH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>$PARAM[colour]</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="textbox">
+                <left>Kozie.Hub.TextLeft</left>
+                <top>Kozie.Hub.AboutTop</top>
+                <width>Kozie.Hub.TextW</width>
+                <height>Kozie.Hub.AboutH</height>
+                <font>Kozie.Small</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Addon.Row: one add-on (or folder) in the add-on browser: its icon on a dark square
+        (a puzzle piece when Kodi offers only its own stock picture), the name, a line about it,
+        and Kodi's note on the right (version, Enabled, Update available...).
+          focused  condition for the focus look
+    -->
+    <include name="Kozie.Addon.Row">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Addons.W</width>
+                <height>Kozie.Addons.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>Kozie.Addons.W</width>
+                <height>Kozie.Addons.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="group">
+                <left>Kozie.Addons.IconInset</left>
+                <top>Kozie.Addons.IconInset</top>
+                <control type="image">
+                    <width>Kozie.Addons.Icon</width>
+                    <height>Kozie.Addons.Icon</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
+                </control>
+                <control type="image">
+                    <width>Kozie.Addons.Icon</width>
+                    <height>Kozie.Addons.Icon</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$VAR[Kozie.Addon.Icon]</texture>
+                    <visible>!$EXP[Kozie.Addon.StockIcon]</visible>
+                </control>
+                <control type="label">
+                    <width>Kozie.Addons.Icon</width>
+                    <height>Kozie.Addons.Icon</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.IconLarge</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>&#xf12e;</label>
+                    <visible>$EXP[Kozie.Addon.StockIcon]</visible>
+                </control>
+            </control>
+            <control type="group">
+                <visible>!$PARAM[focused]</visible>
+                <include content="Kozie.Addon.Words">
+                    <param name="colour" value="Kozie.Text"/>
+                    <param name="dim" value="Kozie.TextDim"/>
+                </include>
+            </control>
+            <control type="group">
+                <visible>$PARAM[focused]</visible>
+                <include content="Kozie.Addon.Words">
+                    <param name="colour" value="Kozie.Ground"/>
+                    <param name="dim" value="Kozie.Ground"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="Kozie.Addon.Words">
+        <param name="colour"/>
+        <param name="dim"/>
+        <definition>
+            <control type="label">
+                <left>Kozie.Addons.TextLeft</left>
+                <top>Kozie.Addons.NameTop</top>
+                <width>Kozie.Addons.TextW</width>
+                <height>Kozie.Addons.NameH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>$PARAM[colour]</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!String.IsEmpty(ListItem.AddonSummary)</visible>
+            </control>
+            <!-- A folder has no line about it: its name sits in the middle of the row. -->
+            <control type="label">
+                <left>Kozie.Addons.TextLeft</left>
+                <width>Kozie.Addons.TextW</width>
+                <height>Kozie.Addons.RowH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>$PARAM[colour]</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>String.IsEmpty(ListItem.AddonSummary)</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Addons.TextLeft</left>
+                <top>Kozie.Addons.AboutTop</top>
+                <width>Kozie.Addons.TextW</width>
+                <height>Kozie.Addons.AboutH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <label>$INFO[ListItem.AddonSummary]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Addons.SideLeft</left>
+                <width>Kozie.Addons.SideW</width>
+                <height>Kozie.Addons.RowH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+            </control>
+        </definition>
+    </include>
+    <!-- An add-on's icon: Kodi keeps the real one in thumb (its "icon" is a stock picture). -->
+    <variable name="Kozie.Addon.Icon">
+        <value condition="!String.IsEmpty(ListItem.Thumb)">$INFO[ListItem.Thumb]</value>
+        <value>$INFO[ListItem.Icon]</value>
+    </variable>
+    <!-- Kodi's own stock pictures for its add-on folders aren't in Kozie: show a puzzle piece. -->
+    <expression name="Kozie.Addon.StockIcon">String.IsEmpty(ListItem.Thumb) + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]</expression>
+
+    <!--
+        Kozie.Plain.Browse: one column of rows (icon, name, a line about it) under the folder's
+        name and a count. The add-on browser, and Kodi's screens Kozie doesn't feature (Programs,
+        Music, Pictures, Games): usable and on-brand, not redesigned.
+          count  what the count is of ("add-ons", "titles")
+        Ids: 50 the list (Kodi's view id).
+    -->
+    <include name="Kozie.Plain.Browse">
+        <param name="count">$LOCALIZE[31141]</param>
+        <definition>
+            <control type="image">
+                <left>Kozie.Rail.MarkLeft</left>
+                <top>Kozie.Rail.MarkTop</top>
+                <width>Kozie.Rail.Mark</width>
+                <height>Kozie.Rail.Mark</height>
+                <aspectratio>keep</aspectratio>
+                <texture>kozie/mark.png</texture>
+            </control>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.TitleTop</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.TitleH</height>
+                <font>Kozie.Display</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[Container.FolderName]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.CountTop</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.CountH</height>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[Container(50).NumItems,, $PARAM[count]]</label>
+                <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+            </control>
+            <control type="list" id="50">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.Top</top>
+                <width>Kozie.Addons.W</width>
+                <height>Kozie.Addons.H</height>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Addons.W" height="Kozie.Addons.Step">
+                    <include>Kozie.Addon.Row</include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Addons.W" height="Kozie.Addons.Step">
+                    <include content="Kozie.Addon.Row">
+                        <param name="focused" value="Control.HasFocus(50)"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Profile: one person on "Who's watching?": their picture (a person outline when
+        they have none) with a white outline under focus, the name under it.
+    -->
+    <include name="Kozie.Profile">
+        <param name="focused">false</param>
+        <definition>
+            <control type="group">
+                <left>Kozie.Profiles.PicLeft</left>
+                <control type="image">
+                    <width>Kozie.Card.Profile.W</width>
+                    <height>Kozie.Card.Profile.H</height>
+                    <texture colordiffuse="Kozie.Surface" diffuse="kozie/mask-Profile.png">kozie/white.png</texture>
+                </control>
+                <control type="label">
+                    <width>Kozie.Card.Profile.W</width>
+                    <height>Kozie.Card.Profile.H</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.IconLarge</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>&#xf007;</label>
+                </control>
+                <control type="image">
+                    <width>Kozie.Card.Profile.W</width>
+                    <height>Kozie.Card.Profile.H</height>
+                    <aspectratio>scale</aspectratio>
+                    <texture background="true" diffuse="kozie/mask-Profile.png">$VAR[Kozie.Profile.Picture]</texture>
+                </control>
+                <control type="image">
+                    <width>Kozie.Card.Profile.W</width>
+                    <height>Kozie.Card.Profile.H</height>
+                    <texture border="Kozie.Ring.Slice" colordiffuse="Kozie.Text">kozie/ring.png</texture>
+                    <visible>$PARAM[focused]</visible>
+                </control>
+            </control>
+            <control type="label">
+                <top>Kozie.Profiles.NameTop</top>
+                <width>Kozie.Profiles.Step</width>
+                <height>Kozie.Profiles.NameH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <top>Kozie.Profiles.NameTop</top>
+                <width>Kozie.Profiles.Step</width>
+                <height>Kozie.Profiles.NameH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+    <!-- A person's own picture; Kodi's stock one is left out (the outline shows instead). -->
+    <variable name="Kozie.Profile.Picture">
+        <value condition="!String.StartsWith(ListItem.Icon,Default)">$INFO[ListItem.Icon]</value>
+    </variable>
+
+    <!-- One of the page's buttons in the top-right row (OK, Cancel, Defaults, Kodi's level). -->
+    <include name="Kozie.Form.Button">
+        <param name="id"/>
+        <param name="label"/>
+        <definition>
+            <control type="button" id="$PARAM[id]">
+                <width>Kozie.Form.ButtonW</width>
+                <height>Kozie.Key.H</height>
+                <label>$PARAM[label]</label>
+                <include>Kozie.Button.Look</include>
+            </control>
+        </definition>
+    </include>
+</includes>

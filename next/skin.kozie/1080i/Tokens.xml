@@ -188,6 +188,107 @@
     <constant name="Kozie.UpNext.SkipTop">920</constant>
     <constant name="Kozie.UpNext.SkipW">280</constant>
 
+    <!-- Kodi's own settings pages (Includes_Form.xml): Kozie Settings' layout, rows one line high. -->
+    <constant name="Kozie.Form.MenuH">766</constant>
+    <constant name="Kozie.Form.RowH">80</constant>
+    <constant name="Kozie.Form.Gap">12</constant>
+    <constant name="Kozie.Form.ListTop">274</constant>
+    <constant name="Kozie.Form.ListH">640</constant>
+    <constant name="Kozie.Form.GroupH">52</constant>
+    <constant name="Kozie.Form.SepH">2</constant>
+    <constant name="Kozie.Form.DescTop">936</constant>
+    <constant name="Kozie.Form.DescH">104</constant>
+    <constant name="Kozie.Form.ButtonsTop">128</constant>
+    <constant name="Kozie.Form.ButtonsW">1018</constant>
+    <constant name="Kozie.Form.ButtonsLeft">832</constant>
+    <constant name="Kozie.Form.ButtonW">220</constant>
+    <constant name="Kozie.Form.SwitchW">64</constant>
+    <constant name="Kozie.Form.SwitchH">36</constant>
+    <constant name="Kozie.Form.SwitchLeft">1094</constant>
+    <constant name="Kozie.Form.Arrow">32</constant>
+    <constant name="Kozie.Form.SliderW">360</constant>
+    <constant name="Kozie.Form.Nib">28</constant>
+    <constant name="Kozie.Form.SliderEnd">14</constant>
+    <constant name="Kozie.Form.Colour">40</constant>
+
+    <!-- Kodi's settings menu (Settings.xml): tiles three across, each an icon, a name, a line. -->
+    <constant name="Kozie.Hub.Top">274</constant>
+    <constant name="Kozie.Hub.W">1704</constant>
+    <constant name="Kozie.Hub.H">780</constant>
+    <constant name="Kozie.Hub.TileW">544</constant>
+    <constant name="Kozie.Hub.TileH">172</constant>
+    <constant name="Kozie.Hub.StepW">568</constant>
+    <constant name="Kozie.Hub.StepH">196</constant>
+    <constant name="Kozie.Hub.IconInset">28</constant>
+    <constant name="Kozie.Hub.Icon">64</constant>
+    <constant name="Kozie.Hub.TextLeft">116</constant>
+    <constant name="Kozie.Hub.TextW">400</constant>
+    <constant name="Kozie.Hub.NameTop">30</constant>
+    <constant name="Kozie.Hub.NameH">48</constant>
+    <constant name="Kozie.Hub.AboutTop">80</constant>
+    <constant name="Kozie.Hub.AboutH">68</constant>
+
+    <!-- Add-on browser (AddonBrowser.xml): one column of rows, icon, name, a line about it. -->
+    <constant name="Kozie.Addons.W">1400</constant>
+    <constant name="Kozie.Addons.H">860</constant>
+    <constant name="Kozie.Addons.RowH">104</constant>
+    <constant name="Kozie.Addons.Step">116</constant>
+    <constant name="Kozie.Addons.IconInset">12</constant>
+    <constant name="Kozie.Addons.Icon">80</constant>
+    <constant name="Kozie.Addons.TextLeft">116</constant>
+    <constant name="Kozie.Addons.TextW">1000</constant>
+    <constant name="Kozie.Addons.NameTop">12</constant>
+    <constant name="Kozie.Addons.NameH">44</constant>
+    <constant name="Kozie.Addons.AboutTop">56</constant>
+    <constant name="Kozie.Addons.AboutH">36</constant>
+    <constant name="Kozie.Addons.SideLeft">1120</constant>
+    <constant name="Kozie.Addons.SideW">250</constant>
+    <!-- Add-on details (DialogAddonInfo.xml). -->
+    <constant name="Kozie.AddonInfo.Top">150</constant>
+    <constant name="Kozie.AddonInfo.Icon">240</constant>
+    <constant name="Kozie.AddonInfo.TextLeft">444</constant>
+    <constant name="Kozie.AddonInfo.TextW">1300</constant>
+    <constant name="Kozie.AddonInfo.NameH">72</constant>
+    <constant name="Kozie.AddonInfo.ByTop">226</constant>
+    <constant name="Kozie.AddonInfo.ByH">44</constant>
+    <constant name="Kozie.AddonInfo.SummaryTop">288</constant>
+    <constant name="Kozie.AddonInfo.SummaryH">48</constant>
+    <constant name="Kozie.AddonInfo.TextTop">456</constant>
+    <constant name="Kozie.AddonInfo.TextH">380</constant>
+    <constant name="Kozie.AddonInfo.ButtonsTop">904</constant>
+    <constant name="Kozie.AddonInfo.ButtonsW">1704</constant>
+    <constant name="Kozie.AddonInfo.ButtonW">216</constant>
+    <constant name="Kozie.AddonInfo.AutoW">300</constant>
+
+    <!-- Who's watching? (LoginScreen.xml): pictures in a centred row, names under them. -->
+    <constant name="Kozie.Card.Profile.W">200</constant>
+    <constant name="Kozie.Card.Profile.H">200</constant>
+    <constant name="Kozie.Profiles.HeadTop">300</constant>
+    <constant name="Kozie.Profiles.HeadH">80</constant>
+    <constant name="Kozie.Profiles.Top">440</constant>
+    <constant name="Kozie.Profiles.Left">310</constant>
+    <constant name="Kozie.Profiles.W">1300</constant>
+    <constant name="Kozie.Profiles.H">300</constant>
+    <constant name="Kozie.Profiles.Step">260</constant>
+    <constant name="Kozie.Profiles.PicLeft">30</constant>
+    <constant name="Kozie.Profiles.NameTop">216</constant>
+    <constant name="Kozie.Profiles.NameH">48</constant>
+    <!-- How far the row slides right for fewer than five people, so it stays centred. -->
+    <constant name="Kozie.Profiles.Shift1">520</constant>
+    <constant name="Kozie.Profiles.Shift2">390</constant>
+    <constant name="Kozie.Profiles.Shift3">260</constant>
+    <constant name="Kozie.Profiles.Shift4">130</constant>
+    <!-- File manager (FileManager.xml): two columns. -->
+    <constant name="Kozie.Files.W">800</constant>
+    <constant name="Kozie.Files.RightLeft">1000</constant>
+    <constant name="Kozie.Files.PathTop">200</constant>
+    <constant name="Kozie.Files.PathH">40</constant>
+    <constant name="Kozie.Files.Top">256</constant>
+    <constant name="Kozie.Files.H">800</constant>
+    <constant name="Kozie.Files.LabelW">580</constant>
+    <constant name="Kozie.Files.Label2Left">600</constant>
+    <constant name="Kozie.Files.Label2W">176</constant>
+
     <!-- Browse grid: the page title, a count, then posters eight across. -->
     <constant name="Kozie.Grid.TitleTop">56</constant>
     <constant name="Kozie.Grid.TitleH">80</constant>

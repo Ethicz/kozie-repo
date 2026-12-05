@@ -237,6 +237,18 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
 
+**M6, built (4 Dec 2026, night), waiting on a TV check** (next/screens/kodi-screens.md):
+- Settings pages: any add-on's settings, Kodi's settings categories and Kodi's small settings
+  dialogs share one layout in Kozie Settings' style (categories left, rows right with values,
+  switches, < > choices and sliders, help line, Defaults / Cancel / OK top right).
+- Kodi settings menu as tiles with plain descriptions; the add-on browser and add-on details;
+  "Who's watching?"; Programs, Music, Pictures and Games in one plain list layout; the file
+  manager in two columns.
+- Kozie Settings > More gains "Kodi settings" and "Add-ons" (Kozie Helper, hub.py).
+- Slider: a thin track with round ends that meets its knob; the knob has a dark rim so it shows
+  on the white focused row too (Jimmy, 4 Dec: "make sure the settings slider radius is connected").
+- Not checked on the test copy: Music, Pictures and Games (nothing there to browse).
+
 **M4, built (4 Dec 2026, night), waiting on a TV check** (next/screens/player.md):
 - Player controls: show and episode (or year) and the chapter top left, clock and "Ends at" top
   right; a bar with red progress over grey loaded-ahead and a mark per chapter; elapsed, "Paused",

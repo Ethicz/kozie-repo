@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Any add-on's settings (TMDb Helper, Seren, Up Next...): Kozie's settings page.
+    Layout and ids: Kozie.Form (Includes_Form.xml). 28 OK, 29 Cancel, 30 Defaults.
+-->
+<window>
+    <defaultcontrol>3</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <include content="Kozie.Form">
+            <include content="Kozie.Form.Button">
+                <param name="id" value="30"/>
+                <param name="label" value="$LOCALIZE[31113]"/>
+            </include>
+            <include content="Kozie.Form.Button">
+                <param name="id" value="29"/>
+                <param name="label" value="$LOCALIZE[31112]"/>
+            </include>
+            <include content="Kozie.Form.Button">
+                <param name="id" value="28"/>
+                <param name="label" value="$LOCALIZE[31111]"/>
+            </include>
+        </include>
+    </controls>
+</window>

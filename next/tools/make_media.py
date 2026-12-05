@@ -24,7 +24,8 @@ EDGE = 2            # a panel's or card's thin border
 RING = 4            # focus ring thickness
 DOT = 12            # the "on" mark on a toggle key (Shift, Caps, Symbols)
 CARDS = {"Poster": (192, 288), "Wide": (384, 216), "Tile": (288, 160),
-         "Person": (192, 288)}   # a cast photo: poster-sized, with a name and character under it
+         "Person": (192, 288),
+         "Profile": (200, 200)}  # a picture on "Who's watching?"   # a cast photo: poster-sized, with a name and character under it
 SCALE = 4           # draw large, shrink: smooth corners without a blur
 SPINNER, SPINNER_WIDTH = 64, 6   # loading spinner size and ring width
 SWITCH, KNOB = (64, 36), 28      # on/off switch in Kozie Settings
@@ -43,6 +44,70 @@ def rounded(size, radius, outline=0):
     img = Image.new("RGBA", size, (255, 255, 255, 0))
     img.putalpha(alpha)
     return img
+
+
+def palette(*names):
+    """Colours from colors/defaults.xml, as RGBA, for the few pictures that must carry their own
+    colour (Kodi draws a radio button's state as one picture and can't tint its parts apart)."""
+    import re
+    text = (OUT.parents[1] / "colors" / "defaults.xml").read_text()
+    out = []
+    for name in names:
+        argb = re.search(r'name="Kozie\.%s">([0-9A-Fa-f]{8})<' % name, text).group(1)
+        out.append(tuple(int(argb[i:i + 2], 16) for i in (2, 4, 6, 0)))
+    return out
+
+
+def switch(on):
+    """The settings switch as one picture: a pill with its knob at the right (on) or left (off)."""
+    track_colour, knob_colour = palette("Red" if on else "ButtonMain", "Text")
+    big = (SWITCH[0] * SCALE, SWITCH[1] * SCALE)
+    img = Image.new("RGBA", big, (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((0, 0, big[0] - 1, big[1] - 1), radius=big[1] // 2, fill=track_colour)
+    gap = (SWITCH[1] - KNOB) // 2 * SCALE
+    k = KNOB * SCALE
+    x = big[0] - gap - k if on else gap
+    d.ellipse((x, gap, x + k, gap + k), fill=knob_colour)
+    return img.resize(SWITCH, Image.LANCZOS)
+
+
+def slider_track():
+    """A settings slider's track: an 8 px pill centred in the knob's height, so the knob sits on
+    it. The skin stretches only its middle (border 14,0,14,0), so the rounded ends stay round."""
+    h, track = KNOB, 8
+    img = Image.new("RGBA", (64 * SCALE, h * SCALE), (0, 0, 0, 0))
+    top = (h - track) // 2 * SCALE
+    ImageDraw.Draw(img).rounded_rectangle((0, top, 64 * SCALE - 1, top + track * SCALE - 1),
+                                          radius=track * SCALE // 2, fill=(255, 255, 255, 255))
+    return img.resize((64, h), Image.LANCZOS)
+
+
+def slider_knob():
+    """The settings slider's knob: white with a thin dark rim, so it reads on a dark row and on
+    the white focused one alike (Kodi tints a focused slider's knob the same as any other)."""
+    fill, rim = palette("Text", "Ground")
+    big, edge = KNOB * SCALE, 3 * SCALE
+    img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse((0, 0, big - 1, big - 1), fill=rim)
+    d.ellipse((edge, edge, big - 1 - edge, big - 1 - edge), fill=fill)
+    return img.resize((KNOB, KNOB), Image.LANCZOS)
+
+
+def chevron(pointing):
+    """A small open arrow, < or >, for option pickers (tinted in the skin)."""
+    size, w = 32 * SCALE, 4 * SCALE
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    a, b, c = (0.62, 0.22), (0.38, 0.5), (0.62, 0.78)
+    if pointing == "right":
+        a, b, c = (1 - a[0], a[1]), (1 - b[0], b[1]), (1 - c[0], c[1])
+    pts = [(x * size, y * size) for x, y in (a, b, c)]
+    d.line(pts, fill=(255, 255, 255, 255), width=w, joint="curve")
+    for p in (pts[0], pts[2]):
+        d.ellipse((p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2), fill=(255, 255, 255, 255))
+    return img.resize((32, 32), Image.LANCZOS)
 
 
 def spinner(size, width):
@@ -112,6 +177,12 @@ def main():
     spinner((SPINNER, SPINNER), SPINNER_WIDTH).save(OUT / "spinner.png")
     rounded(SWITCH, SWITCH[1] // 2).save(OUT / "switch.png")       # on/off track (a pill)
     rounded((KNOB, KNOB), KNOB // 2).save(OUT / "knob.png")         # its knob
+    switch(True).save(OUT / "switch-on.png")                       # Kodi's own settings: one picture each
+    switch(False).save(OUT / "switch-off.png")
+    slider_track().save(OUT / "slider.png")                        # settings slider: a thin pill, ends kept
+    slider_knob().save(OUT / "slider-knob.png")                    # its knob
+    chevron("left").save(OUT / "chevron-left.png")
+    chevron("right").save(OUT / "chevron-right.png")
     for name, (char, colour) in NOTE_ICONS.items():
         glyph(char, colour).save(MEDIA / name)
     gradient((256, 8), horizontal=True).save(OUT / "fade-left.png")

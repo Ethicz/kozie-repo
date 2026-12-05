@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The add-on browser (Kozie Settings > More > Add-ons, or Kodi settings > Add-ons): the folder's
+    name and a count, then one column of add-ons, each with its icon, name and a line about it.
+    OK on an add-on opens its details (DialogAddonInfo.xml); Back goes up a folder (Kodi's own).
+    Ids: 50 the list (Kodi's view id).
+-->
+<window>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <controls>
+        <include>Kozie.Plain.Browse</include>
+    </controls>
+</window>
