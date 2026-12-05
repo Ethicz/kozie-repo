@@ -83,6 +83,12 @@ These are the review rules. A change that breaks one doesn't merge.
   the middle. The side menu is not a floating panel (Jimmy, 4 Dec: the package only showed it as
   an example): its strip widens in place to show the labels and the page darkens beyond it.
 - Kozie Settings is one screen (Kozie Helper's window, restyled to the new tokens).
+- Korean, Japanese and Chinese: Inter can't draw them (they showed as boxes). A second font set,
+  "Kozie, all languages", uses Kodi's own arial.ttf (installed with every Kodi) in the same
+  styles; Kozie Settings > Look > "Korean, Japanese and Chinese text" switches to it, and Kodi
+  picks it itself for a menu language that needs it. Bigger text (M7) will need the same pair.
+- Seren stays its own add-on, themed to look like Kozie (Kozie Theme for Seren). Its
+  source-finding is not built into Kozie (decided 4 Dec, late).
 - Light on memory: no blur, no preloading off-screen cards, one background image at a time.
 
 ## Dependencies
@@ -275,6 +281,13 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
 - Heights keep Kozie Helper's subtitle lift right: full controls' bar at 17% from the bottom
   (lift 19%), bar alone at 11% (lift 13.5%).
 - Tested on the test copy with an 8-chapter video carrying 5 audio and 9 subtitle tracks.
+- Language flags (Jimmy, 4 Dec, late): a small flag before each language in Audio and Subtitles
+  and in subtitle search results. Each language gets its usual country (English the US, Korean
+  Korea) and a region in the track overrides it ("Spanish (Latin America)" Mexico, "Portuguese
+  (Brazil)" Brazil, "English (UK)" the UK). Kozie Helper flags.py decides; tools/make_flags.py
+  makes the pictures from flag-icons (MIT, licence shipped beside them). The track sheet is a
+  flag wider so names keep their room; a long name scrolls on the focused row. Subtitle search
+  flags not yet seen: no subtitle service on the test copy.
 
 **M3, built (4 Dec 2026, evening), waiting on a TV check** (next/screens/title-page.md):
 - OK on a film or show opens its title page (Kodi's info screen, DialogVideoInfo.xml): Home's

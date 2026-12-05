@@ -465,3 +465,11 @@ msgstr ""
 msgctxt "#31191"
 msgid "item"
 msgstr ""
+
+msgctxt "#31390"
+msgid "Kozie"
+msgstr ""
+
+msgctxt "#31391"
+msgid "Kozie, all languages"
+msgstr ""

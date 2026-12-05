@@ -153,8 +153,13 @@
     <constant name="Kozie.Tracks.ListH">440</constant>
     <!-- Its rows: short names, longer notes ("Commentary  •  5.1"). -->
     <constant name="Kozie.Tracks.LabelW">276</constant>
-    <constant name="Kozie.Tracks.Label2Left">292</constant>
+    <constant name="Kozie.Tracks.Label2Left">356</constant>
     <constant name="Kozie.Tracks.Label2W">256</constant>
+    <!-- Wider than other sheets by a flag and its gap, so names keep their room. -->
+    <constant name="Kozie.Tracks.Left">1130</constant>
+    <constant name="Kozie.Tracks.W">772</constant>
+    <constant name="Kozie.Tracks.InnerW">684</constant>
+    <constant name="Kozie.Tracks.TickLeft">620</constant>
     <!-- Chapters (VideoOSDBookmarks.xml): a strip of stills along the bottom. -->
     <constant name="Kozie.Chapters.Top">648</constant>
     <constant name="Kozie.Chapters.HeadingH">56</constant>
@@ -322,7 +327,7 @@
     <constant name="Kozie.Subs.NameH">36</constant>
     <constant name="Kozie.Subs.FileTop">42</constant>
     <constant name="Kozie.Subs.FileH">28</constant>
-    <constant name="Kozie.Subs.TextW">460</constant>
+    <constant name="Kozie.Subs.TextW">396</constant>
     <constant name="Kozie.Subs.NoteLeft">484</constant>
     <constant name="Kozie.Subs.NoteW">112</constant>
     <!-- Volume (DialogVolumeBar.xml, DialogMuteBug.xml): a small panel at the top right. -->
@@ -469,6 +474,12 @@
     <constant name="Kozie.Item.Label2W">136</constant>
     <constant name="Kozie.Item.TickLeft">556</constant>
     <constant name="Kozie.Item.TickW">48</constant>
+    <!-- A language's flag at the start of a row (media/kozie/flags, tools/make_flags.py), and
+         where the row's text starts after it. -->
+    <constant name="Kozie.Flag.W">48</constant>
+    <constant name="Kozie.Flag.H">36</constant>
+    <constant name="Kozie.Flag.Top">18</constant>
+    <constant name="Kozie.Item.FlagTextLeft">88</constant>
     <!-- A detailed row (the source picker): picture, name, details line. 88 high, 16 apart. -->
     <constant name="Kozie.Detail.H">88</constant>
     <constant name="Kozie.Detail.Step">104</constant>

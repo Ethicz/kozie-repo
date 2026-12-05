@@ -142,6 +142,9 @@
           focused  condition for the focus look
           labelw, label2left, label2w  how the row splits between the label and the detail
           w        the row's width (default a sheet's)
+          A long name or detail scrolls while its row has focus.
+          flag     a flag picture before the label (a language's), textleft where the label then
+                   starts (Kozie.Item.FlagTextLeft), tickleft where the tick sits in a wider row
     -->
     <!-- The options menu's heading: "Options", unless a button asked for its own. -->
     <variable name="Kozie.Menu.Heading">
@@ -155,6 +158,9 @@
         <param name="labelw">Kozie.Item.LabelW</param>
         <param name="label2left">Kozie.Item.Label2Left</param>
         <param name="label2w">Kozie.Item.Label2W</param>
+        <param name="flag"></param>
+        <param name="textleft">Kozie.Item.TextLeft</param>
+        <param name="tickleft">Kozie.Item.TickLeft</param>
         <definition>
             <control type="image">
                 <width>$PARAM[w]</width>
@@ -168,8 +174,15 @@
                 <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
                 <visible>$PARAM[focused]</visible>
             </control>
-            <control type="label">
+            <control type="image">
                 <left>Kozie.Item.TextLeft</left>
+                <top>Kozie.Flag.Top</top>
+                <width>Kozie.Flag.W</width>
+                <height>Kozie.Flag.H</height>
+                <texture>$PARAM[flag]</texture>
+            </control>
+            <control type="label">
+                <left>$PARAM[textleft]</left>
                 <width>$PARAM[labelw]</width>
                 <height>Kozie.Item.H</height>
                 <aligny>center</aligny>
@@ -180,13 +193,14 @@
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="label">
-                <left>Kozie.Item.TextLeft</left>
+                <left>$PARAM[textleft]</left>
                 <width>$PARAM[labelw]</width>
                 <height>Kozie.Item.H</height>
                 <aligny>center</aligny>
                 <font>Kozie.Body</font>
                 <textcolor>Kozie.Ground</textcolor>
                 <selectedcolor>Kozie.Ground</selectedcolor>
+                <scroll>true</scroll>
                 <label>$INFO[ListItem.Label]</label>
                 <visible>$PARAM[focused]</visible>
             </control>
@@ -211,11 +225,12 @@
                 <font>Kozie.Meta</font>
                 <textcolor>Kozie.Ground</textcolor>
                 <selectedcolor>Kozie.Ground</selectedcolor>
+                <scroll>true</scroll>
                 <label>$INFO[ListItem.Label2]</label>
                 <visible>$PARAM[focused]</visible>
             </control>
             <control type="label">
-                <left>Kozie.Item.TickLeft</left>
+                <left>$PARAM[tickleft]</left>
                 <width>Kozie.Item.TickW</width>
                 <height>Kozie.Item.H</height>
                 <align>center</align>
@@ -227,7 +242,7 @@
                 <visible>ListItem.IsSelected + !$PARAM[focused]</visible>
             </control>
             <control type="label">
-                <left>Kozie.Item.TickLeft</left>
+                <left>$PARAM[tickleft]</left>
                 <width>Kozie.Item.TickW</width>
                 <height>Kozie.Item.H</height>
                 <align>center</align>

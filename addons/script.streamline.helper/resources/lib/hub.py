@@ -85,10 +85,15 @@ def options(section):
         c, cs = _onoff(appearance.high_contrast_on())
         m, ms = _onoff(appearance.reduce_motion_on())
         size, _ = appearance.subtitle_size()
-        return [_opt("subsize", "Subtitle size", size, "Small, Medium, Large or Extra large. Also in the player's Subtitles list."),
-                _opt("bigtext", "Bigger text", b, "Makes every word on screen larger. Kodi reloads the screen.", bs),
-                _opt("contrast", "High contrast", c, "Stronger colours for easier reading. Kodi reloads the screen.", cs),
-                _opt("motion", "Reduce motion", m, "Stops sliding and drifting backgrounds.", ms)]
+        out = [_opt("subsize", "Subtitle size", size, "Small, Medium, Large or Extra large. Also in the player's Subtitles list."),
+               _opt("bigtext", "Bigger text", b, "Makes every word on screen larger. Kodi reloads the screen.", bs),
+               _opt("contrast", "High contrast", c, "Stronger colours for easier reading. Kodi reloads the screen.", cs),
+               _opt("motion", "Reduce motion", m, "Stops sliding and drifting backgrounds.", ms)]
+        if appearance.all_languages_available():
+            a, as_ = _onoff(appearance.all_languages_on())
+            out.append(_opt("alllang", "Korean, Japanese and Chinese text", a,
+                            "Shows every language, in a plainer font. Kodi reloads the screen.", as_))
+        return out
     if section == "more":
         out = [_opt("wizard", "Run setup again", "", "The first-time setup, from the start."),
                _opt("connections", "Players and connected services", "", "What is installed and working."),
@@ -102,7 +107,7 @@ def options(section):
 
 
 # Options that reload the skin or restart setup: the screen closes first, then they run.
-CLOSE_FIRST = ("bigtext", "contrast", "wizard", "suite")
+CLOSE_FIRST = ("bigtext", "contrast", "alllang", "wizard", "suite")
 
 
 def run(key):
@@ -151,6 +156,8 @@ def run(key):
         menu.big_text()
     elif key == "contrast":
         menu.high_contrast()
+    elif key == "alllang":
+        appearance.set_all_languages(not appearance.all_languages_on())
     elif key == "motion":
         menu.reduce_motion()
     elif key == "wizard":

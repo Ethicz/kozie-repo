@@ -2,26 +2,26 @@
 <!--
     The player's Audio and Subtitles lists (Kozie Helper, tracks.py; this file replaces the
     helper's plain one). A sheet in the bottom-right corner over the playing video, above the
-    player buttons: the heading, then one row per track with its notes and a tick on the one
-    playing. OK switches and the list stays open; Back closes it.
-    Kozie Helper's side: 100 the rows (Label, Label2, selected = playing), window property
-    Kozie.Tracks.Heading.
+    player buttons: the heading, then one row per track (its language's flag, name and notes) and a
+    tick on the one playing. OK switches and the list stays open; Back closes it.
+    Kozie Helper's side: 100 the rows (Label, Label2, property flag = the flag's country,
+    selected = playing), window property Kozie.Tracks.Heading.
 -->
 <window>
     <defaultcontrol>100</defaultcontrol>
     <include>Kozie.Sheet.Motion</include>
     <controls>
         <control type="group">
-            <left>Kozie.Sheet.Left</left>
+            <left>Kozie.Tracks.Left</left>
             <top>Kozie.Tracks.Top</top>
             <include content="Kozie.Panel">
-                <param name="w" value="Kozie.Sheet.W"/>
+                <param name="w" value="Kozie.Tracks.W"/>
                 <param name="h" value="Kozie.Tracks.H"/>
             </include>
             <control type="label">
                 <left>Kozie.Sheet.Inset</left>
                 <top>Kozie.Sheet.HeadingTop</top>
-                <width>Kozie.Sheet.InnerW</width>
+                <width>Kozie.Tracks.InnerW</width>
                 <height>Kozie.Sheet.HeadingH</height>
                 <aligny>center</aligny>
                 <font>Kozie.Heading</font>
@@ -31,24 +31,32 @@
             <control type="list" id="100">
                 <left>Kozie.Sheet.Inset</left>
                 <top>Kozie.Sheet.CountTop</top>
-                <width>Kozie.Sheet.InnerW</width>
+                <width>Kozie.Tracks.InnerW</width>
                 <height>Kozie.Tracks.ListH</height>
                 <onup>100</onup>
                 <ondown>100</ondown>
                 <include>Kozie.Scroll</include>
-                <itemlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                <itemlayout width="Kozie.Tracks.InnerW" height="Kozie.Item.Step">
                     <include content="Kozie.Item">
                         <param name="labelw" value="Kozie.Tracks.LabelW"/>
                         <param name="label2left" value="Kozie.Tracks.Label2Left"/>
                         <param name="label2w" value="Kozie.Tracks.Label2W"/>
+                        <param name="w" value="Kozie.Tracks.InnerW"/>
+                        <param name="flag" value="$INFO[ListItem.Property(flag),kozie/flags/,.png]"/>
+                        <param name="textleft" value="Kozie.Item.FlagTextLeft"/>
+                        <param name="tickleft" value="Kozie.Tracks.TickLeft"/>
                     </include>
                 </itemlayout>
-                <focusedlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                <focusedlayout width="Kozie.Tracks.InnerW" height="Kozie.Item.Step">
                     <include content="Kozie.Item">
                         <param name="focused" value="Control.HasFocus(100)"/>
                         <param name="labelw" value="Kozie.Tracks.LabelW"/>
                         <param name="label2left" value="Kozie.Tracks.Label2Left"/>
                         <param name="label2w" value="Kozie.Tracks.Label2W"/>
+                        <param name="w" value="Kozie.Tracks.InnerW"/>
+                        <param name="flag" value="$INFO[ListItem.Property(flag),kozie/flags/,.png]"/>
+                        <param name="textleft" value="Kozie.Item.FlagTextLeft"/>
+                        <param name="tickleft" value="Kozie.Tracks.TickLeft"/>
                     </include>
                 </focusedlayout>
             </control>

@@ -17,4 +17,23 @@
         <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>30</size></font>
         <font><name>Kozie.IconLarge</name><filename>fa-solid-900.ttf</filename><size>48</size></font>
     </fontset>
+    <!--
+        Korean, Japanese, Chinese and other scripts Inter doesn't draw (K-Drama titles, cast names):
+        the same styles in Kodi's own arial.ttf, which every Kodi installs and which covers them.
+        Kozie Settings > Look > "Korean, Japanese and Chinese text" switches to it; Kodi also picks
+        it by itself for a menu language that needs it (unicode="true").
+    -->
+    <fontset id="All languages" idloc="31391" unicode="true">
+        <font><name>font13</name><filename>arial.ttf</filename><size>30</size></font>
+        <font><name>Kozie.Hero</name><filename>arial.ttf</filename><size>84</size><style>bold</style></font>
+        <font><name>Kozie.Display</name><filename>arial.ttf</filename><size>56</size><style>bold</style></font>
+        <font><name>Kozie.Heading</name><filename>arial.ttf</filename><size>44</size><style>bold</style></font>
+        <font><name>Kozie.Title</name><filename>arial.ttf</filename><size>34</size><style>bold</style></font>
+        <font><name>Kozie.Button</name><filename>arial.ttf</filename><size>30</size><style>bold</style></font>
+        <font><name>Kozie.Body</name><filename>arial.ttf</filename><size>30</size></font>
+        <font><name>Kozie.Meta</name><filename>arial.ttf</filename><size>26</size></font>
+        <font><name>Kozie.Small</name><filename>arial.ttf</filename><size>26</size></font>
+        <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>30</size></font>
+        <font><name>Kozie.IconLarge</name><filename>fa-solid-900.ttf</filename><size>48</size></font>
+    </fontset>
 </fonts>

@@ -92,9 +92,19 @@ class NoArcticFuseFiles(unittest.TestCase):
                  "fade-left.png", "fade-bottom.png"}
         drawn |= {f"mask-{card}.png" for card in ("Poster", "Wide", "Tile", "Person", "Profile")}
         drawn |= {"DefaultIconInfo.png", "DefaultIconWarning.png", "DefaultIconError.png"}
+        flags = SKIN / "media" / "kozie" / "flags"
         for path in (SKIN / "media").rglob("*.png"):
             with self.subTest(image=path.name):
+                if path.parent == flags:
+                    continue  # flag-icons (MIT), made into PNGs by make_flags.py; checked below
                 self.assertIn(path.name, drawn | {"mark.png"})
+
+    def test_flags_are_flag_icons_with_their_licence(self):
+        flags = SKIN / "media" / "kozie" / "flags"
+        self.assertTrue((flags / "LICENSE-flag-icons.txt").exists(), "licence must ship with the flags")
+        for path in flags.iterdir():
+            with self.subTest(file=path.name):
+                self.assertRegex(path.name, r"^(lang-)?[a-z]{2}\.png$|^LICENSE-flag-icons\.txt$")
 
 
 if __name__ == "__main__":

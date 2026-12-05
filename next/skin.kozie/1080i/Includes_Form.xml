@@ -564,8 +564,9 @@
         </definition>
     </include>
 
-    <!-- A subtitle found by a search: language, the file's name under it, and its notes.
-         Kodi's items: Label language, Label2 file, properties hearing_imp and sync. -->
+    <!-- A subtitle found by a search: its language's flag, the language, the file's name under
+         it, and its notes. Kodi's items: Label language, Label2 file, Thumb the language's
+         two-letter code (what subtitle services put there), properties hearing_imp and sync. -->
     <include name="Kozie.Subs.Row">
         <param name="focused">false</param>
         <definition>
@@ -580,6 +581,13 @@
                 <height>Kozie.Item.H</height>
                 <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
                 <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <left>Kozie.Item.TextLeft</left>
+                <top>Kozie.Flag.Top</top>
+                <width>Kozie.Flag.W</width>
+                <height>Kozie.Flag.H</height>
+                <texture>$INFO[ListItem.Thumb,kozie/flags/lang-,.png]</texture>
             </control>
             <control type="group">
                 <visible>!$PARAM[focused]</visible>
@@ -604,7 +612,7 @@
         <param name="scroll">false</param>
         <definition>
             <control type="label">
-                <left>Kozie.Item.TextLeft</left>
+                <left>Kozie.Item.FlagTextLeft</left>
                 <top>Kozie.Subs.NameTop</top>
                 <width>Kozie.Subs.TextW</width>
                 <height>Kozie.Subs.NameH</height>
@@ -614,7 +622,7 @@
                 <label>$INFO[ListItem.Label]</label>
             </control>
             <control type="label">
-                <left>Kozie.Item.TextLeft</left>
+                <left>Kozie.Item.FlagTextLeft</left>
                 <top>Kozie.Subs.FileTop</top>
                 <width>Kozie.Subs.TextW</width>
                 <height>Kozie.Subs.FileH</height>

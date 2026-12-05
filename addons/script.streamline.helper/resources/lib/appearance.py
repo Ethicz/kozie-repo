@@ -41,6 +41,8 @@ USER_FONTS = "special://home/media/Fonts/"
 FONT_SETTING = "lookandfeel.font"
 COLORS_SETTING = "lookandfeel.skincolors"
 FONT_NORMAL, FONT_LARGE = "Default", "Large"
+# Kozie Next: the same styles in Kodi's arial.ttf, for Korean, Japanese and Chinese text.
+FONT_ALL = "All languages"
 COLORS_NORMAL, COLORS_HIGH = "SKINDEFAULT", "High contrast"
 
 
@@ -188,21 +190,51 @@ def apply_subtitle_font():
 
 # ---------------------------------------------------------------- bigger text / high contrast
 
+KOZIE_SKINS = (SKIN, "skin.kozie")
+
+
 def _skin_file(*parts):
+    """A file in the Kozie skin in use (the current Kozie or Kozie Next), else the current Kozie."""
+    current = xbmc.getSkinDir()
     try:
-        base = xbmcvfs.translatePath(xbmcaddon.Addon(SKIN).getAddonInfo("path"))
+        base = xbmcvfs.translatePath(xbmcaddon.Addon(current if current in KOZIE_SKINS else SKIN).getAddonInfo("path"))
     except RuntimeError:
         return ""
     return os.path.join(base, *parts)
 
 
-def large_available():
+def _has_fontset(name):
     path = _skin_file("1080i", "Font.xml")
     try:
         with open(path, "r", encoding="utf-8") as f:
-            return re.search(r'<fontset\s+id="%s"' % FONT_LARGE, f.read()) is not None
+            return re.search(r'<fontset\s+id="%s"' % re.escape(name), f.read()) is not None
     except (OSError, UnicodeDecodeError):
         return False
+
+
+def large_available():
+    return _has_fontset(FONT_LARGE)
+
+
+def all_languages_available():
+    return _has_fontset(FONT_ALL)
+
+
+def all_languages_on():
+    return get(FONT_SETTING) == FONT_ALL
+
+
+def set_all_languages(on):
+    """Switch between Kozie's font and the same styles in a font that draws every script.
+    Kodi reloads the skin. Returns True when Kodi now has what was asked for."""
+    if on and not all_languages_available():
+        return False
+    current = get(FONT_SETTING)
+    if on:
+        return current == FONT_ALL or put(FONT_SETTING, FONT_ALL)
+    if current != FONT_ALL:
+        return True  # never touch any other font set
+    return put(FONT_SETTING, FONT_NORMAL)
 
 
 def contrast_available():

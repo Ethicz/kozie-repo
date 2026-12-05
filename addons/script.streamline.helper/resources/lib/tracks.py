@@ -14,7 +14,7 @@ import re
 import xbmc
 import xbmcgui
 
-from resources.lib import appearance
+from resources.lib import appearance, flags
 from resources.lib.kodi import jsonrpc
 from resources.lib.text import t
 
@@ -66,23 +66,29 @@ def track_label(stream, position, language_name, words):
     return "%s (%s)" % (name, where) if where and where.lower() != name.lower() else name
 
 
-def rows(kind, props, language_name, words, size_name=""):
+def rows(kind, props, language_name, words, size_name="", flag_of=None):
     """Every row the picker shows, top to bottom. Each is a dict: label, label2, action
-    (audio, subtitle, off, size), value (the track index for audio and subtitle) and current."""
+    (audio, subtitle, off, size), value (the track index for audio and subtitle), current, and
+    flag (the country whose flag goes beside a language, "" for none; flag_of(stream) decides)."""
+    flag = flag_of or (lambda stream: "")
     out = []
     if kind == "audio":
         playing = (props.get("currentaudiostream") or {}).get("index")
         for n, s in enumerate(props.get("audiostreams") or [], 1):
             out.append({"label": track_label(s, n, language_name, words), "label2": notes("audio", s, words),
-                        "action": "audio", "value": s.get("index"), "current": s.get("index") == playing})
+                        "action": "audio", "value": s.get("index"), "current": s.get("index") == playing,
+                        "flag": flag(s)})
         return out
     enabled = bool(props.get("subtitleenabled"))
     shown = (props.get("currentsubtitle") or {}).get("index") if enabled else None
-    out.append({"label": words["off"], "label2": "", "action": "off", "value": None, "current": not enabled})
+    out.append({"label": words["off"], "label2": "", "action": "off", "value": None, "current": not enabled,
+                "flag": ""})
     for n, s in enumerate(props.get("subtitles") or [], 1):
         out.append({"label": track_label(s, n, language_name, words), "label2": notes("subtitles", s, words),
-                    "action": "subtitle", "value": s.get("index"), "current": enabled and s.get("index") == shown})
-    out.append({"label": words["size"], "label2": size_name, "action": "size", "value": None, "current": False})
+                    "action": "subtitle", "value": s.get("index"), "current": enabled and s.get("index") == shown,
+                    "flag": flag(s)})
+    out.append({"label": words["size"], "label2": size_name, "action": "size", "value": None, "current": False,
+                "flag": ""})
     return out
 
 
@@ -108,6 +114,11 @@ def _words():
 
 def _language_name(code):
     return xbmc.convertLanguage(code, xbmc.ENGLISH_NAME) or ""
+
+
+def _flag_of(stream):
+    return flags.country(stream.get("language"), stream.get("name"),
+                         lambda code: xbmc.convertLanguage(code, xbmc.ISO_639_1))
 
 
 def _video_player():
@@ -138,7 +149,7 @@ class TrackPicker(xbmcgui.WindowXMLDialog):
 
     def fill(self, first=False):
         size_name = appearance.subtitle_size()[0] if self.kind == "subtitles" else ""
-        self.shown = rows(self.kind, _props(self.player_id), _language_name, _words(), size_name)
+        self.shown = rows(self.kind, _props(self.player_id), _language_name, _words(), size_name, _flag_of)
         lst = self.getControl(self.LIST)
         keep = lst.getSelectedPosition()
         lst.reset()
@@ -147,6 +158,7 @@ class TrackPicker(xbmcgui.WindowXMLDialog):
             li = xbmcgui.ListItem(row["label"], row["label2"])
             li.select(row["current"])   # the skin's list row ticks a selected item
             li.setProperty("action", row["action"])
+            li.setProperty("flag", row.get("flag", ""))
             items.append(li)
         lst.addItems(items)
         if first:
