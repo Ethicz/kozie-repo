@@ -166,7 +166,8 @@ def choose_default_player(kind):
     """Open TMDb Helper's own default-player picker for movies or TV (fixed strings only)."""
     if kind not in ("movie", "tv"):
         return False
-    kodi.builtin("RunScript(%s,set_defaultplayer=%s)" % (TMDB_HELPER, kind), wait=True)
+    # TMDb Helper's picker runs in the background: wait for it, so nothing opens on top of it.
+    kodi.run_and_wait("RunScript(%s,set_defaultplayer=%s)" % (TMDB_HELPER, kind))
     return True
 
 
@@ -191,7 +192,3 @@ def set_thread_limit():
             return False
     return True
 
-
-def update_players():
-    """TMDb Helper's own 'Update players from URL' (asks for the address of a players pack)."""
-    kodi.builtin("RunScript(%s,update_players)" % TMDB_HELPER, wait=True)

@@ -17,7 +17,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.0.3: switch seasons on the season page, which opens on your next episode; TMDb scores on Home and title pages; tidier Kozie Settings.</news>
+        <news>Kozie 2.0.3: centred choice lists, nine browse views, season page with all seasons, Trakt code screen never cut short, setup waits for each step, TMDb scores, tidier settings.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>

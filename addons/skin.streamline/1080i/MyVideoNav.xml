@@ -1,32 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Browse grid: Kodi's Videos window. Genre tiles, My List and any folder from a row open
-    here (see next/screens/browse.md). Back goes up a folder; Kodi handles that itself.
-    Ids: 50 the grid (Kodi's view id), 9000 rail.
+    Browse: Kodi's Videos window. Genre tiles, My List and any folder from a row open here (see
+    next/screens/browse.md). Back goes up a folder; Kodi handles that itself.
+    Nine views (Includes_Browse.xml); the View button at the top right moves to the next one, and
+    Kodi remembers the choice for each kind of folder.
+    Ids: 50-58 the views (Kodi's view ids), 60 the View button, 9000 rail.
 -->
 <window>
     <defaultcontrol>50</defaultcontrol>
-    <views>50</views>
+    <views>50,51,52,53,54,55,56,57,58</views>
     <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <control type="label">
-            <left>Kozie.Page.Left</left>
-            <top>Kozie.Grid.TitleTop</top>
-            <width>Kozie.Grid.W</width>
-            <height>Kozie.Grid.TitleH</height>
-            <font>Kozie.Display</font>
-            <textcolor>Kozie.Text</textcolor>
-            <label>$VAR[Kozie.Browse.Title]</label>
+        <!-- Spotlight views: the focused title big at the top, as on Home. -->
+        <control type="group">
+            <visible>Control.IsVisible(54) | Control.IsVisible(55)</visible>
+            <include>Kozie.Hero</include>
         </control>
-        <control type="label">
-            <left>Kozie.Page.Left</left>
-            <top>Kozie.Grid.CountTop</top>
-            <width>Kozie.Grid.W</width>
-            <height>Kozie.Grid.CountH</height>
-            <font>Kozie.Meta</font>
-            <textcolor>Kozie.TextDim</textcolor>
-            <label>$INFO[Container(50).NumItems,, $LOCALIZE[31030]]</label>
-            <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+        <!-- Showcase: the focused title's picture behind everything, darker on the left. -->
+        <control type="group">
+            <visible>Control.IsVisible(58)</visible>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Move</fadetime>
+                <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+            </control>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Dim">kozie/white.png</texture>
+            </control>
+            <control type="image">
+                <width>Kozie.Hero.FadeW</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Shade">kozie/fade-left.png</texture>
+            </control>
+            <control type="group">
+                <left>Kozie.Showcase.InfoLeft</left>
+                <control type="image">
+                    <top>Kozie.Showcase.LogoTop</top>
+                    <width>Kozie.Showcase.InfoW</width>
+                    <height>Kozie.Showcase.LogoH</height>
+                    <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                    <texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+                </control>
+                <control type="label">
+                    <top>Kozie.Showcase.LogoTop</top>
+                    <width>Kozie.Showcase.InfoW</width>
+                    <height>Kozie.Showcase.LogoH</height>
+                    <aligny>bottom</aligny>
+                    <wrapmultiline>true</wrapmultiline>
+                    <font>Kozie.Display</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
+                </control>
+                <control type="label">
+                    <top>Kozie.Showcase.MetaTop</top>
+                    <width>Kozie.Showcase.InfoW</width>
+                    <height>Kozie.Showcase.MetaH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$VAR[Kozie.Hero.Score]$VAR[Kozie.Hero.Meta]$VAR[Kozie.Hero.Runtime]</label>
+                </control>
+                <control type="textbox">
+                    <top>Kozie.Showcase.PlotTop</top>
+                    <width>Kozie.Showcase.InfoW</width>
+                    <height>Kozie.Showcase.PlotH</height>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$INFO[ListItem.Plot]</label>
+                </control>
+            </control>
+        </control>
+
+        <control type="group">
+            <visible>!$EXP[Kozie.Browse.Featured]</visible>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.TitleTop</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.TitleH</height>
+                <font>Kozie.Display</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$VAR[Kozie.Browse.Title]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.CountTop</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.CountH</height>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[Container.NumItems,, $LOCALIZE[31030]]</label>
+                <visible>Integer.IsGreater(Container.NumItems,0)</visible>
+            </control>
         </control>
         <control type="label">
             <left>Kozie.Page.Left</left>
@@ -36,30 +106,138 @@
             <font>Kozie.Body</font>
             <textcolor>Kozie.TextDim</textcolor>
             <label>$LOCALIZE[31031]</label>
-            <visible>Integer.IsEqual(Container(50).NumItems,0) + !Container(50).IsUpdating</visible>
+            <visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
         </control>
-        <control type="panel" id="50">
+
+        <control type="button" id="60">
+            <left>Kozie.Browse.ViewLeft</left>
+            <top>Kozie.Browse.ViewTop</top>
+            <width>Kozie.Browse.ViewW</width>
+            <height>Kozie.Key.H</height>
+            <label>$VAR[Kozie.Browse.ViewLabel]</label>
+            <include>Kozie.Button.Look</include>
+            <onclick>Container.NextViewMode</onclick>
+            <!-- Kodi sends focus on to whichever view is showing. -->
+            <ondown>50</ondown>
+            <onleft>9000</onleft>
+        </control>
+
+        <include content="Kozie.Browse.Wall">
+            <param name="id" value="50"/>
+            <param name="card" value="Poster"/>
+            <param name="label" value="31417"/>
+            <param name="type" value="wrap"/>
+        </include>
+        <include content="Kozie.Browse.Wall">
+            <param name="id" value="51"/>
+            <param name="card" value="Wide"/>
+            <param name="label" value="31418"/>
+            <param name="type" value="wide"/>
+        </include>
+        <include content="Kozie.Browse.Wall">
+            <param name="id" value="52"/>
+            <param name="card" value="Square"/>
+            <param name="label" value="31419"/>
+            <param name="type" value="icon"/>
+        </include>
+        <control type="panel" id="53">
             <left>Kozie.Page.Left</left>
             <top>Kozie.Grid.Top</top>
             <width>Kozie.Grid.W</width>
             <height>Kozie.Grid.H</height>
             <orientation>vertical</orientation>
             <onleft>9000</onleft>
+            <onup>60</onup>
+            <viewtype label="31420">bigicon</viewtype>
             <include>Kozie.Scroll</include>
-            <itemlayout width="Kozie.Card.Poster.Step" height="Kozie.Card.Poster.StepV">
-                <include content="Kozie.Card">
-                    <param name="card" value="Poster"/>
-                    <param name="art" value="$VAR[Kozie.Art.Poster]"/>
-                </include>
+            <itemlayout width="Kozie.Round.Step" height="Kozie.Round.StepV">
+                <include>Kozie.Browse.Face</include>
             </itemlayout>
-            <focusedlayout width="Kozie.Card.Poster.Step" height="Kozie.Card.Poster.StepV">
-                <include content="Kozie.Card">
-                    <param name="card" value="Poster"/>
-                    <param name="art" value="$VAR[Kozie.Art.Poster]"/>
-                    <param name="focused" value="Control.HasFocus(50)"/>
+            <focusedlayout width="Kozie.Round.Step" height="Kozie.Round.StepV">
+                <include content="Kozie.Browse.Face">
+                    <param name="focused" value="Control.HasFocus(53)"/>
                 </include>
             </focusedlayout>
         </control>
+        <include content="Kozie.Browse.Spotlight">
+            <param name="row" value="54"/>
+            <param name="card" value="Poster"/>
+            <param name="label" value="31421"/>
+            <param name="type" value="bigwrap"/>
+        </include>
+        <include content="Kozie.Browse.Spotlight">
+            <param name="row" value="55"/>
+            <param name="card" value="Wide"/>
+            <param name="label" value="31422"/>
+            <param name="type" value="bigwide"/>
+        </include>
+        <control type="group">
+            <visible>Control.IsVisible(56)</visible>
+            <control type="image">
+                <left>Kozie.Browse.AsideLeft</left>
+                <top>Kozie.Grid.Top</top>
+                <width>Kozie.Browse.AsideW</width>
+                <height>Kozie.Browse.AsideH</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Quick</fadetime>
+                <texture background="true" diffuse="kozie/mask-Poster.png">$VAR[Kozie.Art.Poster]</texture>
+            </control>
+        </control>
+        <control type="list" id="56">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Browse.ListW</width>
+            <height>Kozie.Grid.H</height>
+            <onleft>9000</onleft>
+            <onup>60</onup>
+            <viewtype label="31423">info</viewtype>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.Browse.ListW" height="Kozie.Browse.RowStep">
+                <include>Kozie.Browse.DetailRow</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Browse.ListW" height="Kozie.Browse.RowStep">
+                <include content="Kozie.Browse.DetailRow">
+                    <param name="focused" value="Control.HasFocus(56)"/>
+                </include>
+            </focusedlayout>
+        </control>
+        <control type="list" id="57">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Grid.W</width>
+            <height>Kozie.Grid.H</height>
+            <onleft>9000</onleft>
+            <onup>60</onup>
+            <viewtype label="31424">list</viewtype>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.Grid.W" height="Kozie.Item.Step">
+                <include>Kozie.Browse.PlainRow</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Grid.W" height="Kozie.Item.Step">
+                <include content="Kozie.Browse.PlainRow">
+                    <param name="focused" value="Control.HasFocus(57)"/>
+                </include>
+            </focusedlayout>
+        </control>
+        <control type="list" id="58">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Showcase.ListW</width>
+            <height>Kozie.Grid.H</height>
+            <onleft>9000</onleft>
+            <onup>60</onup>
+            <viewtype label="31425">biglist</viewtype>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.Showcase.ListW" height="Kozie.Showcase.ItemH">
+                <include>Kozie.Browse.ShowcaseRow</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Showcase.ListW" height="Kozie.Showcase.ItemH">
+                <include content="Kozie.Browse.ShowcaseRow">
+                    <param name="focused" value="Control.HasFocus(58)"/>
+                </include>
+            </focusedlayout>
+        </control>
+
         <include content="Kozie.Rail">
             <param name="current" value="browse"/>
             <param name="content" value="50"/>

@@ -5,21 +5,22 @@
 
     Ids are Kodi's (xbmc/dialogs/GUIDialogContextMenu.cpp): 996 the list Kodi fills with copies
     of button 1000 (ids 1001 and up). No 999 on purpose: with that background image Kodi moves the
-    menu next to whatever had focus; without it the sheet stays on the right where it belongs.
+    menu next to whatever had focus; without it the menu stays in the middle where it belongs.
 -->
 <window>
     <defaultcontrol>996</defaultcontrol>
     <!-- A heading asked for just this once (Add to list) is cleared as the menu closes. -->
     <onunload>ClearProperty(Kozie.MenuHeading,home)</onunload>
-    <include>Kozie.Sheet.Motion</include>
+    <include>Kozie.Modal.Motion</include>
     <controls>
+        <include>Kozie.Modal.Scrim</include>
         <include>Kozie.TapToClose</include>
         <control type="group">
-            <left>Kozie.Sheet.Left</left>
-            <top>Kozie.Sheet.Top</top>
+            <left>Kozie.Modal.Left</left>
+            <top>Kozie.Modal.Top</top>
             <include content="Kozie.Panel">
                 <param name="w" value="Kozie.Sheet.W"/>
-                <param name="h" value="Kozie.Sheet.H"/>
+                <param name="h" value="Kozie.Modal.H"/>
             </include>
             <control type="label">
                 <left>Kozie.Sheet.Inset</left>
@@ -45,7 +46,7 @@
                 <left>Kozie.Sheet.Inset</left>
                 <top>Kozie.Sheet.ListTop</top>
                 <width>Kozie.Sheet.InnerW</width>
-                <height>Kozie.Sheet.ListH</height>
+                <height>Kozie.Modal.MenuListH</height>
                 <itemgap>Kozie.Item.Gap</itemgap>
             </control>
         </control>

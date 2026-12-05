@@ -99,11 +99,14 @@ class A4kTests(unittest.TestCase):
         self.assertEqual(self.calls, ["subtitles.movie"])
 
     def test_install_goes_through_kodi(self):
-        with mock.patch.object(subtitles, "a4k_installed", side_effect=[False, True]), \
-                mock.patch.object(subtitles.kodi, "builtin") as b:
+        with mock.patch.object(subtitles, "a4k_installed", return_value=False), \
+                mock.patch.object(subtitles.kodi, "builtin") as b, \
+                mock.patch.object(subtitles.kodi, "run_and_wait", return_value=True) as w:
             self.assertTrue(subtitles.install_a4k())
-        self.assertEqual([c.args[0] for c in b.call_args_list],
-                         ["UpdateAddonRepos", "InstallAddon(service.subtitles.a4ksubtitles)"])
+        self.assertEqual([c.args[0] for c in b.call_args_list], ["UpdateAddonRepos"])
+        # The install runs in the background: Kozie waits for it (or her "no") before going on.
+        self.assertEqual(w.call_args.args[0], "InstallAddon(service.subtitles.a4ksubtitles)")
+        self.assertTrue(callable(w.call_args.kwargs["done"]))
 
 
 if __name__ == "__main__":

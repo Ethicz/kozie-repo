@@ -263,7 +263,8 @@ class ReduceMotionTests(unittest.TestCase):
     def test_setting_and_words(self):
         settings = open(os.path.join(HELPER, "resources", "settings.xml"), encoding="utf-8").read()
         self.assertIn('id="reduce_motion"', settings)
-        self.assertEqual(text.STRINGS["set_motion"][1], "Less movement on screen")
+        # The switch itself is in Kozie Settings > Look (2.0.3: the helper's own page only opens it).
+        self.assertEqual(text.STRINGS["hub_50"][1], "Stops sliding and drifting backgrounds.")
 
 
 class RowCopyTests(unittest.TestCase):

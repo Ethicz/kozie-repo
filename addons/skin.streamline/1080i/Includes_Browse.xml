@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        The browse screen's views (MyVideoNav.xml). Kozie's own set, chosen with the View button
+        at the top of the screen or the remote's view key; Kodi remembers the choice per kind of
+        folder. Every view sends Left to the menu and Up to the View button.
+
+          50 Posters      a wall of posters (films, shows)
+          51 Wide         a wall of wide pictures (episodes, extras, videos from add-ons)
+          52 Squares      a wall of square tiles (add-ons, folders, music, channels)
+          53 Faces        round pictures with the name under them (people)
+          54 Spotlight    the focused title big, as on Home, over one row of posters
+          55 Spotlight wide   the same over one row of wide pictures
+          56 Details      a list: small poster, name, year and length, two lines of story; the
+                          focused poster large on the right
+          57 List         names only, with a folder or file mark (files, settings-like folders)
+          58 Showcase     names down the left over the focused title's picture, its logo and
+                          story on the right
+    -->
+
+    <!-- One wall (views 50-52): Kozie.Card in a panel. -->
+    <include name="Kozie.Browse.Wall">
+        <param name="id"/>
+        <param name="card"/>
+        <param name="label"/>
+        <param name="type"/>
+        <definition>
+            <control type="panel" id="$PARAM[id]">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.Top</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.H</height>
+                <orientation>vertical</orientation>
+                <onleft>9000</onleft>
+                <onup>60</onup>
+                <viewtype label="$PARAM[label]">$PARAM[type]</viewtype>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].StepV">
+                    <include content="Kozie.Card">
+                        <param name="card" value="$PARAM[card]"/>
+                        <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].StepV">
+                    <include content="Kozie.Card">
+                        <param name="card" value="$PARAM[card]"/>
+                        <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
+                        <param name="focused" value="Control.HasFocus($PARAM[id])"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </definition>
+    </include>
+
+    <!-- View 53, Faces: a round picture, the name under it, and the part they played when the
+         folder says (cast lists). -->
+    <include name="Kozie.Browse.Face">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <left>Kozie.Round.Inset</left>
+                <width>Kozie.Round.Size</width>
+                <height>Kozie.Round.Size</height>
+                <texture colordiffuse="Kozie.Surface" diffuse="kozie/mask-round.png">kozie/white.png</texture>
+            </control>
+            <control type="label">
+                <left>Kozie.Round.Inset</left>
+                <width>Kozie.Round.Size</width>
+                <height>Kozie.Round.Size</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.IconLarge</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>&#xf007;</label>
+            </control>
+            <control type="image">
+                <left>Kozie.Round.Inset</left>
+                <width>Kozie.Round.Size</width>
+                <height>Kozie.Round.Size</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Quick</fadetime>
+                <texture background="true" diffuse="kozie/mask-round.png">$VAR[Kozie.Art.Person]</texture>
+            </control>
+            <control type="image">
+                <width>Kozie.Round.Ring</width>
+                <height>Kozie.Round.Ring</height>
+                <texture colordiffuse="Kozie.Text">kozie/ring-round.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <top>Kozie.Round.NameTop</top>
+                <width>Kozie.Round.Ring</width>
+                <height>Kozie.Round.NameH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Round.RoleTop</top>
+                <width>Kozie.Round.Ring</width>
+                <height>Kozie.Round.NameH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Views 54 and 55, Spotlight: Kozie.Hero shows the focused title; one row along the foot. -->
+    <include name="Kozie.Browse.Spotlight">
+        <param name="row"/>
+        <param name="card"/>
+        <param name="label"/>
+        <param name="type"/>
+        <definition>
+            <control type="list" id="$PARAM[row]">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Browse.RowTop</top>
+                <width>Kozie.Browse.RowW</width>
+                <height>Kozie.Card.$PARAM[card].ListH</height>
+                <orientation>horizontal</orientation>
+                <onleft>9000</onleft>
+                <onup>60</onup>
+                <viewtype label="$PARAM[label]">$PARAM[type]</viewtype>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].ListH">
+                    <include content="Kozie.Card">
+                        <param name="card" value="$PARAM[card]"/>
+                        <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].ListH">
+                    <include content="Kozie.Card">
+                        <param name="card" value="$PARAM[card]"/>
+                        <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
+                        <param name="focused" value="Control.HasFocus($PARAM[id])"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </definition>
+    </include>
+
+    <!-- View 56, Details: one row of the list. -->
+    <include name="Kozie.Browse.DetailRow">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Browse.ListW</width>
+                <height>Kozie.Browse.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>Kozie.Browse.ListW</width>
+                <height>Kozie.Browse.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>Kozie.Browse.ListW</width>
+                <height>Kozie.Browse.RowH</height>
+                <texture border="Kozie.Ring.Slice" colordiffuse="Kozie.Text">kozie/ring.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <left>Kozie.Browse.ThumbInset</left>
+                <top>Kozie.Browse.ThumbInset</top>
+                <width>Kozie.Browse.ThumbW</width>
+                <height>Kozie.Browse.ThumbH</height>
+                <aspectratio>scale</aspectratio>
+                <texture background="true" diffuse="kozie/mask-Poster.png">$VAR[Kozie.Art.Poster]</texture>
+            </control>
+            <control type="label">
+                <left>Kozie.Browse.TextLeft</left>
+                <top>Kozie.Browse.TitleTop</top>
+                <width>Kozie.Browse.TextW</width>
+                <height>Kozie.Browse.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Browse.TextLeft</left>
+                <top>Kozie.Browse.MetaTop</top>
+                <width>Kozie.Browse.TextW</width>
+                <height>Kozie.Browse.MetaH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Hero.Score]$VAR[Kozie.Hero.Meta]$VAR[Kozie.Hero.Runtime]</label>
+            </control>
+            <control type="textbox">
+                <left>Kozie.Browse.TextLeft</left>
+                <top>Kozie.Browse.PlotTop</top>
+                <width>Kozie.Browse.TextW</width>
+                <height>Kozie.Browse.PlotH</height>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Plot]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!-- View 57, List: one plain row, a folder or file mark before the name. -->
+    <include name="Kozie.Browse.PlainRow">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Item.H</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Item.H</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.Browse.MarkW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Browse.Mark]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.Browse.MarkW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <label>$VAR[Kozie.Browse.Mark]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Browse.MarkW</left>
+                <width>Kozie.Browse.PlainLabelW</width>
+                <height>Kozie.Item.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Browse.MarkW</left>
+                <width>Kozie.Browse.PlainLabelW</width>
+                <height>Kozie.Item.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Browse.PlainLabel2Left</left>
+                <width>Kozie.Browse.PlainLabel2W</width>
+                <height>Kozie.Item.H</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Browse.PlainLabel2Left</left>
+                <width>Kozie.Browse.PlainLabel2W</width>
+                <height>Kozie.Item.H</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+    <variable name="Kozie.Browse.Mark">
+        <value condition="ListItem.IsParentFolder">&#xf060;</value>
+        <value condition="ListItem.IsFolder">&#xf07b;</value>
+        <value>&#xf008;</value>
+    </variable>
+
+    <!-- View 58, Showcase: one name in the list down the left. -->
+    <include name="Kozie.Browse.ShowcaseRow">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <top>Kozie.Showcase.MarkTop</top>
+                <width>Kozie.Rail.Marker</width>
+                <height>Kozie.Rail.MarkerH</height>
+                <texture colordiffuse="Kozie.Red">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Showcase.TextLeft</left>
+                <width>Kozie.Showcase.TextW</width>
+                <height>Kozie.Showcase.ItemH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Showcase.TextLeft</left>
+                <width>Kozie.Showcase.TextW</width>
+                <height>Kozie.Showcase.ItemH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!-- The View button's label: "View: Posters". -->
+    <variable name="Kozie.Browse.ViewLabel">
+        <value>$LOCALIZE[31426]: $INFO[Container.ViewMode]</value>
+    </variable>
+    <!-- Views that draw the focused title big at the top themselves: the page title steps aside. -->
+    <expression name="Kozie.Browse.Featured">Control.IsVisible(54) | Control.IsVisible(55) | Control.IsVisible(58)</expression>
+</includes>

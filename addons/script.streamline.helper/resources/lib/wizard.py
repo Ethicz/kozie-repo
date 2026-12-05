@@ -141,7 +141,7 @@ def run():
         apply_defaults()
         return False
     if choices[i] == t("w2_restore"):
-        kodi.builtin("RunScript(%s,restore)" % BACKUP, wait=True)
+        kodi.run_and_wait("RunScript(%s,restore)" % BACKUP)
         return True
     apply_defaults()
     _trakt(d)
@@ -149,7 +149,7 @@ def run():
     _subtitles(d)
     look = _look(d)
     if has_backup and _yes(d, t("w2_backup"), t("w2_backup_now"), t("wiz_later")):
-        kodi.builtin("RunScript(%s,backup)" % BACKUP, wait=True)
+        kodi.run_and_wait("RunScript(%s,backup)" % BACKUP)
     d.ok(t("w2_title"), t("w2_done"))
     _apply_look(look)
     return True

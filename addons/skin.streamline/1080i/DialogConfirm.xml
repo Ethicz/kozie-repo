@@ -59,17 +59,17 @@
                     <orientation>horizontal</orientation>
                     <itemgap>Kozie.Gap</itemgap>
                     <control type="button" id="11">
-                        <width>Kozie.Dialog.ButtonW</width>
+                        <include>Kozie.Dialog.ButtonSize</include>
                         <height>Kozie.Key.H</height>
                         <include>Kozie.Button.Look</include>
                     </control>
                     <control type="button" id="10">
-                        <width>Kozie.Dialog.ButtonW</width>
+                        <include>Kozie.Dialog.ButtonSize</include>
                         <height>Kozie.Key.H</height>
                         <include>Kozie.Button.Look</include>
                     </control>
                     <control type="button" id="12">
-                        <width>Kozie.Dialog.ButtonW</width>
+                        <include>Kozie.Dialog.ButtonSize</include>
                         <height>Kozie.Key.H</height>
                         <include>Kozie.Button.Look</include>
                     </control>

@@ -35,21 +35,6 @@ def _onoff(on):
     return (t("hub_13"), "on") if on else (t("hub_14"), "off")
 
 
-# ---------- state readers (flags only, never secrets) ----------
-
-def _wait_for_dialogs(start=5, settle=2, total=300):
-    """Wait for another add-on's dialogs (opened by an async RunScript) to appear and close."""
-    monitor = xbmc.Monitor()
-    for _ in range(start * 10):
-        if kodi.cond("System.HasModalDialog") or monitor.waitForAbort(0.1):
-            break
-    quiet = 0
-    for _ in range(total * 10):
-        quiet = 0 if kodi.cond("System.HasModalDialog") else quiet + 1
-        if quiet >= settle * 10 or monitor.waitForAbort(0.1):
-            return
-
-
 # ---------- sections ----------
 
 def options(section):
@@ -102,7 +87,6 @@ def options(section):
     if section == "more":
         out = [_opt("wizard", t("hub_53"), "", t("hub_54")),
                _opt("suite", t("hub_57"), "", t("hub_58"))]
-        out.append(_opt("helper_settings", t("hub_59"), "", t("hub_60")))
         out.append(_opt("backup", t("hub_61"), "", t("hub_62")))
         return out
     if section == "kodi":
@@ -123,12 +107,9 @@ def run(key):
     d = xbmcgui.Dialog()
     if key == "trakt":
         if trakt.connected():
-            i = d.select(t("hub_69"), [t("hub_70"), t("hub_71")])
-            if i == 0:
-                wizard.choose_lists()
-            elif i == 1:
-                kodi.builtin("RunScript(%s,revoke_trakt)" % tmdbh.TMDB_HELPER)
-                _wait_for_dialogs()
+            # Which Trakt lists show on Home lives in Home rows; here, only signing out.
+            if d.yesno(t("hub_69"), t("trakt_signed_in"), nolabel=t("wiz_later"), yeslabel=t("hub_71")):
+                kodi.run_and_wait("RunScript(%s,revoke_trakt)" % tmdbh.TMDB_HELPER)
         else:
             menu.trakt_and_lists()
     elif key == "subs_service":
@@ -177,8 +158,6 @@ def run(key):
     elif key == "suite":
         from . import suite
         suite.show()
-    elif key == "helper_settings":
-        xbmcaddon.Addon(HELPER).openSettings()
     elif key == "kodi_settings":
         xbmc.executebuiltin("ActivateWindow(settings)")
     elif key == "addons":

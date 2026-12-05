@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
     Pick from a list: Kodi and add-ons use this for every "choose one" (Play with..., a source,
-    subtitles, a setting's options). A floating panel slides in from the right; the page stays visible.
+    subtitles, a setting's options). A rounded panel in the middle of the screen over the dimmed page.
     Layout notes: next/screens/lists-and-menus.md.
 
     Ids are Kodi's (xbmc/dialogs/GUIDialogSelect.cpp): 1 heading, 2 item count, 3 plain list,
@@ -12,15 +12,16 @@
 -->
 <window>
     <defaultcontrol>3</defaultcontrol>
-    <include>Kozie.Sheet.Motion</include>
+    <include>Kozie.Modal.Motion</include>
     <controls>
+        <include>Kozie.Modal.Scrim</include>
         <include>Kozie.TapToClose</include>
         <control type="group">
-            <left>Kozie.Sheet.Left</left>
-            <top>Kozie.Sheet.Top</top>
+            <left>Kozie.Modal.Left</left>
+            <top>Kozie.Modal.Top</top>
             <include content="Kozie.Panel">
                 <param name="w" value="Kozie.Sheet.W"/>
-                <param name="h" value="Kozie.Sheet.H"/>
+                <param name="h" value="Kozie.Modal.H"/>
             </include>
             <control type="label" id="1">
                 <left>Kozie.Sheet.Inset</left>
@@ -44,7 +45,7 @@
                 <left>Kozie.Sheet.Inset</left>
                 <top>Kozie.Sheet.ListTop</top>
                 <width>Kozie.Sheet.InnerW</width>
-                <height>Kozie.Sheet.ListH</height>
+                <height>Kozie.Modal.ListH</height>
                 <!-- Up at the top stays put (a list with no onup wraps to the bottom). -->
                 <onup>3</onup>
                 <ondown>9001</ondown>
@@ -62,7 +63,7 @@
                 <left>Kozie.Sheet.Inset</left>
                 <top>Kozie.Sheet.ListTop</top>
                 <width>Kozie.Sheet.InnerW</width>
-                <height>Kozie.Sheet.ListH</height>
+                <height>Kozie.Modal.ListH</height>
                 <onup>6</onup>
                 <ondown>9001</ondown>
                 <include>Kozie.Scroll</include>
@@ -77,7 +78,7 @@
             </control>
             <control type="grouplist" id="9001">
                 <left>Kozie.Sheet.Inset</left>
-                <top>Kozie.Sheet.ButtonsTop</top>
+                <top>Kozie.Modal.ButtonsTop</top>
                 <width>Kozie.Sheet.InnerW</width>
                 <height>Kozie.Key.H</height>
                 <orientation>horizontal</orientation>

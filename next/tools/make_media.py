@@ -25,8 +25,11 @@ RING = 4            # focus ring thickness
 DOT = 12            # the "on" mark on a toggle key (Shift, Caps, Symbols)
 CARDS = {"Poster": (192, 288), "Wide": (384, 216), "Tile": (288, 160),
          "Person": (192, 288),
+         "Square": (216, 216),   # browse: add-ons, folders, music, channels
+
          "Profile": (200, 200)}  # a picture on "Who's watching?"   # a cast photo: poster-sized, with a name and character under it
 SCALE = 4           # draw large, shrink: smooth corners without a blur
+ROUND = 200         # browse "Faces" view: a person's round picture
 SPINNER, SPINNER_WIDTH = 64, 6   # loading spinner size and ring width
 SWITCH, KNOB = (64, 36), 28      # on/off switch in Kozie Settings
 
@@ -226,6 +229,9 @@ def main():
         rounded(size, RADIUS).save(OUT / f"mask-{name}.png")
     # 9-slice: the skin stretches the middle and keeps the corners (border=16).
     rounded((48, 48), RADIUS + RING, outline=RING).save(OUT / "ring.png")
+    # browse "Faces" view: a round picture and its focus ring, drawn at the size they show
+    rounded((ROUND, ROUND), ROUND // 2).save(OUT / "mask-round.png")
+    rounded((ROUND + 2 * RING, ROUND + 2 * RING), ROUND // 2 + RING, outline=RING).save(OUT / "ring-round.png")
     rounded((48, 48), RADIUS).save(OUT / "panel.png")              # flat: focus, red markers
     glass((48, 48), RADIUS).save(OUT / "glass.png")                # resting tiles, rows, buttons
     tag_left((48, 48), RADIUS).save(OUT / "tag.png")               # a row's left-end tag (border 16,16,0,16)

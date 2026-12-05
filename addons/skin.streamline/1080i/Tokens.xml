@@ -75,6 +75,15 @@
     <constant name="Kozie.Card.Wide.H">216</constant>
     <constant name="Kozie.Card.Wide.Step">400</constant>
     <constant name="Kozie.Card.Wide.ListH">248</constant>
+    <constant name="Kozie.Card.Square.W">216</constant>
+    <constant name="Kozie.Card.Square.H">216</constant>
+    <constant name="Kozie.Card.Square.Step">232</constant>
+    <constant name="Kozie.Card.Square.ListH">248</constant>
+    <constant name="Kozie.Card.Square.BarTop">194</constant>
+    <constant name="Kozie.Card.Square.BarW">184</constant>
+    <constant name="Kozie.Card.Square.NextTop">54</constant>
+    <constant name="Kozie.Card.Square.NextTextTop">122</constant>
+    <constant name="Kozie.Card.Square.TickLeft">166</constant>
     <constant name="Kozie.Card.Tile.W">288</constant>
     <constant name="Kozie.Card.Tile.H">160</constant>
     <constant name="Kozie.Card.Tile.Step">304</constant>
@@ -376,6 +385,58 @@
     <constant name="Kozie.Season.PlotH">126</constant>
     <constant name="Kozie.Season.SpinLeft">1258</constant>
     <constant name="Kozie.Season.SpinTop">508</constant>
+    <!-- Browse views (Includes_Browse.xml). Walls step down by StepV; Faces are round pictures
+         with a ring drawn RING px outside them; Spotlight rows sit under a hero; Details rows
+         show a small poster; Showcase lists names over the focused title's picture. -->
+    <constant name="Kozie.Card.Wide.StepV">248</constant>
+    <constant name="Kozie.Card.Square.StepV">264</constant>
+    <constant name="Kozie.Round.Size">200</constant>
+    <constant name="Kozie.Round.Ring">208</constant>
+    <constant name="Kozie.Round.Inset">4</constant>
+    <constant name="Kozie.Round.Step">232</constant>
+    <constant name="Kozie.Round.StepV">312</constant>
+    <constant name="Kozie.Round.NameTop">216</constant>
+    <constant name="Kozie.Round.RoleTop">252</constant>
+    <constant name="Kozie.Round.NameH">36</constant>
+    <constant name="Kozie.Browse.RowTop">640</constant>
+    <constant name="Kozie.Browse.RowW">1748</constant>
+    <constant name="Kozie.Browse.ListW">1040</constant>
+    <constant name="Kozie.Browse.RowH">168</constant>
+    <constant name="Kozie.Browse.RowStep">184</constant>
+    <constant name="Kozie.Browse.ThumbInset">12</constant>
+    <constant name="Kozie.Browse.ThumbW">96</constant>
+    <constant name="Kozie.Browse.ThumbH">144</constant>
+    <constant name="Kozie.Browse.TextLeft">132</constant>
+    <constant name="Kozie.Browse.TextW">880</constant>
+    <constant name="Kozie.Browse.TitleTop">10</constant>
+    <constant name="Kozie.Browse.TitleH">44</constant>
+    <constant name="Kozie.Browse.MetaTop">54</constant>
+    <constant name="Kozie.Browse.MetaH">34</constant>
+    <constant name="Kozie.Browse.PlotTop">92</constant>
+    <constant name="Kozie.Browse.PlotH">68</constant>
+    <constant name="Kozie.Browse.AsideLeft">1300</constant>
+    <constant name="Kozie.Browse.AsideW">456</constant>
+    <constant name="Kozie.Browse.AsideH">684</constant>
+    <constant name="Kozie.Browse.MarkW">72</constant>
+    <constant name="Kozie.Browse.PlainLabelW">1180</constant>
+    <constant name="Kozie.Browse.PlainLabel2Left">1260</constant>
+    <constant name="Kozie.Browse.PlainLabel2W">372</constant>
+    <constant name="Kozie.Browse.ViewLeft">1460</constant>
+    <constant name="Kozie.Browse.ViewTop">64</constant>
+    <constant name="Kozie.Browse.ViewW">376</constant>
+    <constant name="Kozie.Showcase.ListW">560</constant>
+    <constant name="Kozie.Showcase.ItemH">72</constant>
+    <constant name="Kozie.Showcase.MarkTop">12</constant>
+    <constant name="Kozie.Showcase.TextLeft">28</constant>
+    <constant name="Kozie.Showcase.TextW">520</constant>
+    <constant name="Kozie.Showcase.InfoLeft">820</constant>
+    <constant name="Kozie.Showcase.InfoW">940</constant>
+    <constant name="Kozie.Showcase.LogoTop">200</constant>
+    <constant name="Kozie.Showcase.LogoH">200</constant>
+    <constant name="Kozie.Showcase.MetaTop">424</constant>
+    <constant name="Kozie.Showcase.MetaH">40</constant>
+    <constant name="Kozie.Showcase.PlotTop">476</constant>
+    <constant name="Kozie.Showcase.PlotH">252</constant>
     <constant name="Kozie.Grid.TitleTop">56</constant>
     <constant name="Kozie.Grid.TitleH">80</constant>
     <constant name="Kozie.Grid.CountTop">136</constant>
@@ -476,7 +537,19 @@
     <constant name="Kozie.Dialog.InnerH">408</constant>
     <constant name="Kozie.Dialog.Space">20</constant>
     <constant name="Kozie.Dialog.HeadingH">56</constant>
-    <constant name="Kozie.Dialog.ButtonW">196</constant>
+
+    <!-- Modal: lists that ask for a choice (pick-from-a-list, choosing a player, the options menu)
+         open in the middle of the screen over the dimmed page, the same width as a sheet. Jimmy,
+         5 Dec 2026: centred, not on the right. The player's Audio and Subtitles lists, subtitle
+         search and Up Next stay sheets on the right. -->
+    <constant name="Kozie.Modal.Left">606</constant>
+    <constant name="Kozie.Modal.Top">173</constant>
+    <constant name="Kozie.Modal.H">734</constant>
+    <!-- Four detailed rows (a player list) exactly, then the buttons; longer lists scroll. -->
+    <constant name="Kozie.Modal.ListH">416</constant>
+    <constant name="Kozie.Modal.ButtonsTop">626</constant>
+    <!-- Menus have no buttons: their list runs to the panel's foot. -->
+    <constant name="Kozie.Modal.MenuListH">512</constant>
 
     <!-- Sheet: lists and menus float in from the right as a rounded panel (pick-from-a-list, the
          options menu), with the page still in view on the left. -->
@@ -491,7 +564,6 @@
     <constant name="Kozie.Sheet.CountTop">110</constant>
     <constant name="Kozie.Sheet.CountH">40</constant>
     <constant name="Kozie.Sheet.ListTop">178</constant>
-    <constant name="Kozie.Sheet.ListH">704</constant>
     <constant name="Kozie.Sheet.ButtonsTop">936</constant>
     <constant name="Kozie.Sheet.ButtonW">180</constant>
     <!-- A plain row in a sheet: a raised tile 72 high, 16 apart. -->
@@ -715,6 +787,11 @@
     </include>
     <!-- Dialog text sized to what it says: one line at least, four at most (then it scrolls).
          Kodi doesn't resolve constants in an auto height's min/max, so the numbers live here. -->
+    <!-- Pop-up buttons as wide as their words ("Connect Trakt"), never narrower than a short one. -->
+    <include name="Kozie.Dialog.ButtonSize">
+        <width min="196" max="440">auto</width>
+        <textoffsetx>28</textoffsetx>
+    </include>
     <include name="Kozie.Dialog.TextHeight">
         <height min="40" max="236">auto</height>
     </include>

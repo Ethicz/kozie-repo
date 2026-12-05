@@ -1,20 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Kozie Helper menu (opening Kozie Helper from Add-ons) and its simple actions."""
+"""Kozie Helper's simple actions (Kozie Settings and the setup wizard use them)."""
 import xbmcgui
-import xbmc
 
-from . import appearance, rowcopy, rows, tmdbh, trakt, wizard
+from . import appearance, rowcopy, trakt, wizard
 from .text import t, addon
 
 HELPER = "script.streamline.helper"
-
-
-def _state(on):
-    return t("state_on") if on else t("state_off")
-
-
-def _player_state(kind):
-    return t("player_set") if tmdbh.has_default_player(kind) else t("player_unset")
 
 
 def big_text(mode="toggle"):
@@ -92,68 +83,6 @@ def import_rows():
 
 
 def show():
-    """Kozie Settings screen; the plain list below is the fallback if the screen can't open."""
-    try:
-        from . import hub
-        return hub.open_hub()
-    except Exception:  # noqa: BLE001  (a missing skin file must not lock the viewer out)
-        xbmc.log("Kozie Helper: settings screen unavailable, using the list", xbmc.LOGDEBUG)
-        return classic()
-
-
-def classic():
-    d = xbmcgui.Dialog()
-    while True:
-        items = [
-            ("suite", t("suite_title")),
-            ("rows", t("act_rows")),
-            ("lists", t("act_lists")),
-            ("trakt", t("act_trakt")),
-            ("bigtext", "%s: %s" % (t("set_bigtext"), _state(appearance.big_text_on()))),
-            ("contrast", "%s: %s" % (t("set_contrast"), _state(appearance.high_contrast_on()))),
-            ("motion", "%s: %s" % (t("set_motion"), _state(appearance.reduce_motion_on()))),
-            ("export", t("act_export")),
-            ("import", t("act_import")),
-            ("wizard", t("act_wizard")),
-            ("player_movie", "%s: %s" % (t("act_player_movie"), _player_state("movie"))),
-            ("player_tv", "%s: %s" % (t("act_player_tv"), _player_state("tv"))),
-            ("players", t("act_players")),
-            ("more", t("act_more")),
-        ]
-        pick = d.select(t("settings"), [label for _, label in items])
-        if pick < 0:
-            return
-        key = items[pick][0]
-        if key == "suite":
-            from . import suite
-            suite.show()
-        elif key == "rows":
-            rows.run()
-        elif key == "lists":
-            wizard.choose_lists()
-        elif key == "trakt":
-            trakt_and_lists()
-        elif key == "bigtext":
-            big_text()
-            return  # Kodi reloads the skin; start fresh
-        elif key == "contrast":
-            high_contrast()
-            return
-        elif key == "motion":
-            reduce_motion()  # a skin bool: no reload, the menu stays open
-        elif key == "export":
-            export_rows()
-        elif key == "import":
-            import_rows()
-        elif key == "wizard":
-            wizard.run()
-            return
-        elif key == "player_movie":
-            tmdbh.choose_default_player("movie")
-        elif key == "player_tv":
-            tmdbh.choose_default_player("tv")
-        elif key == "players":
-            tmdbh.update_players()
-        elif key == "more":
-            addon().openSettings()
-            return
+    """Kozie Settings (hub.py): the one place for every Kozie setting."""
+    from . import hub
+    return hub.open_hub()

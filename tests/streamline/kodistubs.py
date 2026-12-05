@@ -157,6 +157,7 @@ def install():
     xbmcgui.DialogProgress = object
     xbmcgui.WindowXMLDialog = WindowXMLDialog
     xbmcgui.ControlList = object
+    xbmcgui.getCurrentWindowDialogId = lambda: 9999
     xbmcplugin = types.ModuleType("xbmcplugin")
     for name, mod in dict(xbmc=xbmc, xbmcaddon=xbmcaddon, xbmcvfs=xbmcvfs, xbmcgui=xbmcgui,
                           xbmcplugin=xbmcplugin).items():

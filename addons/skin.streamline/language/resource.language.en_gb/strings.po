@@ -538,6 +538,46 @@ msgctxt "#31416"
 msgid "Hold OK for options and details"
 msgstr ""
 
+msgctxt "#31417"
+msgid "Posters"
+msgstr ""
+
+msgctxt "#31418"
+msgid "Wide"
+msgstr ""
+
+msgctxt "#31419"
+msgid "Squares"
+msgstr ""
+
+msgctxt "#31420"
+msgid "Faces"
+msgstr ""
+
+msgctxt "#31421"
+msgid "Spotlight"
+msgstr ""
+
+msgctxt "#31422"
+msgid "Spotlight wide"
+msgstr ""
+
+msgctxt "#31423"
+msgid "Details"
+msgstr ""
+
+msgctxt "#31424"
+msgid "List"
+msgstr ""
+
+msgctxt "#31425"
+msgid "Showcase"
+msgstr ""
+
+msgctxt "#31426"
+msgid "View"
+msgstr ""
+
 msgctxt "#31392"
 msgid "Kozie, bigger text"
 msgstr ""

@@ -13,27 +13,17 @@ STRINGS = {
 
     # Settings screen
     "set_touch": (32002, "Shortcuts: hold Back to go Home, Back stops a video, swipe to go back"),
-    "set_subs": (32003, "Find subtitles by itself when a video has none"),
     "set_bigtext": (32004, "Bigger text"),
     "set_contrast": (32005, "High contrast (brighter text and icons)"),
-    "set_motion": (32014, "Less movement on screen"),
     "grp_setup": (32006, "Setup"),
-    "grp_look": (32007, "Look"),
-    "grp_watch": (32008, "Watching"),
-    "grp_copy": (32009, "Copy to another device"),
 
     # First start
-    "wiz_welcome": (32010, "Welcome to Kozie. Your movies and TV shows are ready on Home.[CR][CR]"
-                           "Do you use Trakt? Connect it to add your own lists to Home.[CR]"
-                           "Choose Connect Trakt, or Not now to start watching."),
     "wiz_connect": (32011, "Connect Trakt"),
     "wiz_later": (32012, "Not now"),
-    "wiz_later_note": (32013, "You can connect Trakt any time in Kozie Settings > Accounts."),
     "wiz_signin_failed": (32015, "Trakt isn't connected yet. That's OK, Home works without it.[CR][CR]"
                                  "To try again later, open Kozie Settings > Accounts > Trakt."),
     "wiz_yes": (32017, "Yes"),
     "wiz_no": (32018, "No"),
-    "wiz_done": (32019, "All set. Press OK to start watching."),
 
     # Trakt sign-in
     "trakt_title": (32020, "Connect Trakt"),
@@ -55,10 +45,6 @@ STRINGS = {
     "l_because": (32039, "Because You Watched"),
 
     # Actions (settings screen and the Kozie Helper menu)
-    "act_wizard": (32040, "Show the welcome steps again"),
-    "act_trakt": (32041, "Connect Trakt"),
-    "act_players": (32042, "Add video sources from a web address"),
-    "act_rows": (32077, "Edit rows on Home, Movies and TV Shows"),
     "edit_rows": (32078, "Edit rows"),
     "page_home": (32079, "Home"),
     "page_movies": (32080, "Movies"),
@@ -88,16 +74,6 @@ STRINGS = {
     "style_top10": (32104, "Top 10 with numbers"),
     "rows_saved": (32105, "Rows saved. They update in a moment."),
     "rows_not_saved": (32106, "Kozie couldn't save that change. Restart Kodi and try again."),
-    "act_player_movie": (32073, "Default player for movies"),
-    "act_player_tv": (32074, "Default player for TV shows"),
-    "player_set": (32075, "Chosen"),
-    "player_unset": (32076, "Not chosen, so you pick each time"),
-    "act_lists": (32043, "Choose your Trakt lists for Home"),
-    "act_export": (32044, "Save Home rows to a file (for another device)"),
-    "act_import": (32045, "Load Home rows from a file"),
-    "act_more": (32046, "More settings"),
-    "state_on": (32047, "On"),
-    "state_off": (32048, "Off"),
 
     # Copy rows to another device
     "export_where": (32050, "Choose where to save the file, such as a USB stick"),
@@ -115,10 +91,6 @@ STRINGS = {
 
     # Subtitles while watching
     "subs_no_source": (32070, "No subtitle service yet. Open Kozie Settings > Playing > Subtitles to add a4kSubtitles."),
-    "a4k_offer": (32150, "Want subtitles to appear by themselves?[CR][CR]"
-                         "With a4kSubtitles, Kozie finds subtitles in your language when a video "
-                         "has none. Kodi asks you to confirm."),
-    "a4k_install": (32151, "Add a4kSubtitles"),
 
     # Kozie 2: voice search (hold OK on the Search page)
     "voice_heading": (32160, "Say a movie, show or person"),
@@ -179,8 +151,6 @@ STRINGS = {
     "hub_54": (32353, "The first-time setup, from the start."),
     "hub_57": (32356, "Manage Kozie installation"),
     "hub_58": (32357, "Check for updates, repair or remove Kozie."),
-    "hub_59": (32358, "All Kozie Helper settings"),
-    "hub_60": (32359, "Every setting, in Kodi's settings screen."),
     "hub_61": (32360, "Back up or restore"),
     "hub_62": (32361, "Save TMDb Helper, Kozie and subtitle settings to a file, or load one."),
     "hub_63": (32362, "Kodi settings"),
@@ -190,7 +160,6 @@ STRINGS = {
     "hub_67": (32366, "Exit or power off"),
     "hub_68": (32367, "Leave Kodi, or restart or turn off this box."),
     "hub_69": (32368, "Trakt • Connected"),
-    "hub_70": (32369, "Choose Trakt lists for Home"),
     "hub_71": (32370, "Sign out of Trakt"),
     # Subtitle sizes (appearance.SUBTITLE_SIZES)
     "size_small": (32393, "Small"),
@@ -211,6 +180,8 @@ STRINGS = {
     "suite_uninstall_ask": (32390, "Get Kozie ready to remove? Your other add-ons and your own files stay as they are."),
     "suite_uninstall_ready": (32391, "Ready. Switch to Estuary first, then uninstall Kozie, Kozie Helper and the Kozie Repository in Kodi."),
     "suite_uninstall_failed": (32392, "Could not finish. Nothing was removed."),
+    "open_settings": (32397, "Open Kozie Settings"),
+    "trakt_signed_in": (32398, "You're signed in. Choose which Trakt lists show on Home in Home rows."),
     "type_heading": (32209, "Search movies, shows and people"),
     "season_n": (32210, "Season %d"),
     "specials": (32211, "Specials"),
@@ -256,8 +227,6 @@ STRINGS = {
     "w2_backup_now": (32206, "Back up"),
     "w2_done": (32207, "Kozie is set up. Enjoy!"),
     "w2_install": (32208, "Install"),
-    "set_sub_lines": (32185, "Longest subtitle line (characters)"),
-    "set_sub_lines_help": (32186, "Subtitles Kozie finds for you are rewrapped so no line is longer than this. 42 is the usual rule. 0 leaves lines as the file has them."),
 }
 
 

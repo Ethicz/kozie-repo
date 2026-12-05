@@ -430,6 +430,19 @@ skin so good that Kodi would want it in the repository". Patterns only; no code 
   ("high contrast.xml", moved over once), Timers.xml, no focus warnings on Kozie Helper's
   windows, no empty addresses requested on a film's title page. Manage Kozie rewritten; its
   duplicate players list is gone (Kozie Settings > Playing has it).
+- Choice lists open as a centred panel over the dimmed page (pick-from-a-list, choosing a
+  player, the options menu); the player's Audio, Subtitles, subtitle search and Up Next stay on
+  the right (Jimmy: "Things like subtitles, audio and up next are fine").
+- Nine browse views of Kozie's own (Includes_Browse.xml): Posters, Wide, Squares, Faces,
+  Spotlight, Spotlight wide, Details, List, Showcase, with a View button. Arctic Fuse 3 was only
+  checked for which kinds of view it offers (file and view names); none of its code was read.
+- Outside steps finish before the next screen: kodi.run_and_wait (TMDb Helper's player picker,
+  installing a4kSubtitles, Kozie Backup). Trakt sign-in waits for the code screen to be shown and
+  closed, so the wizard can never open over the code.
+- Pop-up buttons grow to fit their words.
+- Streamlined: the old fallback settings list, the helper's duplicate settings page (now one
+  button to Kozie Settings and the shortcuts switch), "Refresh player list", "All Kozie Helper
+  settings", a second Trakt lists choice, three unused actions and functions, 30 unused words.
 - Still between Kozie and the official repository: its dependencies. TMDb Helper there is 5.4.16
   (Kozie needs 6.22.2), the Kodi sync module isn't there, and Kozie Helper and Kozie Backup
   would each need their own submission. The POV and Seren screens would have to go from an

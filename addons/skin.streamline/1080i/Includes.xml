@@ -8,6 +8,7 @@
     <include file="Includes_Hero.xml"/>
     <include file="Includes_Rail.xml"/>
     <include file="Includes_Page.xml"/>
+    <include file="Includes_Browse.xml"/>
     <include file="Includes_Button.xml"/>
     <include file="Includes_Settings.xml"/>
     <include file="Includes_Info.xml"/>

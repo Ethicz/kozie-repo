@@ -15,7 +15,9 @@ from .text import t
 
 AUTH_FLAG = "Window(Home).Property(TMDbHelper.TraktIsAuth)"
 CODE_LIFETIME = 900      # Trakt codes last about 10 minutes; allow a little extra.
-SETTLE = 20              # Seconds with no dialog open before Kozie decides the sign-in ended.
+CODE_SCREEN = 10101      # Kodi's progress dialog: Trakt's code screen (Trakt's module draws it there)
+INSTALL_WAIT = 180       # TMDb Helper may first install its Trakt module from the repositories
+CLOSED = 3               # seconds after the code screen closes before Kozie calls it finished
 
 
 def connected():
@@ -23,19 +25,31 @@ def connected():
     return kodi.has_addon(tmdbh.TRAKT_MODULE) and bool(kodi.info(AUTH_FLAG))
 
 
-def _wait_for_sign_in(monitor, total=CODE_LIFETIME, settle=SETTLE):
-    """Wait until TMDb Helper reports a sign-in, or its screens have stayed closed for `settle`
-    seconds. TMDb Helper installs the module first and opens the code screen a moment later, so a
-    short gap with no dialog open is normal and must not end the wait."""
-    quiet = 0.0
+def _wait_for_sign_in(monitor, base, total=CODE_LIFETIME + INSTALL_WAIT):
+    """Wait for the whole sign-in to finish, never cutting it short while the code is on screen.
+    TMDb Helper first installs its Trakt module (Kodi asks to confirm, then downloads), then the
+    module opens the code screen. Finished means: TMDb Helper reports a sign-in (and its own
+    follow-up screens have closed), or the code screen has been shown and closed again (Back, or
+    the code ran out), or the module was never installed (she said no), or nothing showed at all
+    for INSTALL_WAIT seconds. base is the dialog that was on top before it started."""
+    seen_code = False
+    idle = 0.0
     for _ in range(int(total * 2)):
         if connected():
+            kodi.wait_for_dialogs(base, appear=2, settle=2, total=120)
             return True
-        if kodi.cond("System.HasModalDialog"):
-            quiet = 0.0
+        top = kodi.top_dialog()
+        if top == CODE_SCREEN:
+            seen_code = True
+        if top != base:
+            idle = 0.0
         else:
-            quiet += 0.5
-            if quiet >= settle:
+            idle += 0.5
+            if seen_code and idle >= CLOSED:
+                break
+            if not seen_code and idle >= 15 and not kodi.has_addon(tmdbh.TRAKT_MODULE):
+                break
+            if not seen_code and idle >= INSTALL_WAIT:
                 break
         if monitor.waitForAbort(0.5):
             return False
@@ -55,8 +69,9 @@ def sign_in(explain=True):
     if explain and not intro():
         return False
     monitor = xbmc.Monitor()
+    base = kodi.top_dialog()
     kodi.builtin("RunScript(%s,authenticate_trakt)" % tmdbh.TMDB_HELPER)
-    if _wait_for_sign_in(monitor):
+    if _wait_for_sign_in(monitor, base):
         tmdbh.use_trakt()
         return True
     return False

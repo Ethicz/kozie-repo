@@ -21,10 +21,6 @@ msgctxt "#32002"
 msgid "Shortcuts: hold Back to go Home, Back stops a video, swipe to go back"
 msgstr ""
 
-msgctxt "#32003"
-msgid "Find subtitles by itself when a video has none"
-msgstr ""
-
 msgctxt "#32004"
 msgid "Bigger text"
 msgstr ""
@@ -37,36 +33,12 @@ msgctxt "#32006"
 msgid "Setup"
 msgstr ""
 
-msgctxt "#32007"
-msgid "Look"
-msgstr ""
-
-msgctxt "#32008"
-msgid "Watching"
-msgstr ""
-
-msgctxt "#32009"
-msgid "Copy to another device"
-msgstr ""
-
-msgctxt "#32010"
-msgid "Welcome to Kozie. Your movies and TV shows are ready on Home.[CR][CR]Do you use Trakt? Connect it to add your own lists to Home.[CR]Choose Connect Trakt, or Not now to start watching."
-msgstr ""
-
 msgctxt "#32011"
 msgid "Connect Trakt"
 msgstr ""
 
 msgctxt "#32012"
 msgid "Not now"
-msgstr ""
-
-msgctxt "#32013"
-msgid "You can connect Trakt any time in Kozie Settings > Accounts."
-msgstr ""
-
-msgctxt "#32014"
-msgid "Less movement on screen"
 msgstr ""
 
 msgctxt "#32015"
@@ -79,10 +51,6 @@ msgstr ""
 
 msgctxt "#32018"
 msgid "No"
-msgstr ""
-
-msgctxt "#32019"
-msgid "All set. Press OK to start watching."
 msgstr ""
 
 msgctxt "#32020"
@@ -137,42 +105,6 @@ msgctxt "#32039"
 msgid "Because You Watched"
 msgstr ""
 
-msgctxt "#32040"
-msgid "Show the welcome steps again"
-msgstr ""
-
-msgctxt "#32041"
-msgid "Connect Trakt"
-msgstr ""
-
-msgctxt "#32042"
-msgid "Add video sources from a web address"
-msgstr ""
-
-msgctxt "#32043"
-msgid "Choose your Trakt lists for Home"
-msgstr ""
-
-msgctxt "#32044"
-msgid "Save Home rows to a file (for another device)"
-msgstr ""
-
-msgctxt "#32045"
-msgid "Load Home rows from a file"
-msgstr ""
-
-msgctxt "#32046"
-msgid "More settings"
-msgstr ""
-
-msgctxt "#32047"
-msgid "On"
-msgstr ""
-
-msgctxt "#32048"
-msgid "Off"
-msgstr ""
-
 msgctxt "#32050"
 msgid "Choose where to save the file, such as a USB stick"
 msgstr ""
@@ -219,26 +151,6 @@ msgstr ""
 
 msgctxt "#32072"
 msgid "%s subtitles added."
-msgstr ""
-
-msgctxt "#32073"
-msgid "Default player for movies"
-msgstr ""
-
-msgctxt "#32074"
-msgid "Default player for TV shows"
-msgstr ""
-
-msgctxt "#32075"
-msgid "Chosen"
-msgstr ""
-
-msgctxt "#32076"
-msgid "Not chosen, so you pick each time"
-msgstr ""
-
-msgctxt "#32077"
-msgid "Edit rows on Home, Movies and TV Shows"
 msgstr ""
 
 msgctxt "#32078"
@@ -357,14 +269,6 @@ msgctxt "#32106"
 msgid "Kozie couldn't save that change. Restart Kodi and try again."
 msgstr ""
 
-msgctxt "#32150"
-msgid "Want subtitles to appear by themselves?[CR][CR]With a4kSubtitles, Kozie finds subtitles in your language when a video has none. Kodi asks you to confirm."
-msgstr ""
-
-msgctxt "#32151"
-msgid "Add a4kSubtitles"
-msgstr ""
-
 msgctxt "#32160"
 msgid "Say a movie, show or person"
 msgstr ""
@@ -427,14 +331,6 @@ msgstr ""
 
 msgctxt "#32184"
 msgid "Your other lists"
-msgstr ""
-
-msgctxt "#32185"
-msgid "Longest subtitle line (characters)"
-msgstr ""
-
-msgctxt "#32186"
-msgid "Subtitles Kozie finds for you are rewrapped so no line is longer than this. 42 is the usual rule. 0 leaves lines as the file has them."
 msgstr ""
 
 msgctxt "#32187"
@@ -761,14 +657,6 @@ msgctxt "#32357"
 msgid "Check for updates, repair or remove Kozie."
 msgstr ""
 
-msgctxt "#32358"
-msgid "All Kozie Helper settings"
-msgstr ""
-
-msgctxt "#32359"
-msgid "Every setting, in Kodi's settings screen."
-msgstr ""
-
 msgctxt "#32360"
 msgid "Back up or restore"
 msgstr ""
@@ -803,10 +691,6 @@ msgstr ""
 
 msgctxt "#32368"
 msgid "Trakt • Connected"
-msgstr ""
-
-msgctxt "#32369"
-msgid "Choose Trakt lists for Home"
 msgstr ""
 
 msgctxt "#32370"
@@ -879,4 +763,12 @@ msgstr ""
 
 msgctxt "#32396"
 msgid "Extra large"
+msgstr ""
+
+msgctxt "#32397"
+msgid "Open Kozie Settings"
+msgstr ""
+
+msgctxt "#32398"
+msgid "You're signed in. Choose which Trakt lists show on Home in Home rows."
 msgstr ""

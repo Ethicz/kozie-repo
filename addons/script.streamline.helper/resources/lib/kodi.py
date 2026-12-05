@@ -53,6 +53,42 @@ def builtin(cmd, wait=False):
     xbmc.executebuiltin(cmd, wait)
 
 
+def top_dialog():
+    """The id of the dialog on top (9999: none)."""
+    return xbmcgui.getCurrentWindowDialogId()
+
+
+def run_and_wait(cmd, appear=5, settle=3, total=600, done=None):
+    """Start another add-on's step (RunScript, InstallAddon...) and wait until it has finished:
+    its screens open on top of whatever is showing now (given up to `appear` seconds), then
+    nothing has been on top of that for `settle` seconds, or done() says it is finished.
+    Kodi runs such steps in the background, so without this the next screen would cover theirs.
+    Returns done() when given, else True (False if Kodi is shutting down)."""
+    base = top_dialog()
+    xbmc.executebuiltin(cmd)
+    return wait_for_dialogs(base, appear, settle, total, done)
+
+
+def wait_for_dialogs(base, appear=5, settle=3, total=600, done=None):
+    """The waiting half of run_and_wait; base is the dialog that was on top before."""
+    monitor = xbmc.Monitor()
+    for _ in range(int(appear * 10)):
+        if (done and done()) or top_dialog() != base:
+            break
+        if monitor.waitForAbort(0.1):
+            return False
+    quiet = 0
+    for _ in range(int(total * 10)):
+        if done and done():
+            return True
+        quiet = 0 if top_dialog() != base else quiet + 1
+        if quiet >= settle * 10:
+            break
+        if monitor.waitForAbort(0.1):
+            return False
+    return bool(done()) if done else True
+
+
 def jsonrpc(method, params=None):
     req = {"jsonrpc": "2.0", "id": 1, "method": method}
     if params is not None:
@@ -62,20 +98,6 @@ def jsonrpc(method, params=None):
         raise RuntimeError("%s: %s" % (method, resp["error"].get("message")))
     return resp.get("result", {})
 
-
-def wait_while_window_open(window, monitor=None, timeout=1800):
-    """Block until the user leaves a window we opened for them (guided flows)."""
-    monitor = monitor or xbmc.Monitor()
-    # give Kodi a moment to open it
-    for _ in range(30):
-        if cond("Window.IsActive(%s)" % window) or monitor.waitForAbort(0.1):
-            break
-    waited = 0.0
-    while cond("Window.IsActive(%s)" % window) and waited < timeout:
-        if monitor.waitForAbort(0.5):
-            return False
-        waited += 0.5
-    return True
 
 
 def notify(message, heading="Kozie", ms=4000, icon=xbmcgui.NOTIFICATION_INFO):
@@ -110,8 +132,3 @@ def is_android_tv():
 def is_touch_device():
     """Phones and tablets (Android that isn't a TV box, or iOS)."""
     return cond("System.Platform.IOS") or (cond("System.Platform.Android") and not is_android_tv())
-
-
-def is_tv():
-    """Anything that isn't a phone or tablet: TV boxes, PCs on a TV."""
-    return not is_touch_device()

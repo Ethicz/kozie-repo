@@ -5,15 +5,16 @@
     POV's side: 2020 the options; each item's words in its property tikiskins.context.label.
 -->
 <window>
-    <include>Kozie.Sheet.Motion</include>
+    <include>Kozie.Modal.Motion</include>
     <controls>
+        <include>Kozie.Modal.Scrim</include>
         <include>Kozie.TapToClose</include>
         <control type="group">
-            <left>Kozie.Sheet.Left</left>
-            <top>Kozie.Sheet.Top</top>
+            <left>Kozie.Modal.Left</left>
+            <top>Kozie.Modal.Top</top>
             <include content="Kozie.Panel">
                 <param name="w" value="Kozie.Sheet.W"/>
-                <param name="h" value="Kozie.Sheet.H"/>
+                <param name="h" value="Kozie.Modal.H"/>
             </include>
             <control type="label">
                 <left>Kozie.Sheet.Inset</left>
@@ -29,7 +30,7 @@
                 <left>Kozie.Sheet.Inset</left>
                 <top>Kozie.Sheet.ListTop</top>
                 <width>Kozie.Sheet.InnerW</width>
-                <height>Kozie.Sheet.ListH</height>
+                <height>Kozie.Modal.MenuListH</height>
                 <onup>2020</onup>
                 <ondown>2020</ondown>
                 <include>Kozie.Scroll</include>

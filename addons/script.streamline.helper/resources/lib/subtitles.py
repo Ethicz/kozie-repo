@@ -223,8 +223,9 @@ def install_a4k():
     if a4k_installed():
         return True
     kodi.builtin("UpdateAddonRepos", wait=True)
-    kodi.builtin("InstallAddon(%s)" % A4K, wait=True)
-    return a4k_installed()
+    # Kodi asks to confirm, then downloads in the background: wait for it to finish (or for
+    # her to say no) before the next screen.
+    return kodi.run_and_wait("InstallAddon(%s)" % A4K, settle=3, total=180, done=a4k_installed)
 
 
 def use_a4k_by_default():
@@ -240,15 +241,6 @@ def use_a4k_by_default():
                 return None
     return True
 
-
-def offer_a4k():
-    """End of setup: recommend a4kSubtitles once if it isn't installed."""
-    if a4k_installed() or addon().getSettingBool("a4k_offered"):
-        return
-    addon().setSettingBool("a4k_offered", True)
-    if xbmcgui.Dialog().yesno(t("kozie"), t("a4k_offer"), nolabel=t("wiz_later"), yeslabel=t("a4k_install")):
-        if install_a4k():
-            use_a4k_by_default()
 
 
 def _should_run():

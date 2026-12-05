@@ -53,6 +53,8 @@ class Wizard(unittest.TestCase):
             setattr(wizard, name, fn)
         self.saved["has_addon"] = wizard.kodi.has_addon
         self.saved["builtin"] = wizard.kodi.builtin
+        self.saved["run_and_wait"] = wizard.kodi.run_and_wait
+        wizard.kodi.run_and_wait = lambda cmd, **kw: self.log.append(cmd)
         self.saved["Dialog"] = wizard.xbmcgui.Dialog
         wizard.kodi.builtin = lambda cmd, wait=False: self.log.append(cmd)
         self.saved["_look"] = wizard._look
@@ -62,6 +64,7 @@ class Wizard(unittest.TestCase):
             setattr(wizard, name, self.saved[name])
         wizard.kodi.has_addon = self.saved["has_addon"]
         wizard.kodi.builtin = self.saved["builtin"]
+        wizard.kodi.run_and_wait = self.saved["run_and_wait"]
         wizard.xbmcgui.Dialog = self.saved["Dialog"]
 
     def _run(self, answers, backup=True, look=None):

@@ -22,8 +22,8 @@
 Only the names in ACTIONS do anything; everything else is ignored."""
 import sys
 
-ACTIONS = ("menu", "settings", "wizard", "traktlists", "trakt", "players", "bigtext", "contrast", "motion",
-           "export", "import", "traktlists_reapply", "rows", "connections", "manage_suite",
+ACTIONS = ("menu", "settings", "wizard", "traktlists", "trakt", "bigtext", "contrast", "motion",
+           "export", "import", "traktlists_reapply", "rows",
            "subs_size_next", "title", "season", "tracks", "addtolist")
 MODES = ("toggle", "on", "off")
 
@@ -47,12 +47,6 @@ def main(argv=None):
         return None
     mode = params.get("mode", "toggle").lower()
     mode = mode if mode in MODES else "toggle"
-    if action == "manage_suite":
-        from resources.lib import suite
-        return suite.show()
-    if action == "connections":   # older name for the players list: Kozie Settings > Playing now
-        from resources.lib import hub
-        return hub.open_hub(section=1)
     if action == "rows":
         from resources.lib import rows
         return rows.run()
@@ -68,9 +62,6 @@ def main(argv=None):
     if action == "trakt":
         from resources.lib import menu
         return menu.trakt_and_lists()
-    if action == "players":
-        from resources.lib import tmdbh
-        return tmdbh.update_players()
     if action == "bigtext":
         from resources.lib import menu
         return menu.big_text(mode)
