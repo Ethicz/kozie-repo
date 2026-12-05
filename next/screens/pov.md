@@ -7,7 +7,8 @@ add-on is unchanged; nothing of POV's is copied.
 
 | POV window | File | Kozie's look |
 |---|---|---|
-| Choose a source | sources_results.xml | A floating panel over the dimmed picture: "Choose a source", the title and how many; a raised row per source: the quality as a tag (the row's left end in black, white letters, a red line after it), then type, service and size, then details and file name; the rest of the row turns white for focus; the poster and plot on the right; "Search all sources" last when POV offers it. All three of POV's results styles (list, info list, wide list) get this layout. |
+| Choose a source | sources_results.xml | Laid out for scanning: a fixed column for the quality tag, a status icon (red bolt cached, hourglass not cached, server for a file host), how it plays and the service, the size right-aligned so sizes line up, then POV's details ("N/A" left out) and the file name in a quieter tone. Sources that aren't cached are drawn quieter. "3 of 24" top right, and a hint that holding OK opens options and details. |
+| (layout) | | A floating panel over the dimmed picture: "Choose a source", the title and how many; a raised row per source: the quality as a tag (the row's left end in black, white letters, a red line after it), then type, service and size, then details and file name; the rest of the row turns white for focus; the poster and plot on the right; "Search all sources" last when POV offers it. All three of POV's results styles (list, info list, wide list) get this layout. |
 | Finding sources, starting, resume? | progress_media.xml | The title's picture full screen, darkened like Home; logo or name and year; what POV says; a red bar and spinner, or POV's two buttons when it asks; "Back to cancel". |
 | A source's details (Info) | sources_info.xml | A pop-up: the file name, then quality, type, where it was found, service, size, details. |
 | A source's options | contextmenu.xml | Kozie's options sheet. |

@@ -2,7 +2,8 @@
 <!--
     POV: choose a source. Kozie's look replaces POV's own (same file name). A floating panel over
     the dimmed picture: "Choose a source", the title and how many there are; one raised row per
-    source (Kozie.Sources.List), white for focus; the poster and plot on the right. OK plays,
+    source (Kozie.Sources.List), white for focus, with the position ("3 of 24") top right and
+    a hint that holding OK opens POV's options; the poster and plot on the right. OK plays,
     Info shows the source's details, the options key opens POV's menu for it, Back closes.
     POV's side: the list (2000, 2001 or 2002 by its results style; Kozie.Sources.List); window
     properties tikiskins.title, .plot, .poster, .fanart, .total_results.
@@ -55,6 +56,18 @@
                 <textcolor>Kozie.TextDim</textcolor>
                 <label>$INFO[Window.Property(tikiskins.title)]$INFO[Window.Property(tikiskins.total_results),  •  , $LOCALIZE[31401]]</label>
             </control>
+            <!-- Where you are in the list: "3 of 24". -->
+            <control type="label">
+                <left>Kozie.Sources.PositionLeft</left>
+                <top>Kozie.Sources.CountTop</top>
+                <width>Kozie.Sources.PositionW</width>
+                <height>Kozie.Sheet.CountH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Sources.Position]</label>
+            </control>
             <include content="Kozie.Sources.List">
                 <param name="id" value="2000"/>
                 <param name="style" value="list"/>
@@ -67,6 +80,16 @@
                 <param name="id" value="2002"/>
                 <param name="style" value="widelist"/>
             </include>
+            <control type="label">
+                <left>Kozie.Sources.Inset</left>
+                <top>Kozie.Sources.HintTop</top>
+                <width>Kozie.Sources.ListW</width>
+                <height>Kozie.Sources.HintH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$LOCALIZE[31416]</label>
+            </control>
             <control type="image">
                 <left>Kozie.Sources.PosterLeft</left>
                 <top>Kozie.Sources.ListTop</top>

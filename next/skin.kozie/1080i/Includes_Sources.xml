@@ -35,6 +35,10 @@
         </definition>
     </include>
 
+    <!--
+        A source row. Uncached sources (POV adds them to the cloud rather than playing them)
+        are drawn quieter, so playable ones stand out; with focus every row is white.
+    -->
     <include name="Kozie.Sources.Row">
         <param name="focused">false</param>
         <definition>
@@ -76,10 +80,19 @@
                 </control>
             </control>
             <control type="group">
-                <visible>!$PARAM[focused]</visible>
+                <visible>!$PARAM[focused] + !$EXP[Kozie.Sources.Uncached]</visible>
                 <include content="Kozie.Sources.Words">
                     <param name="colour" value="Kozie.Text"/>
                     <param name="dim" value="Kozie.TextDim"/>
+                    <param name="faint" value="Kozie.Track"/>
+                </include>
+            </control>
+            <control type="group">
+                <visible>!$PARAM[focused] + $EXP[Kozie.Sources.Uncached]</visible>
+                <include content="Kozie.Sources.Words">
+                    <param name="colour" value="Kozie.TextDim"/>
+                    <param name="dim" value="Kozie.Track"/>
+                    <param name="faint" value="Kozie.Track"/>
                 </include>
             </control>
             <control type="group">
@@ -87,17 +100,36 @@
                 <include content="Kozie.Sources.Words">
                     <param name="colour" value="Kozie.Ground"/>
                     <param name="dim" value="Kozie.Ground"/>
+                    <param name="faint" value="Kozie.Ground"/>
                     <param name="scroll" value="true"/>
                 </include>
             </control>
         </definition>
     </include>
 
-    <!-- A source's words, after its quality tag: how it plays, the service and the size; under
-         that POV's details and the file's name. The last item reads "Search all sources". -->
+    <!-- How a source plays, as a small icon before its words: cached (ready at once, a red bolt),
+         not cached yet (an hourglass), or a file host (a server). -->
+    <expression name="Kozie.Sources.Uncached">String.Contains(ListItem.Property(tikiskins.source_type),UNCACHED)</expression>
+
+    <!-- Where you are in the source list, "3 of 24", in whichever list POV filled. -->
+    <variable name="Kozie.Sources.Position">
+        <value condition="Control.IsVisible(2001)">$INFO[Container(2001).CurrentItem]$INFO[Container(2001).NumItems,$LOCALIZE[31415],]</value>
+        <value condition="Control.IsVisible(2002)">$INFO[Container(2002).CurrentItem]$INFO[Container(2002).NumItems,$LOCALIZE[31415],]</value>
+        <value>$INFO[Container(2000).CurrentItem]$INFO[Container(2000).NumItems,$LOCALIZE[31415],]</value>
+    </variable>
+
+    <!-- POV's details for a source, unless it only says "N/A". -->
+    <variable name="Kozie.Sources.Details">
+        <value condition="!String.IsEqual(ListItem.Property(tikiskins.extra_info),N/A)">$INFO[ListItem.Property(tikiskins.extra_info),,      ]</value>
+    </variable>
+
+    <!-- A source's words, after its quality tag: a status icon, how it plays and the service,
+         the size at the end; under that POV's details and, quieter, the file's name. The last
+         item reads "Search all sources". -->
     <include name="Kozie.Sources.Words">
         <param name="colour"/>
         <param name="dim"/>
+        <param name="faint"/>
         <param name="scroll">false</param>
         <definition>
             <control type="group">
@@ -105,34 +137,93 @@
                 <control type="label">
                     <left>Kozie.Sources.TextLeft</left>
                     <top>Kozie.Sources.Line1Top</top>
-                    <width>Kozie.Sources.TextW</width>
+                    <width>Kozie.Sources.IconW</width>
+                    <height>Kozie.Sources.Line1H</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>Kozie.Red</textcolor>
+                    <label>&#xf0e7;</label>
+                    <visible>String.Contains(ListItem.Property(tikiskins.source_type),CACHED) + !$EXP[Kozie.Sources.Uncached]</visible>
+                </control>
+                <control type="label">
+                    <left>Kozie.Sources.TextLeft</left>
+                    <top>Kozie.Sources.Line1Top</top>
+                    <width>Kozie.Sources.IconW</width>
+                    <height>Kozie.Sources.Line1H</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>$PARAM[dim]</textcolor>
+                    <label>&#xf254;</label>
+                    <visible>$EXP[Kozie.Sources.Uncached]</visible>
+                </control>
+                <control type="label">
+                    <left>Kozie.Sources.TextLeft</left>
+                    <top>Kozie.Sources.Line1Top</top>
+                    <width>Kozie.Sources.IconW</width>
+                    <height>Kozie.Sources.Line1H</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>$PARAM[dim]</textcolor>
+                    <label>&#xf233;</label>
+                    <visible>!String.Contains(ListItem.Property(tikiskins.source_type),CACHED)</visible>
+                </control>
+                <control type="label">
+                    <left>Kozie.Sources.Line1Left</left>
+                    <top>Kozie.Sources.Line1Top</top>
+                    <width>Kozie.Sources.Line1W</width>
                     <height>Kozie.Sources.Line1H</height>
                     <aligny>center</aligny>
                     <font>Kozie.Button</font>
                     <textcolor>$PARAM[colour]</textcolor>
-                    <label>[CAPITALIZE][LOWERCASE]$INFO[ListItem.Property(tikiskins.source_type)]$INFO[ListItem.Property(tikiskins.provider),  •  ,][/LOWERCASE][/CAPITALIZE]$INFO[ListItem.Property(tikiskins.size_label),  •  ,]</label>
+                    <label>[CAPITALIZE][LOWERCASE]$INFO[ListItem.Property(tikiskins.source_type)]$INFO[ListItem.Property(tikiskins.provider),  •  ,][/LOWERCASE][/CAPITALIZE]</label>
+                </control>
+                <control type="label">
+                    <left>Kozie.Sources.SizeLeft</left>
+                    <top>Kozie.Sources.Line1Top</top>
+                    <width>Kozie.Sources.SizeW</width>
+                    <height>Kozie.Sources.Line1H</height>
+                    <align>right</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Button</font>
+                    <textcolor>$PARAM[colour]</textcolor>
+                    <label>$INFO[ListItem.Property(tikiskins.size_label)]</label>
                 </control>
                 <control type="label">
                     <left>Kozie.Sources.TextLeft</left>
                     <top>Kozie.Sources.Line2Top</top>
-                    <width>Kozie.Sources.TextW</width>
+                    <width>Kozie.Sources.Line2W</width>
                     <height>Kozie.Sources.Line2H</height>
                     <aligny>center</aligny>
                     <font>Kozie.Small</font>
                     <textcolor>$PARAM[dim]</textcolor>
                     <scroll>$PARAM[scroll]</scroll>
-                    <label>$INFO[ListItem.Property(tikiskins.extra_info),,      ]$INFO[ListItem.Property(tikiskins.name)]</label>
+                    <label>$VAR[Kozie.Sources.Details][COLOR $PARAM[faint]]$INFO[ListItem.Property(tikiskins.name)][/COLOR]</label>
                 </control>
             </control>
-            <control type="label">
-                <left>Kozie.Sources.QualityLeft</left>
-                <width>Kozie.Sources.TextW</width>
-                <height>Kozie.Sources.Row</height>
-                <aligny>center</aligny>
-                <font>Kozie.Button</font>
-                <textcolor>$PARAM[colour]</textcolor>
-                <label>$LOCALIZE[31402]</label>
+            <control type="group">
                 <visible>String.IsEqual(ListItem.Property(tikiskins.perform_full_search),true)</visible>
+                <control type="label">
+                    <left>Kozie.Sources.QualityLeft</left>
+                    <width>Kozie.Sources.IconW</width>
+                    <height>Kozie.Sources.Row</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>$PARAM[colour]</textcolor>
+                    <label>&#xf002;</label>
+                </control>
+                <control type="label">
+                    <left>Kozie.Sources.FullLeft</left>
+                    <width>Kozie.Sources.TextW</width>
+                    <height>Kozie.Sources.Row</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Button</font>
+                    <textcolor>$PARAM[colour]</textcolor>
+                    <label>$LOCALIZE[31402]</label>
+                </control>
             </control>
         </definition>
     </include>

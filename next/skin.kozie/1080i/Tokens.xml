@@ -513,7 +513,7 @@
     <constant name="Kozie.Sources.CountTop">104</constant>
     <constant name="Kozie.Sources.ListTop">172</constant>
     <constant name="Kozie.Sources.ListW">1304</constant>
-    <constant name="Kozie.Sources.ListH">792</constant>
+    <constant name="Kozie.Sources.ListH">768</constant>
     <constant name="Kozie.Sources.Row">80</constant>
     <constant name="Kozie.Sources.Step">96</constant>
     <!-- The quality as a tag: the row's left end in black, a red line, then the rest. -->
@@ -522,6 +522,19 @@
     <constant name="Kozie.Sources.Divider">3</constant>
     <constant name="Kozie.Sources.TextLeft">199</constant>
     <constant name="Kozie.Sources.TextW">1073</constant>
+    <!-- Columns after the tag: a status icon, the words, the size right-aligned at the end, so
+         sizes line up down the list. -->
+    <constant name="Kozie.Sources.IconW">32</constant>
+    <constant name="Kozie.Sources.Line1Left">239</constant>
+    <constant name="Kozie.Sources.Line1W">833</constant>
+    <constant name="Kozie.Sources.SizeLeft">1088</constant>
+    <constant name="Kozie.Sources.SizeW">188</constant>
+    <constant name="Kozie.Sources.Line2W">889</constant>
+    <constant name="Kozie.Sources.PositionLeft">904</constant>
+    <constant name="Kozie.Sources.PositionW">400</constant>
+    <constant name="Kozie.Sources.HintTop">944</constant>
+    <constant name="Kozie.Sources.HintH">32</constant>
+    <constant name="Kozie.Sources.FullLeft">76</constant>
     <constant name="Kozie.Sources.Line1Top">8</constant>
     <constant name="Kozie.Sources.Line1H">36</constant>
     <constant name="Kozie.Sources.Line2Top">44</constant>
