@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="repository.kozie" name="Kozie Repository" version="1.3.0" provider-name="Pixel Slasher">
+<addon id="repository.kozie" name="Kozie Repository" version="1.4.0" provider-name="Pixel Slasher">
 	<extension point="xbmc.addon.repository" name="Kozie Repository">
 		<!-- Kodi 21 (Omega) and newer -->
 		<dir minversion="21.0.0">
@@ -17,6 +17,12 @@
 			<checksum>https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips/addons.xml.md5</checksum>
 			<datadir zip="true">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips/</datadir>
 		</dir>
+		<!-- a4kSubtitles, Kozie's recommended subtitle service, from its authors' own feed -->
+		<dir minversion="21.0.0">
+			<info>https://raw.githubusercontent.com/newt-sc/a4kSubtitles/master/packages/addons.xml</info>
+			<checksum>https://raw.githubusercontent.com/newt-sc/a4kSubtitles/master/packages/addons.xml.crc</checksum>
+			<datadir>https://github.com/newt-sc/a4kSubtitles/archive</datadir>
+		</dir>
 		<dir minversion="21.90.901">
 			<info compressed="false">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/piers/zips/addons.xml</info>
 			<checksum>https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/piers/zips/addons.xml.md5</checksum>
@@ -25,7 +31,7 @@
 	</extension>
 	<extension point="xbmc.addon.metadata">
 		<summary lang="en_GB">Kozie: the skin, its helper and updates</summary>
-		<description lang="en_GB">Installs and updates Kozie (a streaming-style skin built on Arctic Fuse 3) and Kozie Helper, plus the Arctic Fuse helper add-ons from jurialmunkey. Served over HTTPS.</description>
+		<description lang="en_GB">Installs and updates Kozie (a streaming-style skin built on Arctic Fuse 3) and Kozie Helper, plus the Arctic Fuse helper add-ons from jurialmunkey and a4kSubtitles from its authors. Served over HTTPS.</description>
 		<platform>all</platform>
 		<license>GPL-2.0-or-later</license>
 		<source>https://github.com/Ethicz/kozie-repo</source>
@@ -35,10 +41,9 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="1.7.1" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="2.0.0" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
-		<import addon="plugin.video.kozie" version="0.4.0" optional="true"/>
 	</requires>
 	<extension point="xbmc.python.script" library="default.py">
 		<provides>executable</provides>
@@ -55,46 +60,47 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" provider-name="Pixel Slasher (based on Arctic Fuse 3 by jurialmunkey)" version="1.7.1">
+<addon id="script.kozie.backup" name="Kozie Backup" version="1.0.0" provider-name="Pixel Slasher">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+	</requires>
+	<extension point="xbmc.python.script" library="default.py">
+		<provides>executable</provides>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<summary lang="en_GB">Save and restore your Kozie setup: TMDb Helper, Kozie Helper, subtitles and more</summary>
+		<description lang="en_GB">Saves the settings of Kozie and the add-ons it works with (TMDb Helper and its players, Kozie Helper and your Home rows, Up Next, a4kSubtitles, Skin Variables, and POV or Seren if you use them) plus Kodi's subtitle and language settings and your favourites, into one file you can keep or move to another device. Sign-ins and API keys are left out unless you choose to include them. Restoring checks the file first, saves what you have now so you can undo, and never writes outside these add-ons' settings. Sends nothing anywhere.</description>
+		<license>GPL-2.0-or-later</license>
+		<source>https://github.com/Ethicz/kozie-repo</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+		</assets>
+	</extension>
+</addon>
+<addon id="skin.streamline" name="Kozie" version="2.0.0" provider-name="Pixel Slasher">
     <requires>
-        <import addon="xbmc.gui" version="5.17.0" />
-
-        <import addon="script.skinvariables" version="2.3.15" />
-        <import addon="plugin.video.themoviedb.helper" version="6.22.2" />
-        <import addon="resource.images.weathericons.white" version="0.0.1" />
-        <import addon="resource.images.studios.coloured" version="0.0.1" />
-        <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7" />
-        <import addon="context.themoviedb.helper" version="2.0.0" />
-        <import addon="script.streamline.helper" version="1.7.1" />
-        <import addon="plugin.video.kozie" version="0.4.0" optional="true" />
-        <import addon="service.upnext" version="1.4.1" />
+        <import addon="xbmc.gui" version="5.17.0"/>
+        <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
+        <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
+        <import addon="script.streamline.helper" version="2.0.0"/>
+        <import addon="script.kozie.backup" version="1.0.0"/>
+        <import addon="service.upnext" version="1.4.1"/>
     </requires>
-    <extension debugging="false" defaultthemename="Textures.xbt" effectslowdown="1" point="xbmc.gui.skin">
-        <res aspect="16:9" default="true" folder="1080i" width="1920" height="1080" />
-        <res aspect="3:2" default="false" folder="1080i" width="1620" height="1080" />
-        <res aspect="4:3" default="false" folder="1080i" width="1440" height="1080" />
-        <res aspect="16:10" default="false" folder="1080i" width="1728" height="1080" />
-        <res aspect="17:9" default="false" folder="1080i" width="2040" height="1080" />
-        <res aspect="21:9" default="false" folder="1080i" width="2520" height="1080" />
-        <res aspect="19.5:9" default="false" folder="1080i" width="2340" height="1080" />
-        <res aspect="18:9" default="false" folder="1080i" width="2160" height="1080" />
+    <extension point="xbmc.gui.skin" debugging="false">
+        <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Kozie: streaming-style home, ready to go with TMDb Helper</summary>
-        <description lang="en_GB">Kozie is a streaming-style Kodi skin built on Arctic Fuse 3 by jurialmunkey. It comes set up with movie and TV rows from TMDb Helper; the only thing left to choose is which Trakt lists to show. Works with a remote and with touch. Up Next adds a next-episode countdown (the MoojMidge Up Next fork also covers TMDb Helper playback).</description>
+        <description lang="en_GB">Kozie 2 is a streaming-style Kodi skin, written from scratch: the title you are on fills the screen behind rows of films and shows from TMDb Helper, title pages with episodes, cast and More like this, a clean player with language lists and chapters, and every pop-up in the same calm style. A setup wizard puts Kozie's settings on in one go, Kozie Backup saves them to a file, and it works with a remote and with touch.</description>
         <platform>all</platform>
-        <license>CC BY-NC-SA 4.0</license>
+        <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
+        <news>Kozie 2.0: Kozie rebuilt from scratch. New look throughout, title pages, a new player, a setup wizard and Kozie Backup.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
         </assets>
     </extension>
-</addon>
-<addon id="plugin.video.kozie" name="Kozie Playback" version="0.4.0" provider-name="Pixel Slasher">
- <requires><import addon="xbmc.python" version="3.0.1"/></requires>
- <extension point="xbmc.python.pluginsource" library="default.py"><provides>video</provides></extension>
- <extension point="xbmc.python.script" library="script.py"/>
- <extension point="xbmc.addon.metadata"><summary lang="en_GB">Kozie Playback</summary><description lang="en_GB">Optional public-domain and authorized personal media playback.</description><platform>all</platform><license>GPL-3.0-or-later</license><assets><icon>icon.png</icon></assets></extension>
 </addon>
 </addons>
