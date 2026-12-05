@@ -142,6 +142,7 @@
           focused  condition for the focus look
           labelw, label2left, label2w  how the row splits between the label and the detail
           w        the row's width (default a sheet's)
+          text     what the row says (default the item's label)
           A long name or detail scrolls while its row has focus.
           flag     a flag picture before the label (a language's), textleft where the label then
                    starts (Kozie.Item.FlagTextLeft), tickleft where the tick sits in a wider row
@@ -159,6 +160,7 @@
         <param name="label2left">Kozie.Item.Label2Left</param>
         <param name="label2w">Kozie.Item.Label2W</param>
         <param name="flag"></param>
+        <param name="text">$INFO[ListItem.Label]</param>
         <param name="textleft">Kozie.Item.TextLeft</param>
         <param name="tickleft">Kozie.Item.TickLeft</param>
         <definition>
@@ -189,7 +191,7 @@
                 <font>Kozie.Body</font>
                 <textcolor>Kozie.Text</textcolor>
                 <selectedcolor>Kozie.Text</selectedcolor>
-                <label>$INFO[ListItem.Label]</label>
+                <label>$PARAM[text]</label>
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="label">
@@ -201,7 +203,7 @@
                 <textcolor>Kozie.Ground</textcolor>
                 <selectedcolor>Kozie.Ground</selectedcolor>
                 <scroll>true</scroll>
-                <label>$INFO[ListItem.Label]</label>
+                <label>$PARAM[text]</label>
                 <visible>$PARAM[focused]</visible>
             </control>
             <control type="label">

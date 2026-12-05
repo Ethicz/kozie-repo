@@ -502,6 +502,59 @@
     <constant name="Kozie.Detail.Label2Top">48</constant>
     <constant name="Kozie.Detail.Label2H">32</constant>
 
+    <!-- POV's screens (sources_results.xml, progress_media.xml, sources_info.xml): a large
+         floating panel for choosing a source, a full-screen picture while it works. -->
+    <constant name="Kozie.Sources.Left">48</constant>
+    <constant name="Kozie.Sources.Top">48</constant>
+    <constant name="Kozie.Sources.W">1824</constant>
+    <constant name="Kozie.Sources.H">984</constant>
+    <constant name="Kozie.Sources.Inset">48</constant>
+    <constant name="Kozie.Sources.HeadingTop">40</constant>
+    <constant name="Kozie.Sources.CountTop">104</constant>
+    <constant name="Kozie.Sources.ListTop">172</constant>
+    <constant name="Kozie.Sources.ListW">1304</constant>
+    <constant name="Kozie.Sources.ListH">792</constant>
+    <constant name="Kozie.Sources.Row">80</constant>
+    <constant name="Kozie.Sources.Step">96</constant>
+    <constant name="Kozie.Sources.QualityLeft">28</constant>
+    <constant name="Kozie.Sources.QualityW">150</constant>
+    <constant name="Kozie.Sources.TextLeft">196</constant>
+    <constant name="Kozie.Sources.TextW">1076</constant>
+    <constant name="Kozie.Sources.Line1Top">8</constant>
+    <constant name="Kozie.Sources.Line1H">36</constant>
+    <constant name="Kozie.Sources.Line2Top">44</constant>
+    <constant name="Kozie.Sources.Line2H">28</constant>
+    <constant name="Kozie.Sources.PosterLeft">1400</constant>
+    <constant name="Kozie.Sources.PosterW">376</constant>
+    <constant name="Kozie.Sources.PosterH">564</constant>
+    <constant name="Kozie.Sources.CaptionTop">756</constant>
+    <constant name="Kozie.Sources.CaptionH">44</constant>
+    <constant name="Kozie.Sources.PlotTop">808</constant>
+    <constant name="Kozie.Sources.PlotH">128</constant>
+    <constant name="Kozie.Work.TitleTop">300</constant>
+    <constant name="Kozie.Work.TitleW">900</constant>
+    <constant name="Kozie.Work.LogoH">200</constant>
+    <constant name="Kozie.Work.YearTop">516</constant>
+    <constant name="Kozie.Work.TextTop">584</constant>
+    <constant name="Kozie.Work.TextH">168</constant>
+    <constant name="Kozie.Work.BarTop">776</constant>
+    <constant name="Kozie.Work.BarW">700</constant>
+    <constant name="Kozie.Work.SpinLeft">732</constant>
+    <constant name="Kozie.Work.SpinTop">756</constant>
+    <constant name="Kozie.Work.SpinSize">48</constant>
+    <constant name="Kozie.Work.ButtonsTop">776</constant>
+    <constant name="Kozie.Work.ButtonW">320</constant>
+    <constant name="Kozie.Work.HintTop">1000</constant>
+    <constant name="Kozie.Details.Top">300</constant>
+    <constant name="Kozie.Details.H">480</constant>
+    <constant name="Kozie.Details.InnerH">368</constant>
+    <constant name="Kozie.Details.LabelW">220</constant>
+    <constant name="Kozie.Details.ValueLeft">236</constant>
+    <constant name="Kozie.Details.ValueW">612</constant>
+    <constant name="Kozie.Details.LineH">40</constant>
+    <constant name="Kozie.Details.NameH">88</constant>
+    <constant name="Kozie.Next.ButtonW">205</constant>
+
     <!-- Loading spinner: a small dark disc in the middle of the screen. -->
     <constant name="Kozie.Busy.Left">904</constant>
     <constant name="Kozie.Busy.Top">484</constant>

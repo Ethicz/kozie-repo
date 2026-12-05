@@ -187,13 +187,29 @@
           kicker   the red line ("Next episode", "Still watching?")
           play     the main button's words (3012)
           close    the other button's words (3013; Up Next may put its own)
+          count    what follows the red line (default Up Next's time left)
+          still, name, meta  the picture, the name and the line under it (default Up Next's)
+          barid, playid, closeid  the add-on's ids (default Up Next's: 3014, 3012, 3013)
+          buttonw  a button's width (narrower with a third button)
+          third, thirdid, thirdshow  a third button's words, id and when it shows (default never)
         Up Next's side: 3012, 3013, 3014 the countdown bar; window properties thumb, title,
-        seasonepisode, endtime, remaining_time.
+        seasonepisode, endtime, remaining_time. Also POV's next-episode window (episodes.xml).
     -->
     <include name="Kozie.UpNext">
         <param name="kicker"/>
         <param name="play"/>
         <param name="close"/>
+        <param name="count">$INFO[Window.Property(remaining_time),  •  ,]</param>
+        <param name="still">$INFO[Window.Property(thumb)]</param>
+        <param name="name">$VAR[Kozie.UpNext.Name]</param>
+        <param name="meta">$INFO[Window.Property(seasonepisode)]$INFO[Window.Property(endtime),  •  $LOCALIZE[31100] ,]</param>
+        <param name="barid">3014</param>
+        <param name="playid">3012</param>
+        <param name="closeid">3013</param>
+        <param name="buttonw">Kozie.UpNext.ButtonW</param>
+        <param name="thirdid">3099</param>
+        <param name="third"></param>
+        <param name="thirdshow">false</param>
         <definition>
             <control type="group">
                 <left>Kozie.UpNext.Left</left>
@@ -215,7 +231,7 @@
                     <width>Kozie.UpNext.StillW</width>
                     <height>Kozie.UpNext.StillH</height>
                     <aspectratio>scale</aspectratio>
-                    <texture background="true" diffuse="kozie/mask-Wide.png">$INFO[Window.Property(thumb)]</texture>
+                    <texture background="true" diffuse="kozie/mask-Wide.png">$PARAM[still]</texture>
                 </control>
                 <control type="group">
                     <left>Kozie.UpNext.TextLeft</left>
@@ -226,7 +242,7 @@
                         <aligny>center</aligny>
                         <font>Kozie.Meta</font>
                         <textcolor>Kozie.Red</textcolor>
-                        <label>[UPPERCASE]$PARAM[kicker][/UPPERCASE]$INFO[Window.Property(remaining_time),  •  ,]</label>
+                        <label>[UPPERCASE]$PARAM[kicker][/UPPERCASE]$PARAM[count]</label>
                     </control>
                     <control type="label">
                         <top>Kozie.UpNext.TitleTop</top>
@@ -235,7 +251,8 @@
                         <aligny>center</aligny>
                         <font>Kozie.Title</font>
                         <textcolor>Kozie.Text</textcolor>
-                        <label>$VAR[Kozie.UpNext.Name]</label>
+                        <label>$PARAM[name]</label>
+                        <scroll>true</scroll>
                     </control>
                     <control type="label">
                         <top>Kozie.UpNext.MetaTop</top>
@@ -244,10 +261,10 @@
                         <aligny>center</aligny>
                         <font>Kozie.Small</font>
                         <textcolor>Kozie.TextDim</textcolor>
-                        <label>$INFO[Window.Property(seasonepisode)]$INFO[Window.Property(endtime),  •  $LOCALIZE[31100] ,]</label>
+                        <label>$PARAM[meta]</label>
                     </control>
                 </control>
-                <control type="progress" id="3014">
+                <control type="progress" id="$PARAM[barid]">
                     <left>Kozie.UpNext.Inset</left>
                     <top>Kozie.UpNext.BarTop</top>
                     <width>Kozie.UpNext.InnerW</width>
@@ -262,23 +279,47 @@
                     <height>Kozie.Key.H</height>
                     <orientation>horizontal</orientation>
                     <itemgap>Kozie.Item.Gap</itemgap>
-                    <control type="button" id="3012">
-                        <width>Kozie.UpNext.ButtonW</width>
+                    <control type="button" id="$PARAM[playid]">
+                        <width>$PARAM[buttonw]</width>
                         <height>Kozie.Key.H</height>
                         <label>$PARAM[play]</label>
                         <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texturenofocus>
                         <include>Kozie.Button.Look</include>
                     </control>
-                    <control type="button" id="3013">
-                        <width>Kozie.UpNext.ButtonW</width>
+                    <control type="button" id="$PARAM[closeid]">
+                        <width>$PARAM[buttonw]</width>
                         <height>Kozie.Key.H</height>
                         <label>$PARAM[close]</label>
                         <include>Kozie.Button.Look</include>
+                    </control>
+                    <control type="button" id="$PARAM[thirdid]">
+                        <width>$PARAM[buttonw]</width>
+                        <height>Kozie.Key.H</height>
+                        <label>$PARAM[third]</label>
+                        <include>Kozie.Button.Look</include>
+                        <visible>$PARAM[thirdshow]</visible>
                     </control>
                 </control>
             </control>
         </definition>
     </include>
+
+    <!-- POV's next-episode window (episodes.xml): Up Next's words, or POV's question. -->
+    <variable name="Kozie.Next.Kicker">
+        <value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)">$LOCALIZE[31105]</value>
+        <value>$INFO[Window.Property(tikiskins.nextep_prompt)]</value>
+    </variable>
+    <variable name="Kozie.Next.Count">
+        <value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)">$INFO[Player.TimeRemaining,  •  ,]</value>
+    </variable>
+    <variable name="Kozie.Next.Play">
+        <value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)">$LOCALIZE[31106]</value>
+        <value>$LOCALIZE[31403]</value>
+    </variable>
+    <variable name="Kozie.Next.Close">
+        <value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)">$LOCALIZE[31405]</value>
+        <value>$LOCALIZE[31404]</value>
+    </variable>
 
     <!-- The next episode's name, or its show's when the episode has none yet. -->
     <variable name="Kozie.UpNext.Name">

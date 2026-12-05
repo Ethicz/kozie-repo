@@ -12,4 +12,5 @@
     <include file="Includes_Info.xml"/>
     <include file="Includes_Player.xml"/>
     <include file="Includes_Form.xml"/>
+    <include file="Includes_Sources.xml"/>
 </includes>

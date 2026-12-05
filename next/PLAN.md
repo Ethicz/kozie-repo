@@ -91,6 +91,9 @@ These are the review rules. A change that breaks one doesn't merge.
   picks it itself for a menu language that needs it. Bigger text (M7) will need the same pair.
 - Seren stays its own add-on, themed to look like Kozie (Kozie Theme for Seren). Its
   source-finding is not built into Kozie (decided 4 Dec, late).
+- POV gets the same retheme (Jimmy, 4 Dec, late): choosing a source, the finding and starting
+  screen, a source's details and options, and the next-episode panel, as skin files of POV's
+  own names (next/screens/pov.md).
 - Rows scroll softly (Jimmy, 4 Dec, late: "how harsh the cut off rows look"): a row scrolling
   up melts into the picture over a 60 px band at the top of the column instead of being chopped
   (Kozie.Rows.Edge redraws the background there through edge-mask.png), and the column scrolls

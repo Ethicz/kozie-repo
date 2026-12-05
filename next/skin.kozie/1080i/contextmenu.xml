@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    POV's options for a source (the options key on a source). Kozie's look replaces POV's own
+    (same file name): the options sheet, like Kozie's own options menu.
+    POV's side: 2020 the options; each item's words in its property tikiskins.context.label.
+-->
+<window>
+    <include>Kozie.Sheet.Motion</include>
+    <controls>
+        <control type="group">
+            <left>Kozie.Sheet.Left</left>
+            <top>Kozie.Sheet.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Sheet.W"/>
+                <param name="h" value="Kozie.Sheet.H"/>
+            </include>
+            <control type="label">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.HeadingTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$LOCALIZE[31070]</label>
+            </control>
+            <control type="list" id="2020">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.ListTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.ListH</height>
+                <onup>2020</onup>
+                <ondown>2020</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="text" value="[CAPITALIZE]$INFO[ListItem.Property(tikiskins.context.label)][/CAPITALIZE]"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="focused" value="Control.HasFocus(2020)"/>
+                        <param name="text" value="[CAPITALIZE]$INFO[ListItem.Property(tikiskins.context.label)][/CAPITALIZE]"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </control>
+    </controls>
+</window>

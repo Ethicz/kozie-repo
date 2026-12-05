@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    POV: a source's details (Info on a source). Kozie's look replaces POV's own (same file name).
+    A pop-up like Kozie's others: the file's name, then quality, type, where it was found, the
+    service, the size and POV's details. Any key closes it.
+    POV's side: window properties tikiskins.results.info.name, .quality, .source_type,
+    .source_site, .provider, .size_label, .extra_info.
+-->
+<window>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <control type="group">
+            <left>Kozie.Dialog.Left</left>
+            <top>Kozie.Details.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Dialog.W"/>
+                <param name="h" value="Kozie.Details.H"/>
+            </include>
+            <control type="grouplist">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.Dialog.Inset</top>
+                <width>Kozie.Dialog.InnerW</width>
+                <height>Kozie.Details.InnerH</height>
+                <control type="textbox">
+                    <width>Kozie.Dialog.InnerW</width>
+                    <height>Kozie.Details.NameH</height>
+                    <font>Kozie.Title</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[Window.Property(tikiskins.results.info.name)]</label>
+                </control>
+                <include content="Kozie.Sources.Detail">
+                    <param name="label" value="$LOCALIZE[31406]"/>
+                    <param name="value" value="tikiskins.results.info.quality"/>
+                    <param name="upper" value="true"/>
+                </include>
+                <include content="Kozie.Sources.Detail">
+                    <param name="label" value="$LOCALIZE[31407]"/>
+                    <param name="value" value="tikiskins.results.info.source_type"/>
+                </include>
+                <include content="Kozie.Sources.Detail">
+                    <param name="label" value="$LOCALIZE[31408]"/>
+                    <param name="value" value="tikiskins.results.info.source_site"/>
+                </include>
+                <include content="Kozie.Sources.Detail">
+                    <param name="label" value="$LOCALIZE[31409]"/>
+                    <param name="value" value="tikiskins.results.info.provider"/>
+                </include>
+                <include content="Kozie.Sources.Detail">
+                    <param name="label" value="$LOCALIZE[31410]"/>
+                    <param name="value" value="tikiskins.results.info.size_label"/>
+                    <param name="upper" value="true"/>
+                </include>
+                <include content="Kozie.Sources.Detail">
+                    <param name="label" value="$LOCALIZE[31411]"/>
+                    <param name="value" value="tikiskins.results.info.extra_info"/>
+                    <param name="upper" value="true"/>
+                </include>
+            </control>
+        </control>
+    </controls>
+</window>

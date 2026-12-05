@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        POV's source list (sources_results.xml). POV keeps the list under one of three ids by
+        its "results style" setting (2000 list, 2001 info list, 2002 wide list); Kozie draws the
+        same list for each, and shows the one POV fills.
+          id     the list's id
+          style  the first word of POV's style for it
+        POV's items: properties tikiskins.quality (4K, 1080P...), .source_type (CACHED, a
+        hoster...), .provider (the service), .size_label, .extra_info, .name (the file);
+        a last "search everywhere" item has tikiskins.perform_full_search = true.
+    -->
+    <include name="Kozie.Sources.List">
+        <param name="id"/>
+        <param name="style"/>
+        <definition>
+            <control type="list" id="$PARAM[id]">
+                <left>Kozie.Sources.Inset</left>
+                <top>Kozie.Sources.ListTop</top>
+                <width>Kozie.Sources.ListW</width>
+                <height>Kozie.Sources.ListH</height>
+                <visible>String.StartsWith(Window.Property(tikiskins.window_style),$PARAM[style] )</visible>
+                <onup>$PARAM[id]</onup>
+                <ondown>$PARAM[id]</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Sources.ListW" height="Kozie.Sources.Step">
+                    <include content="Kozie.Sources.Row"/>
+                </itemlayout>
+                <focusedlayout width="Kozie.Sources.ListW" height="Kozie.Sources.Step">
+                    <include content="Kozie.Sources.Row">
+                        <param name="focused" value="Control.HasFocus($PARAM[id])"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Kozie.Sources.Row">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Sources.ListW</width>
+                <height>Kozie.Sources.Row</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>Kozie.Sources.ListW</width>
+                <height>Kozie.Sources.Row</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="group">
+                <visible>!$PARAM[focused]</visible>
+                <include content="Kozie.Sources.Words">
+                    <param name="colour" value="Kozie.Text"/>
+                    <param name="dim" value="Kozie.TextDim"/>
+                </include>
+            </control>
+            <control type="group">
+                <visible>$PARAM[focused]</visible>
+                <include content="Kozie.Sources.Words">
+                    <param name="colour" value="Kozie.Ground"/>
+                    <param name="dim" value="Kozie.Ground"/>
+                    <param name="scroll" value="true"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- A source's words: the quality big on the left; how it plays, the service and the size;
+         under that POV's details and the file's name. The last item reads "Search all sources". -->
+    <include name="Kozie.Sources.Words">
+        <param name="colour"/>
+        <param name="dim"/>
+        <param name="scroll">false</param>
+        <definition>
+            <control type="group">
+                <visible>!String.IsEqual(ListItem.Property(tikiskins.perform_full_search),true)</visible>
+                <control type="label">
+                    <left>Kozie.Sources.QualityLeft</left>
+                    <width>Kozie.Sources.QualityW</width>
+                    <height>Kozie.Sources.Row</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Title</font>
+                    <textcolor>$PARAM[colour]</textcolor>
+                    <label>$INFO[ListItem.Property(tikiskins.quality)]</label>
+                </control>
+                <control type="label">
+                    <left>Kozie.Sources.TextLeft</left>
+                    <top>Kozie.Sources.Line1Top</top>
+                    <width>Kozie.Sources.TextW</width>
+                    <height>Kozie.Sources.Line1H</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Button</font>
+                    <textcolor>$PARAM[colour]</textcolor>
+                    <label>[CAPITALIZE][LOWERCASE]$INFO[ListItem.Property(tikiskins.source_type)]$INFO[ListItem.Property(tikiskins.provider),  •  ,][/LOWERCASE][/CAPITALIZE]$INFO[ListItem.Property(tikiskins.size_label),  •  ,]</label>
+                </control>
+                <control type="label">
+                    <left>Kozie.Sources.TextLeft</left>
+                    <top>Kozie.Sources.Line2Top</top>
+                    <width>Kozie.Sources.TextW</width>
+                    <height>Kozie.Sources.Line2H</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Small</font>
+                    <textcolor>$PARAM[dim]</textcolor>
+                    <scroll>$PARAM[scroll]</scroll>
+                    <label>$INFO[ListItem.Property(tikiskins.extra_info),,      ]$INFO[ListItem.Property(tikiskins.name)]</label>
+                </control>
+            </control>
+            <control type="label">
+                <left>Kozie.Sources.QualityLeft</left>
+                <width>Kozie.Sources.TextW</width>
+                <height>Kozie.Sources.Row</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>$PARAM[colour]</textcolor>
+                <label>$LOCALIZE[31402]</label>
+                <visible>String.IsEqual(ListItem.Property(tikiskins.perform_full_search),true)</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!-- A line of a source's details (sources_info.xml): what it is, then POV's value in
+         Capitals, or in capital letters (upper: the quality, the size). -->
+    <include name="Kozie.Sources.Detail">
+        <param name="label"/>
+        <param name="value"/>
+        <param name="upper">false</param>
+        <definition>
+            <control type="group">
+                <height>Kozie.Details.LineH</height>
+                <visible>!String.IsEmpty(Window.Property($PARAM[value]))</visible>
+                <control type="label">
+                    <width>Kozie.Details.LabelW</width>
+                    <height>Kozie.Details.LineH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$PARAM[label]</label>
+                </control>
+                <control type="label">
+                    <left>Kozie.Details.ValueLeft</left>
+                    <width>Kozie.Details.ValueW</width>
+                    <height>Kozie.Details.LineH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>[CAPITALIZE][LOWERCASE]$INFO[Window.Property($PARAM[value])][/LOWERCASE][/CAPITALIZE]</label>
+                    <visible>!$PARAM[upper]</visible>
+                </control>
+                <control type="label">
+                    <left>Kozie.Details.ValueLeft</left>
+                    <width>Kozie.Details.ValueW</width>
+                    <height>Kozie.Details.LineH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>[UPPERCASE]$INFO[Window.Property($PARAM[value])][/UPPERCASE]</label>
+                    <visible>$PARAM[upper]</visible>
+                </control>
+            </control>
+        </definition>
+    </include>
+</includes>

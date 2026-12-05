@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    POV while it works (finding sources, starting one, asking to resume): Kozie's look replaces
+    POV's own (same file name). The title's picture full screen, darkened like Home; its logo or
+    name and year; what POV says it is doing; a red bar and a spinner, or POV's two buttons
+    when it asks something. Back cancels.
+    POV's side: 2000 its text, 5000 the bar, 10 and 11 the buttons; window properties
+    tikiskins.source_progress.title, .year, .fanart, .clearlogo, .buttons, .true_button,
+    .false_button.
+-->
+<window>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
+        </control>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <aspectratio>scale</aspectratio>
+            <fadetime>Kozie.Time.Move</fadetime>
+            <texture background="true">$INFO[Window.Property(tikiskins.source_progress.fanart)]</texture>
+        </control>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Dim">kozie/white.png</texture>
+        </control>
+        <control type="image">
+            <width>Kozie.Hero.FadeW</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Shade">kozie/fade-left.png</texture>
+        </control>
+        <control type="image">
+            <top>Kozie.Hero.FadeTop</top>
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Hero.FadeH</height>
+            <texture colordiffuse="Kozie.Ground">kozie/fade-bottom.png</texture>
+        </control>
+        <control type="image">
+            <left>Kozie.Rail.MarkLeft</left>
+            <top>Kozie.Rail.MarkTop</top>
+            <width>Kozie.Rail.Mark</width>
+            <height>Kozie.Rail.Mark</height>
+            <aspectratio>keep</aspectratio>
+            <texture>kozie/mark.png</texture>
+        </control>
+        <control type="group">
+            <left>Kozie.Page.Left</left>
+            <control type="image">
+                <top>Kozie.Work.TitleTop</top>
+                <width>Kozie.Work.TitleW</width>
+                <height>Kozie.Work.LogoH</height>
+                <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                <texture background="true">$INFO[Window.Property(tikiskins.source_progress.clearlogo)]</texture>
+            </control>
+            <control type="label">
+                <top>Kozie.Work.TitleTop</top>
+                <width>Kozie.Work.TitleW</width>
+                <height>Kozie.Work.LogoH</height>
+                <aligny>bottom</aligny>
+                <wrapmultiline>true</wrapmultiline>
+                <font>Kozie.Hero</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>[UPPERCASE]$INFO[Window.Property(tikiskins.source_progress.title)][/UPPERCASE]</label>
+                <visible>String.IsEmpty(Window.Property(tikiskins.source_progress.clearlogo))</visible>
+            </control>
+            <control type="label">
+                <top>Kozie.Work.YearTop</top>
+                <width>Kozie.Work.TitleW</width>
+                <height>Kozie.Hero.MetaH</height>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[Window.Property(tikiskins.source_progress.year)]</label>
+            </control>
+            <control type="textbox" id="2000">
+                <top>Kozie.Work.TextTop</top>
+                <width>Kozie.Work.TitleW</width>
+                <height>Kozie.Work.TextH</height>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Text</textcolor>
+            </control>
+            <control type="group">
+                <visible>!String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible>
+                <control type="progress" id="5000">
+                    <top>Kozie.Work.BarTop</top>
+                    <width>Kozie.Work.BarW</width>
+                    <height>Kozie.UpNext.BarH</height>
+                    <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                    <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                </control>
+                <control type="image">
+                    <left>Kozie.Work.SpinLeft</left>
+                    <top>Kozie.Work.SpinTop</top>
+                    <width>Kozie.Work.SpinSize</width>
+                    <height>Kozie.Work.SpinSize</height>
+                    <texture colordiffuse="Kozie.Text">kozie/spinner.png</texture>
+                    <animation effect="rotate" end="-360" center="auto" time="Kozie.Time.Spin" loop="true" condition="true">Conditional</animation>
+                </control>
+            </control>
+            <control type="grouplist">
+                <top>Kozie.Work.ButtonsTop</top>
+                <width>Kozie.Work.TitleW</width>
+                <height>Kozie.Key.H</height>
+                <orientation>horizontal</orientation>
+                <itemgap>Kozie.Item.Gap</itemgap>
+                <visible>String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible>
+                <control type="button" id="10">
+                    <width>Kozie.Work.ButtonW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$INFO[Window.Property(tikiskins.source_progress.true_button)]</label>
+                    <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texturenofocus>
+                    <include>Kozie.Button.Look</include>
+                </control>
+                <control type="button" id="11">
+                    <width>Kozie.Work.ButtonW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$INFO[Window.Property(tikiskins.source_progress.false_button)]</label>
+                    <include>Kozie.Button.Look</include>
+                </control>
+            </control>
+            <control type="label">
+                <top>Kozie.Work.HintTop</top>
+                <width>Kozie.Work.TitleW</width>
+                <height>Kozie.Hero.MetaH</height>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$LOCALIZE[31412]</label>
+                <visible>!String.IsEqual(Window.Property(tikiskins.source_progress.buttons),true)</visible>
+            </control>
+        </control>
+    </controls>
+</window>
