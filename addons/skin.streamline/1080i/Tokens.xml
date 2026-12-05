@@ -353,6 +353,29 @@
     <constant name="Kozie.Pointer">40</constant>
 
     <!-- Browse grid: the page title, a count, then posters eight across. -->
+    <!-- Season page (Custom_1104_Season.xml): the show and season on the left, its episodes in a
+         column on the right, each a still with its number, name, length and story beside it. -->
+    <constant name="Kozie.Season.HeadTop">120</constant>
+    <constant name="Kozie.Season.HeadW">480</constant>
+    <constant name="Kozie.Season.LogoH">160</constant>
+    <constant name="Kozie.Season.NameTop">300</constant>
+    <constant name="Kozie.Season.NameH">80</constant>
+    <constant name="Kozie.Season.CountTop">384</constant>
+    <constant name="Kozie.Season.CountH">40</constant>
+    <constant name="Kozie.Season.ListLeft">720</constant>
+    <constant name="Kozie.Season.ListTop">72</constant>
+    <constant name="Kozie.Season.ListW">1140</constant>
+    <constant name="Kozie.Season.ListH">992</constant>
+    <constant name="Kozie.Season.ItemH">248</constant>
+    <constant name="Kozie.Season.CardTop">16</constant>
+    <constant name="Kozie.Season.TextLeft">416</constant>
+    <constant name="Kozie.Season.TextW">724</constant>
+    <constant name="Kozie.Season.TitleTop">16</constant>
+    <constant name="Kozie.Season.TitleH">48</constant>
+    <constant name="Kozie.Season.MetaTop">64</constant>
+    <constant name="Kozie.Season.MetaH">36</constant>
+    <constant name="Kozie.Season.PlotTop">106</constant>
+    <constant name="Kozie.Season.PlotH">126</constant>
     <constant name="Kozie.Grid.TitleTop">56</constant>
     <constant name="Kozie.Grid.TitleH">80</constant>
     <constant name="Kozie.Grid.CountTop">136</constant>
@@ -385,8 +408,8 @@
     <constant name="Kozie.Key.H">64</constant>
     <constant name="Kozie.Key.Step">72</constant>
     <constant name="Kozie.Key.StepV">72</constant>
-    <constant name="Kozie.Key.WideW">232</constant>
-    <constant name="Kozie.Key.WideStep">240</constant>
+    <constant name="Kozie.Key.WideW">172</constant>
+    <constant name="Kozie.Key.WideStep">180</constant>
 
     <!-- One gap between buttons in a row or column. -->
     <constant name="Kozie.Gap">8</constant>
@@ -624,7 +647,7 @@
     <constant name="Kozie.Settings.Rule">2</constant>
     <constant name="Kozie.Settings.MenuTop">274</constant>
     <constant name="Kozie.Settings.MenuW">388</constant>
-    <constant name="Kozie.Settings.MenuH">400</constant>
+    <constant name="Kozie.Settings.MenuH">480</constant>
     <constant name="Kozie.Settings.ItemH">64</constant>
     <constant name="Kozie.Settings.ItemStep">80</constant>
     <constant name="Kozie.Settings.MenuTextLeft">32</constant>

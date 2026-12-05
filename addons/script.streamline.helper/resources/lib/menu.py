@@ -40,7 +40,9 @@ def high_contrast(mode="toggle"):
 def trakt_and_lists():
     """Connect Trakt (friendly intro first), then pick the lists for Home."""
     d = xbmcgui.Dialog()
-    if trakt.sign_in():
+    if not trakt.connected() and not trakt.intro():
+        return False  # she backed out of the first screen: nothing more to say
+    if trakt.sign_in(explain=False):
         d.ok(t("trakt_title"), t("trakt_done"))
         return wizard.choose_lists()
     d.ok(t("kozie"), t("wiz_signin_failed"))

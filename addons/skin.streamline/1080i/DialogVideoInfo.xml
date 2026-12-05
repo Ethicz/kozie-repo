@@ -48,7 +48,8 @@
                 <param name="id" value="5102"/>
                 <param name="label" value="$LOCALIZE[31094]"/>
                 <param name="path" value="$VAR[Kozie.Info.Seasons]"/>
-                <param name="click" value="SetProperty(Kozie.Season,$INFO[ListItem.Season],movieinformation)"/>
+                <!-- A season opens its own page of episodes (Custom_1104_Season.xml) over this one. -->
+                <param name="click" value="RunScript(script.streamline.helper,action=season,id=$INFO[ListItem.Property(tmdb_id)],season=$INFO[Container(5102).ListItem.Season])"/>
                 <param name="left" value="5102"/>
                 <param name="back" value="SetFocus(9001)"/>
             </include>
@@ -97,7 +98,6 @@
                 <onclick condition="String.IsEqual(ListItem.DBType,episode)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode])</onclick>
                 <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[Container(70).ListItemAbsolute(0).Season]&amp;episode=$INFO[Container(70).ListItemAbsolute(0).Episode])</onclick>
                 <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + !Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=1&amp;episode=1)</onclick>
-                <onclick>Dialog.Close(12003)</onclick>
             </control>
             <!-- Add to list: Kozie Helper's sheet (addtolist.py): My List (the Trakt watchlist)
                  first, then the account's other lists. Not signed in: Kozie's Trakt sign-in. -->

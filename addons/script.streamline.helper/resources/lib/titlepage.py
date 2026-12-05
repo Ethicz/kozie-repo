@@ -5,11 +5,16 @@ Kodi opens its info screen (DialogVideoInfo) for the card you press OK on, but n
 inside that screen: there OK on a card just closes it. So the title page's "More like
 this" row runs RunScript(script.streamline.helper,action=title,type=<dbtype>,id=<tmdb id>)
 and Kozie Helper does it: look the title up through TMDb Helper, close the page you are
-on, and open the info screen for the new title with the same details a card carries."""
+on, and open the info screen for the new title with the same details a card carries.
+
+A season on the Seasons row opens its own page of episodes over the title page
+(Custom_1104_Season.xml), through open_season: the page reads the show and season from
+Kozie.SeasonPage.* on Home, which this fills in first."""
 import xbmc
 import xbmcgui
 
 from resources.lib.kodi import jsonrpc
+from resources.lib.text import t
 
 TMDBH = "plugin://plugin.video.themoviedb.helper/"
 # Kodi's word for the kind of title -> TMDb Helper's.
@@ -34,6 +39,41 @@ def details_path(kind, tmdb_id):
 
 def seasons_path(tmdb_id):
     return "%s?info=seasons&tmdb_type=tv&tmdb_id=%s" % (TMDBH, tmdb_id)
+
+
+def episodes_path(tmdb_id, season):
+    return "%s?info=episodes&tmdb_type=tv&tmdb_id=%s&season=%s" % (TMDBH, tmdb_id, season)
+
+
+def season_label(season):
+    return t("specials") if season == 0 else t("season_n") % season
+
+
+SEASON_PAGE = 1104
+SEASON_PROPS = ("Path", "Label", "Show", "Logo", "Fanart")
+
+
+def season_page_props(tmdb_id, season, show):
+    """Kozie.SeasonPage.<name> -> value for the season page; show is TMDb Helper's details."""
+    art = show.get("art") or {}
+    return {"Path": episodes_path(tmdb_id, season),
+            "Label": season_label(season),
+            "Show": show.get("title") or show.get("label", ""),
+            "Logo": art.get("clearlogo") or art.get("tvshow.clearlogo") or "",
+            "Fanart": art.get("fanart") or art.get("tvshow.fanart") or ""}
+
+
+def open_season(tmdb_id, season):
+    tmdb_id, text = valid_id(tmdb_id), (season or "").strip()
+    if not tmdb_id or not text.isdigit():
+        return False
+    found = _lookup(details_path("tv", tmdb_id), ["title", "art"])
+    props = season_page_props(tmdb_id, int(text), found[0] if found else {})
+    home = xbmcgui.Window(10000)
+    for name in SEASON_PROPS:
+        home.setProperty("Kozie.SeasonPage." + name, props[name])
+    xbmc.executebuiltin("ActivateWindow(%d)" % SEASON_PAGE)
+    return True
 
 
 def count_seasons(files):

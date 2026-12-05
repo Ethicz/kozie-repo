@@ -34,7 +34,14 @@ def _opts(section, a4k=False):
 
 class HubTests(unittest.TestCase):
     def test_sections(self):
-        self.assertEqual([s[0] for s in hub.SECTIONS], ["accounts", "playing", "rows", "look", "more"])
+        self.assertEqual([s[0] for s in hub.SECTIONS], ["accounts", "playing", "rows", "look", "more", "kodi"])
+
+    def test_kodi_screens_close_the_hub_first(self):
+        # Kodi's own windows open behind a dialog; Jimmy, 5 Dec 2026: "can't get into kodi settings".
+        self.assertEqual([o["key"] for o in _opts("kodi")],
+                         ["kodi_settings", "addons", "power"])
+        for key in ("kodi_settings", "addons", "power"):
+            self.assertIn(key, hub.CLOSE_FIRST)
 
     def test_every_section_has_options(self):
         for key, *_ in hub.SECTIONS:
@@ -45,7 +52,7 @@ class HubTests(unittest.TestCase):
 
     def test_playing_offers_subtitles(self):
         keys = [o["key"] for o in _opts("playing")]
-        self.assertEqual(keys, ["player_movie", "player_tv", "update_players", "subs_service", "auto_subs"])
+        self.assertEqual(keys, ["player_movie", "player_tv", "subs_service", "auto_subs"])
         off = {o["key"]: o for o in _opts("playing", a4k=False)}
         on = {o["key"]: o for o in _opts("playing", a4k=True)}
         self.assertEqual((off["subs_service"]["value"], off["subs_service"]["state"]), ("Not set up", "warn"))

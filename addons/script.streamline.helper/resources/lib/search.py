@@ -28,6 +28,7 @@ MAX_LEN = 60
 LETTERS = set("abcdefghijklmnopqrstuvwxyz0123456789")
 NAMED = {"apos": "'", "dash": "-", "amp": "&"}
 VOICE = "SearchVoice"
+TYPE = "SearchType"      # the search box: Kodi's full keyboard, no voice
 NEXT_SKIN = "skin.streamline"  # Kozie 2
 VOICE_KEYMAP = "kozie_next_voice.xml"
 KEYBOARD_WAIT = 40          # tenths of a second to wait for the keyboard to open
@@ -65,6 +66,10 @@ def is_voice(sender, method):
     return sender == SENDER and method.split(".", 1)[-1] == VOICE
 
 
+def is_type(sender, method):
+    return sender == SENDER and method.split(".", 1)[-1] == TYPE
+
+
 def _listen_when_open():
     """Start speech-to-text once the keyboard is on screen (the action only works there)."""
     monitor = xbmc.Monitor()
@@ -76,11 +81,14 @@ def _listen_when_open():
             return
 
 
-def voice_search(heading):
+def voice_search(heading, listen=True):
+    """Kodi's keyboard over the Search page, starting with what is typed so far; Done puts its
+    text back on the page. listen: start speech-to-text as it opens (hold OK)."""
     if xbmc.getSkinDir() != NEXT_SKIN:
         return
     keyboard = xbmc.Keyboard(xbmcgui.Window(10000).getProperty(QUERY), heading)
-    threading.Thread(target=_listen_when_open, daemon=True).start()
+    if listen:
+        threading.Thread(target=_listen_when_open, daemon=True).start()
     keyboard.doModal()
     if keyboard.isConfirmed():
         set_query(spoken(keyboard.getText()))
@@ -121,10 +129,12 @@ def key_from(sender, method):
     return name[len(PREFIX):] if name.startswith(PREFIX) else None
 
 
-def on_notification(sender, method, heading=""):
-    if is_voice(sender, method):
+def on_notification(sender, method, heading="", type_heading=""):
+    if is_voice(sender, method) or is_type(sender, method):
         # Its own thread: the keyboard waits for her, and the service must keep listening.
-        threading.Thread(target=voice_search, args=(heading,), daemon=True).start()
+        voice = is_voice(sender, method)
+        threading.Thread(target=voice_search, args=(heading if voice else type_heading or heading, voice),
+                         daemon=True).start()
         return True
     key = key_from(sender, method)
     if key is None:

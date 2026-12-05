@@ -15,7 +15,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from . import appearance, homerows, kodi, rowcopy, search, subtitlelift, subtitles, tmdbh
+from . import appearance, homerows, kodi, rowcopy, search, subtitlelift, subtitles, titlepage, tmdbh
 from .text import addon, t
 
 SKIN = "skin.streamline"
@@ -139,7 +139,7 @@ class Monitor(xbmc.Monitor):
 
     def onNotification(self, sender, method, data):
         # Kozie 2's Search page keyboard and voice search (search.py).
-        search.on_notification(sender, method, t("voice_heading"))
+        search.on_notification(sender, method, t("voice_heading"), t("type_heading"))
 
     def onSettingsChanged(self):
         try:
@@ -154,7 +154,20 @@ class Player(xbmc.Player):
         self.monitor = monitor
         self._lift_running = False
 
+    # The title page and the season page are dialogs: they would stay over the video they
+    # started. They close once it starts, not on OK, so backing out of a player's own
+    # choices (which source, which player) leaves her where she was.
+    def _close_pages(self):
+        xbmc.executebuiltin("Dialog.Close(%d,true)" % titlepage.SEASON_PAGE)
+        xbmc.executebuiltin("Dialog.Close(movieinformation,true)")
+
+    def onPlayBackStarted(self):
+        if xbmc.getCondVisibility("Player.HasVideo"):
+            self._close_pages()
+
     def onAVStarted(self):
+        if xbmc.getCondVisibility("Player.HasVideo"):
+            self._close_pages()
         subtitles.on_playback_started(self.monitor)
         threading.Thread(target=self._cover_fallback, name="kozie-cover", daemon=True).start()
         # Subtitles picked in Kodi's own list get the same tidying as Kozie's (subtitles.py).

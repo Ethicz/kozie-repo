@@ -51,4 +51,55 @@
     <variable name="Kozie.Info.SeasonLabel">
         <value>$LOCALIZE[31095]$INFO[Window(movieinformation).Property(Kozie.Season), ]</value>
     </variable>
+
+    <!-- One episode on the season page (Custom_1104_Season.xml): its still (with how far she
+         got, and a tick once watched), then its number and name, length and air date, story. -->
+    <include name="Kozie.Season.Episode">
+        <param name="focused">false</param>
+        <definition>
+            <control type="group">
+                <top>Kozie.Season.CardTop</top>
+                <include content="Kozie.Card">
+                    <param name="card" value="Wide"/>
+                    <param name="art" value="$VAR[Kozie.Art.Wide]"/>
+                    <param name="focused" value="$PARAM[focused]"/>
+                </include>
+            </control>
+            <control type="label">
+                <left>Kozie.Season.TextLeft</left>
+                <top>Kozie.Season.TitleTop</top>
+                <width>Kozie.Season.TextW</width>
+                <height>Kozie.Season.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Episode,,.  ]$INFO[ListItem.Title]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Season.TextLeft</left>
+                <top>Kozie.Season.MetaTop</top>
+                <width>Kozie.Season.TextW</width>
+                <height>Kozie.Season.MetaH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Season.Meta]</label>
+            </control>
+            <control type="textbox">
+                <left>Kozie.Season.TextLeft</left>
+                <top>Kozie.Season.PlotTop</top>
+                <width>Kozie.Season.TextW</width>
+                <height>Kozie.Season.PlotH</height>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Plot]</label>
+            </control>
+        </definition>
+    </include>
+    <!-- "52m  •  2024-03-04": the running time ("1h 5m" from an hour), then when it aired. -->
+    <variable name="Kozie.Season.Meta">
+        <value condition="String.IsEmpty(ListItem.Duration)">$INFO[ListItem.Premiered]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Duration(mins),60)">$INFO[ListItem.Duration(h),,h]$INFO[ListItem.Duration(m), ,m]$INFO[ListItem.Premiered,  •  ]</value>
+        <value>$INFO[ListItem.Duration(mins),,m]$INFO[ListItem.Premiered,  •  ]</value>
+    </variable>
 </includes>

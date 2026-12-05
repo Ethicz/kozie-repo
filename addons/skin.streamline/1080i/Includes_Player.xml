@@ -89,7 +89,7 @@
                 <control type="progress">
                     <width>Kozie.Player.W</width>
                     <height>Kozie.Player.BarH</height>
-                    <texturebg/>
+                    <texturebg colordiffuse="Kozie.Clear">kozie/white.png</texturebg>
                     <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
                     <info>Player.Progress</info>
                 </control>

@@ -21,6 +21,7 @@ SECTIONS = (
     ("rows", "Home rows", "Choose what shows up on Home.", "rectangle-list"),
     ("look", "Look", "Text size, contrast and motion.", "palette"),
     ("more", "More", "Setup, backups and advanced options.", "gears"),
+    ("kodi", "Kodi", "Kodi's own settings, add-ons and power.", "sliders"),
 )
 
 
@@ -62,9 +63,9 @@ def options(section):
             return ("Set", "on") if on else ("Ask every time", "off")
         mv, ms = player("movie")
         tv, ts = player("tv")
-        out = [_opt("player_movie", "Movies play with", mv, "Pick the player that starts when you press Play.", ms),
-               _opt("player_tv", "Episodes play with", tv, "Pick the player that starts when you press Play.", ts)]
-        out.append(_opt("update_players", "Refresh player list", "", "Use after installing a new player add-on."))
+        # TMDb Helper's own default-player setting, through its own picker: one setting, not a copy.
+        out = [_opt("player_movie", "Movies play with", mv, "TMDb Helper's player for movies.", ms),
+               _opt("player_tv", "Episodes play with", tv, "TMDb Helper's player for episodes.", ts)]
         if subtitles.a4k_installed():
             out.append(_opt("subs_service", "Subtitles from", "a4kSubtitles",
                             "Kozie's recommended subtitle service.", "on"))
@@ -102,16 +103,18 @@ def options(section):
                _opt("connections", "Players and connected services", "", "What is installed and working."),
                _opt("suite", "Manage Kozie installation", "", "Check for updates, repair or remove Kozie.")]
         out.append(_opt("helper_settings", "All Kozie Helper settings", "", "Every setting, in Kodi's settings screen."))
-        out.append(_opt("kodi_settings", "Kodi settings", "", "Kodi's own settings: picture, sound, network and more."))
-        out.append(_opt("addons", "Add-ons", "", "Install, update or set up add-ons."))
         out.append(_opt("backup", "Back up or restore", "", "Save TMDb Helper, Kozie and subtitle settings to a file, or load one."))
-        out.append(_opt("power", "Exit or power off", "", "Leave Kodi, or restart or turn off this box."))
         return out
+    if section == "kodi":
+        return [_opt("kodi_settings", "Kodi settings", "", "Picture, sound, network, subtitles and more."),
+                _opt("addons", "Add-ons", "", "Install, update or set up add-ons."),
+                _opt("power", "Exit or power off", "", "Leave Kodi, or restart or turn off this box.")]
     return []
 
 
-# Options that reload the skin or restart setup: the screen closes first, then they run.
-CLOSE_FIRST = ("bigtext", "contrast", "alllang", "wizard", "suite")
+# Options that reload the skin, restart setup or open a window of Kodi's own (which this
+# screen, a dialog, would cover): the screen closes first, then they run.
+CLOSE_FIRST = ("bigtext", "contrast", "alllang", "wizard", "suite", "kodi_settings", "addons", "power")
 
 
 def run(key):
@@ -140,8 +143,6 @@ def run(key):
         tmdbh.choose_default_player("movie")
     elif key == "player_tv":
         tmdbh.choose_default_player("tv")
-    elif key == "update_players":
-        tmdbh.update_players()
     elif key == "rows":
         rows.run()
     elif key == "lists":

@@ -538,6 +538,10 @@ msgctxt "#31416"
 msgid "Hold OK for options and details"
 msgstr ""
 
+msgctxt "#31417"
+msgid "episodes"
+msgstr ""
+
 msgctxt "#31392"
 msgid "Kozie, bigger text"
 msgstr ""

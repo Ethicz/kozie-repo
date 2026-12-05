@@ -37,9 +37,8 @@ STRINGS = {
 
     # Trakt sign-in
     "trakt_title": (32020, "Connect Trakt"),
-    "trakt_intro": (32021, "Next you'll see a website and a short code.[CR][CR]"
-                           "On your phone, go to the website shown and type the code. Take your time.[CR][CR]"
-                           "This screen moves on by itself when you're done. Press OK to start."),
+    "trakt_intro": (32021, "Next you'll see a website and a short code. On your phone, go to the "
+                           "website and type the code.[CR][CR]Kozie moves on by itself when you're done."),
     "trakt_done": (32022, "Trakt is connected. Next, tick the lists you want on Home, then choose OK."),
 
     # Trakt lists (traktlists.py)
@@ -117,13 +116,15 @@ STRINGS = {
     # Subtitles while watching
     "subs_no_source": (32070, "No subtitle service yet. Open Kozie Settings > Playing > Subtitles to add a4kSubtitles."),
     "a4k_offer": (32150, "Want subtitles to appear by themselves?[CR][CR]"
-                         "Kozie recommends a4kSubtitles. When a movie or episode has no subtitles in your "
-                         "language, Kozie finds and loads them for you.[CR][CR]"
-                         "Choose Add a4kSubtitles. Kodi asks you to confirm."),
+                         "With a4kSubtitles, Kozie finds subtitles in your language when a video "
+                         "has none. Kodi asks you to confirm."),
     "a4k_install": (32151, "Add a4kSubtitles"),
 
     # Kozie 2: voice search (hold OK on the Search page)
     "voice_heading": (32160, "Say a movie, show or person"),
+    "type_heading": (32209, "Search movies, shows and people"),
+    "season_n": (32210, "Season %d"),
+    "specials": (32211, "Specials"),
     "subs_not_found": (32071, "No %s subtitles found for this video."),
     "subs_added": (32072, "%s subtitles added."),
     "tracks_audio": (32170, "Audio"),

@@ -447,7 +447,7 @@ class PlainWordsTests(unittest.TestCase):
 
     def test_trakt_intro_before_code(self):
         words = text.STRINGS["trakt_intro"][1]
-        self.assertIn("On your phone, go to the website shown and type the code. Take your time.", words)
+        self.assertIn("On your phone, go to the website and type the code.", words)
 
 
 class SkinTeamEFilesTests(unittest.TestCase):

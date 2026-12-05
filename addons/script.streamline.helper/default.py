@@ -12,6 +12,9 @@
     RunScript(script.streamline.helper,action=title,type=movie,id=550)
                                                                  Kozie 2: open a title's page from
                                                                  another title's page (titlepage.py)
+    RunScript(script.streamline.helper,action=season,id=1399,season=2)
+                                                                 Kozie 2: a season's own page of
+                                                                 episodes (titlepage.py)
     RunScript(script.streamline.helper,action=addtolist,type=movie,id=550)
                                                                  Kozie 2: the title page's Add to
                                                                  list sheet (addtolist.py)
@@ -21,7 +24,7 @@ import sys
 
 ACTIONS = ("menu", "settings", "wizard", "traktlists", "trakt", "players", "bigtext", "contrast", "motion",
            "export", "import", "traktlists_reapply", "rows", "connections", "manage_suite",
-           "subs_size_next", "title", "tracks", "addtolist")
+           "subs_size_next", "title", "season", "tracks", "addtolist")
 MODES = ("toggle", "on", "off")
 
 
@@ -89,6 +92,9 @@ def main(argv=None):
     if action == "title":
         from resources.lib import titlepage
         return titlepage.open_title(params.get("type", ""), params.get("id", ""))
+    if action == "season":
+        from resources.lib import titlepage
+        return titlepage.open_season(params.get("id", ""), params.get("season", ""))
     if action == "subs_size_next":
         # No pop-up: the Subtitle size row in the list already shows the new size, and a
         # notification there lands on top of the list and the player controls.

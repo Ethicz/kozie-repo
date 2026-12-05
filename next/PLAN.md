@@ -396,6 +396,24 @@ add-on id, so boxes update in place; name "Kozie"), with Kozie Helper 2.0.0 and 
 - Tests for the retired 1.x skin removed; the helper's own tests kept and updated.
 - Not yet TV-checked by Jimmy: everything in M1 to M6 and the above.
 
+## Kozie 2.0.1 and 2.0.2 (5 Dec 2026)
+
+2.0.1, from Jimmy's first use: subtitle lines that read bottom to top (split cues joined, also for
+subtitles picked in Kodi's own list), smaller subtitle sizes, titles moved off the cards into the
+hero under the logo, no Movie / Series word, the menu's red bar centred.
+
+2.0.2, "make it as simple as using Netflix or Hulu":
+- Search: a Done key (to the results), and the search box opens Kodi's full keyboard.
+- Kozie Settings: a Kodi section (Kodi settings, Add-ons, power). Those used to open behind the
+  settings panel, which is a dialog, so nothing seemed to happen.
+- A season opens its own page of episodes (Custom_1104_Season.xml): still, number and name,
+  length and air date, story. Back returns to the show.
+- The title and season pages close when the video starts (Kozie Helper), not on OK: they used to
+  stay over the video, and backing out of a player's choices dumped her on Home.
+- The player options in Kozie Settings say they are TMDb Helper's own setting (they always were);
+  "Refresh player list" is gone. No extra message after backing out of Trakt sign-in.
+- The played part of the seek bar sat under the track; it now fills it.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

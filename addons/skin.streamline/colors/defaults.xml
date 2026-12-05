@@ -8,6 +8,9 @@
 <colors>
     <color name="Kozie.Red">FFE62E42</color>
     <color name="Kozie.Ground">FF0B0D10</color>
+    <!-- Fully see-through: a progress bar drawn over another needs a background of its own,
+         or Kodi sizes its fill wrong. -->
+    <color name="Kozie.Clear">00FFFFFF</color>
     <!-- The soft shadow under words printed over pictures (card titles). -->
     <color name="Kozie.TextShadow">D9000000</color>
     <!-- A tag's black end inside a row (POV's source quality). -->
