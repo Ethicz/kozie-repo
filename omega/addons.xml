@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="repository.kozie" name="Kozie Repository" version="1.4.0" provider-name="Pixel Slasher">
+<addon id="repository.kozie" name="Kozie Repository" version="1.4.1" provider-name="Pixel Slasher">
 	<extension point="xbmc.addon.repository" name="Kozie Repository">
 		<!-- Kodi 21 (Omega) and newer -->
 		<dir minversion="21.0.0">
@@ -41,7 +41,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="2.0.2" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="2.0.3" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -60,7 +60,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.kozie.backup" name="Kozie Backup" version="1.0.0" provider-name="Pixel Slasher">
+<addon id="script.kozie.backup" name="Kozie Backup" version="1.0.1" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -78,12 +78,12 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" version="2.0.2" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.0.3" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
         <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
-        <import addon="script.streamline.helper" version="2.0.2"/>
+        <import addon="script.streamline.helper" version="2.0.3"/>
         <import addon="script.kozie.backup" version="1.0.0"/>
         <import addon="service.upnext" version="1.4.1"/>
     </requires>
@@ -96,7 +96,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.0.2: seasons open their own page of episodes, a Done key in Search, Kodi settings in Kozie Settings, pages close when a video starts, a fixed seek bar.</news>
+        <news>Kozie 2.0.3: centred choice lists, nine browse views, season page with all seasons, Trakt code screen never cut short, setup waits for each step, TMDb scores, tidier settings.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
