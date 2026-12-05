@@ -7,7 +7,7 @@
     Kodi's info screen (xbmc/video/dialogs/GUIDialogVideoInfo.cpp). In it ListItem is always the
     title the page was opened for, even while a row has focus, so the hero and every address read
     it directly. None of Kodi's own button ids are used: each button says what it does.
-    Ids: 9001 the buttons (9101 Play, 9103 My List, 9104 Add to list), 5000 the rows column, rows
+    Ids: 9001 the buttons (9101 Play, 9104 Add to list), 5000 the rows column, rows
     5101-5104, 70 the show's next episode (hidden, read by Play).
     Window property Kozie.Season: the season the episodes row shows.
 -->
@@ -28,51 +28,6 @@
             <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
         </control>
         <include>Kozie.Hero</include>
-
-        <control type="grouplist" id="9001">
-            <left>Kozie.Page.Left</left>
-            <top>Kozie.Info.ButtonsTop</top>
-            <width>Kozie.Info.ButtonsW</width>
-            <height>Kozie.Key.H</height>
-            <orientation>horizontal</orientation>
-            <itemgap>Kozie.Item.Gap</itemgap>
-            <!-- Always the first row, not whichever row Kodi remembers from the last title. -->
-            <ondown condition="$EXP[Kozie.Info.IsShow]">5101</ondown>
-            <ondown condition="!$EXP[Kozie.Info.IsShow]">5103</ondown>
-            <control type="button" id="9101">
-                <width>Kozie.Info.PlayW</width>
-                <height>Kozie.Key.H</height>
-                <label>$VAR[Kozie.Info.PlayLabel]</label>
-                <!-- The main action: a lighter tile at rest. -->
-                <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texturenofocus>
-                <include>Kozie.Button.Look</include>
-                <onclick condition="String.IsEqual(ListItem.DBType,movie)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
-                <onclick condition="String.IsEqual(ListItem.DBType,episode)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode])</onclick>
-                <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[Container(70).ListItemAbsolute(0).Season]&amp;episode=$INFO[Container(70).ListItemAbsolute(0).Episode])</onclick>
-                <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + !Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=1&amp;episode=1)</onclick>
-                <onclick>Dialog.Close(12003)</onclick>
-            </control>
-            <!-- My List is the Trakt watchlist: one press adds the title, or takes it off. -->
-            <control type="button" id="9103">
-                <width>Kozie.Info.ButtonW</width>
-                <height>Kozie.Key.H</height>
-                <label>$LOCALIZE[31005]</label>
-                <include>Kozie.Button.Look</include>
-                <onclick condition="!$EXP[Kozie.Info.TraktReady]">RunScript(script.streamline.helper,action=trakt)</onclick>
-                <onclick condition="$EXP[Kozie.Info.TraktReady]">RunScript(plugin.video.themoviedb.helper,sync_trakt,tmdb_type=$VAR[Kozie.Info.TmdbType],tmdb_id=$INFO[ListItem.Property(tmdb_id)],sync_type=watchlist)</onclick>
-            </control>
-            <!-- Add to list: TMDb Helper's pick-a-list (every list on the Trakt account, and New
-                 list), shown in Kozie's options sheet under its own heading. -->
-            <control type="button" id="9104">
-                <width>Kozie.Info.ListW</width>
-                <height>Kozie.Key.H</height>
-                <label>$LOCALIZE[31160]</label>
-                <include>Kozie.Button.Look</include>
-                <onclick condition="!$EXP[Kozie.Info.TraktReady]">RunScript(script.streamline.helper,action=trakt)</onclick>
-                <onclick condition="$EXP[Kozie.Info.TraktReady]">SetProperty(Kozie.MenuHeading,$LOCALIZE[31160],home)</onclick>
-                <onclick condition="$EXP[Kozie.Info.TraktReady]">RunScript(plugin.video.themoviedb.helper,sync_trakt,tmdb_type=$VAR[Kozie.Info.TmdbType],tmdb_id=$INFO[ListItem.Property(tmdb_id)],sync_type=userlist)</onclick>
-            </control>
-        </control>
 
         <include content="Kozie.Page.Column">
             <param name="up" value="9001"/>
@@ -119,6 +74,44 @@
                 <param name="back" value="SetFocus(9001)"/>
             </include>
         </include>
+        <include>Kozie.Rows.Edge</include>
+
+        <!-- The buttons come after the rows and their soft edge, so they stay on top of both. -->
+        <control type="grouplist" id="9001">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Info.ButtonsTop</top>
+            <width>Kozie.Info.ButtonsW</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <!-- Always the first row, not whichever row Kodi remembers from the last title. -->
+            <ondown condition="$EXP[Kozie.Info.IsShow]">5101</ondown>
+            <ondown condition="!$EXP[Kozie.Info.IsShow]">5103</ondown>
+            <control type="button" id="9101">
+                <width>Kozie.Info.PlayW</width>
+                <height>Kozie.Key.H</height>
+                <label>$VAR[Kozie.Info.PlayLabel]</label>
+                <!-- The main action: a lighter tile at rest. -->
+                <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texturenofocus>
+                <include>Kozie.Button.Look</include>
+                <onclick condition="String.IsEqual(ListItem.DBType,movie)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
+                <onclick condition="String.IsEqual(ListItem.DBType,episode)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode])</onclick>
+                <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[Container(70).ListItemAbsolute(0).Season]&amp;episode=$INFO[Container(70).ListItemAbsolute(0).Episode])</onclick>
+                <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + !Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=1&amp;episode=1)</onclick>
+                <onclick>Dialog.Close(12003)</onclick>
+            </control>
+            <!-- Add to list: Kozie Helper's sheet (addtolist.py): My List (the Trakt watchlist)
+                 first, then the account's other lists. Not signed in: Kozie's Trakt sign-in. -->
+            <control type="button" id="9104">
+                <width>Kozie.Info.ListW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31160]</label>
+                <include>Kozie.Button.Look</include>
+                <onclick condition="!$EXP[Kozie.Info.TraktReady]">RunScript(script.streamline.helper,action=trakt)</onclick>
+                <onclick condition="$EXP[Kozie.Info.TraktReady]">RunScript(script.streamline.helper,action=addtolist,type=$VAR[Kozie.Info.TmdbType],id=$INFO[ListItem.Property(tmdb_id)])</onclick>
+            </control>
+        </control>
+
 
         <!-- Read by the buttons, never shown. -->
         <control type="list" id="70">

@@ -13,7 +13,7 @@ on Kodi 21, 4 Dec), so the hero and every row address read it directly.
  |      | LOGO or TITLE                       fan art, darker to the left  | 112 [Hero.TextTop]
  |      | 2022 • TV-MA • Drama • 3 seasons    and to the bottom            | 324 [Hero.MetaTop]
  |      | plot, three lines                                                | 376 [Hero.PlotTop]
- |      | [ Play S1 E4 ] [ My List ] [ Add to list ]                           | 512 [Info.ButtonsTop]
+ |      | [ Play S1 E4 ] [ Add to list ]                                        | 512 [Info.ButtonsTop]
  |      | Season 1                                                         | 600 [Rows.Top]
  |      | [episode][episode][episode][episode] ->                          |
  |      | Seasons (peeks)                                                  |
@@ -37,10 +37,11 @@ because its address changes when you pick a season.
 - **Play**: films play through TMDb Helper's default player. Shows play the next episode when
   TMDb Helper knows one (it needs watch history: Trakt or Kodi's own), labelled "Play S1 E4";
   otherwise the first episode.
-- **My List**: adds the title to the Trakt watchlist (Kozie's My List), or takes it off.
-- **Add to list**: a pop-up of every list on the Trakt account, and New list (TMDb Helper's own
-  pick-a-list, in Kozie's options sheet headed "Add to list").
-- Not signed in to Trakt, both open Kozie's sign-in instead. (Trailer was dropped, 4 Dec.)
+- **Add to list** (the only list button since 4 Dec, late; My List was dropped): a sheet headed
+  "Add to list" with My List (the Trakt watchlist, what the side menu's My List shows) and "Your
+  other lists" (TMDb Helper's pick-a-list: every list on the account, and New list). Kozie
+  Helper addtolist.py. Choosing a list the title is already on takes it off.
+- Not signed in to Trakt, it opens Kozie's sign-in instead. (Trailer was dropped, 4 Dec.)
 
 ## Remote
 

@@ -15,8 +15,16 @@
                 <width>Kozie.Rows.W</width>
                 <height>Kozie.Rows.H</height>
                 <orientation>vertical</orientation>
+                <itemgap>Kozie.Rows.Gap</itemgap>
+                <usecontrolcoords>true</usecontrolcoords>
                 <onup>$PARAM[up]</onup>
                 <include>Kozie.Scroll</include>
+                <!-- With the gap pulling each row up by Rows.Reach, the first row would start
+                     lower than every row after a scroll; this lead takes up the difference. -->
+                <control type="image" id="5098">
+                    <width>Kozie.Rows.W</width>
+                    <height>Kozie.Rows.Lead</height>
+                </control>
                 <nested/>
             </control>
         </definition>

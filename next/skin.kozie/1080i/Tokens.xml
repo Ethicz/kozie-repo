@@ -49,9 +49,20 @@
     <constant name="Kozie.Hero.PlotH">112</constant>
 
     <!-- Rows: scroll up under the hero. Width runs to the screen edge so cards bleed off it. -->
-    <constant name="Kozie.Rows.Top">600</constant>
+    <!-- The rows column starts Kozie.Rows.Pad above where a focused row's title sits (600):
+         each row begins with that much empty space, and Kozie.Rows.Edge melts rows into the
+         picture across it as they scroll away (tools/make_media.py draws the mask to match). -->
+    <constant name="Kozie.Rows.Top">540</constant>
+    <constant name="Kozie.Rows.Pad">60</constant>
+    <!-- How a row sits in the column (which places controls by their own top, usecontrolcoords):
+         the heading is pushed down by Rows.Reach and the cards back up by Rows.Gap, so Kodi
+         counts each list as reaching Rows.Reach above itself: its heading and the soft edge.
+         When the column scrolls to a list it brings its heading too. Reach = Pad + Row.LabelH. -->
+    <constant name="Kozie.Rows.Reach">116</constant>
+    <constant name="Kozie.Rows.Gap">-116</constant>
+    <constant name="Kozie.Rows.Lead">60</constant>
     <constant name="Kozie.Rows.W">1744</constant>
-    <constant name="Kozie.Rows.H">480</constant>
+    <constant name="Kozie.Rows.H">540</constant>
     <constant name="Kozie.Row.LabelH">56</constant>
 
     <!-- Cards: W x H is the picture; Step adds the gap beside it; ListH adds the gap below. -->
@@ -118,7 +129,6 @@
     <constant name="Kozie.Info.ButtonsTop">512</constant>
     <constant name="Kozie.Info.ButtonsW">1200</constant>
     <constant name="Kozie.Info.PlayW">280</constant>
-    <constant name="Kozie.Info.ButtonW">208</constant>
     <constant name="Kozie.Info.ListW">248</constant>
     <!-- A list that only feeds other controls: off the screen, one pixel. -->
     <constant name="Kozie.Hidden">-10</constant>

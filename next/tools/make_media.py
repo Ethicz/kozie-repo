@@ -190,6 +190,27 @@ def gradient(size, horizontal):
     return img
 
 
+# Where the rows column starts (Kozie.Rows.Top) and how tall its soft edge is (Kozie.Rows.Pad),
+# on the 1080-high screen. Keep in step with Tokens.xml.
+ROWS_TOP, ROWS_PAD, SCREEN_H = 540, 60, 1080
+
+
+def edge_mask():
+    """A full-screen-height mask for Kozie.Rows.Edge: clear everywhere except the band at the top
+    of the rows column, solid at the column's edge and easing to clear where a focused row's
+    title begins. Rows moving up melt into the picture behind instead of being cut off."""
+    img = Image.new("L", (4, SCREEN_H), 0)
+    px = img.load()
+    for y in range(ROWS_TOP, ROWS_TOP + ROWS_PAD):
+        t = (y - ROWS_TOP) / ROWS_PAD
+        a = round(255 * (1 - t) ** 1.4)
+        for x in range(4):
+            px[x, y] = a
+    out = Image.new("RGBA", img.size, (255, 255, 255, 0))
+    out.putalpha(img)
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     Image.new("RGBA", (16, 16), (255, 255, 255, 255)).save(OUT / "white.png")
@@ -218,6 +239,7 @@ def main():
         glyph(char, colour).save(MEDIA / name)
     gradient((256, 8), horizontal=True).save(OUT / "fade-left.png")
     gradient((8, 256), horizontal=False).save(OUT / "fade-bottom.png")
+    edge_mask().save(OUT / "edge-mask.png")                        # the rows' soft top edge
     print("wrote", sorted(p.name for p in OUT.glob("*.png")))
 
 

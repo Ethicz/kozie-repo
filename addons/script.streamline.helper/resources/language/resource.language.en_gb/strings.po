@@ -416,3 +416,15 @@ msgstr ""
 msgctxt "#32181"
 msgid "Track %s"
 msgstr ""
+
+msgctxt "#32182"
+msgid "Add to list"
+msgstr ""
+
+msgctxt "#32183"
+msgid "My List"
+msgstr ""
+
+msgctxt "#32184"
+msgid "Your other lists"
+msgstr ""

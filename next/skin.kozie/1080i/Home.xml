@@ -52,6 +52,7 @@
                 <param name="click" value="ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)"/>
             </include>
         </include>
+        <include>Kozie.Rows.Edge</include>
         <include content="Kozie.Rail">
             <param name="current" value="home"/>
             <param name="back" value="SetFocus(5000)"/>

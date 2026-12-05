@@ -10,6 +10,45 @@
         focus. It shows only for films and shows: not for the rail (also a list) or
         genre tiles, which have nothing to feature.
     -->
+    <!--
+        Kozie.Rows.Edge: the rows' soft top edge. Goes right after the rows column. Draws the
+        page's background again (the ground, then the hero's art and its darkening) through
+        edge-mask.png, which is clear except for a band along the column's top: solid where Kodi
+        cuts the column off, clear where a focused row's title begins. A row scrolling up melts
+        into the picture instead of being chopped. The bottom fade is left out: it is all but
+        clear this high up. Same image, so no extra memory.
+    -->
+    <include name="Kozie.Rows.Edge">
+        <control type="group">
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Ground" diffuse="kozie/edge-mask.png">kozie/white.png</texture>
+            </control>
+            <control type="group">
+                <visible>$EXP[Kozie.Hero.HasTitle]</visible>
+                <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+                <control type="image">
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Screen.H</height>
+                    <aspectratio>scale</aspectratio>
+                    <fadetime>Kozie.Time.Move</fadetime>
+                    <texture background="true" diffuse="kozie/edge-mask.png">$INFO[ListItem.Art(fanart)]</texture>
+                </control>
+                <control type="image">
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Dim" diffuse="kozie/edge-mask.png">kozie/white.png</texture>
+                </control>
+                <control type="image">
+                    <width>Kozie.Hero.FadeW</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Shade" diffuse="kozie/edge-mask.png">kozie/fade-left.png</texture>
+                </control>
+            </control>
+        </control>
+    </include>
+
     <include name="Kozie.Hero">
         <control type="group">
             <visible>$EXP[Kozie.Hero.HasTitle]</visible>

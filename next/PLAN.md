@@ -91,6 +91,11 @@ These are the review rules. A change that breaks one doesn't merge.
   picks it itself for a menu language that needs it. Bigger text (M7) will need the same pair.
 - Seren stays its own add-on, themed to look like Kozie (Kozie Theme for Seren). Its
   source-finding is not built into Kozie (decided 4 Dec, late).
+- Rows scroll softly (Jimmy, 4 Dec, late: "how harsh the cut off rows look"): a row scrolling
+  up melts into the picture over a 60 px band at the top of the column instead of being chopped
+  (Kozie.Rows.Edge redraws the background there through edge-mask.png), and the column scrolls
+  a row's heading in with its cards (usecontrolcoords, Rows.Reach and Rows.Gap), so a heading is
+  never left cut off above its row. Home, Movies, TV Shows and the title page.
 - Light on memory: no blur, no preloading off-screen cards, one background image at a time.
 
 ## Dependencies
@@ -296,10 +301,11 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
   hero (kind, logo or title, details with "3 seasons" for shows, plot), then Play, Trailer and My
   List, then rows: for a show the chosen season's episodes (stills, "E3  Title", watched ticks)
   and the seasons; for both, cast (photo, name, character) and More like this.
-- Buttons trimmed to Play, My List and Add to list (Jimmy, 4 Dec night; Trailer dropped). My
-  List adds the title to the Trakt watchlist, or takes it off; Add to list opens TMDb Helper's
-  pick-a-list (every list on the Trakt account, and New list; checked against its Trakt module's
-  source) in Kozie's options sheet, headed "Add to list". Not signed in: Kozie's Trakt sign-in.
+- Buttons: Play and Add to list (Jimmy, 4 Dec night: Trailer dropped; late: My List dropped,
+  "only keeping add to list"). Add to list opens a sheet: My List (the Trakt watchlist) and
+  "Your other lists" (TMDb Helper's pick-a-list, every list on the account and New list; it
+  can't be told which list to use, checked against its Trakt module's source). Kozie Helper
+  addtolist.py. Not signed in: Kozie's Trakt sign-in.
 - Play: films through TMDb Helper's default player; shows the next episode when TMDb Helper has
   watch history to go on ("Play S2 E4"), otherwise S1 E1. Trailer shows only when TMDb lists a
   video and the YouTube add-on is installed. My List opens TMDb Helper's Trakt menu, or Kozie's

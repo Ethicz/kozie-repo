@@ -138,6 +138,9 @@ STRINGS = {
     "tracks_ch_stereo": (32179, "Stereo"),
     "tracks_ch_many": (32180, "%s channels"),
     "tracks_track": (32181, "Track %s"),
+    "list_heading": (32182, "Add to list"),
+    "list_mylist": (32183, "My List"),
+    "list_other": (32184, "Your other lists"),
 }
 
 

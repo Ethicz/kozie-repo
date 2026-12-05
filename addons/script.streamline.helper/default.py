@@ -12,13 +12,16 @@
     RunScript(script.streamline.helper,action=title,type=movie,id=550)
                                                                  Kozie Next: open a title's page from
                                                                  another title's page (titlepage.py)
+    RunScript(script.streamline.helper,action=addtolist,type=movie,id=550)
+                                                                 Kozie Next: the title page's Add to
+                                                                 list sheet (addtolist.py)
 
 Only the names in ACTIONS do anything; everything else is ignored."""
 import sys
 
 ACTIONS = ("menu", "settings", "wizard", "traktlists", "trakt", "players", "bigtext", "contrast", "motion",
            "export", "import", "traktlists_reapply", "rows", "connections", "manage_suite",
-           "subs_size_next", "title", "tracks")
+           "subs_size_next", "title", "tracks", "addtolist")
 MODES = ("toggle", "on", "off")
 
 
@@ -80,6 +83,9 @@ def main(argv=None):
     if action == "tracks":
         from resources.lib import tracks
         return tracks.open_picker(params.get("type", ""))
+    if action == "addtolist":
+        from resources.lib import addtolist
+        return addtolist.open_menu(params.get("type", ""), params.get("id", ""))
     if action == "title":
         from resources.lib import titlepage
         return titlepage.open_title(params.get("type", ""), params.get("id", ""))

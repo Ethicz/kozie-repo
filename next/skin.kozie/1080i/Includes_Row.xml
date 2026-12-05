@@ -3,7 +3,9 @@
     <!--
         Kozie.Row: a heading and a sideways list of cards, filled by TMDb Helper.
         Both go straight into Home's rows column, which stacks them, scrolls, and links
-        Up/Down from each control to the next. The heading's id is the row id with a 0
+        Up/Down from each control to the next. Their tops and the column's gap (Rows.Reach,
+        Rows.Gap) make the column bring a row's heading and soft edge along when it scrolls
+        to its cards. The heading's id is the row id with a 0
         on the end: it can't take focus, but with an id Kodi passes through it (and
         through hidden rows) to the next list.
           id       list id, unique in the window
@@ -47,6 +49,7 @@
         <param name="back">SetFocus(9000)</param>
         <definition>
             <control type="label" id="$PARAM[id]0">
+                <top>Kozie.Rows.Reach</top>
                 <width>Kozie.Rows.W</width>
                 <height>Kozie.Row.LabelH</height>
                 <aligny>top</aligny>
@@ -58,6 +61,7 @@
                 <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="$PARAM[keep] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating">Conditional</animation>
             </control>
             <control type="list" id="$PARAM[id]">
+                <top>Kozie.Rows.Reach</top>
                 <width>Kozie.Rows.W</width>
                 <height>Kozie.Card.$PARAM[card].ListH</height>
                 <orientation>horizontal</orientation>

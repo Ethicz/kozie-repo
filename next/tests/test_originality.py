@@ -29,6 +29,8 @@ KODI_ONE_WAY = {
         "use the landscape art when there is one",
     '<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>':
         "use the fan art when there is one (also in Kodi's own Estuary)",
+    '<usecontrolcoords>true</usecontrolcoords>':
+        "Kodi's on switch for a grouplist placing controls by their own top (also in Estuary)",
 }
 
 # Open-licence fonts by other authors; their licence files ship beside them.
@@ -89,7 +91,7 @@ class NoArcticFuseFiles(unittest.TestCase):
     def test_images_are_ours(self):
         # make_media.py draws them all, except the Kozie mark.
         drawn = {"white.png", "ring.png", "panel.png", "glass.png", "glass-sheet.png", "tick.png", "switch-on.png", "switch-off.png", "slider.png", "pointer.png", "slider-knob.png", "chevron-left.png", "chevron-right.png", "tile-edge.png", "sheet-edge.png", "dot.png", "spinner.png", "switch.png", "knob.png",
-                 "fade-left.png", "fade-bottom.png"}
+                 "fade-left.png", "fade-bottom.png", "edge-mask.png"}
         drawn |= {f"mask-{card}.png" for card in ("Poster", "Wide", "Tile", "Person", "Profile")}
         drawn |= {"DefaultIconInfo.png", "DefaultIconWarning.png", "DefaultIconError.png"}
         flags = SKIN / "media" / "kozie" / "flags"
