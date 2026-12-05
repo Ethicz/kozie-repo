@@ -23,7 +23,7 @@
             <control type="image">
                 <width>Kozie.AddonInfo.Icon</width>
                 <height>Kozie.AddonInfo.Icon</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/glass.png</texture>
             </control>
             <control type="image">
                 <width>Kozie.AddonInfo.Icon</width>

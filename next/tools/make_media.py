@@ -46,6 +46,20 @@ def rounded(size, radius, outline=0):
     return img
 
 
+def glass(size, radius, fall=0.14):
+    """A rounded surface for resting tiles and panels: white at the top easing to a slightly
+    darker grey at the bottom, so a tinted tile reads as a soft pane of glass rather than a flat
+    card. fall is how much darker the bottom is (0.14: subtle). Corners as rounded()."""
+    w, h = size
+    img = rounded(size, radius)
+    px = img.load()
+    for y in range(h):
+        v = round(255 * (1 - fall * (y / (h - 1)) ** 1.3))
+        for x in range(w):
+            px[x, y] = (v, v, v, px[x, y][3])
+    return img
+
+
 def palette(*names):
     """Colours from colors/defaults.xml, as RGBA, for the few pictures that must carry their own
     colour (Kodi draws a radio button's state as one picture and can't tint its parts apart)."""
@@ -183,10 +197,11 @@ def main():
         rounded(size, RADIUS).save(OUT / f"mask-{name}.png")
     # 9-slice: the skin stretches the middle and keeps the corners (border=16).
     rounded((48, 48), RADIUS + RING, outline=RING).save(OUT / "ring.png")
-    rounded((48, 48), RADIUS).save(OUT / "panel.png")
+    rounded((48, 48), RADIUS).save(OUT / "panel.png")              # flat: focus, red markers
+    glass((48, 48), RADIUS).save(OUT / "glass.png")                # resting tiles, rows, buttons
+    glass((96, 96), SHEET, fall=0.10).save(OUT / "glass-sheet.png")  # floating panels
     rounded((4, 16), 2).save(OUT / "tick.png")                     # a chapter mark on the seek bar
     rounded((48, 48), RADIUS, outline=EDGE).save(OUT / "tile-edge.png")
-    rounded((96, 96), SHEET).save(OUT / "sheet.png")
     rounded((96, 96), SHEET, outline=EDGE).save(OUT / "sheet-edge.png")
     rounded((DOT, DOT), DOT // 2).save(OUT / "dot.png")
     spinner((SPINNER, SPINNER), SPINNER_WIDTH).save(OUT / "spinner.png")

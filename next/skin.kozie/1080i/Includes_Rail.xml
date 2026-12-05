@@ -120,13 +120,13 @@
                 <control type="image">
                     <width>Kozie.Rail.TileW</width>
                     <height>Kozie.Rail.TileH</height>
-                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
                     <visible>!Control.HasFocus(9000) + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
                 </control>
                 <control type="image">
                     <width>Kozie.Rail.OpenTileW</width>
                     <height>Kozie.Rail.TileH</height>
-                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
                     <visible>Control.HasFocus(9000) + !$PARAM[focused] + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
                 </control>
                 <control type="image">

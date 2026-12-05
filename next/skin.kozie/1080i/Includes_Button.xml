@@ -15,7 +15,7 @@
             <control type="image">
                 <width>$PARAM[w]</width>
                 <height>$PARAM[h]</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="image">
@@ -51,7 +51,7 @@
         Goes inside a <control type="button">, "radiobutton" or "edit"; the control sets its size.
     -->
     <include name="Kozie.Button.Look">
-        <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texturenofocus>
+        <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texturenofocus>
         <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texturefocus>
         <font>Kozie.Button</font>
         <textcolor>Kozie.Text</textcolor>
@@ -111,7 +111,7 @@
             <control type="image">
                 <width>$PARAM[w]</width>
                 <height>$PARAM[h]</height>
-                <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Surface">kozie/sheet.png</texture>
+                <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Surface">kozie/glass-sheet.png</texture>
             </control>
             <control type="image">
                 <width>$PARAM[w]</width>
@@ -165,7 +165,7 @@
             <control type="image">
                 <width>$PARAM[w]</width>
                 <height>Kozie.Item.H</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="image">
@@ -267,7 +267,7 @@
             <control type="image">
                 <width>Kozie.Sheet.InnerW</width>
                 <height>Kozie.Detail.H</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="image">
@@ -281,7 +281,7 @@
                 <top>Kozie.Detail.IconInset</top>
                 <width>Kozie.Detail.Icon</width>
                 <height>Kozie.Detail.Icon</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/glass.png</texture>
             </control>
             <control type="image">
                 <left>Kozie.Detail.IconInset</left>

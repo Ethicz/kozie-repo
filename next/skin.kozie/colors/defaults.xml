@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Every colour Kozie uses. Screens refer to these names, never to hex values. Palette from the
      Kozie design package (4 Dec): a cool near-black canvas, raised greys, red only for the current
-     page marker, progress and errors. -->
+     page marker, progress and errors. Glass (Jimmy, 4 Dec, late: "very subtle gradients and semi
+     translucent glassy text"): panels, tiles and supporting text let a little of what is behind
+     them through, edges are a faint white rim, and the tiles' pictures (glass.png) carry a soft
+     top-to-bottom fall. Main text and focus stay solid. -->
 <colors>
     <color name="Kozie.Red">FFE62E42</color>
     <color name="Kozie.Ground">FF0B0D10</color>
     <color name="Kozie.Text">FFF6F6F7</color>
-    <color name="Kozie.TextDim">FFB1B4BC</color>
+    <!-- Supporting text: white, a little see-through, so it sits back like frosted lettering. -->
+    <color name="Kozie.TextDim">BCF6F6F7</color>
     <!-- Panels: dialogs, sheets, the keyboard, the open side menu. -->
-    <color name="Kozie.Surface">FF1B1E23</color>
-    <!-- A panel's thin edge. -->
-    <color name="Kozie.Edge">FF30343B</color>
+    <color name="Kozie.Surface">EE1B1E23</color>
+    <!-- A panel's thin edge, and rules: a faint white rim, like the edge of a pane of glass. -->
+    <color name="Kozie.Edge">2EFFFFFF</color>
     <!-- The side menu's strip. -->
     <color name="Kozie.Rail">FF0F1114</color>
     <!-- Over the hero's art: enough to keep white text readable on bright pictures. -->
@@ -21,8 +25,8 @@
     <!-- The hero art's darkening, behind text: the ground colour, slightly see-through. -->
     <color name="Kozie.Shade">EB0B0D10</color>
     <color name="Kozie.Track">4DF6F6F7</color>
-    <!-- Resting buttons, keys, rows and the side menu's current page: raised grey, flat. -->
-    <color name="Kozie.Button">FF292C33</color>
-    <!-- The main action at rest (Done): a lighter tile. Focus is always white. -->
-    <color name="Kozie.ButtonMain">FF3C4049</color>
+    <!-- Resting buttons, keys, rows and the side menu's current page: raised grey glass. -->
+    <color name="Kozie.Button">D92C3038</color>
+    <!-- The main action at rest (Done): a lighter tile. Focus is always solid white. -->
+    <color name="Kozie.ButtonMain">D93F444D</color>
 </colors>

@@ -206,7 +206,7 @@
             <control type="image">
                 <width>Kozie.Hub.TileW</width>
                 <height>Kozie.Hub.TileH</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="image">
@@ -280,7 +280,7 @@
             <control type="image">
                 <width>Kozie.Addons.W</width>
                 <height>Kozie.Addons.RowH</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="image">
@@ -295,7 +295,7 @@
                 <control type="image">
                     <width>Kozie.Addons.Icon</width>
                     <height>Kozie.Addons.Icon</height>
-                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/glass.png</texture>
                 </control>
                 <control type="image">
                     <width>Kozie.Addons.Icon</width>
@@ -573,7 +573,7 @@
             <control type="image">
                 <width>Kozie.Sheet.InnerW</width>
                 <height>Kozie.Item.H</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="image">

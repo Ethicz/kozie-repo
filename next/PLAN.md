@@ -70,9 +70,11 @@ These are the review rules. A change that breaks one doesn't merge.
 - Buttons: every button, the player's included, is a rounded rectangle with the same slight
   rounding as the cards (8 px corners at 1080p). One corner radius for cards, buttons and
   panels; one button include, one shape.
-- Buttons are flat (Jimmy, 4 Dec evening, after trying glass): a solid dark grey tile at
-  rest, solid white with dark text under focus, a lighter tile for the main action (Done). No
-  gradients, no shine.
+- Buttons, rows and panels are subtle glass (Jimmy, 4 Dec, late: "add back some very subtle
+  gradients and semi translucent glassy text, subtle"; earlier that evening they were flat):
+  resting tiles and panels are slightly see-through with a soft top-to-bottom fall (glass.png,
+  glass-sheet.png) and a faint white rim; supporting text is see-through white. Main text and
+  focus stay solid: focus is plain white with dark text. Still no blur and no shine.
 - Backspace is called Backspace, not Delete (Jimmy, 4 Dec).
 - Plays nothing itself: Play goes to TMDb Helper and whatever player the viewer set up.
 - One look for add-ons (Jimmy, 4 Dec): every add-on that uses Kodi's pop-ups gets Kozie's; one

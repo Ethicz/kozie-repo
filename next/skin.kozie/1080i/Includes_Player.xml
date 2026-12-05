@@ -266,7 +266,7 @@
                         <width>Kozie.UpNext.ButtonW</width>
                         <height>Kozie.Key.H</height>
                         <label>$PARAM[play]</label>
-                        <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/panel.png</texturenofocus>
+                        <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texturenofocus>
                         <include>Kozie.Button.Look</include>
                     </control>
                     <control type="button" id="3013">

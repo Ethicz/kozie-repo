@@ -14,7 +14,7 @@
             <control type="image">
                 <width>Kozie.Settings.MenuW</width>
                 <height>Kozie.Settings.ItemH</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="image">
@@ -79,7 +79,7 @@
             <control type="image">
                 <width>Kozie.Settings.PanelW</width>
                 <height>Kozie.Option.H</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/glass.png</texture>
             </control>
             <control type="image">
                 <width>Kozie.Settings.PanelW</width>
