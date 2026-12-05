@@ -178,10 +178,6 @@ msgctxt "#31090"
 msgid "Play"
 msgstr ""
 
-msgctxt "#31091"
-msgid "Trailer"
-msgstr ""
-
 msgctxt "#31092"
 msgid "Cast"
 msgstr ""
@@ -376,4 +372,8 @@ msgstr ""
 
 msgctxt "#31152"
 msgid "items"
+msgstr ""
+
+msgctxt "#31160"
+msgid "Add to list"
 msgstr ""

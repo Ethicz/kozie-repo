@@ -119,6 +119,7 @@
     <constant name="Kozie.Info.ButtonsW">1200</constant>
     <constant name="Kozie.Info.PlayW">280</constant>
     <constant name="Kozie.Info.ButtonW">208</constant>
+    <constant name="Kozie.Info.ListW">248</constant>
     <!-- A list that only feeds other controls: off the screen, one pixel. -->
     <constant name="Kozie.Hidden">-10</constant>
     <constant name="Kozie.Hidden.Size">1</constant>

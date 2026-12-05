@@ -48,6 +48,8 @@ These are the review rules. A change that breaks one doesn't merge.
   Search, darkening to the left and bottom as in the concept (Jimmy, 4 Dec).
 - Red is an accent, not a highlight: the logo, progress bars, small markers. Focus is white; the
   page you are on is a soft white tile. No red tiles, glows or red focus states (Jimmy, 4 Dec).
+  More small accents, not overdone (Jimmy, 4 Dec night): switches when on, the slider knob, the
+  tick on a list's current choice, group headings inside settings pages, the kind of title.
 - Design system (Jimmy, 4 Dec, from the "Kozie Premium UI" package, "like this but even better"):
   Inter Display throughout (Bold 84 hero titles, SemiBold 56/44/34/30 headings, titles and buttons,
   Regular 30 body, 26 small text); surfaces #1B1E23 with a #30343B edge; text #F6F6F7, dim #B1B4BC;
@@ -272,6 +274,10 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
   hero (kind, logo or title, details with "3 seasons" for shows, plot), then Play, Trailer and My
   List, then rows: for a show the chosen season's episodes (stills, "E3  Title", watched ticks)
   and the seasons; for both, cast (photo, name, character) and More like this.
+- Buttons trimmed to Play, My List and Add to list (Jimmy, 4 Dec night; Trailer dropped). My
+  List adds the title to the Trakt watchlist, or takes it off; Add to list opens TMDb Helper's
+  pick-a-list (every list on the Trakt account, and New list; checked against its Trakt module's
+  source) in Kozie's options sheet, headed "Add to list". Not signed in: Kozie's Trakt sign-in.
 - Play: films through TMDb Helper's default player; shows the next episode when TMDb Helper has
   watch history to go on ("Play S2 E4"), otherwise S1 E1. Trailer shows only when TMDb lists a
   video and the YouTube add-on is installed. My List opens TMDb Helper's Trakt menu, or Kozie's

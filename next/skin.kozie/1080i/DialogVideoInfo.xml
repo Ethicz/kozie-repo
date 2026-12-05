@@ -7,14 +7,16 @@
     Kodi's info screen (xbmc/video/dialogs/GUIDialogVideoInfo.cpp). In it ListItem is always the
     title the page was opened for, even while a row has focus, so the hero and every address read
     it directly. None of Kodi's own button ids are used: each button says what it does.
-    Ids: 9001 the buttons (9101 Play, 9102 Trailer, 9103 My List), 5000 the rows column, rows
-    5101-5104, 70 the show's next episode and 71 its videos (both hidden, read by the buttons).
+    Ids: 9001 the buttons (9101 Play, 9103 My List, 9104 Add to list), 5000 the rows column, rows
+    5101-5104, 70 the show's next episode (hidden, read by Play).
     Window property Kozie.Season: the season the episodes row shows.
 -->
 <window>
     <defaultcontrol>9001</defaultcontrol>
     <!-- Kodi keeps this screen in memory with its last focus; a new title always starts on Play. -->
     <onload>SetFocus(9001,0,absolute)</onload>
+    <onload>ClearProperty(Kozie.MenuHeading,home)</onload>
+    <onunload>ClearProperty(Kozie.MenuHeading,home)</onunload>
     <onload condition="String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)">SetProperty(Kozie.Season,$INFO[ListItem.Season],movieinformation)</onload>
     <onload condition="!String.IsEqual(ListItem.DBType,season) + !String.IsEqual(ListItem.DBType,episode)">SetProperty(Kozie.Season,1,movieinformation)</onload>
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
@@ -50,22 +52,25 @@
                 <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + !Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=1&amp;episode=1)</onclick>
                 <onclick>Dialog.Close(12003)</onclick>
             </control>
-            <control type="button" id="9102">
-                <width>Kozie.Info.ButtonW</width>
-                <height>Kozie.Key.H</height>
-                <label>$LOCALIZE[31091]</label>
-                <include>Kozie.Button.Look</include>
-                <visible>Integer.IsGreater(Container(71).NumItems,0) + System.HasAddon(plugin.video.youtube)</visible>
-                <onclick>PlayMedia($ESCINFO[Container(71).ListItemAbsolute(0).FileNameAndPath])</onclick>
-            </control>
+            <!-- My List is the Trakt watchlist: one press adds the title, or takes it off. -->
             <control type="button" id="9103">
                 <width>Kozie.Info.ButtonW</width>
                 <height>Kozie.Key.H</height>
                 <label>$LOCALIZE[31005]</label>
                 <include>Kozie.Button.Look</include>
-                <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth)) + $EXP[Kozie.Info.IsShow]">RunScript(plugin.video.themoviedb.helper,sync_trakt,tmdb_type=tv,tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
-                <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth)) + !$EXP[Kozie.Info.IsShow]">RunScript(plugin.video.themoviedb.helper,sync_trakt,tmdb_type=movie,tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
-                <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">RunScript(script.streamline.helper,action=trakt)</onclick>
+                <onclick condition="!$EXP[Kozie.Info.TraktReady]">RunScript(script.streamline.helper,action=trakt)</onclick>
+                <onclick condition="$EXP[Kozie.Info.TraktReady]">RunScript(plugin.video.themoviedb.helper,sync_trakt,tmdb_type=$VAR[Kozie.Info.TmdbType],tmdb_id=$INFO[ListItem.Property(tmdb_id)],sync_type=watchlist)</onclick>
+            </control>
+            <!-- Add to list: TMDb Helper's pick-a-list (every list on the Trakt account, and New
+                 list), shown in Kozie's options sheet under its own heading. -->
+            <control type="button" id="9104">
+                <width>Kozie.Info.ListW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31160]</label>
+                <include>Kozie.Button.Look</include>
+                <onclick condition="!$EXP[Kozie.Info.TraktReady]">RunScript(script.streamline.helper,action=trakt)</onclick>
+                <onclick condition="$EXP[Kozie.Info.TraktReady]">SetProperty(Kozie.MenuHeading,$LOCALIZE[31160],home)</onclick>
+                <onclick condition="$EXP[Kozie.Info.TraktReady]">RunScript(plugin.video.themoviedb.helper,sync_trakt,tmdb_type=$VAR[Kozie.Info.TmdbType],tmdb_id=$INFO[ListItem.Property(tmdb_id)],sync_type=userlist)</onclick>
             </control>
         </control>
 
@@ -123,14 +128,6 @@
             <itemlayout width="Kozie.Hidden.Size" height="Kozie.Hidden.Size"/>
             <focusedlayout width="Kozie.Hidden.Size" height="Kozie.Hidden.Size"/>
             <content>$VAR[Kozie.Info.NextUp]</content>
-        </control>
-        <control type="list" id="71">
-            <left>Kozie.Hidden</left>
-            <width>Kozie.Hidden.Size</width>
-            <height>Kozie.Hidden.Size</height>
-            <itemlayout width="Kozie.Hidden.Size" height="Kozie.Hidden.Size"/>
-            <focusedlayout width="Kozie.Hidden.Size" height="Kozie.Hidden.Size"/>
-            <content>$VAR[Kozie.Info.Videos]</content>
         </control>
     </controls>
 </window>

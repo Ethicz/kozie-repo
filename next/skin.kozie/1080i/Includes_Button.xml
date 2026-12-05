@@ -136,12 +136,19 @@
 
     <!--
         Kozie.Item: a plain row in a sheet's list. A raised tile at rest, white under focus. Label left, Label2 (a detail, e.g. the current choice) right, dim; a tick
-        when Kodi marks the item selected (the current choice, or picked in a multi-select).
+        when Kodi marks the item selected (the current choice, or picked in a multi-select): red,
+        one of Kozie's small accents, and dark on the white focused row.
         Every label sets selectedcolor: Kodi draws a selected item's text in it, clear if unset.
           focused  condition for the focus look
           labelw, label2left, label2w  how the row splits between the label and the detail
           w        the row's width (default a sheet's)
     -->
+    <!-- The options menu's heading: "Options", unless a button asked for its own. -->
+    <variable name="Kozie.Menu.Heading">
+        <value condition="!String.IsEmpty(Window(Home).Property(Kozie.MenuHeading))">$INFO[Window(Home).Property(Kozie.MenuHeading)]</value>
+        <value>$LOCALIZE[31070]</value>
+    </variable>
+
     <include name="Kozie.Item">
         <param name="focused">false</param>
         <param name="w">Kozie.Sheet.InnerW</param>
@@ -214,8 +221,8 @@
                 <align>center</align>
                 <aligny>center</aligny>
                 <font>Kozie.Icon</font>
-                <textcolor>Kozie.Text</textcolor>
-                <selectedcolor>Kozie.Text</selectedcolor>
+                <textcolor>Kozie.Red</textcolor>
+                <selectedcolor>Kozie.Red</selectedcolor>
                 <label>&#xf00c;</label>
                 <visible>ListItem.IsSelected + !$PARAM[focused]</visible>
             </control>

@@ -178,12 +178,13 @@
             <textureslidernibfocus>kozie/slider-knob.png</textureslidernibfocus>
             <include>Kozie.Button.Look</include>
         </control>
+        <!-- A group's heading inside a page: red, like the kind of title on a title page. -->
         <control type="label" id="14">
             <width>Kozie.Settings.PanelW</width>
             <height>Kozie.Form.GroupH</height>
             <aligny>bottom</aligny>
             <font>Kozie.Meta</font>
-            <textcolor>Kozie.TextDim</textcolor>
+            <textcolor>Kozie.Red</textcolor>
         </control>
         <control type="colorbutton" id="15">
             <width>Kozie.Settings.PanelW</width>

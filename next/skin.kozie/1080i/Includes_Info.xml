@@ -16,10 +16,6 @@
         <value condition="$EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
         <value>plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
     </variable>
-    <variable name="Kozie.Info.Videos">
-        <value condition="$EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
-        <value>plugin://plugin.video.themoviedb.helper/?info=videos&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
-    </variable>
     <variable name="Kozie.Info.Episodes">
         <value condition="$EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[Window(movieinformation).Property(Kozie.Season)]</value>
     </variable>
@@ -30,6 +26,13 @@
     <variable name="Kozie.Info.NextUp">
         <value condition="String.IsEqual(ListItem.DBType,tvshow)">plugin://plugin.video.themoviedb.helper/?info=sync_upnext&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
     </variable>
+
+    <!-- TMDb Helper's word for the kind of title, and whether Trakt is signed in. -->
+    <variable name="Kozie.Info.TmdbType">
+        <value condition="$EXP[Kozie.Info.IsShow]">tv</value>
+        <value>movie</value>
+    </variable>
+    <expression name="Kozie.Info.TraktReady">!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))</expression>
 
     <!-- What Play says: an episode or a show names the episode it will play. -->
     <variable name="Kozie.Info.PlayLabel">

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
     The options menu (hold OK, or the menu key): the same sheet as pick-from-a-list, headed
-    "Options" (from inside the menu Kodi can't see the title it was opened on). Layout notes: next/screens/lists-and-menus.md.
+    "Options", or "Add to list" when the title page's Add to list button opened it (from inside the menu Kodi can't see the title it was opened on). Layout notes: next/screens/lists-and-menus.md.
 
     Ids are Kodi's (xbmc/dialogs/GUIDialogContextMenu.cpp): 996 the list Kodi fills with copies
     of button 1000 (ids 1001 and up). No 999 on purpose: with that background image Kodi moves the
@@ -9,6 +9,8 @@
 -->
 <window>
     <defaultcontrol>996</defaultcontrol>
+    <!-- A heading asked for just this once (Add to list) is cleared as the menu closes. -->
+    <onunload>ClearProperty(Kozie.MenuHeading,home)</onunload>
     <include>Kozie.Sheet.Motion</include>
     <controls>
         <control type="group">
@@ -26,7 +28,7 @@
                 <aligny>center</aligny>
                 <font>Kozie.Heading</font>
                 <textcolor>Kozie.Text</textcolor>
-                <label>$LOCALIZE[31070]</label>
+                <label>$VAR[Kozie.Menu.Heading]</label>
             </control>
             <control type="button" id="1000">
                 <left>Kozie.Sheet.Inset</left>

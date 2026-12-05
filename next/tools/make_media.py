@@ -84,9 +84,9 @@ def slider_track():
 
 
 def slider_knob():
-    """The settings slider's knob: white with a thin dark rim, so it reads on a dark row and on
-    the white focused one alike (Kodi tints a focused slider's knob the same as any other)."""
-    fill, rim = palette("Text", "Ground")
+    """The settings slider's knob: red (one of Kozie's small red accents) with a thin dark rim, so
+    it reads on a dark row and on the white focused one alike (Kodi doesn't tint it by focus)."""
+    fill, rim = palette("Red", "Ground")
     big, edge = KNOB * SCALE, 3 * SCALE
     img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
