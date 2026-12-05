@@ -101,6 +101,15 @@
                         <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">ActivateWindow(Videos,plugin://plugin.video.themoviedb.helper/?info=sync_watchlist&amp;tmdb_type=both,return)</onclick>
                         <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">RunScript(script.streamline.helper,action=trakt)</onclick>
                     </item>
+                    <!-- Who's watching: the profile in use; OK goes back to the "Who's watching?"
+                         picker (LoginScreen.xml). Only when there is more than one profile. -->
+                    <item>
+                        <label>$INFO[System.ProfileName]</label>
+                        <property name="glyph">&#xf2bd;</property>
+                        <property name="page">profile</property>
+                        <onclick>System.LogOff</onclick>
+                        <visible>Integer.IsGreater(System.ProfileCount,1)</visible>
+                    </item>
                     <item>
                         <label>$LOCALIZE[31002]</label>
                         <property name="glyph">&#xf013;</property>

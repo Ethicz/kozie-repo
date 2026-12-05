@@ -14,7 +14,7 @@
     <constant name="Kozie.Rail.W">124</constant>
     <constant name="Kozie.Rail.Top">166</constant>
     <constant name="Kozie.Rail.ItemH">86</constant>
-    <constant name="Kozie.Rail.ListH">516</constant>
+    <constant name="Kozie.Rail.ListH">602</constant>
     <constant name="Kozie.Rail.TileLeft">28</constant>
     <constant name="Kozie.Rail.TileTop">13</constant>
     <constant name="Kozie.Rail.TileW">80</constant>

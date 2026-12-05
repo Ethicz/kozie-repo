@@ -460,6 +460,13 @@ skin so good that Kodi would want it in the repository". Patterns only; no code 
   Kodi forgets pictures it hasn't shown for three days (Textures.RemoveTexture; it stops if a
   video starts). Kozie Settings > More > Clear picture cache does it now.
 
+## Kozie 2.0.5 (5 Dec 2026)
+
+- Menu: with more than one Kodi profile, an item with the current profile's name sits above
+  Kozie Settings; OK goes back to "Who's watching?" (System.LogOff, LoginScreen.xml). Each
+  profile keeps its own TMDb Helper Trakt sign-in, so its own Continue Watching and My List.
+  The menu list now fits seven items.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The
