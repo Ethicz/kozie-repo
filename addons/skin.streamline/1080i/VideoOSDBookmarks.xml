@@ -1,100 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chapters (Down from the player controls): a strip of stills along the bottom, each with its
+    start time and name. OK jumps there. Kodi fills the list, chapters first, then any bookmarks.
+    Ids are Kodi's (xbmc/video/dialogs/GUIDialogVideoBookmarks.cpp): 11 the list. Kodi's add and
+    clear bookmark buttons are left out: Kozie has no bookmarks of its own.
+-->
 <window>
-    <zorder>0</zorder>
-    <defaultcontrol always="true">2</defaultcontrol>
-    <include>Animation_OSD_Dialog_WindowChange</include>
+    <defaultcontrol>11</defaultcontrol>
+    <!-- Kodi gives the list no focus of its own here (its own buttons are left out). -->
+    <onload>SetFocus(11)</onload>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
+        <include content="Kozie.Player.Shade">
+            <param name="top" value="false"/>
+        </include>
         <control type="group">
-            <visible>!Window.IsActive(1141)</visible>
-            <include>Animation_OSD_Dialog_VisibleChange</include>
-            <control type="group">
-                <include>OSD_Info_Dimensions</include>
-
-                <include content="OSD_View_Line">
-                    <param name="label">$LOCALIZE[298]</param>
-                </include>
-
-                <!-- Playing Icon and Details -->
-                <include content="OSD_Info_Tray">
-                    <param name="icon">$VAR[Image_OSD_Poster]</param>
-                    <param name="role">$VAR[Label_NowPlayingTitle]</param>
-                    <param name="name">$VAR[Label_NowPlayingSubLabel]</param>
-                    <param name="text">$INFO[VideoPlayer.Plot]</param>
-                </include>
-
-                <!-- Episodes List -->
-                <include content="List_Landscape_Row">
-                    <param name="orientation">horizontal</param>
-                    <param name="control">fixedlist</param>
-                    <param name="id">11</param>
-                    <param name="use_label2">true</param>
-                    <include>OSD_List_Dimensions</include>
-                    <onup>4000</onup>
-                    <ondown>ActivateWindow($VAR[Action_OSD_VideoBookmarks_OnDown])</ondown>
-                </include>
-                <control type="group">
-                    <visible>Integer.IsEqual(Container(11).NumItems,0)</visible>
-                    <include>OSD_List_Dimensions</include>
-                    <control type="group">
-                        <left>view_pad</left>
-                        <top>view_pad</top>
-                        <width>view_landscape_item_w</width>
-                        <height>view_landscape_item_h</height>
-                        <include>Object_ItemBack</include>
-                        <control type="image">
-                            <width>128</width>
-                            <height>128</height>
-                            <centerleft>50%</centerleft>
-                            <centertop>50%</centertop>
-                            <texture colordiffuse="main_fg_70">special://skin/extras/icons/image.png</texture>
-                        </control>
-
-                        <include content="OSD_UpNext_Labels">
-                            <param name="top_title">$LOCALIZE[31088]</param>
-                            <param name="sub_title">$LOCALIZE[31089]</param>
-                        </include>
-                    </control>
-                </control>
-
-                <control type="grouplist" id="4000">
-                    <top>-290</top>
-                    <itemgap>0</itemgap>
-                    <orientation>horizontal</orientation>
-                    <left>10</left>
-
-                    <onup>Close</onup>
-
-                    <ondown>11</ondown>
-
-                    <include content="DialogInfo_Button">
-                        <param name="vertical">false</param>
-                        <param name="icon">special://skin/extras/icons/plus.png</param>
-                        <param name="visible">Control.IsEnabled(2)</param>
-                        <param name="id">2</param>
-                        <param name="groupid">9002</param>
-                        <param name="label">$LOCALIZE[15019]</param>
-                        <param name="include_hintlabel">true</param>
+            <left>Kozie.Player.Edge</left>
+            <top>Kozie.Chapters.Top</top>
+            <control type="label">
+                <width>Kozie.Player.W</width>
+                <height>Kozie.Chapters.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$LOCALIZE[31102]</label>
+            </control>
+            <control type="list" id="11">
+                <top>Kozie.Chapters.ListTop</top>
+                <width>Kozie.Player.W</width>
+                <height>Kozie.Chapters.ListH</height>
+                <orientation>horizontal</orientation>
+                <onup>Action(Back)</onup>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Card.Wide.Step" height="Kozie.Chapters.ListH">
+                    <include>Kozie.Chapter</include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Card.Wide.Step" height="Kozie.Chapters.ListH">
+                    <include content="Kozie.Chapter">
+                        <param name="focused" value="Control.HasFocus(11)"/>
                     </include>
-                    <include content="DialogInfo_Button">
-                        <param name="vertical">false</param>
-                        <param name="icon">special://skin/extras/icons/triangle-exclamation.png</param>
-                        <param name="visible">Control.IsEnabled(3) + !Integer.IsEqual(Container(11).NumItems,0)</param>
-                        <param name="id">3</param>
-                        <param name="groupid">9003</param>
-                        <param name="label">$LOCALIZE[192]</param>
-                        <param name="include_hintlabel">true</param>
-                    </include>
-                    <include content="DialogInfo_Button">
-                        <param name="vertical">false</param>
-                        <param name="icon">special://skin/extras/icons/image.png</param>
-                        <param name="visible">Control.IsEnabled(4)</param>
-                        <param name="id">4</param>
-                        <param name="groupid">9004</param>
-                        <param name="label">$LOCALIZE[39123]</param>
-                        <param name="include_hintlabel">true</param>
-                    </include>
-                </control>
-
+                </focusedlayout>
             </control>
         </control>
     </controls>

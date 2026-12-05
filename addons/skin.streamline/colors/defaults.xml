@@ -1,68 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Every colour Kozie uses. Screens refer to these names, never to hex values. Palette from the
+     Kozie design package (4 Dec): a cool near-black canvas, raised greys, red only for the current
+     page marker, progress and errors. Glass (Jimmy, 4 Dec, late: "very subtle gradients and semi
+     translucent glassy text"): panels, tiles and supporting text let a little of what is behind
+     them through, edges are a faint white rim, and the tiles' pictures (glass.png) carry a soft
+     top-to-bottom fall. Main text and focus stay solid. -->
 <colors>
-    <!-- Main -->
-    <color name="main_fg_100">ffededed</color>
-    <color name="main_fg_90">e7ededed</color>
-    <color name="main_fg_70">b3ededed</color>
-    <color name="main_fg_50">80ededed</color>
-    <color name="main_fg_30">4dededed</color>
-    <color name="main_fg_12">1fededed</color>
-    <color name="main_fg_06">0fededed</color>
-
-    <color name="main_bg_100">ff000000</color>
-    <color name="main_bg_90">e7000000</color>
-    <color name="main_bg_70">b3000000</color>
-    <color name="main_bg_50">80000000</color>
-    <color name="main_bg_30">4d000000</color>
-    <color name="main_bg_12">1f000000</color>
-
-    <color name="main_soft">4d4d4d4d</color>
-    <color name="main_hard">b34d4d4d</color>
-    <color name="main_back">ff4d4d4d</color>
-    <color name="main_logo">ffb3b3b3</color>
-
-    <!-- Dialogs -->
-    <color name="dialog_overlay">b3000008</color>
-
-    <color name="dialog_fg_100">ffededed</color>
-    <color name="dialog_fg_90">e7ededed</color>
-    <color name="dialog_fg_70">b3ededed</color>
-    <color name="dialog_fg_50">80ededed</color>
-    <color name="dialog_fg_30">4dededed</color>
-    <color name="dialog_fg_12">1fededed</color>
-    <color name="dialog_fg_06">0fededed</color>
-
-    <color name="dialog_bg_100">ff000000</color>
-    <color name="dialog_bg_90">e7000000</color>
-    <color name="dialog_bg_70">b3000000</color>
-    <color name="dialog_bg_50">80000000</color>
-    <color name="dialog_bg_30">4d000000</color>
-    <color name="dialog_bg_12">1f000000</color>
-
-    <!-- Overlay -->
-    <color name="overlay_soft">12ffffff</color>
-    <color name="overlay_hard">33ffffff</color>
-
-    <!-- Shadow -->
-    <color name="shadow_soft">1a000000</color>
-    <color name="shadow_hard">80000000</color>
-    <color name="shadow_full">c0000000</color>
-    <color name="shadow_back">e7000000</color>
-
-    <!-- Misc -->
-    <color name="yellow_star">d7ffcd3c</color>
-
-    <color name="rating_9">ff32a0ee</color>
-    <color name="rating_8">ff40b268</color>
-    <color name="rating_7">ffa4c05b</color>
-    <color name="rating_6">ffb8b252</color>
-    <color name="rating_5">ffc39c4d</color>
-    <color name="rating_4">ffce8748</color>
-    <color name="rating_3">ffe15343</color>
-
-    <!-- Info line captions with colour flags: HEVC cyan, channel dial green and channel bar yellow from the colour flags -->
-    <color name="infoline_date">ff22c0f0</color>
-    <color name="infoline_rating">ff9cd088</color>
-    <color name="infoline_runtime">ffead26e</color>
-
+    <color name="Kozie.Red">FFE62E42</color>
+    <color name="Kozie.Ground">FF0B0D10</color>
+    <!-- A tag's black end inside a row (POV's source quality). -->
+    <color name="Kozie.Black">FF000000</color>
+    <color name="Kozie.Text">FFF6F6F7</color>
+    <!-- Supporting text: white, a little see-through, so it sits back like frosted lettering. -->
+    <color name="Kozie.TextDim">BCF6F6F7</color>
+    <!-- Panels: dialogs, sheets, the keyboard, the open side menu. -->
+    <color name="Kozie.Surface">EE1B1E23</color>
+    <!-- A panel's thin edge, and rules: a faint white rim, like the edge of a pane of glass. -->
+    <color name="Kozie.Edge">2EFFFFFF</color>
+    <!-- The side menu's strip. -->
+    <color name="Kozie.Rail">FF0F1114</color>
+    <!-- Over the hero's art: enough to keep white text readable on bright pictures. -->
+    <color name="Kozie.Dim">4D000000</color>
+    <!-- How much of the video has loaded ahead, behind the red progress. -->
+    <color name="Kozie.Cache">66F6F6F7</color>
+    <color name="Kozie.Scrim">B3000000</color>
+    <!-- The hero art's darkening, behind text: the ground colour, slightly see-through. -->
+    <color name="Kozie.Shade">EB0B0D10</color>
+    <color name="Kozie.Track">4DF6F6F7</color>
+    <!-- Resting buttons, keys, rows and the side menu's current page: raised grey glass. -->
+    <color name="Kozie.Button">D92C3038</color>
+    <!-- The main action at rest (Done): a lighter tile. Focus is always solid white. -->
+    <color name="Kozie.ButtonMain">D93F444D</color>
 </colors>

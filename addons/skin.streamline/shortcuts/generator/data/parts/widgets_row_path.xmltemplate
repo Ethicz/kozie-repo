@@ -1,6 +1,0 @@
-<!-- Kozie: a row's path. Rows that need TMDb Helper's sync settings (Continue Watching) stay empty
-     until those are set, so TMDb Helper never asks "choose a sync provider" on Home. -->
-<variable name="Kozie_Row_Path_{window_id}_{widget_id}">
-    {widget_kozie_gate}
-    <value>{widget_path}</value>
-</variable>

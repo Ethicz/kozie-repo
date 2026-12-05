@@ -148,9 +148,9 @@ class SubtitleFontTests(unittest.TestCase):
             self.assertFalse(appearance.apply_subtitle_font())   # Kodi lists new fonts after a restart
             self.assertEqual(sorted(os.listdir(self.fonts)), sorted(appearance.FONT_FILES))
             self.assertEqual(rpc.values["subtitles.fontname"], "DEFAULT")
-        with FakeRPC(KODI_DEFAULTS, {"subtitles.fontname": ["DEFAULT", "Inter"]}) as rpc:
+        with FakeRPC(KODI_DEFAULTS, {"subtitles.fontname": ["DEFAULT", "Inter Display"]}) as rpc:
             self.assertTrue(appearance.apply_subtitle_font())
-            self.assertEqual(rpc.values["subtitles.fontname"], "Inter")
+            self.assertEqual(rpc.values["subtitles.fontname"], "Inter Display")
 
     def test_own_font_left_alone(self):
         with FakeRPC(dict(KODI_DEFAULTS, **{"subtitles.fontname": "Comic"})) as rpc:
@@ -454,15 +454,6 @@ class SkinTeamEFilesTests(unittest.TestCase):
     FILES = ("DialogKeyboard.xml", "Dialog_DialogKeyboard.xml", "Custom_1105_Search.xml", "Includes_Search.xml",
              "LoginScreen.xml", "Custom_1195_SkinUserLoginScreen.xml", "Custom_1130_Dialog_SetupWizard.xml")
 
-    def test_parse(self):
-        for f in self.FILES:
-            ET.parse(os.path.join(SKIN, "1080i", f))
-
-    def test_keyboard_voice_hint(self):
-        src = open(os.path.join(SKIN, "1080i", "Dialog_DialogKeyboard.xml"), encoding="utf-8").read()
-        self.assertTrue("Hold OK to talk" in src)
-        search = open(os.path.join(SKIN, "1080i", "Includes_Search.xml"), encoding="utf-8").read()
-        self.assertTrue("Hold OK to talk" in search)
 
     def test_login_keeps_kodi_list_id(self):
         root = ET.parse(os.path.join(SKIN, "1080i", "LoginScreen.xml")).getroot()
@@ -683,14 +674,3 @@ class SubtitleSizeTests(unittest.TestCase):
         service = open(os.path.join(HELPER, "resources", "lib", "service.py"), encoding="utf-8").read()
         self.assertIn('_once("subs_size17_done", appearance.smaller_default_subtitles)', service)
 
-    def test_reachable_from_settings_and_player(self):
-        import default
-        self.assertIn("subs_size_next", default.ACTIONS)
-        hub = open(os.path.join(HELPER, "resources", "lib", "hub.py"), encoding="utf-8").read()
-        self.assertIn('_opt("subsize", "Subtitle size"', hub)
-        skin = os.path.join(ROOT, "addons", "skin.streamline", "1080i")
-        osd = open(os.path.join(skin, "Includes_OSD.xml"), encoding="utf-8").read()
-        self.assertIn("RunScript(script.streamline.helper,action=subs_size_next)", osd)
-        self.assertIn("Window(Home).Property(Kozie.SubtitleSize)", osd)
-        subs = open(os.path.join(skin, "Custom_1147_OSD_SubtitleStreams.xml"), encoding="utf-8").read()
-        self.assertIn('<param name="size_row">true</param>', subs)

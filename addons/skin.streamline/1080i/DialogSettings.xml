@@ -1,7 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Kodi's smaller settings dialogs (a player's audio or video settings, a profile, a source):
+    Kozie's settings page without categories. Layout and ids: Kozie.Form (Includes_Form.xml).
+-->
 <window>
-
+    <defaultcontrol>5</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-        <include>DialogSettings</include>
+        <include content="Kozie.Form">
+            <param name="categories" value="false"/>
+            <include content="Kozie.Form.Button">
+                <param name="id" value="29"/>
+                <param name="label" value="$LOCALIZE[31112]"/>
+            </include>
+            <include content="Kozie.Form.Button">
+                <param name="id" value="28"/>
+                <param name="label" value="$LOCALIZE[31111]"/>
+            </include>
+        </include>
     </controls>
 </window>

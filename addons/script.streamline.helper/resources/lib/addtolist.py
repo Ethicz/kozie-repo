@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kozie Next's title page: Add to list, the page's one list button (Jimmy, 4 Dec, late).
+"""Kozie 2's title page: Add to list, the page's one list button (Jimmy, 4 Dec, late).
 
 One sheet headed "Add to list": My List (the Trakt watchlist, which the side menu's My List
 shows) first, then "Your other lists", which opens TMDb Helper's own pick-a-list (every list on

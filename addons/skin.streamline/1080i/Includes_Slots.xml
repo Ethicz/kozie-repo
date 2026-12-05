@@ -1,0 +1,586 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by next/tools/make_slots.py; don't edit by hand. See that file. -->
+<includes>
+    <include name="Kozie.Slots.Home">
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="1"/>
+            <param name="poster" value="5101"/>
+            <param name="wide" value="5102"/>
+            <param name="tile" value="5103"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="2"/>
+            <param name="poster" value="5104"/>
+            <param name="wide" value="5105"/>
+            <param name="tile" value="5106"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="3"/>
+            <param name="poster" value="5107"/>
+            <param name="wide" value="5108"/>
+            <param name="tile" value="5109"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="4"/>
+            <param name="poster" value="5110"/>
+            <param name="wide" value="5111"/>
+            <param name="tile" value="5112"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="5"/>
+            <param name="poster" value="5113"/>
+            <param name="wide" value="5114"/>
+            <param name="tile" value="5115"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="6"/>
+            <param name="poster" value="5116"/>
+            <param name="wide" value="5117"/>
+            <param name="tile" value="5118"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="7"/>
+            <param name="poster" value="5119"/>
+            <param name="wide" value="5120"/>
+            <param name="tile" value="5121"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="8"/>
+            <param name="poster" value="5122"/>
+            <param name="wide" value="5123"/>
+            <param name="tile" value="5124"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="9"/>
+            <param name="poster" value="5125"/>
+            <param name="wide" value="5126"/>
+            <param name="tile" value="5127"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="10"/>
+            <param name="poster" value="5128"/>
+            <param name="wide" value="5129"/>
+            <param name="tile" value="5130"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="11"/>
+            <param name="poster" value="5131"/>
+            <param name="wide" value="5132"/>
+            <param name="tile" value="5133"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Home"/>
+            <param name="n" value="12"/>
+            <param name="poster" value="5134"/>
+            <param name="wide" value="5135"/>
+            <param name="tile" value="5136"/>
+        </include>
+    </include>
+    <include name="Kozie.Slots.Movies">
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="1"/>
+            <param name="poster" value="5101"/>
+            <param name="wide" value="5102"/>
+            <param name="tile" value="5103"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="2"/>
+            <param name="poster" value="5104"/>
+            <param name="wide" value="5105"/>
+            <param name="tile" value="5106"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="3"/>
+            <param name="poster" value="5107"/>
+            <param name="wide" value="5108"/>
+            <param name="tile" value="5109"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="4"/>
+            <param name="poster" value="5110"/>
+            <param name="wide" value="5111"/>
+            <param name="tile" value="5112"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="5"/>
+            <param name="poster" value="5113"/>
+            <param name="wide" value="5114"/>
+            <param name="tile" value="5115"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="6"/>
+            <param name="poster" value="5116"/>
+            <param name="wide" value="5117"/>
+            <param name="tile" value="5118"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="7"/>
+            <param name="poster" value="5119"/>
+            <param name="wide" value="5120"/>
+            <param name="tile" value="5121"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="8"/>
+            <param name="poster" value="5122"/>
+            <param name="wide" value="5123"/>
+            <param name="tile" value="5124"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="9"/>
+            <param name="poster" value="5125"/>
+            <param name="wide" value="5126"/>
+            <param name="tile" value="5127"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="10"/>
+            <param name="poster" value="5128"/>
+            <param name="wide" value="5129"/>
+            <param name="tile" value="5130"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="11"/>
+            <param name="poster" value="5131"/>
+            <param name="wide" value="5132"/>
+            <param name="tile" value="5133"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="Movies"/>
+            <param name="n" value="12"/>
+            <param name="poster" value="5134"/>
+            <param name="wide" value="5135"/>
+            <param name="tile" value="5136"/>
+        </include>
+    </include>
+    <include name="Kozie.Slots.TV">
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="1"/>
+            <param name="poster" value="5101"/>
+            <param name="wide" value="5102"/>
+            <param name="tile" value="5103"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="2"/>
+            <param name="poster" value="5104"/>
+            <param name="wide" value="5105"/>
+            <param name="tile" value="5106"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="3"/>
+            <param name="poster" value="5107"/>
+            <param name="wide" value="5108"/>
+            <param name="tile" value="5109"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="4"/>
+            <param name="poster" value="5110"/>
+            <param name="wide" value="5111"/>
+            <param name="tile" value="5112"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="5"/>
+            <param name="poster" value="5113"/>
+            <param name="wide" value="5114"/>
+            <param name="tile" value="5115"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="6"/>
+            <param name="poster" value="5116"/>
+            <param name="wide" value="5117"/>
+            <param name="tile" value="5118"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="7"/>
+            <param name="poster" value="5119"/>
+            <param name="wide" value="5120"/>
+            <param name="tile" value="5121"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="8"/>
+            <param name="poster" value="5122"/>
+            <param name="wide" value="5123"/>
+            <param name="tile" value="5124"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="9"/>
+            <param name="poster" value="5125"/>
+            <param name="wide" value="5126"/>
+            <param name="tile" value="5127"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="10"/>
+            <param name="poster" value="5128"/>
+            <param name="wide" value="5129"/>
+            <param name="tile" value="5130"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="11"/>
+            <param name="poster" value="5131"/>
+            <param name="wide" value="5132"/>
+            <param name="tile" value="5133"/>
+        </include>
+        <include content="Kozie.Slot">
+            <param name="page" value="TV"/>
+            <param name="n" value="12"/>
+            <param name="poster" value="5134"/>
+            <param name="wide" value="5135"/>
+            <param name="tile" value="5136"/>
+        </include>
+    </include>
+    <variable name="Kozie.Slot.Home.1.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.1.Poster))">$INFO[Skin.String(Kozie.Home.1.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.1.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.1.Wide))">$INFO[Skin.String(Kozie.Home.1.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.1.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.1.Tile))">$INFO[Skin.String(Kozie.Home.1.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.2.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.2.Poster))">$INFO[Skin.String(Kozie.Home.2.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.2.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.2.Wide))">$INFO[Skin.String(Kozie.Home.2.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.2.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.2.Tile))">$INFO[Skin.String(Kozie.Home.2.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.3.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.3.Poster))">$INFO[Skin.String(Kozie.Home.3.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.3.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.3.Wide))">$INFO[Skin.String(Kozie.Home.3.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.3.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.3.Tile))">$INFO[Skin.String(Kozie.Home.3.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.4.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.4.Poster))">$INFO[Skin.String(Kozie.Home.4.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.4.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.4.Wide))">$INFO[Skin.String(Kozie.Home.4.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.4.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.4.Tile))">$INFO[Skin.String(Kozie.Home.4.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.5.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.5.Poster))">$INFO[Skin.String(Kozie.Home.5.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.5.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.5.Wide))">$INFO[Skin.String(Kozie.Home.5.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.5.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.5.Tile))">$INFO[Skin.String(Kozie.Home.5.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.6.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.6.Poster))">$INFO[Skin.String(Kozie.Home.6.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.6.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.6.Wide))">$INFO[Skin.String(Kozie.Home.6.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.6.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.6.Tile))">$INFO[Skin.String(Kozie.Home.6.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.7.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.7.Poster))">$INFO[Skin.String(Kozie.Home.7.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.7.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.7.Wide))">$INFO[Skin.String(Kozie.Home.7.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.7.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.7.Tile))">$INFO[Skin.String(Kozie.Home.7.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.8.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.8.Poster))">$INFO[Skin.String(Kozie.Home.8.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.8.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.8.Wide))">$INFO[Skin.String(Kozie.Home.8.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.8.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.8.Tile))">$INFO[Skin.String(Kozie.Home.8.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.9.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.9.Poster))">$INFO[Skin.String(Kozie.Home.9.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.9.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.9.Wide))">$INFO[Skin.String(Kozie.Home.9.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.9.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.9.Tile))">$INFO[Skin.String(Kozie.Home.9.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.10.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.10.Poster))">$INFO[Skin.String(Kozie.Home.10.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.10.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.10.Wide))">$INFO[Skin.String(Kozie.Home.10.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.10.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.10.Tile))">$INFO[Skin.String(Kozie.Home.10.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.11.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.11.Poster))">$INFO[Skin.String(Kozie.Home.11.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.11.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.11.Wide))">$INFO[Skin.String(Kozie.Home.11.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.11.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.11.Tile))">$INFO[Skin.String(Kozie.Home.11.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.12.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.12.Poster))">$INFO[Skin.String(Kozie.Home.12.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.12.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.12.Wide))">$INFO[Skin.String(Kozie.Home.12.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Home.12.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Home.12.Tile))">$INFO[Skin.String(Kozie.Home.12.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.1.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.1.Poster))">$INFO[Skin.String(Kozie.Movies.1.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.1.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.1.Wide))">$INFO[Skin.String(Kozie.Movies.1.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.1.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.1.Tile))">$INFO[Skin.String(Kozie.Movies.1.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.2.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.2.Poster))">$INFO[Skin.String(Kozie.Movies.2.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.2.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.2.Wide))">$INFO[Skin.String(Kozie.Movies.2.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.2.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.2.Tile))">$INFO[Skin.String(Kozie.Movies.2.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.3.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.3.Poster))">$INFO[Skin.String(Kozie.Movies.3.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.3.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.3.Wide))">$INFO[Skin.String(Kozie.Movies.3.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.3.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.3.Tile))">$INFO[Skin.String(Kozie.Movies.3.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.4.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.4.Poster))">$INFO[Skin.String(Kozie.Movies.4.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.4.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.4.Wide))">$INFO[Skin.String(Kozie.Movies.4.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.4.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.4.Tile))">$INFO[Skin.String(Kozie.Movies.4.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.5.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.5.Poster))">$INFO[Skin.String(Kozie.Movies.5.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.5.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.5.Wide))">$INFO[Skin.String(Kozie.Movies.5.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.5.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.5.Tile))">$INFO[Skin.String(Kozie.Movies.5.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.6.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.6.Poster))">$INFO[Skin.String(Kozie.Movies.6.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.6.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.6.Wide))">$INFO[Skin.String(Kozie.Movies.6.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.6.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.6.Tile))">$INFO[Skin.String(Kozie.Movies.6.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.7.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.7.Poster))">$INFO[Skin.String(Kozie.Movies.7.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.7.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.7.Wide))">$INFO[Skin.String(Kozie.Movies.7.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.7.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.7.Tile))">$INFO[Skin.String(Kozie.Movies.7.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.8.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.8.Poster))">$INFO[Skin.String(Kozie.Movies.8.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.8.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.8.Wide))">$INFO[Skin.String(Kozie.Movies.8.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.8.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.8.Tile))">$INFO[Skin.String(Kozie.Movies.8.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.9.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.9.Poster))">$INFO[Skin.String(Kozie.Movies.9.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.9.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.9.Wide))">$INFO[Skin.String(Kozie.Movies.9.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.9.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.9.Tile))">$INFO[Skin.String(Kozie.Movies.9.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.10.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.10.Poster))">$INFO[Skin.String(Kozie.Movies.10.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.10.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.10.Wide))">$INFO[Skin.String(Kozie.Movies.10.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.10.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.10.Tile))">$INFO[Skin.String(Kozie.Movies.10.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.11.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.11.Poster))">$INFO[Skin.String(Kozie.Movies.11.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.11.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.11.Wide))">$INFO[Skin.String(Kozie.Movies.11.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.11.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.11.Tile))">$INFO[Skin.String(Kozie.Movies.11.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.12.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.12.Poster))">$INFO[Skin.String(Kozie.Movies.12.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.12.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.12.Wide))">$INFO[Skin.String(Kozie.Movies.12.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.Movies.12.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.12.Tile))">$INFO[Skin.String(Kozie.Movies.12.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.1.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.1.Poster))">$INFO[Skin.String(Kozie.TV.1.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.1.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.1.Wide))">$INFO[Skin.String(Kozie.TV.1.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.1.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.1.Tile))">$INFO[Skin.String(Kozie.TV.1.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.2.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.2.Poster))">$INFO[Skin.String(Kozie.TV.2.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.2.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.2.Wide))">$INFO[Skin.String(Kozie.TV.2.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.2.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.2.Tile))">$INFO[Skin.String(Kozie.TV.2.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.3.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.3.Poster))">$INFO[Skin.String(Kozie.TV.3.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.3.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.3.Wide))">$INFO[Skin.String(Kozie.TV.3.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.3.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.3.Tile))">$INFO[Skin.String(Kozie.TV.3.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.4.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.4.Poster))">$INFO[Skin.String(Kozie.TV.4.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.4.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.4.Wide))">$INFO[Skin.String(Kozie.TV.4.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.4.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.4.Tile))">$INFO[Skin.String(Kozie.TV.4.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.5.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.5.Poster))">$INFO[Skin.String(Kozie.TV.5.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.5.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.5.Wide))">$INFO[Skin.String(Kozie.TV.5.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.5.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.5.Tile))">$INFO[Skin.String(Kozie.TV.5.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.6.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.6.Poster))">$INFO[Skin.String(Kozie.TV.6.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.6.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.6.Wide))">$INFO[Skin.String(Kozie.TV.6.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.6.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.6.Tile))">$INFO[Skin.String(Kozie.TV.6.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.7.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.7.Poster))">$INFO[Skin.String(Kozie.TV.7.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.7.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.7.Wide))">$INFO[Skin.String(Kozie.TV.7.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.7.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.7.Tile))">$INFO[Skin.String(Kozie.TV.7.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.8.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.8.Poster))">$INFO[Skin.String(Kozie.TV.8.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.8.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.8.Wide))">$INFO[Skin.String(Kozie.TV.8.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.8.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.8.Tile))">$INFO[Skin.String(Kozie.TV.8.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.9.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.9.Poster))">$INFO[Skin.String(Kozie.TV.9.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.9.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.9.Wide))">$INFO[Skin.String(Kozie.TV.9.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.9.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.9.Tile))">$INFO[Skin.String(Kozie.TV.9.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.10.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.10.Poster))">$INFO[Skin.String(Kozie.TV.10.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.10.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.10.Wide))">$INFO[Skin.String(Kozie.TV.10.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.10.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.10.Tile))">$INFO[Skin.String(Kozie.TV.10.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.11.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.11.Poster))">$INFO[Skin.String(Kozie.TV.11.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.11.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.11.Wide))">$INFO[Skin.String(Kozie.TV.11.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.11.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.11.Tile))">$INFO[Skin.String(Kozie.TV.11.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.12.Poster">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.12.Poster))">$INFO[Skin.String(Kozie.TV.12.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.12.Wide">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.12.Wide))">$INFO[Skin.String(Kozie.TV.12.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+    <variable name="Kozie.Slot.TV.12.Tile">
+        <value condition="!String.IsEmpty(Skin.String(Kozie.TV.12.Tile))">$INFO[Skin.String(Kozie.TV.12.Tile)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+    </variable>
+</includes>

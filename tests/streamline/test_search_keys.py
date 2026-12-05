@@ -70,7 +70,7 @@ class SearchKeyTests(unittest.TestCase):
             self.assertEqual(el.text, "NotifyAll(Kozie,SearchVoice)")
         self.assertEqual(sorted(el.tag for el in keys), ["enter", "return"])
 
-    def test_voice_keymap_only_installed_for_kozie_next(self):
+    def test_voice_keymap_only_installed_for_kozie(self):
         import tempfile
         import xbmc
         import xbmcvfs
@@ -79,21 +79,21 @@ class SearchKeyTests(unittest.TestCase):
             xbmcvfs.translatePath = lambda p: os.path.join(tmp, "keymaps") + os.sep
             target = os.path.join(tmp, "keymaps", search.VOICE_KEYMAP)
             try:
-                xbmc.getSkinDir = lambda: "skin.streamline"
+                xbmc.getSkinDir = lambda: "skin.estuary"
                 self.assertFalse(search.sync_voice_keymap(HELPER))
                 self.assertFalse(os.path.exists(target))
-                xbmc.getSkinDir = lambda: "skin.kozie"
+                xbmc.getSkinDir = lambda: "skin.streamline"   # Kozie 2
                 self.assertTrue(search.sync_voice_keymap(HELPER))
                 self.assertTrue(os.path.exists(target))
                 self.assertFalse(search.sync_voice_keymap(HELPER))   # unchanged: no keymap reload
-                xbmc.getSkinDir = lambda: "skin.streamline"
+                xbmc.getSkinDir = lambda: "skin.estuary"
                 self.assertTrue(search.sync_voice_keymap(HELPER))
                 self.assertFalse(os.path.exists(target))
             finally:
                 xbmc.getSkinDir, xbmcvfs.translatePath = old_skin, old_path
 
     def test_search_page_number_matches_the_keymap(self):
-        skin = os.path.join(HELPER, "..", "..", "next", "skin.kozie", "1080i", "Custom_1103_Search.xml")
+        skin = os.path.join(HELPER, "..", "skin.streamline", "1080i", "Custom_1103_Search.xml")
         with open(skin, encoding="utf-8") as f:
             self.assertIn('id="1103"', f.read())
 

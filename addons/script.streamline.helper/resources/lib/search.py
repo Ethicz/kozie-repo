@@ -1,4 +1,4 @@
-"""The Search page's own keyboard (Kozie Next).
+"""The Search page's own keyboard (Kozie 2).
 
 Each key on the page sends NotifyAll(Kozie,SearchKey_<key>). The service hands those here, and the
 query is kept in two Home window properties: Kozie.Search.Query to show, Kozie.Search.QueryUrl to put
@@ -28,7 +28,7 @@ MAX_LEN = 60
 LETTERS = set("abcdefghijklmnopqrstuvwxyz0123456789")
 NAMED = {"apos": "'", "dash": "-", "amp": "&"}
 VOICE = "SearchVoice"
-NEXT_SKIN = "skin.kozie"
+NEXT_SKIN = "skin.streamline"  # Kozie 2
 VOICE_KEYMAP = "kozie_next_voice.xml"
 KEYBOARD_WAIT = 40          # tenths of a second to wait for the keyboard to open
 
@@ -87,7 +87,7 @@ def voice_search(heading):
 
 
 def sync_voice_keymap(addon_path):
-    """Install the hold-OK keymap while Kozie Next is the skin; remove it otherwise.
+    """Install the hold-OK keymap while Kozie 2 is the skin; remove it otherwise.
     Returns True when the file changed (the caller reloads Kodi's keymaps)."""
     target_dir = xbmcvfs.translatePath("special://profile/keymaps/")
     target = os.path.join(target_dir, VOICE_KEYMAP)

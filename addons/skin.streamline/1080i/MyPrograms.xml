@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Kodi's Programs (program add-ons): Kozie doesn't feature it, so it gets the plain shared layout (one column of
+    rows under the folder's name). Layout and ids: Kozie.Plain.Browse (Includes_Form.xml).
+-->
 <window>
-    <include>View_MediaWindows_ID</include>
-    <defaultcontrol always="true">500</defaultcontrol>
-    <menucontrol>8000</menucontrol>
-    <include>Action_Blur_Onload</include>
-    <include>Action_Media_Onload</include>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <include>Info_Meta_Ratings_Counters</include>
-        <include>View_Main</include>
+        <include>Kozie.Plain.Browse</include>
     </controls>
 </window>

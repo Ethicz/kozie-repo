@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""The player's Audio and Subtitles lists (Kozie Next).
+"""The player's Audio and Subtitles lists (Kozie 2).
 
 RunScript(script.streamline.helper,action=tracks,type=audio|subtitles) opens a small picker over
 the playing video. Each row is a language name with a short note beside it ("Commentary",
 "5.1", "SDH"), a tick on the one playing, Off first for subtitles and the subtitle size last.
 OK switches straight away and the list stays open, so you can hear or see the change.
 
-Kozie Next draws the window (its own script-kozie-tracks.xml replaces the plain one here).
+Kozie 2 draws the window (its own script-kozie-tracks.xml replaces the plain one here).
 Kodi's JSON-RPC gives everything needed: Player.GetProperties for the tracks, Player.SetAudioStream
 and Player.SetSubtitle to switch."""
 import re

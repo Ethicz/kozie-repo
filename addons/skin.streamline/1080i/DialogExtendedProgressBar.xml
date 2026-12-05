@@ -1,32 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<window type="dialog">
-    <zorder>1000</zorder>
+<!--
+    Background progress (add-on updates, TMDb Helper refreshing a row).
+    Kodi fills ids 30 (heading), 31 (detail) and 32 (bar). Add-ons fail their task when
+    this window is missing, so it ships with the first screens.
+-->
+<window>
+    <coordinates>
+        <left>Kozie.Toast.Left</left>
+        <top>Kozie.Toast.Top</top>
+    </coordinates>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-
-        <include content="Furniture_Busy">
-            <param name="hasprogress">true</param>
-            <param name="spinspinner">Window.IsActive(DialogBusy.xml)</param>
-            <param name="icon">special://skin/extras/icons/kodi.png</param>
-            <param name="progress">Control.GetLabel(32)</param>
-            <param name="progress_id">32</param>
-            <param name="minilabel">$INFO[Control.GetLabel(31)]</param>
-            <param name="mainlabel">$INFO[Control.GetLabel(30)]</param>
-            <param name="visible">!Window.IsActive(DialogNotification.xml) + ![Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)]</param>
-            <param name="visible_condition">!$EXP[Exp_FurnitureBusy_AnimationCond_DialogExtendedProgressBar]</param>
-            <param name="windowopen_condition">!$EXP[Exp_FurnitureBusy_AnimationCond_DialogExtendedProgressBar]</param>
-            <param name="percentage_label">$INFO[Control.GetLabel(32), - ,%]</param>
-            <param name="percentage_visible">true</param>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Toast.W"/>
+            <param name="h" value="Kozie.Toast.H"/>
         </include>
-
-        <control type="label" id="31">
-            <include>Object_Hidden_Item_Definition</include>
-        </control>
         <control type="label" id="30">
-            <include>Object_Hidden_Item_Definition</include>
+            <left>Kozie.Toast.Inset</left>
+            <top>Kozie.Toast.Inset</top>
+            <width>Kozie.Toast.InnerW</width>
+            <height>Kozie.Toast.LineH</height>
+            <font>Kozie.Meta</font>
+            <textcolor>Kozie.Text</textcolor>
+        </control>
+        <control type="label" id="31">
+            <left>Kozie.Toast.Inset</left>
+            <top>Kozie.Toast.LineTop</top>
+            <width>Kozie.Toast.InnerW</width>
+            <height>Kozie.Toast.LineH</height>
+            <font>Kozie.Meta</font>
+            <textcolor>Kozie.TextDim</textcolor>
         </control>
         <control type="progress" id="32">
-            <include>Object_Hidden_Item_Definition</include>
-            <info>Player.Progress</info>
+            <left>Kozie.Toast.Inset</left>
+            <top>Kozie.Toast.BarTop</top>
+            <width>Kozie.Toast.InnerW</width>
+            <height>Kozie.Card.Progress</height>
+            <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+            <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
         </control>
     </controls>
 </window>

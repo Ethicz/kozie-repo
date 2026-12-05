@@ -11,10 +11,10 @@ import math
 
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = Path(__file__).resolve().parents[1] / "skin.kozie" / "media" / "kozie"
+OUT = Path(__file__).resolve().parents[2] / "addons" / "skin.streamline" / "media" / "kozie"
 # Kodi asks the skin for these by name (notifications: info, warning, error), at the media root.
 MEDIA = OUT.parent
-ICON_FONT = Path(__file__).resolve().parents[1] / "skin.kozie" / "fonts" / "fa-solid-900.ttf"
+ICON_FONT = Path(__file__).resolve().parents[2] / "addons" / "skin.streamline" / "fonts" / "fa-solid-900.ttf"
 NOTE_ICONS = {"DefaultIconInfo.png": ("\uf05a", (255, 255, 255)),
               "DefaultIconWarning.png": ("\uf071", (255, 255, 255)),
               "DefaultIconError.png": ("\uf057", (230, 46, 66))}   # Kozie red, the one accent

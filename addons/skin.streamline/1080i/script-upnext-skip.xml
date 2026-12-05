@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Kozie: Up Next "Skip intro" / "Skip recap" button (control 3010; Up Next sets the label).
-     OK skips; Back hides it and the video carries on. -->
+<!-- Up Next add-on: a "Skip intro" or "Skip recap" button in the bottom-right corner.
+     Up Next's side: 3010 the button, window property label. -->
 <window>
-    <defaultcontrol always="true">3010</defaultcontrol>
-    <include>Animation_FadeIn</include>
-    <include>Animation_FadeOut</include>
+    <defaultcontrol>3010</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-        <include content="Kozie_Skip_Popup">
-            <param name="id">3010</param>
-            <param name="label">$INFO[Window.Property(label)]</param>
-        </include>
+        <control type="button" id="3010">
+            <left>Kozie.UpNext.SkipLeft</left>
+            <top>Kozie.UpNext.SkipTop</top>
+            <width>Kozie.UpNext.SkipW</width>
+            <height>Kozie.Key.H</height>
+            <label>$INFO[Window.Property(label)]</label>
+            <include>Kozie.Button.Look</include>
+        </control>
     </controls>
 </window>

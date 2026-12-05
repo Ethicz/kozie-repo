@@ -1,9 +1,186 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Number pad: PINs, times, jumping to a minute in a video. Centred over the dimmed page.
+    Ids are Kodi's (xbmc/dialogs/GUIDialogNumeric.cpp): 1 heading, 4 the number so far (a label:
+    Kodi highlights the part being typed in a time), 10-19 digits 0-9, 20 / 22 previous / next
+    part of a time or date, 21 Done, 23 Backspace.
+-->
 <window>
-
-    <defaultcontrol always="true">21</defaultcontrol>
-
+    <defaultcontrol>11</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-        <include>DialogNumeric</include>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
+        </control>
+        <control type="group">
+            <left>Kozie.Numeric.Left</left>
+            <top>Kozie.Numeric.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Numeric.W"/>
+                <param name="h" value="Kozie.Numeric.H"/>
+            </include>
+            <control type="label" id="1">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.Dialog.Inset</top>
+                <width>Kozie.Numeric.InnerW</width>
+                <height>Kozie.Dialog.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+            </control>
+            <control type="group">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.Numeric.DisplayTop</top>
+                <!-- One field across the pad; the arrows sit inside its ends, plain until focused. -->
+                <control type="image">
+                    <width>Kozie.Numeric.InnerW</width>
+                    <height>Kozie.Numeric.DisplayH</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
+                </control>
+                <control type="button" id="20">
+                    <width>Kozie.Key.W</width>
+                    <height>Kozie.Numeric.DisplayH</height>
+                    <label>&#xf053;</label>
+                    <font>Kozie.Icon</font>
+                    <texturenofocus/>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <include>Kozie.Button.Look</include>
+                    <onright>22</onright>
+                    <ondown>11</ondown>
+                </control>
+                <control type="label" id="4">
+                    <left>Kozie.Numeric.DisplayLeft</left>
+                    <width>Kozie.Numeric.DisplayW</width>
+                    <height>Kozie.Numeric.DisplayH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Display</font>
+                    <textcolor>Kozie.Text</textcolor>
+                </control>
+                <control type="button" id="22">
+                    <left>Kozie.Numeric.NextLeft</left>
+                    <width>Kozie.Key.W</width>
+                    <height>Kozie.Numeric.DisplayH</height>
+                    <label>&#xf054;</label>
+                    <font>Kozie.Icon</font>
+                    <texturenofocus/>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <include>Kozie.Button.Look</include>
+                    <onleft>20</onleft>
+                    <ondown>13</ondown>
+                </control>
+            </control>
+            <control type="group">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.Numeric.KeysTop</top>
+                <control type="button" id="11">
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$NUMBER[1]</label>
+                    <include>Kozie.Button.Look</include>
+                    <onup>20</onup><ondown>14</ondown><onright>12</onright>
+                </control>
+                <control type="button" id="12">
+                    <left>Kozie.Numeric.Col1</left>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$NUMBER[2]</label>
+                    <include>Kozie.Button.Look</include>
+                    <onup>20</onup><ondown>15</ondown><onleft>11</onleft><onright>13</onright>
+                </control>
+                <control type="button" id="13">
+                    <left>Kozie.Numeric.Col2</left>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$NUMBER[3]</label>
+                    <include>Kozie.Button.Look</include>
+                    <onup>22</onup><ondown>16</ondown><onleft>12</onleft>
+                </control>
+                <control type="button" id="14">
+                    <top>Kozie.Numeric.Row1</top>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$NUMBER[4]</label>
+                    <include>Kozie.Button.Look</include>
+                    <onup>11</onup><ondown>17</ondown><onright>15</onright>
+                </control>
+                <control type="button" id="15">
+                    <left>Kozie.Numeric.Col1</left>
+                    <top>Kozie.Numeric.Row1</top>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$NUMBER[5]</label>
+                    <include>Kozie.Button.Look</include>
+                    <onup>12</onup><ondown>18</ondown><onleft>14</onleft><onright>16</onright>
+                </control>
+                <control type="button" id="16">
+                    <left>Kozie.Numeric.Col2</left>
+                    <top>Kozie.Numeric.Row1</top>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$NUMBER[6]</label>
+                    <include>Kozie.Button.Look</include>
+                    <onup>13</onup><ondown>19</ondown><onleft>15</onleft>
+                </control>
+                <control type="button" id="17">
+                    <top>Kozie.Numeric.Row2</top>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$NUMBER[7]</label>
+                    <include>Kozie.Button.Look</include>
+                    <onup>14</onup><ondown>23</ondown><onright>18</onright>
+                </control>
+                <control type="button" id="18">
+                    <left>Kozie.Numeric.Col1</left>
+                    <top>Kozie.Numeric.Row2</top>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$NUMBER[8]</label>
+                    <include>Kozie.Button.Look</include>
+                    <onup>15</onup><ondown>10</ondown><onleft>17</onleft><onright>19</onright>
+                </control>
+                <control type="button" id="19">
+                    <left>Kozie.Numeric.Col2</left>
+                    <top>Kozie.Numeric.Row2</top>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$NUMBER[9]</label>
+                    <include>Kozie.Button.Look</include>
+                    <onup>16</onup><ondown>21</ondown><onleft>18</onleft>
+                </control>
+                <control type="button" id="23">
+                    <top>Kozie.Numeric.Row3</top>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$LOCALIZE[31042]</label>
+                    <font>Kozie.Meta</font>
+                    <include>Kozie.Button.Look</include>
+                    <onup>17</onup><onright>10</onright>
+                </control>
+                <control type="button" id="10">
+                    <left>Kozie.Numeric.Col1</left>
+                    <top>Kozie.Numeric.Row3</top>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$NUMBER[0]</label>
+                    <include>Kozie.Button.Look</include>
+                    <onup>18</onup><onleft>23</onleft><onright>21</onright>
+                </control>
+                <control type="button" id="21">
+                    <left>Kozie.Numeric.Col2</left>
+                    <top>Kozie.Numeric.Row3</top>
+                    <width>Kozie.Numeric.KeyW</width>
+                    <height>Kozie.Key.H</height>
+                    <label>$LOCALIZE[31060]</label>
+                    <!-- The main action: a lighter tile at rest. Kodi reads the first texturenofocus. -->
+                    <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texturenofocus>
+                    <include>Kozie.Button.Look</include>
+                    <onup>19</onup><onleft>10</onleft>
+                </control>
+            </control>
+        </control>
     </controls>
 </window>

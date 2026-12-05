@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 NEXT = Path(__file__).resolve().parents[1]
-SKIN = NEXT / "skin.kozie"
+SKIN = NEXT.parent / "addons" / "skin.streamline"
 FINGERPRINT = NEXT / "tests" / "af3_fingerprint.txt"
 
 # Single lines of Kodi syntax that read the same in any skin. Written independently.

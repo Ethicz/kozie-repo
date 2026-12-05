@@ -5,7 +5,7 @@ A language has no flag of its own, so each gets the country most viewers would e
 the US, Spanish Spain, Portuguese Portugal), and a region named in the track overrides it
 ("Spanish (Latin America)" Mexico, "Portuguese (Brazil)" Brazil, "English (UK)" the UK).
 
-Pure Python, no Kodi imports: Kozie Next's tools/make_flags.py reads these tables to decide which
+Pure Python, no Kodi imports: Kozie 2's tools/make_flags.py reads these tables to decide which
 flag pictures the skin ships, so the two can't drift apart. Codes are ISO 639-1 (two letters) for
 languages and ISO 3166-1 alpha-2 (lower case) for countries, as the picture files are named."""
 

@@ -15,7 +15,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from . import appearance, kodi, rowcopy, search, subtitlelift, subtitles, tmdbh
+from . import appearance, homerows, kodi, rowcopy, search, subtitlelift, subtitles, tmdbh
 from .text import addon, t
 
 SKIN = "skin.streamline"
@@ -52,7 +52,7 @@ def _install_keymap():
     elif os.path.exists(target):
         os.remove(target)
         changed = True
-    # Kozie Next: hold OK on the Search page to talk (only while skin.kozie is the skin).
+    # Kozie 2: hold OK on the Search page to talk (only while skin.kozie is the skin).
     if search.sync_voice_keymap(xbmcvfs.translatePath(addon().getAddonInfo("path"))):
         changed = True
     if changed:
@@ -81,10 +81,17 @@ def first_run_steps():
     _once("subs_a4k_done", subtitles.use_a4k_by_default)
     _once("subs_font_done", appearance.apply_subtitle_font)
     _once("parent_item_done", appearance.hide_parent_folder_item)
+    _once("ok_info_done", appearance.ok_opens_title_page)
     try:
         rowcopy.remember_once()
     except OSError:
         pass
+    if xbmc.getSkinDir() == SKIN:
+        _once("rows2_done", homerows.start_fresh)
+        try:
+            homerows.publish_all()  # every start: the rows files are the source, the skin follows
+        except (OSError, RuntimeError, ValueError) as exc:
+            xbmc.log("[Kozie] rows not published: %s" % kodi.redact(str(exc)), xbmc.LOGWARNING)
 
 
 def voice_hint():
@@ -130,7 +137,7 @@ class Monitor(xbmc.Monitor):
         self.player = Player(self)
 
     def onNotification(self, sender, method, data):
-        # Kozie Next's Search page keyboard and voice search (search.py).
+        # Kozie 2's Search page keyboard and voice search (search.py).
         search.on_notification(sender, method, t("voice_heading"))
 
     def onSettingsChanged(self):
@@ -256,12 +263,12 @@ def run():
     while not monitor.abortRequested():
         if monitor.waitForAbort(1):
             break
-        if addon().getSettingBool("wizard_done") or xbmc.getSkinDir() != SKIN:
+        if addon().getSettingBool("wizard2_done") or xbmc.getSkinDir() != SKIN:
             continue
-        # Offer setup once Kozie's own first start (rows preset, reload) has finished.
-        ready = kodi.cond("Window.IsActive(home) + !System.HasModalDialog + Skin.HasSetting(DefaultConfig.InitDone)"
-                          " + !Window.IsVisible(1198) + !Player.HasMedia")
+        # Kozie 2's setup wizard, once (also after the update from Kozie 1), when Home has
+        # settled with nothing else open and nothing playing.
+        ready = kodi.cond("Window.IsActive(home) + !System.HasModalDialog + !Player.HasMedia")
         settled = settled + 1 if ready else 0
         if settled == 8:
             kodi.builtin("RunScript(script.streamline.helper,action=wizard)")
-            addon().setSettingBool("wizard_done", True)  # offered once; Settings can run it again
+            addon().setSettingBool("wizard2_done", True)  # offered once; Settings can run it again

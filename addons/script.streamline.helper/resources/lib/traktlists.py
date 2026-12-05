@@ -2,15 +2,14 @@
 """Choose your Trakt lists: the one setup step Kozie leaves to her.
 
 She ticks the Trakt lists she wants; each becomes a row on Home, right after Continue Watching.
-Rows are written into the skin's own home row file (Arctic Fuse / SkinVariables format), so they
-can be moved or removed later with the normal widget editor. Only list names and TMDb Helper
+Rows are written into Kozie's home row file (the same JSON Kozie 1.x kept), and homerows.py hands
+them to the skin; they can be moved or removed later in Kozie Settings > Home rows. Only list names and TMDb Helper
 list addresses are used; Kozie never sees Trakt account details.
 """
 import hashlib
 import json
 import os
 import re
-import time
 
 import xbmcgui
 import xbmcvfs
@@ -163,8 +162,9 @@ def apply(rows, chosen):
 
 
 def rebuild():
-    kodi.builtin("Skin.SetString(Shortcuts.RebuildDateTime,%s)" % time.strftime("%Y-%m-%d_%H:%M:%S"))
-    kodi.builtin('RunScript(script.skinvariables,"run_executebuiltin=special://skin/shortcuts/skinvariables-build-templates.json",use_rules)')
+    """Hand the edited rows to the skin (Kozie 2: skin strings, homerows.py)."""
+    from . import homerows
+    homerows.publish_all()
 
 
 def choose():

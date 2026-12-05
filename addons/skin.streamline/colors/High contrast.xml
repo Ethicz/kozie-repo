@@ -1,42 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Kozie "High contrast": loaded on top of defaults.xml (only the colours below change).
-     Brighter secondary text and icons, darker scrims and shadows behind text.
-     Brand reds (focus, progress) are skin variables and stay the same.
-     Kodi setting: lookandfeel.skincolors = "High contrast" (back to normal: "SKINDEFAULT"). -->
+<!-- High contrast (Kozie Settings > Look). Kodi loads defaults.xml first and these on top: text
+     and edges brighter, panels and tiles solid instead of glass, the picture behind text darker.
+     Focus stays white with dark text, as everywhere. -->
 <colors>
-    <!-- Main text and icons: everything readable is fully opaque -->
-    <color name="main_fg_100">ffffffff</color>
-    <color name="main_fg_90">ffffffff</color>
-    <color name="main_fg_70">fff2f2f2</color>
-    <color name="main_fg_50">ffe0e0e0</color>
-    <color name="main_fg_30">b3ededed</color>
-    <color name="main_fg_12">40ededed</color>
-    <color name="main_fg_06">24ededed</color>
-
-    <!-- Darker scrims behind text over artwork -->
-    <color name="main_bg_90">f5000000</color>
-    <color name="main_bg_70">e6000000</color>
-    <color name="main_bg_50">b3000000</color>
-    <color name="main_bg_30">80000000</color>
-
-    <color name="main_logo">fff2f2f2</color>
-
-    <!-- Dialogs -->
-    <color name="dialog_overlay">e6000008</color>
-
-    <color name="dialog_fg_100">ffffffff</color>
-    <color name="dialog_fg_90">ffffffff</color>
-    <color name="dialog_fg_70">fff2f2f2</color>
-    <color name="dialog_fg_50">ffe0e0e0</color>
-    <color name="dialog_fg_30">b3ededed</color>
-    <color name="dialog_fg_12">40ededed</color>
-    <color name="dialog_fg_06">24ededed</color>
-
-    <color name="dialog_bg_90">f5000000</color>
-    <color name="dialog_bg_70">e6000000</color>
-
-    <!-- Stronger text shadows -->
-    <color name="shadow_soft">33000000</color>
-    <color name="shadow_hard">c0000000</color>
-    <color name="shadow_full">e6000000</color>
+    <color name="Kozie.TextDim">FFE4E6EA</color>
+    <color name="Kozie.Surface">FF111317</color>
+    <color name="Kozie.Edge">B3FFFFFF</color>
+    <color name="Kozie.Button">FF30343C</color>
+    <color name="Kozie.ButtonMain">FF4A4F5A</color>
+    <color name="Kozie.Track">99F6F6F7</color>
+    <color name="Kozie.Dim">99000000</color>
+    <color name="Kozie.Shade">F70B0D10</color>
+    <color name="Kozie.Scrim">E6000000</color>
 </colors>

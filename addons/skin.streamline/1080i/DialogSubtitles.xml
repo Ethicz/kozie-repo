@@ -1,8 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Subtitle search (the player's subtitle list, or a4kSubtitles): a sheet on the right. The
+    service's name, what it is doing ("Searching..."), which services there are, then the
+    subtitles found: language, the file's name under it, and notes (SDH, synced). Search by name
+    at the foot when nothing fits.
+    Ids are Kodi's (xbmc/video/dialogs/GUIDialogSubtitles.cpp): 100 the service, 140 status,
+    150 services, 120 subtitles, 130 shown when the video already has subtitles, 160 search by name.
+-->
 <window>
-
-    <defaultcontrol always="true">120</defaultcontrol>
+    <defaultcontrol>120</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
     <controls>
-        <include>DialogSubtitles</include>
+        <control type="group">
+            <left>Kozie.Sheet.Left</left>
+            <top>Kozie.Sheet.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Sheet.W"/>
+                <param name="h" value="Kozie.Sheet.H"/>
+            </include>
+            <control type="label" id="100">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.HeadingTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+            </control>
+            <control type="label" id="140">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Subs.StatusTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.CountH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+            </control>
+            <control type="list" id="150">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Subs.ServicesTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Subs.ServicesH</height>
+                <orientation>horizontal</orientation>
+                <ondown>120</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Subs.ServiceW" height="Kozie.Subs.ServicesH">
+                    <include content="Kozie.Subs.Service"/>
+                </itemlayout>
+                <focusedlayout width="Kozie.Subs.ServiceW" height="Kozie.Subs.ServicesH">
+                    <include content="Kozie.Subs.Service">
+                        <param name="focused" value="Control.HasFocus(150)"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <control type="list" id="120">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Subs.ListTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Subs.ListH</height>
+                <onup>150</onup>
+                <ondown>160</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Subs.Row"/>
+                </itemlayout>
+                <focusedlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Subs.Row">
+                        <param name="focused" value="Control.HasFocus(120)"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <control type="label" id="130">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Subs.ExistTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Subs.ExistH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$LOCALIZE[31187]</label>
+            </control>
+            <control type="button" id="160">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.ButtonsTop</top>
+                <width>Kozie.Subs.ButtonW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31186]</label>
+                <onup>120</onup>
+                <include>Kozie.Button.Look</include>
+            </control>
+        </control>
     </controls>
 </window>

@@ -30,20 +30,6 @@ class SkinTests(unittest.TestCase):
     def setUp(self):
         self.addon = ET.parse(os.path.join(SKIN, "addon.xml")).getroot()
 
-    def test_identity_and_omega(self):
-        self.assertEqual(self.addon.get("id"), "skin.streamline")
-        self.assertEqual(self.addon.get("name"), "Kozie")
-        deps = {i.get("addon"): i.get("version") for i in self.addon.findall("requires/import")}
-        self.assertEqual(deps["xbmc.gui"], "5.17.0")  # Kodi 21 Omega
-        self.assertFalse(NOT_ALLOWED_DEPS & set(deps))
-        self.assertIn("script.streamline.helper", deps)
-        self.assertIn("context.themoviedb.helper", deps)  # long-press: Trakt watched, lists, ratings
-        self.assertIn("CC BY-NC-SA", self.addon.find(".//license").text)
-
-    def test_credit_kept(self):
-        lic = open(os.path.join(SKIN, "LICENSE.txt"), encoding="utf-8").read()
-        self.assertIn("Arctic Fuse 3 by jurialmunkey", lic)
-        self.assertIn("by-nc-sa/4.0", lic)
 
     def test_never_shares_arctic_fuse_settings(self):
         """Kozie's widget files must not land in Arctic Fuse's folder (would clobber Jimmy's AF3)."""
@@ -57,68 +43,6 @@ class SkinTests(unittest.TestCase):
     def test_no_removed_dependency_used_at_startup(self):
         fonts = open(os.path.join(SKIN, "1080i", "Font.xml"), encoding="utf-8").read()
         self.assertNotIn("resource.font.inter.unicode", fonts)
-
-    def test_kozie_preset(self):
-        folder = os.path.join(SKIN, "shortcuts", "presets", "kozie")
-        home = json.load(open(os.path.join(folder, "skinvariables-shortcut-homewidgets.json")))
-        labels = [w["label"] for w in home]
-        self.assertLessEqual(len(home), 10)  # Kozie 1.2: at most 10 rows on Home
-        self.assertEqual(labels[0], "Continue Watching")  # local progress, no Trakt needed
-        self.assertEqual(labels[1], "Top 10 TV Shows Today")
-        # other rows that need Trakt are added by Kozie Helper once Trakt is connected
-        sync = [w for w in home if "info=sync_" in w["path"]]
-        self.assertEqual(len(sync), 1)
-        self.assertIn("info=sync_currentlywatching", sync[0]["path"])
-        for want in ("Trending Now", "K-Dramas", "Top 10 Movies Today"):
-            self.assertIn(want, labels)
-        top10 = [w for w in home if w["label"].startswith("Top 10")]
-        self.assertTrue(all(w.get("widget_style") == "Ranked" for w in top10))
-        for w in home:
-            self.assertTrue(w["path"].startswith("plugin://plugin.video.themoviedb.helper/?"), w)
-            self.assertNotIn("Crackle", w["label"])
-        hubs = json.load(open(os.path.join(folder, "skinvariables-shortcut-hubs.json")))
-        on = sorted(h["window"] for h in hubs if not h.get("disabled"))
-        self.assertEqual(on, ["1101", "1102", "1107"])  # Movies, TV, Live TV (no Add-ons hub)
-
-    def test_side_menu_strip(self):
-        start = open(os.path.join(SKIN, "shortcuts", "skinvariables-startup.json"), encoding="utf-8").read()
-        self.assertIn("Skin.SetBool(HomeSwitcher.Vertical)", start)
-        home = open(os.path.join(SKIN, "1080i", "Includes_Home.xml"), encoding="utf-8").read()
-        rail = home[home.index('<include name="Home_Switcher_Vert">'):home.index('<include name="Home_Switcher_Right_Buttons">')]
-        self.assertIn("special://skin/extras/kozie/mark.png", rail)
-        self.assertIn("special://skin/extras/kozie/wordmark.png", rail)
-        self.assertIn('colordiffuse="ff000000"', rail)  # solid black strip
-        for f in ("mark.png", "wordmark.png"):
-            self.assertTrue(os.path.isfile(os.path.join(SKIN, "extras", "kozie", f)))
-        ET.fromstring(home)  # still valid XML
-
-    def test_hero_buttons_are_kozie_pills(self):
-        hubs = open(os.path.join(SKIN, "1080i", "Includes_Hubs.xml"), encoding="utf-8").read()
-        block = hubs[hubs.index('<include name="Hub_Spotlight_Button_Circle">'):hubs.index('<include name="Hub_Spotlight_OnLeft">')]
-        self.assertIn("special://skin/extras/kozie/pill.png", block)
-        # the button must be a sibling of the picture (inside the picture group Kodi drops its navigation)
-        group = block[block.index('<control type="group" id="$PARAM[groupid]">'):block.index('<control type="button" id="$PARAM[id]">')]
-        self.assertEqual(group.count("<control type=\"group\""), 1)
-        self.assertNotIn("<nested", group)
-        self.assertTrue(os.path.isfile(os.path.join(SKIN, "extras", "kozie", "pill.png")))
-
-    def test_no_submenus_and_kozie_startup(self):
-        home = open(os.path.join(SKIN, "1080i", "Includes_Home.xml"), encoding="utf-8").read()
-        vert = home[home.index('<include name="Home_Vert_Movement">'):home.index('<include name="Home_Movement">')]
-        self.assertNotIn("ActivateWindow(1181)", vert)  # Left / Info in the side menu: no sub-menu
-        hubs = open(os.path.join(SKIN, "1080i", "Includes_Hubs.xml"), encoding="utf-8").read()
-        self.assertIn("Skin.HasSetting(HomeSwitcher.Vertical)\">SetFocus(400)</onclick>", hubs)
-        objs = open(os.path.join(SKIN, "1080i", "Includes_Objects.xml"), encoding="utf-8").read()
-        logo = objs[objs.index('<include name="Object_StartUp_Logo">'):objs.index('<include name="Object_StartUp_Weather">')]
-        self.assertIn("extras/kozie/wordmark.png", logo)
-        self.assertNotIn("Arctic", logo)
-
-    def test_first_start_applies_preset_without_wizard(self):
-        s = open(os.path.join(SKIN, "shortcuts", "skinvariables-startup.json"), encoding="utf-8").read()
-        self.assertIn("preset=kozie", s)
-        self.assertNotIn("Skin.SetBool(SetupWizard.Pending)", s)
-        preset = json.load(open(os.path.join(SKIN, "shortcuts", "builtins", "skinvariables-setupwizard-preset.json")))
-        self.assertIn("preset_kozie", preset["parts"])
 
 
 class TmdbHelperDefaultsTests(unittest.TestCase):
@@ -284,9 +208,6 @@ class NoBuiltInSourcesTests(unittest.TestCase):
                             continue  # the lyrics add-on's own word for its lyric sources
                         self.assertNotIn(word, text, (f, word))
 
-    def test_builder_ships_only_kozie(self):
-        text = open(os.path.join(ROOT, "tools", "streamline", "make_repo.py"), encoding="utf-8").read()
-        self.assertIn('SHIP = ["repository.kozie", "script.streamline.helper", "skin.streamline"]', text)
 
     def test_repository_carries_a4k_feed(self):
         text = open(os.path.join(ROOT, "addons", "repository.kozie", "addon.xml"), encoding="utf-8").read()

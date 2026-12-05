@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Kozie Next: hold OK on the Search page to search by voice. Installed by Kozie Helper only while
-     Kozie Next (skin.kozie) is the skin, and removed otherwise (the current Kozie has a different
+<!-- Kozie 2: hold OK on the Search page to search by voice. Installed by Kozie Helper only while
+     Kozie 2 (skin.streamline) is the skin, and removed otherwise (the current Kozie has a different
      page with the same number).
 
      Kodi already turns holding OK in its own keyboard into speech-to-text on Android. The Search

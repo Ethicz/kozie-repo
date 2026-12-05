@@ -1,33 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.streamline" name="Kozie" provider-name="Pixel Slasher (based on Arctic Fuse 3 by jurialmunkey)" version="1.8.0">
+<addon id="skin.streamline" name="Kozie" version="2.0.0" provider-name="Pixel Slasher">
     <requires>
-        <import addon="xbmc.gui" version="5.17.0" />
-
-        <import addon="script.skinvariables" version="2.3.15" />
-        <import addon="plugin.video.themoviedb.helper" version="6.22.2" />
-        <import addon="resource.images.weathericons.white" version="0.0.1" />
-        <import addon="resource.images.studios.coloured" version="0.0.1" />
-        <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7" />
-        <import addon="context.themoviedb.helper" version="2.0.0" />
-        <import addon="script.streamline.helper" version="1.8.0" />
-        <import addon="service.upnext" version="1.4.1" />
+        <import addon="xbmc.gui" version="5.17.0"/>
+        <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
+        <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
+        <import addon="script.streamline.helper" version="2.0.0"/>
+        <import addon="script.kozie.backup" version="1.0.0"/>
+        <import addon="service.upnext" version="1.4.1"/>
     </requires>
-    <extension debugging="false" defaultthemename="Textures.xbt" effectslowdown="1" point="xbmc.gui.skin">
-        <res aspect="16:9" default="true" folder="1080i" width="1920" height="1080" />
-        <res aspect="3:2" default="false" folder="1080i" width="1620" height="1080" />
-        <res aspect="4:3" default="false" folder="1080i" width="1440" height="1080" />
-        <res aspect="16:10" default="false" folder="1080i" width="1728" height="1080" />
-        <res aspect="17:9" default="false" folder="1080i" width="2040" height="1080" />
-        <res aspect="21:9" default="false" folder="1080i" width="2520" height="1080" />
-        <res aspect="19.5:9" default="false" folder="1080i" width="2340" height="1080" />
-        <res aspect="18:9" default="false" folder="1080i" width="2160" height="1080" />
+    <extension point="xbmc.gui.skin" debugging="false">
+        <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Kozie: streaming-style home, ready to go with TMDb Helper</summary>
-        <description lang="en_GB">Kozie is a streaming-style Kodi skin built on Arctic Fuse 3 by jurialmunkey. It comes set up with movie and TV rows from TMDb Helper; the only thing left to choose is which Trakt lists to show. Works with a remote and with touch. Up Next adds a next-episode countdown (the MoojMidge Up Next fork also covers TMDb Helper playback).</description>
+        <description lang="en_GB">Kozie 2 is a streaming-style Kodi skin, written from scratch: the title you are on fills the screen behind rows of films and shows from TMDb Helper, title pages with episodes, cast and More like this, a clean player with language lists and chapters, and every pop-up in the same calm style. A setup wizard puts Kozie's settings on in one go, Kozie Backup saves them to a file, and it works with a remote and with touch.</description>
         <platform>all</platform>
-        <license>CC BY-NC-SA 4.0</license>
+        <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
+        <news>Kozie 2.0: Kozie rebuilt from scratch. New look throughout, title pages, a new player, a setup wizard and Kozie Backup.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>

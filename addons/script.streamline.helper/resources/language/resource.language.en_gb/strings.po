@@ -436,3 +436,91 @@ msgstr ""
 msgctxt "#32186"
 msgid "Subtitles Kozie finds for you are rewrapped so no line is longer than this. 42 is the usual rule. 0 leaves lines as the file has them."
 msgstr ""
+
+msgctxt "#32187"
+msgid "Set up Kozie"
+msgstr ""
+
+msgctxt "#32188"
+msgid "Welcome to Kozie 2. Kozie's settings go on in one go, then a few quick choices. Everything can be changed later in Kozie Settings."
+msgstr ""
+
+msgctxt "#32189"
+msgid "Set up Kozie"
+msgstr ""
+
+msgctxt "#32190"
+msgid "Restore a backup"
+msgstr ""
+
+msgctxt "#32191"
+msgid "Skip for now"
+msgstr ""
+
+msgctxt "#32192"
+msgid "Do you use Trakt? Connect it for My List, your lists on Home and watched ticks."
+msgstr ""
+
+msgctxt "#32193"
+msgid "Choose the player TMDb Helper uses for films and for episodes now? Otherwise it asks each time you press Play."
+msgstr ""
+
+msgctxt "#32194"
+msgid "Choose now"
+msgstr ""
+
+msgctxt "#32195"
+msgid "Ask each time"
+msgstr ""
+
+msgctxt "#32196"
+msgid "Install a4kSubtitles, Kozie's recommended subtitle service?"
+msgstr ""
+
+msgctxt "#32197"
+msgid "When a video has no subtitles in your language, should Kozie find some by itself?"
+msgstr ""
+
+msgctxt "#32198"
+msgid "Subtitle size"
+msgstr ""
+
+msgctxt "#32199"
+msgid "Longest subtitle line"
+msgstr ""
+
+msgctxt "#32200"
+msgid "Anything to make Kozie easier to see?"
+msgstr ""
+
+msgctxt "#32201"
+msgid "Bigger text"
+msgstr ""
+
+msgctxt "#32202"
+msgid "High contrast"
+msgstr ""
+
+msgctxt "#32203"
+msgid "Reduce motion"
+msgstr ""
+
+msgctxt "#32204"
+msgid "Korean, Japanese and Chinese text"
+msgstr ""
+
+msgctxt "#32205"
+msgid "Save a backup of this setup, to put it back later or on another box?"
+msgstr ""
+
+msgctxt "#32206"
+msgid "Save a backup"
+msgstr ""
+
+msgctxt "#32207"
+msgid "Kozie is set up. Enjoy!"
+msgstr ""
+
+msgctxt "#32208"
+msgid "Install"
+msgstr ""

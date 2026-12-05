@@ -122,7 +122,7 @@ STRINGS = {
                          "Choose Add a4kSubtitles. Kodi asks you to confirm."),
     "a4k_install": (32151, "Add a4kSubtitles"),
 
-    # Kozie Next: voice search (hold OK on the Search page)
+    # Kozie 2: voice search (hold OK on the Search page)
     "voice_heading": (32160, "Say a movie, show or person"),
     "subs_not_found": (32071, "No %s subtitles found for this video."),
     "subs_added": (32072, "%s subtitles added."),
@@ -141,6 +141,31 @@ STRINGS = {
     "list_heading": (32182, "Add to list"),
     "list_mylist": (32183, "My List"),
     "list_other": (32184, "Your other lists"),
+    # Kozie 2 setup wizard (wizard.py)
+    "w2_title": (32187, "Set up Kozie"),
+    "w2_welcome": (32188, "Welcome to Kozie 2. Kozie's settings go on in one go, then a few quick choices."
+                          " Everything can be changed later in Kozie Settings."),
+    "w2_fresh": (32189, "Set up Kozie"),
+    "w2_restore": (32190, "Restore a backup"),
+    "w2_skip": (32191, "Skip for now"),
+    "w2_trakt": (32192, "Do you use Trakt? Connect it for My List, your lists on Home and watched ticks."),
+    "w2_players": (32193, "Choose the player TMDb Helper uses for films and for episodes now?"
+                          " Otherwise it asks each time you press Play."),
+    "w2_choose": (32194, "Choose now"),
+    "w2_ask": (32195, "Ask each time"),
+    "w2_a4k": (32196, "Install a4kSubtitles, Kozie's recommended subtitle service?"),
+    "w2_autosubs": (32197, "When a video has no subtitles in your language, should Kozie find some by itself?"),
+    "w2_subsize": (32198, "Subtitle size"),
+    "w2_lines": (32199, "Longest subtitle line"),
+    "w2_look": (32200, "Anything to make Kozie easier to see?"),
+    "w2_look_big": (32201, "Bigger text"),
+    "w2_look_contrast": (32202, "High contrast"),
+    "w2_look_motion": (32203, "Reduce motion"),
+    "w2_look_cjk": (32204, "Korean, Japanese and Chinese text"),
+    "w2_backup": (32205, "Save a backup of this setup, to put it back later or on another box?"),
+    "w2_backup_now": (32206, "Save a backup"),
+    "w2_done": (32207, "Kozie is set up. Enjoy!"),
+    "w2_install": (32208, "Install"),
     "set_sub_lines": (32185, "Longest subtitle line (characters)"),
     "set_sub_lines_help": (32186, "Subtitles Kozie finds for you are rewrapped so no line is longer than this. 42 is the usual rule. 0 leaves lines as the file has them."),
 }

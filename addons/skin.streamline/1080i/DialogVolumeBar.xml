@@ -1,31 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<window type="dialog">
-    <zorder>1001</zorder>
+<!--
+    Kodi's volume (when Kodi's own volume changes): a small panel at the top right, a speaker and
+    a bar (grey while muted). Kodi opens and closes it.
+-->
+<window>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-
-        <include content="Furniture_Busy">
-            <param name="hasprogress">true</param>
-            <param name="icon">$VAR[Image_VolumeIcon]</param>
-            <param name="progress">Control.GetLabel(933)</param>
-            <param name="progress_id">933</param>
-            <param name="mainlabel">$LOCALIZE[13376]</param>
-            <param name="minilabel">$INFO[Player.Volume]</param>
-            <param name="haslabel">false</param>
-            <!-- <param name="visible">!Player.Muted</param> -->
-            <param name="flipspinner">false</param>
-            <param name="percentage_label">$INFO[Control.GetLabel(933)]</param>
-            <param name="percentage_visible">false</param>
-            <param name="visible_condition">!$EXP[Exp_FurnitureBusy_AnimationCond_DialogVolumeBar]</param>
-            <param name="windowopen_condition">!$EXP[Exp_FurnitureBusy_AnimationCond_DialogVolumeBar]</param>
-        </include>
-
-        <control type="label" id="31">
-            <include>Object_Hidden_Item_Definition</include>
-        </control>
-
-        <control type="progress" id="933">
-            <include>Object_Hidden_Item_Definition</include>
-            <info>Player.Volume</info>
+        <control type="group">
+            <left>Kozie.Volume.Left</left>
+            <top>Kozie.Volume.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Volume.W"/>
+                <param name="h" value="Kozie.Volume.H"/>
+            </include>
+            <control type="label">
+                <width>Kozie.Volume.IconW</width>
+                <height>Kozie.Volume.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$VAR[Kozie.Volume.Glyph]</label>
+            </control>
+            <control type="progress">
+                <left>Kozie.Volume.BarLeft</left>
+                <top>Kozie.Volume.BarTop</top>
+                <width>Kozie.Volume.BarW</width>
+                <height>Kozie.Volume.BarH</height>
+                <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                <info>Player.Volume</info>
+                <visible>!Player.Muted</visible>
+            </control>
+            <control type="progress">
+                <left>Kozie.Volume.BarLeft</left>
+                <top>Kozie.Volume.BarTop</top>
+                <width>Kozie.Volume.BarW</width>
+                <height>Kozie.Volume.BarH</height>
+                <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                <midtexture colordiffuse="Kozie.TextDim">kozie/white.png</midtexture>
+                <info>Player.Volume</info>
+                <visible>Player.Muted</visible>
+            </control>
         </control>
     </controls>
 </window>

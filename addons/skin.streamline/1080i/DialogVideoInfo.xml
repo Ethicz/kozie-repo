@@ -1,179 +1,126 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<window type="dialog">
-    <include content="Object_DefaultControl">
-        <param name="always">true</param>
-        <param name="defaultcontrol">8000</param>
-    </include>
-    <menucontrol>9000</menucontrol>
-    <include>DialogInfo_Onload</include>
-    <onload>SetProperty(TMDbHelper.EnableExtendedProperties,True)</onload>
-    <onload>ClearProperty(WidgetCombined.5018.Path)</onload>
-    <onload>ClearProperty(DialogInfo.Starring.Path)</onload>
-    <onload>ClearProperty(DialogInfo.Starring.Label)</onload>
-    <onload>ClearProperty(DialogInfo.Starring.Department)</onload>
-    <onunload>ClearProperty(WidgetCombined.5018.Path)</onunload>
-    <onunload>ClearProperty(DialogInfo.Starring.Path)</onunload>
-    <onunload>ClearProperty(DialogInfo.Starring.Label)</onunload>
-    <onunload>ClearProperty(DialogInfo.Starring.Department)</onunload>
-    <onload>SetProperty(BaseID,$INFO[ListItem.Label]$INFO[ListItem.FolderPath])</onload>
-    <onload>ClearProperty(DialogInfo.ArtworkView)</onload>
-    <onload>ClearProperty(DialogInfo.ArtworkReverse)</onload>
-    <onload>ClearProperty(DialogInfo.ArtworkWrapReturn)</onload>
-    <onload>SetProperty(DialogInfo.ArtworkReturn,9000)</onload>
-    <onload>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-person-artwork.json,use_rules=True)</onload>
-    <onunload>ClearProperty(DialogInfo.PersonArtwork.Path,12003)</onunload>
+<!--
+    The title page: what OK on a film or show opens. Home's hero, a row of buttons, then rows of
+    cards (episodes and seasons for a show, cast, more like this). Layout and behaviour:
+    next/screens/title-page.md.
 
+    Kodi's info screen (xbmc/video/dialogs/GUIDialogVideoInfo.cpp). In it ListItem is always the
+    title the page was opened for, even while a row has focus, so the hero and every address read
+    it directly. None of Kodi's own button ids are used: each button says what it does.
+    Ids: 9001 the buttons (9101 Play, 9104 Add to list), 5000 the rows column, rows
+    5101-5104, 70 the show's next episode (hidden, read by Play).
+    Window property Kozie.Season: the season the episodes row shows.
+-->
+<window>
+    <defaultcontrol>9001</defaultcontrol>
+    <!-- Kodi keeps this screen in memory with its last focus; a new title always starts on Play. -->
+    <onload>SetFocus(9001,0,absolute)</onload>
+    <onload>ClearProperty(Kozie.MenuHeading,home)</onload>
+    <onunload>ClearProperty(Kozie.MenuHeading,home)</onunload>
+    <onload condition="String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)">SetProperty(Kozie.Season,$INFO[ListItem.Season],movieinformation)</onload>
+    <onload condition="!String.IsEqual(ListItem.DBType,season) + !String.IsEqual(ListItem.DBType,episode)">SetProperty(Kozie.Season,1,movieinformation)</onload>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-        <include>Info_Meta_Ratings_Counters</include>
-
-        <include condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">DialogInfo_VideoButtons</include>
-
-        <control type="button" id="8000">
-            <texturenofocus />
-            <texturefocus />
-            <font />
-            <ondown condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">SetFocus(5029)</ondown>
-            <ondown condition="String.IsEqual(ListItem.Property(tmdb_type),person)">5000</ondown>
-            <onfocus condition="!String.IsEqual(ListItem.Property(tmdb_type),person) + !String.IsEmpty(Window.Property(DialogInfo.ArtworkView))">SetFocus(8100)</onfocus>
-            <onfocus condition="!String.IsEqual(ListItem.Property(tmdb_type),person) + String.IsEmpty(Window.Property(DialogInfo.ArtworkView))">SetFocus(4001)</onfocus>
-            <onfocus condition="$EXP[Exp_InfoDialogs_UsePersonArtwork] + !String.IsEmpty(Window.Property(DialogInfo.ArtworkView))">SetFocus(8100)</onfocus>
-            <onright condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">4001</onright>
-            <onleft condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">4001</onleft>
-            <onleft condition="$EXP[Exp_InfoDialogs_UsePersonArtwork]">SetProperty(DialogInfo.ArtworkReverse,true)</onleft>
-            <onleft condition="$EXP[Exp_InfoDialogs_UsePersonArtwork]">SetFocus(8100,9999,absolute)</onleft>
-            <onright condition="$EXP[Exp_InfoDialogs_UsePersonArtwork]">ClearProperty(DialogInfo.ArtworkReverse)</onright>
-            <onright condition="$EXP[Exp_InfoDialogs_UsePersonArtwork]">SetFocus(8100,0,absolute)</onright>
-            <onup condition="$EXP[Exp_TMDbHelper_IsData]">ActivateWindow(1113)</onup>
-            <onfocus>ClearProperty(Background.DialogInfo.HideArtwork,Home)</onfocus>
-            <onclick condition="String.IsEqual(ListItem.Property(tmdb_type),person) + $EXP[Exp_TMDbHelper_IsData]">ActivateWindow(1113)</onclick>
-            <onclick condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">SendClick(8)</onclick>
-            <onclick condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
         </control>
+        <include>Kozie.Hero</include>
 
-
-
-        <include condition="Window.IsVisible(fullscreenvideo)">OSD_VideoBackground_Dialog</include>
-
-        <control type="group">
-            <include>DialogInfo_Main_Group</include>
-            <include>Kozie_Info_Rail_Slide</include>
-            <control type="group">
-                <include>DialogInfo_Animation_ArtworkSlide</include>
-                <include>DialogInfo_Animation_ArtworkReturn_Incoming</include>
-                <animation effect="fade" start="100" end="0" time="400" tween="cubic" easing="inout" reversible="true" condition="!String.IsEmpty(Window.Property(DialogInfo.ArtworkView))">Conditional</animation>
-                <include content="DialogInfo_Body_Group">
-                    <param name="showposter">false</param>
-                </include>
-                <control type="group">
-                    <include content="DialogInfo_Info_Group" condition="![Window.IsVisible(1182) + Skin.HasSetting(HomeSwitcher.Vertical)]">
-                        <param name="extended_include">DialogInfo_VideoDetails</param>
-                        <param name="person_details">true</param>
-                        <param name="biography_height">240</param>
-                        <param name="plotwidth">90%</param>
-                    </include>
-                    <!-- Kozie: the text is slid right of the side rail (Kozie_Info_Rail_Slide), so it ends that much earlier and never runs under the poster -->
-                    <include content="DialogInfo_Info_Group" condition="Window.IsVisible(1182) + Skin.HasSetting(HomeSwitcher.Vertical)">
-                        <param name="extended_include">DialogInfo_VideoDetails</param>
-                        <param name="person_details">true</param>
-                        <param name="biography_height">240</param>
-                        <param name="plotwidth">90%</param>
-                        <param name="indent">592</param>
-                    </include>
-                </control>
-            </control>
-            <include>Furniture_Footer_Right</include>
-        </control>
-
-        <control type="group">
-            <include>DialogInfo_Animation_Down</include>
-            <include>DialogInfo_Widget_Group</include>
-            <include>Kozie_Info_Rail_Slide</include>
-            <control type="grouplist" id="5000">
-                <include>DialogInfo_Widget_Grouplist</include>
-
-                <onup>8000</onup>
-                <onback>8000</onback>
-                <ondown>330</ondown>
-
-                <include condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">DialogInfo_VideoWidgets</include>
-                <include condition="String.IsEqual(ListItem.Property(tmdb_type),person)">DialogInfo_PersonWidgets</include>
-
-
-                <include>Widget_End_Bumper</include>
-            </control>
-        </control>
-
-        <control type="group">
-            <top>view_pad</top>
-            <include>Dimension_Info</include>
-            <include>DialogInfo_Main_Group</include>
-            <control type="group">
-                <right>0</right>
-                <width>infodialog_poster_w</width>
-                <height>infodialog_poster_h</height>
-                <include>DialogInfo_Animation_Right</include>
-                <include>DialogInfo_Animation_ArtworkSlide</include>
-                <include>DialogInfo_Animation_ArtworkReturn_Incoming</include>
-                <animation effect="fade" start="100" end="0" time="400" tween="cubic" easing="inout" reversible="true" condition="!String.IsEmpty(Window.Property(DialogInfo.ArtworkView)) + [!String.IsEmpty(Window.Property(DialogInfo.ArtworkReverse)) | $EXP[Exp_InfoDialogs_UsePersonArtwork]]">Conditional</animation>
-                <include content="Object_BigPoster">
-                    <param name="icon">$VAR[Image_Poster]</param>
-                    <param name="diffuse">diffuse/poster_w560_h820.png</param>
-                </include>
-            </control>
-            <!-- The wrapped poster enters from the left on a reverse carousel step. -->
-            <include content="Object_Control" condition="!$EXP[Exp_InfoDialogs_UsePersonArtwork]">
-                <param name="control">group</param>
-                <left>infodialog_poster_slide</left>
-                <width>infodialog_poster_w</width>
-                <height>infodialog_poster_h</height>
-                <visible>!String.IsEmpty(Window.Property(DialogInfo.ArtworkReverse))</visible>
-                <include>DialogInfo_Animation_ArtworkSlide</include>
-                <include>DialogInfo_Animation_ArtworkReturn_Outgoing</include>
-                <animation effect="fade" start="100" end="0" time="400" tween="cubic" easing="inout" reversible="true" condition="String.IsEmpty(Window.Property(DialogInfo.ArtworkView))">Conditional</animation>
-                <include content="Object_BigPoster">
-                    <param name="icon">$VAR[Image_Poster]</param>
-                    <param name="diffuse">diffuse/poster_w560_h820.png</param>
-                </include>
+        <include content="Kozie.Page.Column">
+            <param name="up" value="9001"/>
+            <include content="Kozie.Row">
+                <param name="id" value="5101"/>
+                <param name="label" value="$VAR[Kozie.Info.SeasonLabel]"/>
+                <param name="path" value="$VAR[Kozie.Info.Episodes]"/>
+                <param name="card" value="Wide"/>
+                <param name="title" value="true"/>
+                <param name="titletext" value="$VAR[Kozie.Card.Episode]"/>
+                <param name="click" value="PlayMedia($ESCINFO[ListItem.FileNameAndPath])"/>
+                <!-- Its address changes with the season, so it must stay on screen (see Kozie.Row). -->
+                <param name="keep" value="$EXP[Kozie.Info.IsShow]"/>
+                <param name="left" value="5101"/>
+                <param name="back" value="SetFocus(9001)"/>
             </include>
-            <include content="Object_Control" condition="!$EXP[Exp_InfoDialogs_UsePersonArtwork]">
-                <param name="control">group</param>
-                <left>0</left>
-                <width>infodialog_poster_w</width>
-                <height>infodialog_poster_h</height>
-                <visible>String.IsEmpty(Window.Property(DialogInfo.ArtworkReverse)) + !String.IsEmpty(Window.Property(DialogInfo.ArtworkWrapReturn))</visible>
-                <animation effect="slide" start="0" end="infodialog_poster_slide" time="400" tween="cubic" easing="inout" reversible="false" condition="String.IsEmpty(Window.Property(DialogInfo.ArtworkView))">Conditional</animation>
-                <animation effect="fade" start="100" end="0" time="400" tween="cubic" easing="inout" reversible="false" condition="String.IsEmpty(Window.Property(DialogInfo.ArtworkView))">Conditional</animation>
-                <include content="Object_BigPoster">
-                    <param name="icon">$VAR[Image_Poster]</param>
-                    <param name="diffuse">diffuse/poster_w560_h820.png</param>
-                </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5102"/>
+                <param name="label" value="$LOCALIZE[31094]"/>
+                <param name="path" value="$VAR[Kozie.Info.Seasons]"/>
+                <param name="title" value="true"/>
+                <param name="click" value="SetProperty(Kozie.Season,$INFO[ListItem.Season],movieinformation)"/>
+                <param name="left" value="5102"/>
+                <param name="back" value="SetFocus(9001)"/>
             </include>
-            <control type="group">
-                <left>infodialog_artwork_start</left>
-                <right>infodialog_poster_slide</right>
-                <height>infodialog_poster_h</height>
-                <animation effect="slide" start="0" end="infodialog_artwork_reverse_offset" time="0" condition="!String.IsEmpty(Window.Property(DialogInfo.ArtworkReverse))">Conditional</animation>
-                <include>DialogInfo_Animation_ArtworkSlide</include>
-                <include>DialogInfo_Animation_ArtworkReturn_Outgoing</include>
-                <animation effect="fade" start="100" end="0" time="400" tween="cubic" easing="inout" reversible="true" condition="String.IsEmpty(Window.Property(DialogInfo.ArtworkView))">Conditional</animation>
-                <include condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">DialogInfo_VideoArtwork</include>
-                <include condition="$EXP[Exp_InfoDialogs_UsePersonArtwork]">DialogInfo_PersonArtwork</include>
+            <include content="Kozie.Row">
+                <param name="id" value="5103"/>
+                <param name="label" value="$LOCALIZE[31092]"/>
+                <param name="path" value="$VAR[Kozie.Info.Cast]"/>
+                <param name="card" value="Person"/>
+                <param name="names" value="true"/>
+                <!-- plugin_category names the grid after the person (TMDb Helper hands it back). -->
+                <param name="click" value="ActivateWindow(Videos,&quot;$INFO[ListItem.FolderPath]&amp;plugin_category=$INFO[ListItem.Label]&quot;,return)"/>
+                <param name="close" value="true"/>
+                <param name="left" value="5103"/>
+                <param name="back" value="SetFocus(9001)"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="5104"/>
+                <param name="label" value="$LOCALIZE[31093]"/>
+                <param name="path" value="$VAR[Kozie.Info.More]"/>
+                <param name="click" value="RunScript(script.streamline.helper,action=title,type=$INFO[ListItem.DBType],id=$INFO[ListItem.Property(tmdb_id)])"/>
+                <param name="left" value="5104"/>
+                <param name="back" value="SetFocus(9001)"/>
+            </include>
+        </include>
+        <include>Kozie.Rows.Edge</include>
+
+        <!-- The buttons come after the rows and their soft edge, so they stay on top of both. -->
+        <control type="grouplist" id="9001">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Info.ButtonsTop</top>
+            <width>Kozie.Info.ButtonsW</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <!-- Always the first row, not whichever row Kodi remembers from the last title. -->
+            <ondown condition="$EXP[Kozie.Info.IsShow]">5101</ondown>
+            <ondown condition="!$EXP[Kozie.Info.IsShow]">5103</ondown>
+            <control type="button" id="9101">
+                <width>Kozie.Info.PlayW</width>
+                <height>Kozie.Key.H</height>
+                <label>$VAR[Kozie.Info.PlayLabel]</label>
+                <!-- The main action: a lighter tile at rest. -->
+                <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texturenofocus>
+                <include>Kozie.Button.Look</include>
+                <onclick condition="String.IsEqual(ListItem.DBType,movie)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
+                <onclick condition="String.IsEqual(ListItem.DBType,episode)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode])</onclick>
+                <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[Container(70).ListItemAbsolute(0).Season]&amp;episode=$INFO[Container(70).ListItemAbsolute(0).Episode])</onclick>
+                <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + !Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=1&amp;episode=1)</onclick>
+                <onclick>Dialog.Close(12003)</onclick>
+            </control>
+            <!-- Add to list: Kozie Helper's sheet (addtolist.py): My List (the Trakt watchlist)
+                 first, then the account's other lists. Not signed in: Kozie's Trakt sign-in. -->
+            <control type="button" id="9104">
+                <width>Kozie.Info.ListW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31160]</label>
+                <include>Kozie.Button.Look</include>
+                <onclick condition="!$EXP[Kozie.Info.TraktReady]">RunScript(script.streamline.helper,action=trakt)</onclick>
+                <onclick condition="$EXP[Kozie.Info.TraktReady]">RunScript(script.streamline.helper,action=addtolist,type=$VAR[Kozie.Info.TmdbType],id=$INFO[ListItem.Property(tmdb_id)])</onclick>
             </control>
         </control>
 
-        <include content="Object_Hidden_Button">
-            <param name="id">6</param>
-        </include>
-        <include content="Object_Hidden_Button">
-            <param name="id">7</param>
-        </include>
-        <include content="Object_Hidden_Button">
-            <param name="id">10</param>
-        </include>
-        <include content="Object_Hidden_Button">
-            <param name="id">15</param>
-        </include>
 
-
+        <!-- Read by the buttons, never shown. -->
+        <control type="list" id="70">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <itemlayout width="Kozie.Hidden.Size" height="Kozie.Hidden.Size"/>
+            <focusedlayout width="Kozie.Hidden.Size" height="Kozie.Hidden.Size"/>
+            <content>$VAR[Kozie.Info.NextUp]</content>
+        </control>
     </controls>
 </window>

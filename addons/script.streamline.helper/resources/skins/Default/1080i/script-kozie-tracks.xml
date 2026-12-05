@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Kozie Helper's track picker (tracks.py), plain, for any skin. Kozie Next ships its own look
+<!-- Kozie Helper's track picker (tracks.py), plain, for any skin. Kozie 2 ships its own look
      under the same name. 100 the rows: Label, Label2, selected = the one playing. -->
 <window>
     <defaultcontrol>100</defaultcontrol>

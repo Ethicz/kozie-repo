@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Kodi's Pictures: Kozie doesn't feature it, so it gets the plain shared layout (one column of
+    rows under the folder's name). Layout and ids: Kozie.Plain.Browse (Includes_Form.xml).
+-->
 <window>
-    <include>View_MediaWindows_ID</include>
-    <defaultcontrol always="true">500</defaultcontrol>
-    <menucontrol>8000</menucontrol>
-    <include content="_Action_Blur_Onload">
-        <param name="sourceimage">Art(fanart)|Property(fanart)|PicturePath|Art(thumb)</param>
-    </include>
-    <include>Action_Media_Onload</include>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <include>Info_Meta_Ratings_Counters</include>
-
-
-        <include>View_Main</include>
+        <include content="Kozie.Plain.Browse">
+            <param name="count" value="$LOCALIZE[31152]"/>
+            <param name="one" value="$LOCALIZE[31191]"/>
+        </include>
     </controls>
 </window>

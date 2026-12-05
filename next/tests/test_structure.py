@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 NEXT = Path(__file__).resolve().parents[1]
-SKIN = NEXT / "skin.kozie"
+SKIN = NEXT.parent / "addons" / "skin.streamline"
 XML = SKIN / "1080i"
 REPO = NEXT.parent
 
@@ -141,6 +141,11 @@ class NoDeadCode(unittest.TestCase):
                     if not name:
                         continue
                     with self.subTest(file=path.name, kind=kind, name=name):
+                        if kind == "variable" and name.startswith("Kozie.Slot."):
+                            # used by name pattern: $VAR[Kozie.Slot.$PARAM[page].$PARAM[n].<Shape>]
+                            shape = name.rsplit(".", 1)[1]
+                            self.assertIn("$VAR[Kozie.Slot.$PARAM[page].$PARAM[n].%s]" % shape, self.everything)
+                            continue
                         self.assertTrue(self.uses(name, path.name))
 
     def test_every_colour_and_font_is_used(self):
@@ -183,13 +188,24 @@ class References(unittest.TestCase):
                 self.assertEqual(len(ids), len(set(ids)))
 
 
-class StaysOffTheRepo(unittest.TestCase):
-    def test_not_in_the_published_addons(self):
-        self.assertFalse((REPO / "addons" / "skin.kozie").exists())
+class Shipped(unittest.TestCase):
+    def test_is_kozie_in_the_published_addons(self):
+        import xml.etree.ElementTree as ET2
+        root = ET2.parse(SKIN / "addon.xml").getroot()
+        self.assertEqual(root.get("id"), "skin.streamline")   # an update to Kozie, not a new skin
+        self.assertEqual(root.get("name"), "Kozie")
         make_repo = (REPO / "tools" / "streamline" / "make_repo.py").read_text(encoding="utf-8")
         ship = re.search(r"SHIP\s*=\s*\[([^\]]*)\]", make_repo).group(1)
-        self.assertNotIn("skin.kozie", ship)
+        for addon_id in ("skin.streamline", "script.streamline.helper", "script.kozie.backup"):
+            self.assertIn(addon_id, ship)
 
 
-if __name__ == "__main__":
-    unittest.main()
+class Generated(unittest.TestCase):
+    def test_slots_file_is_current(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("make_slots", NEXT / "tools" / "make_slots.py")
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        self.assertEqual((XML / "Includes_Slots.xml").read_text(encoding="utf-8"), tool.text(),
+                         "run python3 next/tools/make_slots.py")
+

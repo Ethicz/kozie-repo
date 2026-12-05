@@ -205,7 +205,7 @@ class Hub(xbmcgui.WindowXMLDialog):
         for key, label, about, icon in SECTIONS:
             li = xbmcgui.ListItem(label)
             li.setArt({"icon": ICON % icon})
-            li.setProperty("section", key)   # Kozie Next picks its own icon from this
+            li.setProperty("section", key)   # Kozie 2 picks its own icon from this
             items.append(li)
         menu = self.getControl(100)
         menu.reset()

@@ -7,13 +7,13 @@
     RunScript(script.streamline.helper,action=bigtext,mode=on)   mode: toggle (default), on, off
                                                                  (also contrast, motion)
     RunScript(script.streamline.helper,action=subs_size_next)   subtitles one size bigger (wraps to Small)
-    RunScript(script.streamline.helper,action=tracks,type=audio)  Kozie Next player: the Audio or
+    RunScript(script.streamline.helper,action=tracks,type=audio)  Kozie 2 player: the Audio or
                                                                  Subtitles list (tracks.py)
     RunScript(script.streamline.helper,action=title,type=movie,id=550)
-                                                                 Kozie Next: open a title's page from
+                                                                 Kozie 2: open a title's page from
                                                                  another title's page (titlepage.py)
     RunScript(script.streamline.helper,action=addtolist,type=movie,id=550)
-                                                                 Kozie Next: the title page's Add to
+                                                                 Kozie 2: the title page's Add to
                                                                  list sheet (addtolist.py)
 
 Only the names in ACTIONS do anything; everything else is ignored."""

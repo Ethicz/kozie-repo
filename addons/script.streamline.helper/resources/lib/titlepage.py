@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kozie Next's title page for a title picked on another title page.
+"""Kozie 2's title page for a title picked on another title page.
 
 Kodi opens its info screen (DialogVideoInfo) for the card you press OK on, but not from
 inside that screen: there OK on a card just closes it. So the title page's "More like

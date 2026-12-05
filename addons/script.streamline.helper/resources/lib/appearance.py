@@ -34,15 +34,15 @@ SUBTITLES = (
 )
 FONTNAME = "subtitles.fontname"
 FONT_DEFAULT = "DEFAULT"
-FONT_FAMILY = "Inter"
-FONT_FILES = ("Inter-Regular.ttf", "Inter-Bold.ttf", "Inter-OFL.txt")
+FONT_FAMILY = "Inter Display"   # Kozie 2's type, shipped with the skin
+FONT_FILES = ("InterDisplay-Regular.ttf", "InterDisplay-Bold.ttf", "InterDisplay-OFL.txt")
 USER_FONTS = "special://home/media/Fonts/"
 
 # Bigger text and High contrast: the skin's fontset id and colour file name (Kodi drops ".xml").
 FONT_SETTING = "lookandfeel.font"
 COLORS_SETTING = "lookandfeel.skincolors"
 FONT_NORMAL, FONT_LARGE = "Default", "Large"
-# Kozie Next: the same styles in Kodi's arial.ttf, for Korean, Japanese and Chinese text.
+# Kozie 2: the same styles in Kodi's arial.ttf, for Korean, Japanese and Chinese text.
 FONT_ALL = "All languages"
 COLORS_NORMAL, COLORS_HIGH = "SKINDEFAULT", "High contrast"
 
@@ -209,11 +209,11 @@ def apply_subtitle_font():
 
 # ---------------------------------------------------------------- bigger text / high contrast
 
-KOZIE_SKINS = (SKIN, "skin.kozie")
+KOZIE_SKINS = (SKIN,)
 
 
 def _skin_file(*parts):
-    """A file in the Kozie skin in use (the current Kozie or Kozie Next), else the current Kozie."""
+    """A file in the Kozie skin."""
     current = xbmc.getSkinDir()
     try:
         base = xbmcvfs.translatePath(xbmcaddon.Addon(current if current in KOZIE_SKINS else SKIN).getAddonInfo("path"))
@@ -292,6 +292,22 @@ def set_high_contrast(on):
     if current.lower() not in (COLORS_HIGH.lower(), COLORS_HIGH.lower() + ".xml"):
         return True  # never touch any other colour file
     return put(COLORS_SETTING, COLORS_NORMAL)
+
+
+# ---------------------------------------------------------------- OK opens the title page
+
+SELECT_ACTION = "myvideos.selectaction"   # 3 = Show information
+
+
+def ok_opens_title_page():
+    """Once: OK on a film or show in a browse screen opens its title page (Kozie 2), unless
+    someone already chose something other than Kodi's default (1, play). Returns True when done."""
+    current = get(SELECT_ACTION)
+    if current is None:
+        return False
+    if current == 1:
+        return put(SELECT_ACTION, 3)
+    return True
 
 
 # ---------------------------------------------------------------- less movement

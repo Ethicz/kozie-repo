@@ -1,44 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Home: the hero, the seven Kozie rows, and the rail.
+    Ids: 5000 rows column, 5101-5136 rows (three per row, one per card shape; Kozie.Slot), 9000 rail.
+-->
 <window>
-    <include>Action_BuildViews</include>
-    <include>Action_MigrateSettings</include>
-    <onload>Skin.SetString(TMDbHelper.Corner.Radius,20)</onload>
-    <onload>Skin.SetString(TMDbHelper.UseLocalWindowIDs,10000|11101|11102|11103|11104|11106|11107|11108|11109)</onload>
-    <include>Action_ButtonMenu_Onload</include>
-    <include condition="!$EXP[Exp_ViewTypes_RebuildPending]">Action_BuildShortcuts_OnLoad</include>
-    <include>skinvariables-homewidgets-standard-onunload</include>
-
-    <include content="Hub_Onload">
-        <param name="window_id">Home</param>
-    </include>
-
-    <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetBool(Hub.Home.DisableSubmenu)</onload>
-    <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetString(Shortcuts.RebuildDateTime,FirstRun)</onload>
-    <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetBool(Home.FirstRun)</onload>
-    <onload condition="!Skin.HasSetting(Home.FirstRun)">AlarmClock(reloadskin,ReloadSkin(),00:00,silent)</onload>
-
-    <onload>$VAR[Action_RatingsMonitor]</onload>
-
-    <!-- Kozie side menu: Home opens with focus in its rows when it was chosen on the menu (the menu button already
-         handled it if it had focus); a page chosen on the search screen's menu opens once Home is back. -->
-    <onload>ClearProperty(Kozie.RailEnter,Home)</onload>
-    <onload condition="Skin.HasSetting(HomeSwitcher.Vertical) + !String.IsEmpty(Window(Home).Property(Kozie.RailPending)) + !String.Contains(Window(Home).Property(Kozie.RailPending),home) + String.StartsWith(Window(Home).Property(Kozie.RailPending),ReplaceWindow)">SetProperty(Kozie.RailEnter,1,Home)</onload>
-    <onload condition="Skin.HasSetting(HomeSwitcher.Vertical) + !String.IsEmpty(Window(Home).Property(Kozie.RailPending)) + !String.Contains(Window(Home).Property(Kozie.RailPending),home) + String.StartsWith(Window(Home).Property(Kozie.RailPending),ReplaceWindow)">AlarmClock(kozie_rail_enterexpire,ClearProperty(Kozie.RailEnter,Home),00:05,silent)</onload>
-    <onload condition="Skin.HasSetting(HomeSwitcher.Vertical) + !String.IsEmpty(Window(Home).Property(Kozie.RailPending)) + !String.Contains(Window(Home).Property(Kozie.RailPending),home)">AlarmClock(kozie_rail_go,$INFO[Window(Home).Property(Kozie.RailPending)],00:00,silent)</onload>
-    <onload>ClearProperty(Kozie.RailPending,Home)</onload>
-    <!-- Kozie (A5): focus memory comes from Hub_Onload above (Kozie_FocusMemory) -->
-
-    <onload condition="Skin.HasSetting(Home.FirstRun) + String.IsEmpty(Window(1198).Property(FirstStart))">$VAR[Action_FirstStart_HomeFocus]</onload>
-    <onload condition="Skin.HasSetting(Home.FirstRun) + String.IsEmpty(Window(1198).Property(FirstStart))">SetProperty(FirstStart,True,1198)</onload>
-
-    <onload condition="Skin.HasSetting(Home.FirstRun) + Skin.HasSetting(SetupWizard.Pending)">ClearProperty(SetupWizard.Page,Home)</onload>
-    <onload condition="Skin.HasSetting(Home.FirstRun) + Skin.HasSetting(SetupWizard.Pending)">SetProperty(SetupWizard.Index,0,Home)</onload>
-    <onload condition="Skin.HasSetting(Home.FirstRun) + Skin.HasSetting(SetupWizard.Pending)">AlarmClock(setupwizardopen,ActivateWindow(1130),00:01,silent)</onload>
-
+    <defaultcontrol>5000</defaultcontrol>
+    <include>Kozie.Page.Open</include>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <include>Info_Meta_Ratings_Counters</include>
-        <include content="Hub_Window">
-            <param name="window">home</param>
+        <include>Kozie.Hero</include>
+        <include content="Kozie.Page.Column">
+            <!-- The page's rows, as Kozie Helper keeps them (Kozie Settings > Home rows). -->
+            <include>Kozie.Slots.Home</include>
+        </include>
+        <include>Kozie.Rows.Edge</include>
+        <include content="Kozie.Rail">
+            <param name="current" value="home"/>
+            <param name="back" value="SetFocus(5000)"/>
         </include>
     </controls>
 </window>

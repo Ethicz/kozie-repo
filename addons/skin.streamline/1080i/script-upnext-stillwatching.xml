@@ -1,17 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Kozie: Up Next "Are you still watching?" popup. Keep watching (3012) has focus and plays on;
-     3013 closes it (the next episode will not start); Back closes it and this episode keeps playing. -->
+<!-- Up Next add-on: asks whether anyone is still watching before the next episode. Kozie's look replaces the add-on's own (same file name).
+     Layout: Kozie.UpNext in Includes_Player.xml. -->
 <window>
-    <defaultcontrol always="true">3012</defaultcontrol>
-    <onload>Dialog.Close(fullscreeninfo,true)</onload>
-    <onload>Dialog.Close(videoosd,true)</onload>
-    <include>Animation_FadeIn</include>
-    <include>Animation_FadeOut</include>
+    <defaultcontrol>3012</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
     <controls>
-        <include content="Kozie_UpNext_Popup">
-            <param name="heading">Are you still watching?</param>
-            <param name="heading_long">Are you still watching?</param>
-            <param name="primary_label">Keep watching</param>
+        <include content="Kozie.UpNext">
+            <param name="kicker" value="$LOCALIZE[31108]"/>
+            <param name="play" value="$LOCALIZE[31109]"/>
+            <param name="close" value="$LOCALIZE[31110]"/>
         </include>
     </controls>
 </window>

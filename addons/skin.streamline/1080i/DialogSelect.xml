@@ -1,31 +1,104 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Pick from a list: Kodi and add-ons use this for every "choose one" (Play with..., a source,
+    subtitles, a setting's options). A floating panel slides in from the right; the page stays visible.
+    Layout notes: next/screens/lists-and-menus.md.
+
+    Ids are Kodi's (xbmc/dialogs/GUIDialogSelect.cpp): 1 heading, 2 item count, 3 plain list,
+    6 detailed list (the add-on asked for details: picture and a second line), 5 and 8 extra
+    buttons (OK in a multi-select), 7 Cancel. Kodi shows one of the two lists and hides the other.
+    6 is Kozie's one source picker: whichever add-on asks, sources look the same.
+    9001 the button row: ours.
+-->
 <window>
-
     <defaultcontrol>3</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
     <controls>
-
-        <!-- 12015 is SelectVideoVersion, a Kodi 21 window -->
-        <include condition="!Window.IsDialogTopMost(12015) + !String.IsEmpty(Window(Home).Property(SkinViewtypes.DialogIsActive)) + ![Window.IsDialogTopMost(gamevideofilter) | Window.IsDialogTopMost(gamestretchmode) | Window.IsDialogTopMost(gamesaves) | Window.IsDialogTopMost(gamevideorotation) | Window.IsDialogTopMost(ingamesaves)]">DialogSelect_Viewtype_Panels</include>
-        <include condition="$EXP[Exp_DialogSelect_Standard] + Window.IsVisible(fullscreenvideo)">DialogSelect_OSD</include>
-        <include condition="$EXP[Exp_DialogSelect_Standard] + !Window.IsVisible(fullscreenvideo)">DialogSelect_Standard</include>
-        <include condition="Window.IsActive(12015)">DialogSelect_Versions</include>
-        <include condition="[Window.IsDialogTopMost(gamevideofilter) | Window.IsDialogTopMost(gamestretchmode) | Window.IsDialogTopMost(gamevideorotation)]">DialogSelect_GamePreview</include>
-        <include condition="Window.IsDialogTopMost(gamesaves)">DialogSelect_GameSaves</include>
-        <include condition="Window.IsDialogTopMost(ingamesaves)">DialogSelect_InGameSaves</include>
-
-        <!-- Hidden Buttons -->
-        <include content="Object_Hidden_Button">
-            <param name="id">5</param>
-            <onfocus>SetFocus(9001)</onfocus>
-        </include>
-        <include content="Object_Hidden_Button">
-            <param name="id">7</param>
-            <onfocus>SetFocus(9002)</onfocus>
-        </include>
-        <include content="Object_Hidden_Button">
-            <param name="id">8</param>
-            <onfocus>SetFocus(9003)</onfocus>
-        </include>
-
+        <control type="group">
+            <left>Kozie.Sheet.Left</left>
+            <top>Kozie.Sheet.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Sheet.W"/>
+                <param name="h" value="Kozie.Sheet.H"/>
+            </include>
+            <control type="label" id="1">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.HeadingTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+            </control>
+            <control type="label" id="2">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.CountTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.CountH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+            </control>
+            <control type="list" id="3">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.ListTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.ListH</height>
+                <!-- Up at the top stays put (a list with no onup wraps to the bottom). -->
+                <onup>3</onup>
+                <ondown>9001</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                    <include>Kozie.Item</include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="focused" value="Control.HasFocus(3)"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <control type="list" id="6">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.ListTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.ListH</height>
+                <onup>6</onup>
+                <ondown>9001</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Sheet.InnerW" height="Kozie.Detail.Step">
+                    <include>Kozie.Detail</include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Sheet.InnerW" height="Kozie.Detail.Step">
+                    <include content="Kozie.Detail">
+                        <param name="focused" value="Control.HasFocus(6)"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <control type="grouplist" id="9001">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.ButtonsTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Key.H</height>
+                <orientation>horizontal</orientation>
+                <itemgap>Kozie.Gap</itemgap>
+                <onup condition="Control.IsVisible(3)">3</onup>
+                <onup condition="Control.IsVisible(6)">6</onup>
+                <control type="button" id="5">
+                    <width>Kozie.Sheet.ButtonW</width>
+                    <height>Kozie.Key.H</height>
+                    <include>Kozie.Button.Look</include>
+                </control>
+                <control type="button" id="8">
+                    <width>Kozie.Sheet.ButtonW</width>
+                    <height>Kozie.Key.H</height>
+                    <include>Kozie.Button.Look</include>
+                </control>
+                <control type="button" id="7">
+                    <width>Kozie.Sheet.ButtonW</width>
+                    <height>Kozie.Key.H</height>
+                    <include>Kozie.Button.Look</include>
+                </control>
+            </control>
+        </control>
     </controls>
 </window>

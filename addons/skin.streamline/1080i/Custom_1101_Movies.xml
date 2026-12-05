@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Movies: the Home layout with its own rows (see next/screens/movies-tv.md).
+    Ids: 5000 rows column, 5101-5136 rows (three per row, one per card shape; Kozie.Slot), 9000 rail.
+-->
+<window type="window" id="1101">
+    <defaultcontrol>5000</defaultcontrol>
+    <include content="Kozie.Page.Open">
+        <param name="rail" value="2"/>
+    </include>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <controls>
+        <include>Kozie.Hero</include>
+        <include content="Kozie.Page.Column">
+            <!-- The page's rows, as Kozie Helper keeps them (Kozie Settings > Home rows). -->
+            <include>Kozie.Slots.Movies</include>
+        </include>
+        <include>Kozie.Rows.Edge</include>
+        <include content="Kozie.Rail">
+            <param name="current" value="movies"/>
+        </include>
+    </controls>
+</window>

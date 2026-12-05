@@ -33,7 +33,6 @@ FAVOURITES = "userdata/favourites.xml"
 # The add-ons a Kozie box is set up with. Only those installed are offered.
 KNOWN_ADDONS = (
     ("script.streamline.helper", "Kozie Helper"),
-    ("skin.kozie", "Kozie (new look)"),
     ("skin.streamline", "Kozie"),
     ("plugin.video.themoviedb.helper", "TMDb Helper"),
     ("script.module.tmdbhelper.sync.trakt", "TMDb Helper Trakt sync"),

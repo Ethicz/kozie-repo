@@ -22,7 +22,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 NEXT = Path(__file__).resolve().parents[1]
-OUT = NEXT / "skin.kozie" / "media" / "kozie" / "flags"
+OUT = NEXT.parent / "addons" / "skin.streamline" / "media" / "kozie" / "flags"
 FLAGS_PY = NEXT.parent / "addons" / "script.streamline.helper" / "resources" / "lib" / "flags.py"
 
 W, H = 48, 36       # drawn at the size shown (Kozie.Flag.W/H at 1080p), so nothing is scaled
