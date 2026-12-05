@@ -41,7 +41,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="2.0.0" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="2.0.1" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -78,12 +78,12 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" version="2.0.0" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.0.1" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
         <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
-        <import addon="script.streamline.helper" version="2.0.0"/>
+        <import addon="script.streamline.helper" version="2.0.1"/>
         <import addon="script.kozie.backup" version="1.0.0"/>
         <import addon="service.upnext" version="1.4.1"/>
     </requires>
@@ -96,7 +96,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.0: Kozie rebuilt from scratch. New look throughout, title pages, a new player, a setup wizard and Kozie Backup.</news>
+        <news>Kozie 2.0.1: subtitle lines in the right order, smaller subtitle sizes, titles under the logo instead of on the cards, a cleaner menu bar.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
