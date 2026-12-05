@@ -85,7 +85,10 @@ def options(section):
         c, cs = _onoff(appearance.high_contrast_on())
         m, ms = _onoff(appearance.reduce_motion_on())
         size, _ = appearance.subtitle_size()
+        n = subtitles.line_limit()
         out = [_opt("subsize", "Subtitle size", size, "Small, Medium, Large or Extra large. Also in the player's Subtitles list."),
+               _opt("sublines", "Subtitle line length", ("%d characters" % n) if n else "As the file has it",
+                    "Subtitles Kozie finds are rewrapped so no line is longer. 42 is the usual rule."),
                _opt("bigtext", "Bigger text", b, "Makes every word on screen larger. Kodi reloads the screen.", bs),
                _opt("contrast", "High contrast", c, "Stronger colours for easier reading. Kodi reloads the screen.", cs),
                _opt("motion", "Reduce motion", m, "Stops sliding and drifting backgrounds.", ms)]
@@ -152,6 +155,13 @@ def run(key):
         i = d.select("Subtitle size", names, preselect=names.index(current) if current in names else 1)
         if i >= 0:
             appearance.set_subtitle_size(appearance.SUBTITLE_SIZES[i][1])
+    elif key == "sublines":
+        choices = [32, 36, 42, 48, 0]
+        names = ["%d characters" % c if c else "As the file has it" for c in choices]
+        current = subtitles.line_limit()
+        i = d.select("Subtitle line length", names, preselect=choices.index(current) if current in choices else 2)
+        if i >= 0:
+            xbmcaddon.Addon(HELPER).setSettingInt("subs_line_chars", choices[i])
     elif key == "bigtext":
         menu.big_text()
     elif key == "contrast":

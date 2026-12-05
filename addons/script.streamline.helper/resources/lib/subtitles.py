@@ -12,8 +12,9 @@ from urllib.parse import quote
 
 import xbmc
 import xbmcgui
+import xbmcvfs
 
-from . import kodi
+from . import kodi, sublines
 from .text import addon, t
 
 HOME = xbmcgui.Window(10000)
@@ -112,10 +113,29 @@ def fetch(is_episode):
     if not files or not xbmc.Player().isPlayingVideo():
         return False
     player = xbmc.Player()
-    player.setSubtitles(files[0])
+    player.setSubtitles(_tidy(files[0]))
     player.showSubtitles(True)
     kodi.notify(t("subs_added") % (chosen.get("label") or wanted[0]), ms=3000)
     return True
+
+
+def line_limit():
+    """Longest subtitle line, in characters (Kozie Helper setting; 0 leaves lines as they are)."""
+    try:
+        return max(0, int(addon().getSettingInt("subs_line_chars")))
+    except (RuntimeError, ValueError, TypeError, AttributeError):
+        return sublines.DEFAULT_LIMIT
+
+
+def _tidy(path):
+    """The subtitle file to load: long lines rewrapped (sublines.py), in Kodi's temp folder."""
+    try:
+        local = xbmcvfs.translatePath(path)
+        folder = xbmcvfs.translatePath("special://temp/kozie-subs/")
+    except RuntimeError:
+        return path
+    loaded = sublines.rewrap_file(local, folder, line_limit())
+    return loaded if loaded != local else path
 
 
 # ---------------------------------------------------------------- a4kSubtitles

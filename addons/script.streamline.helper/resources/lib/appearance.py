@@ -17,19 +17,20 @@ from . import kodi
 
 SKIN = "skin.streamline"
 
-# Modern subtitles, no black box (user decision): white, bold, a little larger than Kodi's 42 px,
-# thin dark outline softened by a light blur so the edge reads like a soft shadow.
+# Plain subtitles (Jimmy, 4 Dec 2026, late: "pretty plain looking, no outline"): white, bold, no
+# outline, no box; only a faint soft shadow so white words still read over a white scene.
+# (Before: a thin outline softened by a blur, 1.2-1.8.)
 # (setting id, Kodi 21 default, Kozie value). Ids and defaults: system/settings/settings.xml.
 # subtitles.backgroundtype: 0 none, 1 shadow, 2 box, 3 square box. Kozie uses 1: a soft drop shadow, never a box.
 SUBTITLES = (
     ("subtitles.fontsize", 42, 44),               # 1.7: 44 ("Medium"); 1.2-1.6 used 50
     ("subtitles.style", 0, 1),                    # 1 = bold
     ("subtitles.colorpick", "FFFFFFFF", "FFFFFFFF"),
-    ("subtitles.bordersize", 25, 25),            # thin outline
+    ("subtitles.bordersize", 25, 0),             # no outline
     ("subtitles.bordercolorpick", "FF000000", "FF000000"),
-    ("subtitles.blur", 0, 15),                   # softens the outline only, never the letters
-    ("subtitles.backgroundtype", 0, 1),          # soft drop shadow, no box
-    ("subtitles.shadowopacity", 100, 60),        # softer than Kodi's solid shadow
+    ("subtitles.blur", 0, 0),
+    ("subtitles.backgroundtype", 0, 1),          # a faint drop shadow, no box
+    ("subtitles.shadowopacity", 100, 40),        # faint: there to keep words readable, not seen
 )
 FONTNAME = "subtitles.fontname"
 FONT_DEFAULT = "DEFAULT"
@@ -130,6 +131,24 @@ def apply_subtitle_style():
         if current is None:
             return None
         if _same(current, default) and not _same(current, value) and put(setting, value):
+            changed.append(setting)
+    return changed
+
+
+# Kozie's earlier look, which apply_plain_subtitles replaces once where it is still in place.
+OLD_LOOK = (("subtitles.bordersize", 25, 0), ("subtitles.blur", 15, 0), ("subtitles.shadowopacity", 60, 40))
+
+
+def apply_plain_subtitles():
+    """Once: move a box that has Kozie's earlier outlined look to the plain one. Only settings
+    still at that earlier Kozie value (or Kodi's default outline) change. Returns the list of
+    settings changed; None if Kodi could not be asked."""
+    changed = []
+    for setting, old, value in OLD_LOOK:
+        current = get(setting)
+        if current is None:
+            return None
+        if _same(current, old) and put(setting, value):
             changed.append(setting)
     return changed
 

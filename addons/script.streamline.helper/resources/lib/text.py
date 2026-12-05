@@ -141,6 +141,8 @@ STRINGS = {
     "list_heading": (32182, "Add to list"),
     "list_mylist": (32183, "My List"),
     "list_other": (32184, "Your other lists"),
+    "set_sub_lines": (32185, "Longest subtitle line (characters)"),
+    "set_sub_lines_help": (32186, "Subtitles Kozie finds for you are rewrapped so no line is longer than this. 42 is the usual rule. 0 leaves lines as the file has them."),
 }
 
 

@@ -63,6 +63,11 @@ These are the review rules. A change that breaks one doesn't merge.
 - Player: icons only, no words under buttons, buttons the same rounded rectangles as everywhere else; Audio/Subtitles open on OK in a compact bottom-right
   list (language names, a tick, Off first); subtitle size in the list; calm black start cover.
 - Subtitles: no black box; a4kSubtitles recommended; auto-load when none in her language.
+  Plain look (Jimmy, 4 Dec, late): white, bold, no outline, no blur, only a faint shadow so
+  words read on white scenes (appearance.py; boxes with the earlier outlined look move over
+  once). Lines of 42 characters at most by default: Kodi has no such setting, so subtitles
+  Kozie Helper finds are rewrapped into even lines before loading (sublines.py, .srt only);
+  Kozie Settings > Look > Subtitle line length (32 to 48, or as the file has it).
 - Subtitles lift while the player controls are up, to just above them: 13.5% with the bar alone
   (paused, seeking), 19% with the full controls, back to the viewer's own margin after (Kozie
   Helper `subtitlelift.py`, measured on Kodi 21 at 1080p). Kodi can't move a line already on

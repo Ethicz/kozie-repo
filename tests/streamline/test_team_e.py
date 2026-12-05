@@ -88,9 +88,9 @@ class SubtitleStyleTests(unittest.TestCase):
         self.assertEqual(v["subtitles.fontsize"] % 2, 0)    # Kodi's step is 2
         self.assertIn(v["subtitles.style"], (1, 3))          # bold
         self.assertEqual(v["subtitles.colorpick"], "FFFFFFFF")
-        self.assertGreater(v["subtitles.bordersize"], 0)    # outline kept
-        self.assertGreater(v["subtitles.blur"], 0)          # soft edge
-        self.assertEqual(set(changed), {"subtitles.fontsize", "subtitles.style", "subtitles.blur",
+        self.assertEqual(v["subtitles.bordersize"], 0)      # plain: no outline (Jimmy, 4 Dec 2026)
+        self.assertEqual(v["subtitles.blur"], 0)
+        self.assertEqual(set(changed), {"subtitles.fontsize", "subtitles.style", "subtitles.bordersize",
                                         "subtitles.backgroundtype", "subtitles.shadowopacity"})
         self.assertTrue(all(s.startswith("subtitles.") for s, _ in rpc.sets))
 

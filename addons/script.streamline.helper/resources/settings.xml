@@ -57,6 +57,16 @@
 					<default>true</default>
 					<control type="toggle"/>
 				</setting>
+				<setting id="subs_line_chars" type="integer" label="32185" help="32186">
+					<level>0</level>
+					<default>42</default>
+					<constraints>
+						<minimum>0</minimum>
+						<step>2</step>
+						<maximum>60</maximum>
+					</constraints>
+					<control type="slider" format="integer"/>
+				</setting>
 				<setting id="install_keymap" type="boolean" label="32002" help="">
 					<level>0</level>
 					<default>true</default>
@@ -170,6 +180,12 @@
 					<control type="toggle"/>
 				</setting>
 				<setting id="subs_font_done" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
+				<setting id="subs_plain_done" type="boolean" label="32000" help="">
 					<level>4</level>
 					<default>false</default>
 					<visible>false</visible>

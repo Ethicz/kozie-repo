@@ -76,6 +76,7 @@ def first_run_steps():
     if kodi.has_addon(tmdbh.TMDB_HELPER):
         _once("threads_done", tmdbh.set_thread_limit)
     _once("subs_style_done", appearance.apply_subtitle_style)
+    _once("subs_plain_done", appearance.apply_plain_subtitles)
     _once("subs_size17_done", appearance.smaller_default_subtitles)
     _once("subs_a4k_done", subtitles.use_a4k_by_default)
     _once("subs_font_done", appearance.apply_subtitle_font)

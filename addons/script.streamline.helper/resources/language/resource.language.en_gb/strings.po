@@ -428,3 +428,11 @@ msgstr ""
 msgctxt "#32184"
 msgid "Your other lists"
 msgstr ""
+
+msgctxt "#32185"
+msgid "Longest subtitle line (characters)"
+msgstr ""
+
+msgctxt "#32186"
+msgid "Subtitles Kozie finds for you are rewrapped so no line is longer than this. 42 is the usual rule. 0 leaves lines as the file has them."
+msgstr ""
