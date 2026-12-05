@@ -7,6 +7,8 @@
     RunScript(script.streamline.helper,action=bigtext,mode=on)   mode: toggle (default), on, off
                                                                  (also contrast, motion)
     RunScript(script.streamline.helper,action=subs_size_next)   subtitles one size bigger (wraps to Small)
+    RunScript(script.streamline.helper,action=tracks,type=audio)  Kozie Next player: the Audio or
+                                                                 Subtitles list (tracks.py)
     RunScript(script.streamline.helper,action=title,type=movie,id=550)
                                                                  Kozie Next: open a title's page from
                                                                  another title's page (titlepage.py)
@@ -16,7 +18,7 @@ import sys
 
 ACTIONS = ("menu", "settings", "wizard", "traktlists", "trakt", "players", "bigtext", "contrast", "motion",
            "export", "import", "traktlists_reapply", "rows", "connections", "manage_suite",
-           "subs_size_next", "title")
+           "subs_size_next", "title", "tracks")
 MODES = ("toggle", "on", "off")
 
 
@@ -75,6 +77,9 @@ def main(argv=None):
     if action == "import":
         from resources.lib import menu
         return menu.import_rows()
+    if action == "tracks":
+        from resources.lib import tracks
+        return tracks.open_picker(params.get("type", ""))
     if action == "title":
         from resources.lib import titlepage
         return titlepage.open_title(params.get("type", ""), params.get("id", ""))

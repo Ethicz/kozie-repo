@@ -123,6 +123,71 @@
     <constant name="Kozie.Hidden">-10</constant>
     <constant name="Kozie.Hidden.Size">1</constant>
 
+    <!-- Player (VideoOSD.xml, DialogSeekBar.xml): edge to edge with a wide margin. The full
+         controls stay below 19% of the screen and the bar alone below 13.5%, where Kozie Helper
+         lifts subtitles to (subtitlelift.py). -->
+    <constant name="Kozie.Player.Edge">96</constant>
+    <constant name="Kozie.Player.W">1728</constant>
+    <constant name="Kozie.Player.TopShadeH">320</constant>
+    <constant name="Kozie.Player.ShadeTop">600</constant>
+    <constant name="Kozie.Player.ShadeH">480</constant>
+    <constant name="Kozie.Player.TitleTop">56</constant>
+    <constant name="Kozie.Player.TitleH">60</constant>
+    <constant name="Kozie.Player.SubTop">120</constant>
+    <constant name="Kozie.Player.SubH">40</constant>
+    <constant name="Kozie.Player.BarTop">896</constant>
+    <constant name="Kozie.Player.SeekBarTop">964</constant>
+    <constant name="Kozie.Player.BarH">8</constant>
+    <constant name="Kozie.Player.MarkTop">-4</constant>
+    <constant name="Kozie.Player.MarkH">16</constant>
+    <constant name="Kozie.Player.TimesTop">20</constant>
+    <constant name="Kozie.Player.TimesH">40</constant>
+    <constant name="Kozie.Player.ButtonsTop">968</constant>
+    <constant name="Kozie.Player.HintW">480</constant>
+    <constant name="Kozie.Player.StartTextLeft">88</constant>
+    <constant name="Kozie.Player.HintLeft">624</constant>
+    <!-- The Audio and Subtitles list: a sheet in the bottom-right corner, above the buttons. -->
+    <constant name="Kozie.Tracks.Top">330</constant>
+    <constant name="Kozie.Tracks.H">606</constant>
+    <constant name="Kozie.Tracks.ListH">440</constant>
+    <!-- Its rows: short names, longer notes ("Commentary  •  5.1"). -->
+    <constant name="Kozie.Tracks.LabelW">276</constant>
+    <constant name="Kozie.Tracks.Label2Left">292</constant>
+    <constant name="Kozie.Tracks.Label2W">256</constant>
+    <!-- Chapters (VideoOSDBookmarks.xml): a strip of stills along the bottom. -->
+    <constant name="Kozie.Chapters.Top">648</constant>
+    <constant name="Kozie.Chapters.HeadingH">56</constant>
+    <constant name="Kozie.Chapters.ListTop">72</constant>
+    <constant name="Kozie.Chapters.TimeTop">224</constant>
+    <constant name="Kozie.Chapters.TimeH">36</constant>
+    <constant name="Kozie.Chapters.NameTop">256</constant>
+    <constant name="Kozie.Chapters.NameH">40</constant>
+    <constant name="Kozie.Chapters.ListH">320</constant>
+
+    <!-- Up Next (the Up Next add-on's windows): a panel in the bottom-right corner. -->
+    <constant name="Kozie.UpNext.Left">1104</constant>
+    <constant name="Kozie.UpNext.Top">684</constant>
+    <constant name="Kozie.UpNext.W">720</constant>
+    <constant name="Kozie.UpNext.H">300</constant>
+    <constant name="Kozie.UpNext.Inset">28</constant>
+    <constant name="Kozie.UpNext.InnerW">664</constant>
+    <constant name="Kozie.UpNext.StillW">256</constant>
+    <constant name="Kozie.UpNext.StillH">144</constant>
+    <constant name="Kozie.UpNext.TextLeft">308</constant>
+    <constant name="Kozie.UpNext.TextW">384</constant>
+    <constant name="Kozie.UpNext.KickerH">32</constant>
+    <constant name="Kozie.UpNext.TitleTop">64</constant>
+    <constant name="Kozie.UpNext.TitleH">44</constant>
+    <constant name="Kozie.UpNext.MetaTop">110</constant>
+    <constant name="Kozie.UpNext.MetaH">32</constant>
+    <constant name="Kozie.UpNext.BarTop">196</constant>
+    <constant name="Kozie.UpNext.BarH">6</constant>
+    <constant name="Kozie.UpNext.ButtonsTop">220</constant>
+    <constant name="Kozie.UpNext.ButtonW">324</constant>
+    <constant name="Kozie.UpNext.SkipLeft">1544</constant>
+    <constant name="Kozie.UpNext.SkipTop">920</constant>
+    <constant name="Kozie.UpNext.SkipW">280</constant>
+
     <!-- Browse grid: the page title, a count, then posters eight across. -->
     <constant name="Kozie.Grid.TitleTop">56</constant>
     <constant name="Kozie.Grid.TitleH">80</constant>

@@ -237,6 +237,24 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
 
+**M4, built (4 Dec 2026, night), waiting on a TV check** (next/screens/player.md):
+- Player controls: show and episode (or year) and the chapter top left, clock and "Ends at" top
+  right; a bar with red progress over grey loaded-ahead and a mark per chapter; elapsed, "Paused",
+  time left; icon buttons (play/pause, back and forward 10 s; Audio, Subtitles, next in the
+  playlist). The bar alone, lower down, while paused or seeking with the controls closed.
+- Audio and Subtitles: Kozie Helper's own track list (`action=tracks`, tracks.py, replacing Skin
+  Variables): language names with short notes ("Commentary  •  Mono", "5.1", "SDH", "Forced"),
+  regions kept ("Spanish (Latin America)"), a tick on the one playing, Off first and subtitle size
+  last. OK switches at once and the list stays open. Drawn as a sheet bottom right.
+- Chapters on Down: Kodi's chapter list as a strip of stills with times and names; OK jumps.
+- Up Next add-on: its countdown, "Still watching?" and skip button restyled as a bottom-right
+  panel (script-upnext-*.xml).
+- Start cover while a video starts (black, "Starting", the name, a spinner): written, not yet
+  seen; a local file starts too fast to show it. Check on the TV with a streamed source.
+- Heights keep Kozie Helper's subtitle lift right: full controls' bar at 17% from the bottom
+  (lift 19%), bar alone at 11% (lift 13.5%).
+- Tested on the test copy with an 8-chapter video carrying 5 audio and 9 subtitle tracks.
+
 **M3, built (4 Dec 2026, evening), waiting on a TV check** (next/screens/title-page.md):
 - OK on a film or show opens its title page (Kodi's info screen, DialogVideoInfo.xml): Home's
   hero (kind, logo or title, details with "3 seasons" for shows, plot), then Play, Trailer and My

@@ -368,3 +368,51 @@ msgstr ""
 msgctxt "#32160"
 msgid "Say a movie, show or person"
 msgstr ""
+
+msgctxt "#32170"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#32171"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#32172"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32173"
+msgid "Subtitle size"
+msgstr ""
+
+msgctxt "#32174"
+msgid "Commentary"
+msgstr ""
+
+msgctxt "#32175"
+msgid "Described"
+msgstr ""
+
+msgctxt "#32176"
+msgid "SDH"
+msgstr ""
+
+msgctxt "#32177"
+msgid "Forced"
+msgstr ""
+
+msgctxt "#32178"
+msgid "Mono"
+msgstr ""
+
+msgctxt "#32179"
+msgid "Stereo"
+msgstr ""
+
+msgctxt "#32180"
+msgid "%s channels"
+msgstr ""
+
+msgctxt "#32181"
+msgid "Track %s"
+msgstr ""

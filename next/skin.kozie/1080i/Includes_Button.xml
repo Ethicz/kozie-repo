@@ -139,9 +139,13 @@
         when Kodi marks the item selected (the current choice, or picked in a multi-select).
         Every label sets selectedcolor: Kodi draws a selected item's text in it, clear if unset.
           focused  condition for the focus look
+          labelw, label2left, label2w  how the row splits between the label and the detail
     -->
     <include name="Kozie.Item">
         <param name="focused">false</param>
+        <param name="labelw">Kozie.Item.LabelW</param>
+        <param name="label2left">Kozie.Item.Label2Left</param>
+        <param name="label2w">Kozie.Item.Label2W</param>
         <definition>
             <control type="image">
                 <width>Kozie.Sheet.InnerW</width>
@@ -157,7 +161,7 @@
             </control>
             <control type="label">
                 <left>Kozie.Item.TextLeft</left>
-                <width>Kozie.Item.LabelW</width>
+                <width>$PARAM[labelw]</width>
                 <height>Kozie.Item.H</height>
                 <aligny>center</aligny>
                 <font>Kozie.Body</font>
@@ -168,7 +172,7 @@
             </control>
             <control type="label">
                 <left>Kozie.Item.TextLeft</left>
-                <width>Kozie.Item.LabelW</width>
+                <width>$PARAM[labelw]</width>
                 <height>Kozie.Item.H</height>
                 <aligny>center</aligny>
                 <font>Kozie.Body</font>
@@ -178,8 +182,8 @@
                 <visible>$PARAM[focused]</visible>
             </control>
             <control type="label">
-                <left>Kozie.Item.Label2Left</left>
-                <width>Kozie.Item.Label2W</width>
+                <left>$PARAM[label2left]</left>
+                <width>$PARAM[label2w]</width>
                 <height>Kozie.Item.H</height>
                 <align>right</align>
                 <aligny>center</aligny>
@@ -190,8 +194,8 @@
                 <visible>!$PARAM[focused]</visible>
             </control>
             <control type="label">
-                <left>Kozie.Item.Label2Left</left>
-                <width>Kozie.Item.Label2W</width>
+                <left>$PARAM[label2left]</left>
+                <width>$PARAM[label2w]</width>
                 <height>Kozie.Item.H</height>
                 <align>right</align>
                 <aligny>center</aligny>

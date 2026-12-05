@@ -126,6 +126,18 @@ STRINGS = {
     "voice_heading": (32160, "Say a movie, show or person"),
     "subs_not_found": (32071, "No %s subtitles found for this video."),
     "subs_added": (32072, "%s subtitles added."),
+    "tracks_audio": (32170, "Audio"),
+    "tracks_subtitles": (32171, "Subtitles"),
+    "tracks_off": (32172, "Off"),
+    "tracks_size": (32173, "Subtitle size"),
+    "tracks_commentary": (32174, "Commentary"),
+    "tracks_described": (32175, "Described"),
+    "tracks_sdh": (32176, "SDH"),
+    "tracks_forced": (32177, "Forced"),
+    "tracks_ch_mono": (32178, "Mono"),
+    "tracks_ch_stereo": (32179, "Stereo"),
+    "tracks_ch_many": (32180, "%s channels"),
+    "tracks_track": (32181, "Track %s"),
 }
 
 

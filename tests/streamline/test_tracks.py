@@ -1,0 +1,104 @@
+# -*- coding: utf-8 -*-
+"""Kozie Next's player Audio and Subtitles lists (tracks.py), on the tracks Kodi 21 reported
+for the many-track test video."""
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HELPER = os.path.abspath(os.path.join(HERE, "..", "..", "addons", "script.streamline.helper"))
+sys.path.insert(0, HERE)
+sys.path.insert(0, HELPER)
+
+import kodistubs  # noqa: E402
+
+if "xbmcaddon" not in sys.modules or not hasattr(sys.modules["xbmcaddon"], "Addon"):
+    kodistubs.install()
+
+from resources.lib import text, tracks  # noqa: E402
+
+WORDS = {k: text.STRINGS["tracks_" + k][1] for k in tracks.WORD_KEYS}
+NAMES = {"eng": "English", "kor": "Korean", "spa": "Spanish", "fre": "French", "ger": "German",
+         "por": "Portuguese", "jpn": "Japanese"}
+LANG = NAMES.get
+
+AUDIO = [
+    {"index": 0, "language": "eng", "name": "English 2.0 - AAC-LC stereo", "channels": 2, "isimpaired": False},
+    {"index": 1, "language": "kor", "name": "Korean 2.0 - AAC-LC mono", "channels": 1, "isimpaired": False},
+    {"index": 2, "language": "eng", "name": "English 5.1 Surround - AAC-LC 5.1", "channels": 6, "isimpaired": False},
+    {"index": 3, "language": "spa", "name": "Spanish (Latin America) Dub - AAC-LC mono", "channels": 1, "isimpaired": False},
+    {"index": 4, "language": "eng", "name": "Director's Commentary with the Cast, Crew and Composer Recorded 2024 - AAC-LC mono",
+     "channels": 1, "isimpaired": False},
+]
+SUBS = [
+    {"index": 0, "language": "eng", "name": "", "isforced": False, "isimpaired": False},
+    {"index": 1, "language": "eng", "name": "English SDH", "isforced": False, "isimpaired": False},
+    {"index": 2, "language": "fre", "name": "Forced", "isforced": False, "isimpaired": False},
+    {"index": 3, "language": "por", "name": "Portuguese (Brazil) full subtitles with signs and songs", "isforced": False, "isimpaired": False},
+    {"index": 4, "language": "", "name": "", "isforced": False, "isimpaired": False},
+]
+
+
+class AudioRows(unittest.TestCase):
+    def setUp(self):
+        props = {"audiostreams": AUDIO, "currentaudiostream": AUDIO[2]}
+        self.rows = tracks.rows("audio", props, LANG, WORDS)
+
+    def test_names_and_notes(self):
+        got = [(r["label"], r["label2"]) for r in self.rows]
+        self.assertEqual(got, [
+            ("English", "Stereo"),
+            ("Korean", "Mono"),
+            ("English", "5.1"),
+            ("Spanish (Latin America)", "Mono"),
+            ("English", "Commentary  •  Mono"),          # what it is before how it sounds
+        ])
+
+    def test_one_tick_on_the_playing_track(self):
+        self.assertEqual([r["current"] for r in self.rows], [False, False, True, False, False])
+
+    def test_switch(self):
+        self.assertEqual(tracks.switch(self.rows[4], 1), ("Player.SetAudioStream", {"playerid": 1, "stream": 4}))
+
+
+class SubtitleRows(unittest.TestCase):
+    def rows(self, enabled, current=1):
+        props = {"subtitles": SUBS, "currentsubtitle": SUBS[current], "subtitleenabled": enabled}
+        return tracks.rows("subtitles", props, LANG, WORDS, "Medium")
+
+    def test_off_first_size_last(self):
+        rows = self.rows(True)
+        self.assertEqual(rows[0]["action"], "off")
+        self.assertEqual((rows[-1]["label"], rows[-1]["label2"], rows[-1]["action"]), ("Subtitle size", "Medium", "size"))
+
+    def test_names_and_notes(self):
+        got = [(r["label"], r["label2"]) for r in self.rows(True)[1:-1]]
+        self.assertEqual(got, [("English", ""), ("English", "SDH"), ("French", "Forced"),
+                               ("Portuguese (Brazil)", ""), ("Track 5", "")])
+
+    def test_tick_follows_subtitles_on_or_off(self):
+        self.assertEqual([r["current"] for r in self.rows(True)], [False, False, True, False, False, False, False])
+        self.assertEqual([r["current"] for r in self.rows(False)], [True, False, False, False, False, False, False])
+
+    def test_switches(self):
+        rows = self.rows(True)
+        self.assertEqual(tracks.switch(rows[0], 1), ("Player.SetSubtitle", {"playerid": 1, "subtitle": "off"}))
+        self.assertEqual(tracks.switch(rows[3], 1), ("Player.SetSubtitle", {"playerid": 1, "subtitle": 2, "enable": True}))
+        self.assertEqual(tracks.switch(rows[-1], 1), (None, None))
+
+
+class Words(unittest.TestCase):
+    def test_channels(self):
+        self.assertEqual(tracks.channel_note(8, WORDS), "7.1")
+        self.assertEqual(tracks.channel_note(3, WORDS), "3 channels")
+        self.assertEqual(tracks.channel_note(None, WORDS), "")
+
+    def test_region_not_repeated(self):
+        self.assertEqual(tracks.track_label({"language": "eng", "name": "English (English)"}, 1, LANG, WORDS), "English")
+
+    def test_only_known_kinds_open(self):
+        self.assertFalse(tracks.open_picker("video"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -104,6 +104,7 @@ def main():
     # 9-slice: the skin stretches the middle and keeps the corners (border=16).
     rounded((48, 48), RADIUS + RING, outline=RING).save(OUT / "ring.png")
     rounded((48, 48), RADIUS).save(OUT / "panel.png")
+    rounded((4, 16), 2).save(OUT / "tick.png")                     # a chapter mark on the seek bar
     rounded((48, 48), RADIUS, outline=EDGE).save(OUT / "tile-edge.png")
     rounded((96, 96), SHEET).save(OUT / "sheet.png")
     rounded((96, 96), SHEET, outline=EDGE).save(OUT / "sheet-edge.png")

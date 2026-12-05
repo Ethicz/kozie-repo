@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The player's Audio and Subtitles lists (Kozie Helper, tracks.py; this file replaces the
+    helper's plain one). A sheet in the bottom-right corner over the playing video, above the
+    player buttons: the heading, then one row per track with its notes and a tick on the one
+    playing. OK switches and the list stays open; Back closes it.
+    Kozie Helper's side: 100 the rows (Label, Label2, selected = playing), window property
+    Kozie.Tracks.Heading.
+-->
+<window>
+    <defaultcontrol>100</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
+    <controls>
+        <control type="group">
+            <left>Kozie.Sheet.Left</left>
+            <top>Kozie.Tracks.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Sheet.W"/>
+                <param name="h" value="Kozie.Tracks.H"/>
+            </include>
+            <control type="label">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.HeadingTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Sheet.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[Window.Property(Kozie.Tracks.Heading)]</label>
+            </control>
+            <control type="list" id="100">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.CountTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Tracks.ListH</height>
+                <onup>100</onup>
+                <ondown>100</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="labelw" value="Kozie.Tracks.LabelW"/>
+                        <param name="label2left" value="Kozie.Tracks.Label2Left"/>
+                        <param name="label2w" value="Kozie.Tracks.Label2W"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="focused" value="Control.HasFocus(100)"/>
+                        <param name="labelw" value="Kozie.Tracks.LabelW"/>
+                        <param name="label2left" value="Kozie.Tracks.Label2Left"/>
+                        <param name="label2w" value="Kozie.Tracks.Label2W"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </control>
+    </controls>
+</window>

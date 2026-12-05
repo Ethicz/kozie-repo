@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The bar alone: shown while paused, seeking or skipping, when the full controls are closed.
+    Lower than in the full controls, under where Kozie Helper lifts subtitles while it shows.
+    Layout: next/screens/player.md.
+-->
+<window>
+    <visible>Window.IsVisible(fullscreenvideo) + ![Window.IsVisible(videoosd) | Window.IsVisible(videobookmarks)] + [Player.Paused | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding] + !Player.Caching</visible>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <include content="Kozie.Player.Shade">
+            <param name="top" value="false"/>
+        </include>
+        <include content="Kozie.Player.Bar">
+            <param name="top" value="Kozie.Player.SeekBarTop"/>
+        </include>
+    </controls>
+</window>

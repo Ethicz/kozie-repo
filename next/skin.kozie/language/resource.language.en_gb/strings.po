@@ -205,3 +205,47 @@ msgstr ""
 msgctxt "#31097"
 msgid "seasons"
 msgstr ""
+
+msgctxt "#31100"
+msgid "Ends at"
+msgstr ""
+
+msgctxt "#31101"
+msgid "Paused"
+msgstr ""
+
+msgctxt "#31102"
+msgid "Chapters"
+msgstr ""
+
+msgctxt "#31103"
+msgid "Down for chapters"
+msgstr ""
+
+msgctxt "#31104"
+msgid "Starting"
+msgstr ""
+
+msgctxt "#31105"
+msgid "Next episode"
+msgstr ""
+
+msgctxt "#31106"
+msgid "Play now"
+msgstr ""
+
+msgctxt "#31107"
+msgid "Watch credits"
+msgstr ""
+
+msgctxt "#31108"
+msgid "Still watching?"
+msgstr ""
+
+msgctxt "#31109"
+msgid "Keep watching"
+msgstr ""
+
+msgctxt "#31110"
+msgid "Stop"
+msgstr ""

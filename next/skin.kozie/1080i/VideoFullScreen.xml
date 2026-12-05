@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Under the video. Kozie shows nothing over a playing picture; only a calm cover while a video
+    starts: black, its name, and a small spinner, until the first frame is ready.
+-->
+<window>
+    <controls>
+        <control type="group">
+            <visible>Player.Caching | !Player.HasVideo</visible>
+            <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
+            </control>
+            <control type="group">
+                <left>Kozie.Player.Edge</left>
+                <control type="image">
+                    <top>Kozie.Player.ButtonsTop</top>
+                    <width>Kozie.Key.H</width>
+                    <height>Kozie.Key.H</height>
+                    <texture colordiffuse="Kozie.Text">kozie/spinner.png</texture>
+                    <animation effect="rotate" end="-360" center="auto" time="Kozie.Time.Spin" loop="true" condition="true">Conditional</animation>
+                </control>
+                <control type="label">
+                    <left>Kozie.Player.StartTextLeft</left>
+                    <top>Kozie.Player.ButtonsTop</top>
+                    <width>Kozie.Player.W</width>
+                    <height>Kozie.Key.H</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Title</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$LOCALIZE[31104]$INFO[VideoPlayer.TVShowTitle,  •  ,]$INFO[VideoPlayer.Title,  •  ,]</label>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>
