@@ -23,7 +23,8 @@ SHEET = 24          # floating panels: dialogs, sheets, the keyboard, the open s
 EDGE = 2            # a panel's or card's thin border
 RING = 4            # focus ring thickness
 DOT = 12            # the "on" mark on a toggle key (Shift, Caps, Symbols)
-CARDS = {"Poster": (192, 288), "Wide": (384, 216), "Tile": (288, 160)}
+CARDS = {"Poster": (192, 288), "Wide": (384, 216), "Tile": (288, 160),
+         "Person": (192, 288)}   # a cast photo: poster-sized, with a name and character under it
 SCALE = 4           # draw large, shrink: smooth corners without a blur
 SPINNER, SPINNER_WIDTH = 64, 6   # loading spinner size and ring width
 SWITCH, KNOB = (64, 36), 28      # on/off switch in Kozie Settings

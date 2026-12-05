@@ -4,8 +4,10 @@
         Kozie.Page.Column: the rows column shared by Home, Movies and TV Shows.
         Put Kozie.Row includes inside the call; they land where <nested/> is.
         Id 5000; rows use 5101 upwards (see Includes_Row.xml).
+          up  where Up from the first row goes (default: nowhere; the title page goes to its buttons)
     -->
     <include name="Kozie.Page.Column">
+        <param name="up">5000</param>
         <definition>
             <control type="grouplist" id="5000">
                 <left>Kozie.Page.Left</left>
@@ -13,6 +15,7 @@
                 <width>Kozie.Rows.W</width>
                 <height>Kozie.Rows.H</height>
                 <orientation>vertical</orientation>
+                <onup>$PARAM[up]</onup>
                 <include>Kozie.Scroll</include>
                 <nested/>
             </control>

@@ -43,6 +43,7 @@
                 <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=genres&amp;tmdb_type=tv"/>
                 <param name="card" value="Tile"/>
                 <param name="caption" value="true"/>
+                <param name="click" value="ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)"/>
             </include>
         </include>
         <include content="Kozie.Rail">

@@ -33,7 +33,7 @@
 | Up / Down | Row above / below, skipping empty rows | Previous / next item |
 | Left | Previous card; from the first card, the rail | |
 | Right | Next card | Back to the rows, same card as before |
-| OK | Opens the title (title page arrives in M3) | Runs the item |
+| OK | Opens the title page (screens/title-page.md); Continue Watching plays; a genre tile opens the genre | Runs the item |
 | Back | Opens the rail | Back to the rows |
 
 ## Behaviour

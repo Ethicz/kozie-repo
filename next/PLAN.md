@@ -107,7 +107,7 @@ These are the review rules. A change that breaks one doesn't merge.
 | M4 | Player | Video OSD, seek bar, pickers, start cover, Up Next | Feature parity with Kozie 1.8 player |
 | M5 | Dialogs | Select, Yes/No, OK, Busy, Notification, Keyboard, Context menu, Kozie Settings | Every common dialog in the Kozie style |
 | M6 | Kodi's own windows | Settings, Add-on browser, File manager, Profiles ("Who's watching?") | Usable and on-brand, not redesigned |
-| M7 | Switch | Kozie Helper migration (incl. Bigger text, High contrast and Reduce motion for Kozie Next: a large font set, a high-contrast colour file, the motion setting honoured), repo release as `skin.kozie` | Her TV runs Kozie Next; old skin retired |
+| M7 | Switch | Kozie Helper migration (incl. Bigger text, High contrast and Reduce motion for Kozie Next: a large font set, a high-contrast colour file, the motion setting honoured; Kodi's video "select action" set to Show information, so OK in a browse grid opens the title page), repo release as `skin.kozie` | Her TV runs Kozie Next; old skin retired |
 
 Windows Kodi requires but Kozie doesn't feature (music, pictures, games, PVR guide) get one plain,
 shared layout in M6 instead of bespoke screens.
@@ -225,8 +225,39 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
   name in the skin's 1080i folder. Kozie Next does this for Kozie Settings.
 - Refilling a focused list from Python can drop focus to the window's default control; set
   focus back afterwards.
+- In Kodi's info screen, `ListItem` is always the title it was opened for, even while a list in it
+  has focus; a list's own item is `Container(id).ListItem`.
+- A list with its own `<onclick>` runs that instead of the add-on's action for the item, with
+  `ListItem` meaning the clicked item. Info on a card inside the info screen closes it instead of
+  opening another; Python's `xbmcgui.Dialog().info(listitem)` opens one for any title.
+- Kodi opens no window underneath its info screen: close it first (`Dialog.Close(12003)`).
+- The info screen stays in memory with its last focus: set focus on load.
+- `myvideos.selectaction` 3 makes OK in a video browse screen open the info screen.
+- Reloading the skin while a video browse screen is open crashes Kodi 21 (test copy, 4 Dec).
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
+
+**M3, built (4 Dec 2026, evening), waiting on a TV check** (next/screens/title-page.md):
+- OK on a film or show opens its title page (Kodi's info screen, DialogVideoInfo.xml): Home's
+  hero (kind, logo or title, details with "3 seasons" for shows, plot), then Play, Trailer and My
+  List, then rows: for a show the chosen season's episodes (stills, "E3  Title", watched ticks)
+  and the seasons; for both, cast (photo, name, character) and More like this.
+- Play: films through TMDb Helper's default player; shows the next episode when TMDb Helper has
+  watch history to go on ("Play S2 E4"), otherwise S1 E1. Trailer shows only when TMDb lists a
+  video and the YouTube add-on is installed. My List opens TMDb Helper's Trakt menu, or Kozie's
+  sign-in.
+- Every row now says what OK does (Kozie.Row `click`): title page by default; Continue Watching
+  and episodes play; genre tiles and people open their grid (named after the person).
+- More like this opens that title's page through Kozie Helper (`action=title`, titlepage.py):
+  inside the info screen Kodi won't open another one. Back from it goes to where you started.
+- Watched titles carry a tick on their card everywhere. The hero's art is a little darker
+  overall so white text reads on bright pictures (Home too).
+- Not done: Home has no Play / More Info buttons on the hero (OK on the card is More Info now;
+  Jimmy to say if he still wants them). The long-press menu's order is Kodi's own ("Information"
+  last); with OK opening the title page it matters less. Back from a second title page goes to
+  where you started, not to the first title page.
+- Test copy note: Kodi there now gets the workspace's network proxy, so TMDb Helper loads live
+  (it only had saved copies before). A genre address needs `with_id=True` with a genre number.
 
 ### 4 Dec, late: the Kozie design package applied
 

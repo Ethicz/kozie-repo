@@ -9,4 +9,5 @@
     <include file="Includes_Page.xml"/>
     <include file="Includes_Button.xml"/>
     <include file="Includes_Settings.xml"/>
+    <include file="Includes_Info.xml"/>
 </includes>

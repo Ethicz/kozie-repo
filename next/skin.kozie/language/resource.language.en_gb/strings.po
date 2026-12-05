@@ -173,3 +173,35 @@ msgstr ""
 msgctxt "#31082"
 msgid "Episode"
 msgstr ""
+
+msgctxt "#31090"
+msgid "Play"
+msgstr ""
+
+msgctxt "#31091"
+msgid "Trailer"
+msgstr ""
+
+msgctxt "#31092"
+msgid "Cast"
+msgstr ""
+
+msgctxt "#31093"
+msgid "More like this"
+msgstr ""
+
+msgctxt "#31094"
+msgid "Seasons"
+msgstr ""
+
+msgctxt "#31095"
+msgid "Season"
+msgstr ""
+
+msgctxt "#31096"
+msgid "season"
+msgstr ""
+
+msgctxt "#31097"
+msgid "seasons"
+msgstr ""

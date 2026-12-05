@@ -201,6 +201,7 @@
                 <param name="id" value="7103"/>
                 <param name="label" value="$VAR[Kozie.Search.PeopleLabel]"/>
                 <param name="path" value="$VAR[Kozie.Search.People]"/>
+                <param name="click" value="ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)"/>
                 <param name="last" value="7199"/>
                 <param name="left" value="7000"/>
                 <param name="back" value="SetFocus(7000)"/>

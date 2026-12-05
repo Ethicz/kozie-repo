@@ -22,6 +22,11 @@
                 <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
             </control>
             <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Dim">kozie/white.png</texture>
+            </control>
+            <control type="image">
                 <width>Kozie.Hero.FadeW</width>
                 <height>Kozie.Screen.H</height>
                 <texture colordiffuse="Kozie.Shade">kozie/fade-left.png</texture>
@@ -66,7 +71,7 @@
             <control type="label">
                 <left>Kozie.Page.Left</left>
                 <top>Kozie.Hero.MetaTop</top>
-                <width>Kozie.Hero.TextW</width>
+                <width>Kozie.Hero.MetaW</width>
                 <height>Kozie.Hero.MetaH</height>
                 <font>Kozie.Body</font>
                 <textcolor>Kozie.TextDim</textcolor>
@@ -94,8 +99,11 @@
         <value>$INFO[ListItem.Genre]</value>
     </variable>
 
-    <!-- Running time: "2h 18m", or "52m" under an hour. -->
+    <!-- Running time: "2h 18m", or "52m" under an hour; for a show, how many seasons. -->
     <variable name="Kozie.Hero.Runtime">
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(ListItem.Property(TotalSeasons),1)">  •  1 $LOCALIZE[31096]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(TotalSeasons))">$INFO[ListItem.Property(TotalSeasons),  •  , ]$LOCALIZE[31097]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow)"></value>
         <value condition="Integer.IsGreaterOrEqual(ListItem.Duration(mins),60)">$INFO[ListItem.Duration(h),  •  ,h]$INFO[ListItem.Duration(m), ,m]</value>
         <value>$INFO[ListItem.Duration(mins),  •  ,m]</value>
     </variable>

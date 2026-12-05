@@ -16,6 +16,7 @@
                 <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=sync_currentlywatching&amp;tmdb_type=both"/>
                 <param name="card" value="Wide"/>
                 <param name="title" value="true"/>
+                <param name="click" value="PlayMedia($ESCINFO[ListItem.FileNameAndPath])"/>
             </include>
             <include content="Kozie.Row">
                 <param name="id" value="5102"/>
@@ -48,6 +49,7 @@
                 <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=genres&amp;tmdb_type=movie"/>
                 <param name="card" value="Tile"/>
                 <param name="caption" value="true"/>
+                <param name="click" value="ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)"/>
             </include>
         </include>
         <include content="Kozie.Rail">

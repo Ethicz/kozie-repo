@@ -11,6 +11,13 @@
           path     TMDb Helper address, without the widget/reload parts
           card     Poster | Wide | Tile
           caption  true to print titles over the pictures
+          title    true to print each title along the bottom of its card
+          titletext  what that title says (see Kozie.Card)
+          names    true to print names and characters under the pictures (cast)
+          click    what OK on a card does. Films and shows open their title page (default);
+                   rows that play (Continue Watching, episodes) or open a folder (genres, people)
+                   say so. Kozie spells it out on every row rather than leaving it to the add-on.
+          close    true to close the title page first (Kodi opens no page underneath it)
           left     where Left from the first card goes (default the rail; Search uses its keys)
           back     what Back does (default open the rail)
           keep     true to keep the row in place (faded out) when empty, instead of hiding it.
@@ -30,6 +37,10 @@
         <param name="card">Poster</param>
         <param name="caption">false</param>
         <param name="title">false</param>
+        <param name="titletext">$VAR[Kozie.Card.Title]</param>
+        <param name="names">false</param>
+        <param name="click">Action(Info)</param>
+        <param name="close">false</param>
         <param name="last">5199</param>
         <param name="keep">false</param>
         <param name="left">9000</param>
@@ -62,6 +73,8 @@
                         <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
                         <param name="caption" value="$PARAM[caption]"/>
                         <param name="title" value="$PARAM[title]"/>
+                        <param name="titletext" value="$PARAM[titletext]"/>
+                        <param name="names" value="$PARAM[names]"/>
                     </include>
                 </itemlayout>
                 <focusedlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].H">
@@ -70,9 +83,13 @@
                         <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
                         <param name="caption" value="$PARAM[caption]"/>
                         <param name="title" value="$PARAM[title]"/>
+                        <param name="titletext" value="$PARAM[titletext]"/>
+                        <param name="names" value="$PARAM[names]"/>
                         <param name="focused" value="Control.HasFocus($PARAM[id])"/>
                     </include>
                 </focusedlayout>
+                <onclick condition="$PARAM[close]">Dialog.Close(12003)</onclick>
+                <onclick>$PARAM[click]</onclick>
                 <content target="videos">$PARAM[path]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</content>
             </control>
         </definition>

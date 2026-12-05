@@ -13,6 +13,8 @@
     <color name="Kozie.Edge">FF30343B</color>
     <!-- The side menu's strip. -->
     <color name="Kozie.Rail">FF0F1114</color>
+    <!-- Over the hero's art: enough to keep white text readable on bright pictures. -->
+    <color name="Kozie.Dim">4D000000</color>
     <color name="Kozie.Scrim">B3000000</color>
     <!-- The hero art's darkening, behind text: the ground colour, slightly see-through. -->
     <color name="Kozie.Shade">EB0B0D10</color>

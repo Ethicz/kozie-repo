@@ -41,6 +41,8 @@
     <constant name="Kozie.Hero.TextTop">112</constant>
     <constant name="Kozie.Hero.TextW">760</constant>
     <constant name="Kozie.Hero.LogoH">196</constant>
+    <!-- The details line runs wider than the plot: genres and seasons make it long. -->
+    <constant name="Kozie.Hero.MetaW">1200</constant>
     <constant name="Kozie.Hero.MetaTop">324</constant>
     <constant name="Kozie.Hero.MetaH">40</constant>
     <constant name="Kozie.Hero.PlotTop">376</constant>
@@ -65,8 +67,22 @@
     <constant name="Kozie.Card.Tile.H">160</constant>
     <constant name="Kozie.Card.Tile.Step">304</constant>
     <constant name="Kozie.Card.Tile.ListH">192</constant>
+    <!-- A cast photo: a poster-sized picture with the name and the character under it. -->
+    <constant name="Kozie.Card.Person.W">192</constant>
+    <constant name="Kozie.Card.Person.H">288</constant>
+    <constant name="Kozie.Card.Person.Step">208</constant>
+    <constant name="Kozie.Card.Person.ListH">384</constant>
+    <constant name="Kozie.Card.Person.BarTop">266</constant>
+    <constant name="Kozie.Card.Person.BarW">160</constant>
+    <constant name="Kozie.Card.NameTop">296</constant>
+    <constant name="Kozie.Card.NameH">36</constant>
+    <constant name="Kozie.Card.RoleTop">332</constant>
+    <constant name="Kozie.Card.RoleH">32</constant>
     <constant name="Kozie.Card.Inset">16</constant>
     <constant name="Kozie.Card.TitleH">44</constant>
+    <constant name="Kozie.Card.Poster.ShadeTop">168</constant>
+    <constant name="Kozie.Card.Poster.ShadeH">120</constant>
+    <constant name="Kozie.Card.Poster.TitleTop">236</constant>
     <constant name="Kozie.Card.Wide.ShadeTop">96</constant>
     <constant name="Kozie.Card.Wide.ShadeH">120</constant>
     <constant name="Kozie.Card.Wide.TitleTop">144</constant>
@@ -77,8 +93,24 @@
     <constant name="Kozie.Card.Wide.BarW">352</constant>
     <constant name="Kozie.Card.Tile.BarTop">138</constant>
     <constant name="Kozie.Card.Tile.BarW">256</constant>
+    <!-- Watched: a tick on a dark disc in the top-right corner. -->
+    <constant name="Kozie.Card.Tick">40</constant>
+    <constant name="Kozie.Card.TickTop">10</constant>
+    <constant name="Kozie.Card.Poster.TickLeft">142</constant>
+    <constant name="Kozie.Card.Person.TickLeft">142</constant>
+    <constant name="Kozie.Card.Wide.TickLeft">334</constant>
+    <constant name="Kozie.Card.Tile.TickLeft">238</constant>
     <!-- ring.png corners that must not stretch -->
     <constant name="Kozie.Ring.Slice">16</constant>
+
+    <!-- Title page (DialogVideoInfo.xml): Home's hero, a row of buttons, Home's rows. -->
+    <constant name="Kozie.Info.ButtonsTop">512</constant>
+    <constant name="Kozie.Info.ButtonsW">1200</constant>
+    <constant name="Kozie.Info.PlayW">280</constant>
+    <constant name="Kozie.Info.ButtonW">208</constant>
+    <!-- A list that only feeds other controls: off the screen, one pixel. -->
+    <constant name="Kozie.Hidden">-10</constant>
+    <constant name="Kozie.Hidden.Size">1</constant>
 
     <!-- Browse grid: the page title, a count, then posters eight across. -->
     <constant name="Kozie.Grid.TitleTop">56</constant>

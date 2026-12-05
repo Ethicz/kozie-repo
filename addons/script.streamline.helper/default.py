@@ -7,13 +7,16 @@
     RunScript(script.streamline.helper,action=bigtext,mode=on)   mode: toggle (default), on, off
                                                                  (also contrast, motion)
     RunScript(script.streamline.helper,action=subs_size_next)   subtitles one size bigger (wraps to Small)
+    RunScript(script.streamline.helper,action=title,type=movie,id=550)
+                                                                 Kozie Next: open a title's page from
+                                                                 another title's page (titlepage.py)
 
 Only the names in ACTIONS do anything; everything else is ignored."""
 import sys
 
 ACTIONS = ("menu", "settings", "wizard", "traktlists", "trakt", "players", "bigtext", "contrast", "motion",
            "export", "import", "traktlists_reapply", "rows", "connections", "manage_suite",
-           "subs_size_next")
+           "subs_size_next", "title")
 MODES = ("toggle", "on", "off")
 
 
@@ -72,6 +75,9 @@ def main(argv=None):
     if action == "import":
         from resources.lib import menu
         return menu.import_rows()
+    if action == "title":
+        from resources.lib import titlepage
+        return titlepage.open_title(params.get("type", ""), params.get("id", ""))
     if action == "subs_size_next":
         # No pop-up: the Subtitle size row in the list already shows the new size, and a
         # notification there lands on top of the list and the player controls.

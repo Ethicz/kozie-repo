@@ -2,13 +2,16 @@
 <includes>
     <!--
         Kozie.Card: the only card. Every row uses it.
-          card     Poster | Wide | Tile (picks the size tokens and corner mask)
+          card     Poster | Wide | Tile | Person (picks the size tokens and corner mask)
           art      picture to show
           focused  condition for the white ring; a list's focusedlayout passes "this list
                    has focus", since Kodi draws the selected card even in a list without it
           caption  true to print the title over the picture (genre tiles)
           title    true to print the title along the bottom, over a soft shade (Continue
-                   Watching: stills carry no title of their own)
+                   Watching and episodes: stills carry no title of their own)
+          titletext  what that title says (default the film or show; episodes pass their own)
+          names    true to print the name and, under it, the character (cast photos)
+        A watched title carries a tick in the top-right corner.
     -->
     <include name="Kozie.Card">
         <param name="card"/>
@@ -16,6 +19,8 @@
         <param name="focused">false</param>
         <param name="caption">false</param>
         <param name="title">false</param>
+        <param name="titletext">$VAR[Kozie.Card.Title]</param>
+        <param name="names">false</param>
         <definition>
             <!-- Shown until the picture loads, and for titles that have none. -->
             <control type="image">
@@ -77,7 +82,7 @@
                     <aligny>center</aligny>
                     <font>Kozie.Title</font>
                     <textcolor>Kozie.Text</textcolor>
-                    <label>$VAR[Kozie.Card.Title]</label>
+                    <label>$PARAM[titletext]</label>
                 </control>
             </control>
             <!-- How far into a title she is. Hidden until it has been started. -->
@@ -90,6 +95,46 @@
                 <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
                 <info>ListItem.PercentPlayed</info>
                 <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+            </control>
+            <control type="group">
+                <left>Kozie.Card.$PARAM[card].TickLeft</left>
+                <top>Kozie.Card.TickTop</top>
+                <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+                <control type="image">
+                    <width>Kozie.Card.Tick</width>
+                    <height>Kozie.Card.Tick</height>
+                    <texture colordiffuse="Kozie.Shade">kozie/knob.png</texture>
+                </control>
+                <control type="label">
+                    <width>Kozie.Card.Tick</width>
+                    <height>Kozie.Card.Tick</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>&#xf00c;</label>
+                </control>
+            </control>
+            <control type="group">
+                <visible>$PARAM[names]</visible>
+                <control type="label">
+                    <top>Kozie.Card.NameTop</top>
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.NameH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Button</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Card.RoleTop</top>
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.RoleH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Small</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$INFO[ListItem.Label2]</label>
+                </control>
             </control>
             <control type="image">
                 <width>Kozie.Card.$PARAM[card].W</width>
@@ -106,12 +151,21 @@
         <value>$INFO[ListItem.Title]</value>
     </variable>
 
+    <!-- An episode on the title page: its number and name. -->
+    <variable name="Kozie.Card.Episode">
+        <value>$INFO[ListItem.Episode,E,  ]$INFO[ListItem.Title]</value>
+    </variable>
+
     <!-- Which picture each card shape prefers, best first. -->
     <variable name="Kozie.Art.Poster">
         <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
         <value>$INFO[ListItem.Art(thumb)]</value>
     </variable>
+    <variable name="Kozie.Art.Person">
+        <value>$INFO[ListItem.Art(thumb)]</value>
+    </variable>
     <variable name="Kozie.Art.Wide">
+        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
         <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
         <value>$INFO[ListItem.Art(thumb)]</value>
