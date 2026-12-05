@@ -96,6 +96,7 @@ def options(section):
         out.append(_opt("helper_settings", "All Kozie Helper settings", "", "Every setting, in Kodi's settings screen."))
         out.append(_opt("kodi_settings", "Kodi settings", "", "Kodi's own settings: picture, sound, network and more."))
         out.append(_opt("addons", "Add-ons", "", "Install, update or set up add-ons."))
+        out.append(_opt("power", "Exit or power off", "", "Leave Kodi, or restart or turn off this box."))
         return out
     return []
 
@@ -166,6 +167,8 @@ def run(key):
         xbmc.executebuiltin("ActivateWindow(settings)")
     elif key == "addons":
         xbmc.executebuiltin("ActivateWindow(addonbrowser)")
+    elif key == "power":
+        xbmc.executebuiltin("ActivateWindow(shutdownmenu)")
 
 
 class Hub(xbmcgui.WindowXMLDialog):

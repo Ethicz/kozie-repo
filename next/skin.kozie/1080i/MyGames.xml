@@ -10,6 +10,7 @@
     <controls>
         <include content="Kozie.Plain.Browse">
             <param name="count" value="$LOCALIZE[31152]"/>
+            <param name="one" value="$LOCALIZE[31191]"/>
         </include>
     </controls>
 </window>

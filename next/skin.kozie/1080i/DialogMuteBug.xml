@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Shown while Kodi's sound is muted: a small panel at the top right, a crossed-out speaker.
+-->
+<window type="dialog">
+    <visible>Player.Muted</visible>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <control type="group">
+            <left>Kozie.Volume.MuteLeft</left>
+            <top>Kozie.Volume.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Volume.MuteW"/>
+                <param name="h" value="Kozie.Volume.H"/>
+            </include>
+            <control type="label">
+                <width>Kozie.Volume.IconW</width>
+                <height>Kozie.Volume.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Red</textcolor>
+                <label>&#xf6a9;</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Volume.IconW</left>
+                <width>Kozie.Volume.IconW</width>
+                <height>Kozie.Volume.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$LOCALIZE[31189]</label>
+            </control>
+        </control>
+    </controls>
+</window>

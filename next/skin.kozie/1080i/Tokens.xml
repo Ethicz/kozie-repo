@@ -290,6 +290,56 @@
     <constant name="Kozie.Files.Label2Left">600</constant>
     <constant name="Kozie.Files.Label2W">176</constant>
 
+    <!-- System information (SettingsSystemInfo.xml): the section's lines, version at the foot. -->
+    <constant name="Kozie.SysInfo.LinesTop">350</constant>
+    <constant name="Kozie.SysInfo.LineH">52</constant>
+    <constant name="Kozie.SysInfo.LinesH">624</constant>
+    <constant name="Kozie.SysInfo.VersionTop">980</constant>
+    <constant name="Kozie.SysInfo.VersionH">40</constant>
+    <!-- Profiles (SettingsProfile.xml): people left, the two choices right. -->
+    <constant name="Kozie.People.W">980</constant>
+    <constant name="Kozie.People.LabelW">700</constant>
+    <constant name="Kozie.People.Label2Left">716</constant>
+    <constant name="Kozie.People.Label2W">240</constant>
+    <constant name="Kozie.People.OptionsLeft">1200</constant>
+    <constant name="Kozie.People.OptionsW">650</constant>
+    <constant name="Kozie.People.SwitchLeft">556</constant>
+    <!-- Event log (EventLog.xml): the list is wide, Kodi's buttons top right. -->
+    <constant name="Kozie.Events.LevelW">300</constant>
+    <constant name="Kozie.Events.HigherW">440</constant>
+    <constant name="Kozie.Events.SwitchLeft">352</constant>
+    <!-- Subtitle search (DialogSubtitles.xml): a sheet with the results and Search by name. -->
+    <constant name="Kozie.Subs.StatusTop">110</constant>
+    <constant name="Kozie.Subs.ServicesTop">160</constant>
+    <constant name="Kozie.Subs.ServicesH">48</constant>
+    <constant name="Kozie.Subs.ServiceW">200</constant>
+    <constant name="Kozie.Subs.ListTop">228</constant>
+    <constant name="Kozie.Subs.ListH">624</constant>
+    <constant name="Kozie.Subs.ExistTop">864</constant>
+    <constant name="Kozie.Subs.ExistH">40</constant>
+    <constant name="Kozie.Subs.ButtonW">300</constant>
+    <constant name="Kozie.Subs.NameTop">8</constant>
+    <constant name="Kozie.Subs.NameH">36</constant>
+    <constant name="Kozie.Subs.FileTop">42</constant>
+    <constant name="Kozie.Subs.FileH">28</constant>
+    <constant name="Kozie.Subs.TextW">460</constant>
+    <constant name="Kozie.Subs.NoteLeft">484</constant>
+    <constant name="Kozie.Subs.NoteW">112</constant>
+    <!-- Volume (DialogVolumeBar.xml, DialogMuteBug.xml): a small panel at the top right. -->
+    <constant name="Kozie.Volume.Left">1424</constant>
+    <constant name="Kozie.Volume.Top">48</constant>
+    <constant name="Kozie.Volume.W">400</constant>
+    <constant name="Kozie.Volume.H">80</constant>
+    <constant name="Kozie.Volume.IconW">80</constant>
+    <constant name="Kozie.Volume.BarLeft">80</constant>
+    <constant name="Kozie.Volume.BarTop">36</constant>
+    <constant name="Kozie.Volume.BarW">288</constant>
+    <constant name="Kozie.Volume.BarH">8</constant>
+    <constant name="Kozie.Volume.MuteW">200</constant>
+    <constant name="Kozie.Volume.MuteLeft">1624</constant>
+    <!-- Mouse pointer (Pointer.xml). -->
+    <constant name="Kozie.Pointer">40</constant>
+
     <!-- Browse grid: the page title, a count, then posters eight across. -->
     <constant name="Kozie.Grid.TitleTop">56</constant>
     <constant name="Kozie.Grid.TitleH">80</constant>

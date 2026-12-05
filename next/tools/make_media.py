@@ -95,6 +95,21 @@ def slider_knob():
     return img.resize((KNOB, KNOB), Image.LANCZOS)
 
 
+def pointer():
+    """The mouse pointer: a white arrow with a dark edge, readable over any picture."""
+    fill, rim = palette("Text", "Ground")
+    size = 40 * SCALE
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    arrow = [(0.12, 0.06), (0.12, 0.82), (0.32, 0.64), (0.46, 0.94), (0.58, 0.89),
+             (0.45, 0.6), (0.72, 0.6)]
+    pts = [(x * size, y * size) for x, y in arrow]
+    d.polygon(pts, fill=rim)
+    inner = [(x + (0.035 if x < 0.4 else -0.03), y + (0.05 if y < 0.5 else -0.02)) for x, y in arrow]
+    d.polygon([(x * size, y * size) for x, y in inner], fill=fill)
+    return img.resize((40, 40), Image.LANCZOS)
+
+
 def chevron(pointing):
     """A small open arrow, < or >, for option pickers (tinted in the skin)."""
     size, w = 32 * SCALE, 4 * SCALE
@@ -181,6 +196,7 @@ def main():
     switch(False).save(OUT / "switch-off.png")
     slider_track().save(OUT / "slider.png")                        # settings slider: a thin pill, ends kept
     slider_knob().save(OUT / "slider-knob.png")                    # its knob
+    pointer().save(OUT / "pointer.png")                            # mouse pointer (Pointer.xml)
     chevron("left").save(OUT / "chevron-left.png")
     chevron("right").save(OUT / "chevron-right.png")
     for name, (char, colour) in NOTE_ICONS.items():

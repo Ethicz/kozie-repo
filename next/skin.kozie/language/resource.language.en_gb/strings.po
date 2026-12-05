@@ -377,3 +377,91 @@ msgstr ""
 msgctxt "#31160"
 msgid "Add to list"
 msgstr ""
+
+msgctxt "#31170"
+msgid "Summary"
+msgstr ""
+
+msgctxt "#31171"
+msgid "Storage"
+msgstr ""
+
+msgctxt "#31172"
+msgid "Network"
+msgstr ""
+
+msgctxt "#31173"
+msgid "Video"
+msgstr ""
+
+msgctxt "#31174"
+msgid "Hardware"
+msgstr ""
+
+msgctxt "#31175"
+msgid "Live TV"
+msgstr ""
+
+msgctxt "#31176"
+msgid "Privacy policy"
+msgstr ""
+
+msgctxt "#31177"
+msgid "Ask who's watching at start"
+msgstr ""
+
+msgctxt "#31178"
+msgid "Start as"
+msgstr ""
+
+msgctxt "#31179"
+msgid "Clear"
+msgstr ""
+
+msgctxt "#31180"
+msgid "Power"
+msgstr ""
+
+msgctxt "#31181"
+msgid "Exit Kodi"
+msgstr ""
+
+msgctxt "#31182"
+msgid "Power off"
+msgstr ""
+
+msgctxt "#31183"
+msgid "Restart"
+msgstr ""
+
+msgctxt "#31184"
+msgid "Sleep"
+msgstr ""
+
+msgctxt "#31185"
+msgid "Hibernate"
+msgstr ""
+
+msgctxt "#31186"
+msgid "Search by name"
+msgstr ""
+
+msgctxt "#31187"
+msgid "This video already has subtitles"
+msgstr ""
+
+msgctxt "#31188"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#31189"
+msgid "Muted"
+msgstr ""
+
+msgctxt "#31190"
+msgid "add-on"
+msgstr ""
+
+msgctxt "#31191"
+msgid "item"
+msgstr ""

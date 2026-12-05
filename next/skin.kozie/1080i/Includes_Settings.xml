@@ -173,4 +173,23 @@
             </control>
         </definition>
     </include>
+
+    <!-- A category tile on a Kodi page's left (System information): Kozie Settings' section look. -->
+    <include name="Kozie.Page.Category">
+        <param name="id"/>
+        <param name="label"/>
+        <param name="visible">true</param>
+        <definition>
+            <control type="button" id="$PARAM[id]">
+                <width>Kozie.Settings.MenuW</width>
+                <height>Kozie.Settings.ItemH</height>
+                <align>left</align>
+                <font>Kozie.Title</font>
+                <textoffsetx>Kozie.Settings.MenuTextLeft</textoffsetx>
+                <label>$PARAM[label]</label>
+                <include>Kozie.Button.Look</include>
+                <visible>$PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
 </includes>
