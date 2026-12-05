@@ -25,9 +25,7 @@
     <constant name="Kozie.Rail.MarkerH">36</constant>
     <constant name="Kozie.Rail.LabelLeft">110</constant>
     <constant name="Kozie.Rail.LabelW">230</constant>
-    <constant name="Kozie.Rail.OpenLeft">16</constant>
     <constant name="Kozie.Rail.OpenW">374</constant>
-    <constant name="Kozie.Rail.OpenH">1048</constant>
     <constant name="Kozie.Rail.Mark">56</constant>
     <constant name="Kozie.Rail.MarkLeft">42</constant>
     <constant name="Kozie.Rail.MarkTop">40</constant>

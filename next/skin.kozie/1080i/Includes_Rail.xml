@@ -5,9 +5,9 @@
           current  which page this is: search, home, movies, tv (none on the browse grid)
           content  id to return to with Right or Back on Home (the page's rows or grid)
           back     what Back does on the rail: Home closes it, other pages go Home
-        A strip of icons until it has focus; then it opens as a floating panel with labels and
-        the Kozie wordmark, over the dimmed page. Focus is a white tile; the page you are on a
-        raised tile with a red bar on its left edge (red's one job here).
+        A strip of icons until it has focus; then the strip widens to show labels and the
+        page darkens beyond it (no floating panel: Jimmy, 4 Dec). Focus is a white tile; the page
+        you are on a raised tile with a red bar on its left edge (red's one job here).
         Pages switch in place (ReplaceWindow), so Back never walks a trail of pages.
     -->
     <include name="Kozie.Rail">
@@ -21,38 +21,20 @@
                 <height>Kozie.Screen.H</height>
                 <texture colordiffuse="Kozie.Rail">kozie/white.png</texture>
             </control>
-            <!-- Open: the page dims and the menu floats over it as a panel. -->
+            <!-- Open: the strip widens to hold the labels and the page darkens beyond it. -->
             <control type="group">
                 <visible>Control.HasFocus(9000)</visible>
                 <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
                 <control type="image">
+                    <width>Kozie.Rail.OpenW</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Rail">kozie/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>Kozie.Rail.OpenW</left>
                     <width>Kozie.Screen.W</width>
                     <height>Kozie.Screen.H</height>
-                    <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>Kozie.Rail.OpenLeft</left>
-                    <top>Kozie.Rail.OpenLeft</top>
-                    <width>Kozie.Rail.OpenW</width>
-                    <height>Kozie.Rail.OpenH</height>
-                    <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Surface">kozie/sheet.png</texture>
-                </control>
-                <control type="image">
-                    <left>Kozie.Rail.OpenLeft</left>
-                    <top>Kozie.Rail.OpenLeft</top>
-                    <width>Kozie.Rail.OpenW</width>
-                    <height>Kozie.Rail.OpenH</height>
-                    <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Edge">kozie/sheet-edge.png</texture>
-                </control>
-                <control type="label">
-                    <left>Kozie.Rail.WordLeft</left>
-                    <top>Kozie.Rail.MarkTop</top>
-                    <width>Kozie.Rail.WordW</width>
-                    <height>Kozie.Rail.Mark</height>
-                    <aligny>center</aligny>
-                    <font>Kozie.Heading</font>
-                    <textcolor>Kozie.Text</textcolor>
-                    <label>Kozie</label>
+                    <texture colordiffuse="Kozie.Scrim">kozie/fade-left.png</texture>
                 </control>
             </control>
             <control type="image">

@@ -78,7 +78,8 @@ These are the review rules. A change that breaks one doesn't merge.
   a skin file of the same name), or switched to Kodi's list by Kozie Helper where they allow it.
 - Every pop-up is a floating panel with rounded corners and a thin edge, never edge to edge: lists
   and menus on the right, the keyboard along the bottom with results visible above, messages in
-  the middle. The side menu opens as a floating panel too, with the Kozie wordmark.
+  the middle. The side menu is not a floating panel (Jimmy, 4 Dec: the package only showed it as
+  an example): its strip widens in place to show the labels and the page darkens beyond it.
 - Kozie Settings is one screen (Kozie Helper's window, restyled to the new tokens).
 - Light on memory: no blur, no preloading off-screen cards, one background image at a time.
 
@@ -232,8 +233,8 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
 Jimmy sent a 30-screen design package ("Kozie Premium UI") and asked for it, but better. Done
 across Kozie Next and the Seren theme:
 - New palette and Inter Display type (see Fixed decisions); Outfit and the old Inter removed.
-- Side menu: a floating panel with the wordmark when open; the page you are on keeps a raised
-  tile and a red bar.
+- Side menu: the page you are on keeps a raised tile and a red bar. (A floating open state from
+  the package was tried and dropped: Jimmy only meant it as an example.)
 - Home hero: red kind label, bold uppercase title when there is no logo art, 1h 52m runtimes.
   Continue Watching cards carry the episode or film name along the bottom.
 - Every pop-up (keyboard, yes/no, lists, source picker, options, number pad, reader,
