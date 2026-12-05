@@ -18,3 +18,18 @@ Shared parts: Kozie.Form and its templates, Kozie.Hub.Tile, Kozie.Addon.Row, Koz
 Kozie.Profile (all in Includes_Form.xml). Settings switches, the slider track and knob are drawn
 by tools/make_media.py; the switch and knob take their colours from colors/defaults.xml, because
 Kodi draws those controls untinted.
+
+## The rest of Kodi's screens
+
+| Screen | File | What it is |
+|---|---|---|
+| System information | SettingsSystemInfo.xml | Sections on the left (Summary, Storage, Network, Video, Hardware, Live TV when a TV add-on is on, Privacy policy); the section's lines on the right; version at the foot. |
+| Profiles | SettingsProfile.xml | The people on the box and Add profile; on the right, "Ask who's watching at start" and "Start as" with who it is. |
+| Event log | EventLog.xml | The plain list; Clear, Level and "Show higher levels" top right. |
+| Power | DialogButtonMenu.xml | A sheet: Exit Kodi, then Power off, Restart, Sleep, Hibernate when the box supports each. Also Kozie Settings > More > Exit or power off. |
+| Subtitle search | DialogSubtitles.xml | A sheet: the service, what it is doing, the services as chips, results (language, file name, SDH), Search by name. |
+| Volume and muted | DialogVolumeBar.xml, DialogMuteBug.xml | A small panel top right: speaker and a red bar, grey while muted. |
+| Mouse pointer | Pointer.xml | One white arrow with a dark edge (media/kozie/pointer.png, drawn by tools/make_media.py). |
+| Favourites | MyFavourites.xml | The plain list, titled Favourites. |
+| Configure skin | SkinSettings.xml | Steps back and opens Kozie Settings. |
+

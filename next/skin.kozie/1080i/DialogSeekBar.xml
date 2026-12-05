@@ -5,7 +5,7 @@
     Layout: next/screens/player.md.
 -->
 <window>
-    <visible>Window.IsVisible(fullscreenvideo) + ![Window.IsVisible(videoosd) | Window.IsVisible(videobookmarks)] + [Player.Paused | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding] + !Player.Caching</visible>
+    <visible>Window.IsVisible(fullscreenvideo) + ![Window.IsVisible(videoosd) | Window.IsVisible(videobookmarks) | Window.IsVisible(subtitlesearch) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdvideosettings)] + [Player.Paused | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding] + !Player.Caching</visible>
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>

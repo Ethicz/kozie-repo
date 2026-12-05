@@ -250,6 +250,13 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
 - Slider: a thin track with round ends that meets its knob; the knob has a dark rim so it shows
   on the white focused row too (Jimmy, 4 Dec: "make sure the settings slider radius is connected").
 - Not checked on the test copy: Music, Pictures and Games (nothing there to browse).
+- The rest of Kodi's screens (5 Dec, "Fix all the holes"): System information, Profiles and
+  Event log as settings-style pages; a Power sheet (Exit Kodi, and power off, restart, sleep,
+  hibernate when the box can), also in Kozie Settings > More as "Exit or power off"; the subtitle
+  search sheet (a4kSubtitles); a volume panel top right (grey bar while muted) and a muted
+  marker; a mouse pointer; Favourites in the plain list; Kodi's "Configure skin" steps back and
+  opens Kozie Settings. Counts say "1 item". The paused seek bar no longer sits over the
+  player's sheets. Live TV in System information shows only with a TV add-on.
 
 **M4, built (4 Dec 2026, night), waiting on a TV check** (next/screens/player.md):
 - Player controls: show and episode (or year) and the chapter top left, clock and "Ends at" top
