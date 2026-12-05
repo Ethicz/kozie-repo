@@ -1,8 +1,8 @@
 # Lists and menus (DialogSelect.xml, DialogContextMenu.xml)
 
-Every "choose one" and the options menu share one shape: a sheet that slides in from the right,
+Every "choose one" and the options menu share one shape: a floating panel that slides in from the right,
 full height, with the page still visible on the left (its left edge fades into the page). The
-keyboard's sheet comes up from the bottom; lists and menus come from the side.
+keyboard's panel comes up from the bottom; lists and menus come from the side.
 
 ```
  0                                  840   1160                              1920
@@ -27,9 +27,9 @@ Pick from a list (Kodi's select dialog, used by Kodi and every add-on):
   buttons. Back cancels.
 
 Options menu (hold OK on a poster):
-- The same sheet, headed "Options", Kodi's or the add-on's choices as dark rows.
+- The same panel, headed "Options", Kodi's or the add-on's choices as dark rows.
 - No background image with Kodi's id 999 on purpose: with it, Kodi moves the menu next to the
-  poster; without it the sheet stays on the right.
+  poster; without it the panel stays on the right.
 - From inside the menu Kodi can't see the poster's title, so the heading is always "Options".
 
 Add-ons that draw their own screens (some source pickers): Kodi uses a skin's file of the same

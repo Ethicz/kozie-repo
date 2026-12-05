@@ -18,11 +18,10 @@
         <control type="group">
             <left>Kozie.Numeric.Left</left>
             <top>Kozie.Numeric.Top</top>
-            <control type="image">
-                <width>Kozie.Numeric.W</width>
-                <height>Kozie.Numeric.H</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
-            </control>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Numeric.W"/>
+                <param name="h" value="Kozie.Numeric.H"/>
+            </include>
             <control type="label" id="1">
                 <left>Kozie.Dialog.Inset</left>
                 <top>Kozie.Dialog.Inset</top>
@@ -35,20 +34,22 @@
             <control type="group">
                 <left>Kozie.Dialog.Inset</left>
                 <top>Kozie.Numeric.DisplayTop</top>
+                <!-- One field across the pad; the arrows sit inside its ends, plain until focused. -->
+                <control type="image">
+                    <width>Kozie.Numeric.InnerW</width>
+                    <height>Kozie.Numeric.DisplayH</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                </control>
                 <control type="button" id="20">
                     <width>Kozie.Key.W</width>
                     <height>Kozie.Numeric.DisplayH</height>
                     <label>&#xf053;</label>
                     <font>Kozie.Icon</font>
+                    <texturenofocus/>
+                    <textcolor>Kozie.TextDim</textcolor>
                     <include>Kozie.Button.Look</include>
                     <onright>22</onright>
                     <ondown>11</ondown>
-                </control>
-                <control type="image">
-                    <left>Kozie.Numeric.DisplayLeft</left>
-                    <width>Kozie.Numeric.DisplayW</width>
-                    <height>Kozie.Numeric.DisplayH</height>
-                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
                 </control>
                 <control type="label" id="4">
                     <left>Kozie.Numeric.DisplayLeft</left>
@@ -65,6 +66,8 @@
                     <height>Kozie.Numeric.DisplayH</height>
                     <label>&#xf054;</label>
                     <font>Kozie.Icon</font>
+                    <texturenofocus/>
+                    <textcolor>Kozie.TextDim</textcolor>
                     <include>Kozie.Button.Look</include>
                     <onleft>20</onleft>
                     <ondown>13</ondown>

@@ -14,11 +14,10 @@
     <controls>
         <control type="group">
             <animation effect="slide" end="0,Kozie.Note.Below" time="Kozie.Time.Move" tween="cubic" easing="out" condition="Window.IsVisible(extendedprogressdialog)">Conditional</animation>
-            <control type="image">
-                <width>Kozie.Toast.W</width>
-                <height>Kozie.Note.H</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
-            </control>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Toast.W"/>
+                <param name="h" value="Kozie.Note.H"/>
+            </include>
             <control type="image" id="400">
                 <left>Kozie.Toast.Inset</left>
                 <top>Kozie.Toast.Inset</top>

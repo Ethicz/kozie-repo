@@ -15,6 +15,7 @@
                 <param name="label" value="$LOCALIZE[31010]"/>
                 <param name="path" value="plugin://plugin.video.themoviedb.helper/?info=sync_currentlywatching&amp;tmdb_type=both"/>
                 <param name="card" value="Wide"/>
+                <param name="title" value="true"/>
             </include>
             <include content="Kozie.Row">
                 <param name="id" value="5102"/>

@@ -7,12 +7,15 @@
           focused  condition for the white ring; a list's focusedlayout passes "this list
                    has focus", since Kodi draws the selected card even in a list without it
           caption  true to print the title over the picture (genre tiles)
+          title    true to print the title along the bottom, over a soft shade (Continue
+                   Watching: stills carry no title of their own)
     -->
     <include name="Kozie.Card">
         <param name="card"/>
         <param name="art"/>
         <param name="focused">false</param>
         <param name="caption">false</param>
+        <param name="title">false</param>
         <definition>
             <!-- Shown until the picture loads, and for titles that have none. -->
             <control type="image">
@@ -27,7 +30,7 @@
                 <align>center</align>
                 <aligny>center</aligny>
                 <wrapmultiline>true</wrapmultiline>
-                <font>Kozie.Heading</font>
+                <font>Kozie.Title</font>
                 <textcolor>Kozie.Text</textcolor>
                 <label>$INFO[ListItem.Label]</label>
                 <visible>!$PARAM[caption]</visible>
@@ -52,9 +55,29 @@
                     <textoffsetx>Kozie.Card.Inset</textoffsetx>
                     <align>center</align>
                     <aligny>center</aligny>
-                    <font>Kozie.Heading</font>
+                    <font>Kozie.Title</font>
                     <textcolor>Kozie.Text</textcolor>
                     <label>$INFO[ListItem.Label]</label>
+                </control>
+            </control>
+            <control type="group">
+                <visible>$PARAM[title]</visible>
+                <control type="image">
+                    <top>Kozie.Card.$PARAM[card].ShadeTop</top>
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.$PARAM[card].ShadeH</height>
+                    <texture colordiffuse="Kozie.Scrim">kozie/fade-bottom.png</texture>
+                </control>
+                <control type="label">
+                    <top>Kozie.Card.$PARAM[card].TitleTop</top>
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.TitleH</height>
+                    <textoffsetx>Kozie.Card.Inset</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Title</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$VAR[Kozie.Card.Title]</label>
                 </control>
             </control>
             <!-- How far into a title she is. Hidden until it has been started. -->
@@ -76,6 +99,12 @@
             </control>
         </definition>
     </include>
+
+    <!-- A card's own title: an episode reads as its show. -->
+    <variable name="Kozie.Card.Title">
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
+        <value>$INFO[ListItem.Title]</value>
+    </variable>
 
     <!-- Which picture each card shape prefers, best first. -->
     <variable name="Kozie.Art.Poster">

@@ -5,8 +5,9 @@
           current  which page this is: search, home, movies, tv (none on the browse grid)
           content  id to return to with Right or Back on Home (the page's rows or grid)
           back     what Back does on the rail: Home closes it, other pages go Home
-        Icons only until it has focus; then it widens, shows labels and darkens the page.
-        Focus is a white tile; the page you are on a soft one. Red is kept for accents.
+        A strip of icons until it has focus; then it opens as a floating panel with labels and
+        the Kozie wordmark, over the dimmed page. Focus is a white tile; the page you are on a
+        raised tile with a red bar on its left edge (red's one job here).
         Pages switch in place (ReplaceWindow), so Back never walks a trail of pages.
     -->
     <include name="Kozie.Rail">
@@ -14,17 +15,45 @@
         <param name="content">5000</param>
         <param name="back">ReplaceWindow(home)</param>
         <definition>
+            <!-- The strip, always there. -->
             <control type="image">
                 <width>Kozie.Rail.W</width>
                 <height>Kozie.Screen.H</height>
-                <texture colordiffuse="Kozie.Scrim">kozie/fade-left.png</texture>
+                <texture colordiffuse="Kozie.Rail">kozie/white.png</texture>
             </control>
-            <control type="image">
-                <width>Kozie.Screen.W</width>
-                <height>Kozie.Screen.H</height>
-                <texture colordiffuse="Kozie.Scrim">kozie/fade-left.png</texture>
+            <!-- Open: the page dims and the menu floats over it as a panel. -->
+            <control type="group">
                 <visible>Control.HasFocus(9000)</visible>
                 <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+                <control type="image">
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>Kozie.Rail.OpenLeft</left>
+                    <top>Kozie.Rail.OpenLeft</top>
+                    <width>Kozie.Rail.OpenW</width>
+                    <height>Kozie.Rail.OpenH</height>
+                    <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Surface">kozie/sheet.png</texture>
+                </control>
+                <control type="image">
+                    <left>Kozie.Rail.OpenLeft</left>
+                    <top>Kozie.Rail.OpenLeft</top>
+                    <width>Kozie.Rail.OpenW</width>
+                    <height>Kozie.Rail.OpenH</height>
+                    <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Edge">kozie/sheet-edge.png</texture>
+                </control>
+                <control type="label">
+                    <left>Kozie.Rail.WordLeft</left>
+                    <top>Kozie.Rail.MarkTop</top>
+                    <width>Kozie.Rail.WordW</width>
+                    <height>Kozie.Rail.Mark</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Heading</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>Kozie</label>
+                </control>
             </control>
             <control type="image">
                 <left>Kozie.Rail.MarkLeft</left>
@@ -97,74 +126,105 @@
         </definition>
     </include>
 
-    <!-- One rail item: a tile behind the icon, and the label beside it while the rail is open. -->
+    <!-- One rail item: a tile behind the icon (wide while the menu is open), the label beside it
+         while open, and the red bar on the page you are on. -->
     <include name="Kozie.Rail.Item">
         <param name="current"/>
         <param name="focused">false</param>
         <definition>
-            <control type="image">
+            <control type="group">
                 <left>Kozie.Rail.TileLeft</left>
                 <top>Kozie.Rail.TileTop</top>
-                <width>Kozie.Rail.Tile</width>
-                <height>Kozie.Rail.Tile</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
-                <visible>$PARAM[focused]</visible>
-            </control>
-            <control type="image">
-                <left>Kozie.Rail.TileLeft</left>
-                <top>Kozie.Rail.TileTop</top>
-                <width>Kozie.Rail.Tile</width>
-                <height>Kozie.Rail.Tile</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
-                <visible>!$PARAM[focused] + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
-            </control>
-            <!-- Icon: dark on the focus tile, white on the page you are on, dim elsewhere. -->
-            <control type="label">
-                <left>Kozie.Rail.TileLeft</left>
-                <top>Kozie.Rail.TileTop</top>
-                <width>Kozie.Rail.Tile</width>
-                <height>Kozie.Rail.Tile</height>
-                <align>center</align>
-                <aligny>center</aligny>
-                <font>Kozie.Icon</font>
-                <textcolor>Kozie.Ground</textcolor>
-                <label>$INFO[ListItem.Property(glyph)]</label>
-                <visible>$PARAM[focused]</visible>
-            </control>
-            <control type="label">
-                <left>Kozie.Rail.TileLeft</left>
-                <top>Kozie.Rail.TileTop</top>
-                <width>Kozie.Rail.Tile</width>
-                <height>Kozie.Rail.Tile</height>
-                <align>center</align>
-                <aligny>center</aligny>
-                <font>Kozie.Icon</font>
-                <textcolor>Kozie.Text</textcolor>
-                <label>$INFO[ListItem.Property(glyph)]</label>
-                <visible>!$PARAM[focused] + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
-            </control>
-            <control type="label">
-                <left>Kozie.Rail.TileLeft</left>
-                <top>Kozie.Rail.TileTop</top>
-                <width>Kozie.Rail.Tile</width>
-                <height>Kozie.Rail.Tile</height>
-                <align>center</align>
-                <aligny>center</aligny>
-                <font>Kozie.Icon</font>
-                <textcolor>Kozie.TextDim</textcolor>
-                <label>$INFO[ListItem.Property(glyph)]</label>
-                <visible>!$PARAM[focused] + !String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
-            </control>
-            <control type="label">
-                <left>Kozie.Rail.W</left>
-                <width>Kozie.Rail.LabelW</width>
-                <height>Kozie.Rail.ItemH</height>
-                <aligny>center</aligny>
-                <font>Kozie.Heading</font>
-                <textcolor>Kozie.Text</textcolor>
-                <label>$INFO[ListItem.Label]</label>
-                <visible>Control.HasFocus(9000)</visible>
-                <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+                <control type="image">
+                    <width>Kozie.Rail.TileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                    <visible>!Control.HasFocus(9000) + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                </control>
+                <control type="image">
+                    <width>Kozie.Rail.OpenTileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                    <visible>Control.HasFocus(9000) + !$PARAM[focused] + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                </control>
+                <control type="image">
+                    <width>Kozie.Rail.OpenTileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                    <visible>$PARAM[focused]</visible>
+                </control>
+                <control type="image">
+                    <top>Kozie.Rail.MarkerTop</top>
+                    <width>Kozie.Rail.Marker</width>
+                    <height>Kozie.Rail.MarkerH</height>
+                    <texture colordiffuse="Kozie.Red">kozie/panel.png</texture>
+                    <visible>String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                </control>
+                <!-- Icon: dark on the focus tile, white on the page you are on, dim elsewhere. -->
+                <control type="label">
+                    <width>Kozie.Rail.TileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>Kozie.Ground</textcolor>
+                    <label>$INFO[ListItem.Property(glyph)]</label>
+                    <visible>$PARAM[focused]</visible>
+                </control>
+                <control type="label">
+                    <width>Kozie.Rail.TileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[ListItem.Property(glyph)]</label>
+                    <visible>!$PARAM[focused] + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                </control>
+                <control type="label">
+                    <width>Kozie.Rail.TileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$INFO[ListItem.Property(glyph)]</label>
+                    <visible>!$PARAM[focused] + !String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                </control>
+                <control type="group">
+                    <visible>Control.HasFocus(9000)</visible>
+                    <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+                    <control type="label">
+                        <left>Kozie.Rail.LabelLeft</left>
+                        <width>Kozie.Rail.LabelW</width>
+                        <height>Kozie.Rail.TileH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Body</font>
+                        <textcolor>Kozie.Ground</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>$PARAM[focused]</visible>
+                    </control>
+                    <control type="label">
+                        <left>Kozie.Rail.LabelLeft</left>
+                        <width>Kozie.Rail.LabelW</width>
+                        <height>Kozie.Rail.TileH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Button</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!$PARAM[focused] + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                    </control>
+                    <control type="label">
+                        <left>Kozie.Rail.LabelLeft</left>
+                        <width>Kozie.Rail.LabelW</width>
+                        <height>Kozie.Rail.TileH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Body</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!$PARAM[focused] + !String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                    </control>
+                </control>
             </control>
         </definition>
     </include>

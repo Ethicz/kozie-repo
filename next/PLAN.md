@@ -39,7 +39,7 @@ These are the review rules. A change that breaks one doesn't merge.
 
 ## Fixed decisions (carried over, not reopened)
 
-- Netflix-style: warm near-black background (#0B0709), red brand (#F20D30), left icon rail with Kozie
+- Netflix-style: cool near-black background (#0B0D10), red brand (#E62E42), left icon rail with Kozie
   logo, rows of cards, big title art on Home and title pages. Kozie branding and icons, tagline
   "Make yourself comfortable." Visual reference: Jimmy's "Kozie Skin Concept" design canvas
   (https://claude.ai/artifact/JHfy8Kk9T3WBMAyvQAiHBF): rail, Home, Search, title pages, player,
@@ -48,7 +48,11 @@ These are the review rules. A change that breaks one doesn't merge.
   Search, darkening to the left and bottom as in the concept (Jimmy, 4 Dec).
 - Red is an accent, not a highlight: the logo, progress bars, small markers. Focus is white; the
   page you are on is a soft white tile. No red tiles, glows or red focus states (Jimmy, 4 Dec).
-- Type: Outfit for headings and buttons, Inter for reading text.
+- Design system (Jimmy, 4 Dec, from the "Kozie Premium UI" package, "like this but even better"):
+  Inter Display throughout (Bold 84 hero titles, SemiBold 56/44/34/30 headings, titles and buttons,
+  Regular 30 body, 26 small text); surfaces #1B1E23 with a #30343B edge; text #F6F6F7, dim #B1B4BC;
+  10 px corners on tiles and buttons, 24 px on floating panels. A red kind label (SERIES, MOVIE)
+  above the hero title; runtime as 1h 52m.
 - Remote first, touch never hurts it. Rail moves on Up/Down, opens on OK/Right. Back never asks.
   Hold Back goes Home. No sub-menus.
 - Home rows: Continue Watching, Top 10 TV, Trending Now, Top 10 Movies, New Episodes, K-Dramas, Movie
@@ -64,7 +68,7 @@ These are the review rules. A change that breaks one doesn't merge.
 - Buttons: every button, the player's included, is a rounded rectangle with the same slight
   rounding as the cards (8 px corners at 1080p). One corner radius for cards, buttons and
   panels; one button include, one shape.
-- Buttons are flat (Jimmy, 4 Dec evening, after trying glass): a solid warm dark grey tile at
+- Buttons are flat (Jimmy, 4 Dec evening, after trying glass): a solid dark grey tile at
   rest, solid white with dark text under focus, a lighter tile for the main action (Done). No
   gradients, no shine.
 - Backspace is called Backspace, not Delete (Jimmy, 4 Dec).
@@ -72,7 +76,9 @@ These are the review rules. A change that breaks one doesn't merge.
 - One look for add-ons (Jimmy, 4 Dec): every add-on that uses Kodi's pop-ups gets Kozie's; one
   source picker for all of them; add-ons with their own screens restyled one by one (Kodi uses
   a skin file of the same name), or switched to Kodi's list by Kozie Helper where they allow it.
-- Lists and menus are a sheet from the right; typing is a sheet from the bottom.
+- Every pop-up is a floating panel with rounded corners and a thin edge, never edge to edge: lists
+  and menus on the right, the keyboard along the bottom with results visible above, messages in
+  the middle. The side menu opens as a floating panel too, with the Kozie wordmark.
 - Kozie Settings is one screen (Kozie Helper's window, restyled to the new tokens).
 - Light on memory: no blur, no preloading off-screen cards, one background image at a time.
 
@@ -126,7 +132,7 @@ shared layout in M6 instead of bespoke screens.
 **M2, built (4 Dec 2026), waiting on a TV check:**
 - Movies and TV Shows pages (Home layout, own rows), browse grid (Kodi's Videos window: genre
   tiles, My List, any folder), rail in the concept's shape (mark on top; Search, Home, Movies, TV
-  Shows, My List, Kozie Settings; opens on the page you are on), warm background, Outfit headings.
+  Shows, My List, Kozie Settings; opens on the page you are on), dark background, Inter Display.
 - Search (window 1103): a regular QWERTY keyboard (number row, ten straight columns, ' - &), Space,
   Backspace, Clear; results in three rows, Movies, TV Shows and People, updating live as you type, and
   trending movies and shows before you type (Jimmy asked for a regular keyboard, 4 Dec). Keys send NotifyAll to Kozie Helper
@@ -220,6 +226,28 @@ Kozie skin the same way. To look into separately; not a Kozie Next bug.
   focus back afterwards.
 - Row fades key off `System.CurrentControlID` alone (simpler than also testing the column's
   focus, and it can't misfire while the rail has focus).
+
+### 4 Dec, late: the Kozie design package applied
+
+Jimmy sent a 30-screen design package ("Kozie Premium UI") and asked for it, but better. Done
+across Kozie Next and the Seren theme:
+- New palette and Inter Display type (see Fixed decisions); Outfit and the old Inter removed.
+- Side menu: a floating panel with the wordmark when open; the page you are on keeps a raised
+  tile and a red bar.
+- Home hero: red kind label, bold uppercase title when there is no logo art, 1h 52m runtimes.
+  Continue Watching cards carry the episode or film name along the bottom.
+- Every pop-up (keyboard, yes/no, lists, source picker, options, number pad, reader,
+  notifications, progress, loading) is a floating panel.
+- Kozie Settings: wordmark, "Settings" title and rule; section tiles on the left (white for
+  focus, red bar on the open one); options as bordered cards with a white outline on focus,
+  switches for on/off and a chevron after values.
+- Search: "Search" heading above the field.
+- Seren theme 1.2.0: a floating "Choose a source" panel with the poster, and full-art screens with
+  the wordmark for finding sources, starting, and between episodes.
+- Better than the package: the open settings section and the current page keep a red marker;
+  logo art used where the package showed text; the number pad's arrows sit inside its field.
+- Screenshot pack recaptured (rig/bin/pack.sh). Rig note: TMDb can't be reached live from the
+  rig, so the browse grid shot uses a cached listing.
 
 ## Risk to watch
 

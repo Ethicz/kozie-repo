@@ -22,35 +22,29 @@
     <!-- Start on q each time, not on the last key from the previous visit. -->
     <onload>SetFocus(120)</onload>
     <animation type="WindowOpen">
-        <effect type="slide" start="0,Kozie.Keyboard.SheetH" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out"/>
+        <effect type="slide" start="0,Kozie.Keyboard.SlideH" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out"/>
     </animation>
     <animation type="WindowClose">
-        <effect type="slide" start="0,0" end="0,Kozie.Keyboard.SheetH" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
+        <effect type="slide" start="0,0" end="0,Kozie.Keyboard.SlideH" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
     </animation>
     <controls>
-        <!-- No scrim: the page above stays as it is. The sheet's top edge fades into it. -->
-        <control type="image">
-            <top>Kozie.Keyboard.FadeTop</top>
-            <width>Kozie.Screen.W</width>
-            <height>Kozie.Keyboard.FadeH</height>
-            <texture colordiffuse="Kozie.Ground">kozie/fade-bottom.png</texture>
-        </control>
-        <control type="image">
-            <top>Kozie.Keyboard.SheetTop</top>
-            <width>Kozie.Screen.W</width>
-            <height>Kozie.Keyboard.SheetH</height>
-            <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
-        </control>
+        <!-- No scrim: the page above stays as it is. The keyboard floats on its own panel. -->
         <control type="group">
             <left>Kozie.Keyboard.Left</left>
-            <top>Kozie.Keyboard.SheetTop</top>
+            <top>Kozie.Keyboard.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Keyboard.PanelW"/>
+                <param name="h" value="Kozie.Keyboard.PanelH"/>
+            </include>
+            <control type="group">
+            <left>Kozie.Keyboard.Pad</left>
             <control type="label" id="311">
                 <top>Kozie.Keyboard.HeadingTop</top>
                 <width>Kozie.Keyboard.HeadingW</width>
                 <height>Kozie.Keyboard.HeadingH</height>
                 <aligny>center</aligny>
-                <font>Kozie.Meta</font>
-                <textcolor>Kozie.TextDim</textcolor>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
             </control>
             <control type="label" id="313">
                 <left>Kozie.Keyboard.HintLeft</left>
@@ -75,7 +69,7 @@
                 <width>Kozie.Keyboard.W</width>
                 <height>Kozie.Keyboard.EditH</height>
                 <!-- Kodi reads the first of a repeated tag, so these come before the shared look. -->
-                <font>Kozie.Heading</font>
+                <font>Kozie.Title</font>
                 <align>left</align>
                 <include>Kozie.Button.Look</include>
                 <textoffsetx>Kozie.Keyboard.TextLeft</textoffsetx>
@@ -96,9 +90,10 @@
                 <ondown>8</ondown>
             </control>
             <control type="group">
+                <left>Kozie.Keyboard.KeysLeft</left>
                 <top>Kozie.Keyboard.KeysTop</top>
                 <control type="grouplist" id="400">
-                    <width>Kozie.Keyboard.W</width>
+                    <width>Kozie.Keyboard.RowsW</width>
                     <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
                     <itemgap>Kozie.Keyboard.Gap</itemgap>
@@ -126,7 +121,7 @@
                 </control>
                 <control type="grouplist" id="401">
                     <top>Kozie.Keyboard.Row1Top</top>
-                    <width>Kozie.Keyboard.W</width>
+                    <width>Kozie.Keyboard.RowsW</width>
                     <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
                     <itemgap>Kozie.Keyboard.Gap</itemgap>
@@ -154,7 +149,7 @@
                 </control>
                 <control type="grouplist" id="402">
                     <top>Kozie.Keyboard.Row2Top</top>
-                    <width>Kozie.Keyboard.W</width>
+                    <width>Kozie.Keyboard.RowsW</width>
                     <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
                     <itemgap>Kozie.Keyboard.Gap</itemgap>
@@ -193,7 +188,7 @@
                 </control>
                 <control type="grouplist" id="403">
                     <top>Kozie.Keyboard.Row3Top</top>
-                    <width>Kozie.Keyboard.W</width>
+                    <width>Kozie.Keyboard.RowsW</width>
                     <height>Kozie.Keyboard.KeyH</height>
                     <orientation>horizontal</orientation>
                     <itemgap>Kozie.Keyboard.Gap</itemgap>
@@ -236,6 +231,7 @@
                     <include>Kozie.Button.Look</include>
                     <onup>164</onup>
                 </control>
+            </control>
             </control>
         </control>
     </controls>

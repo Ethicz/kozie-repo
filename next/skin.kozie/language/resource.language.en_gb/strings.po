@@ -161,3 +161,15 @@ msgstr ""
 msgctxt "#31071"
 msgid "Settings"
 msgstr ""
+
+msgctxt "#31080"
+msgid "Movie"
+msgstr ""
+
+msgctxt "#31081"
+msgid "Series"
+msgstr ""
+
+msgctxt "#31082"
+msgid "Episode"
+msgstr ""

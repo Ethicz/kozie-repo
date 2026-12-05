@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
     Pick from a list: Kodi and add-ons use this for every "choose one" (Play with..., a source,
-    subtitles, a setting's options). A sheet slides in from the right; the page stays visible.
+    subtitles, a setting's options). A floating panel slides in from the right; the page stays visible.
     Layout notes: next/screens/lists-and-menus.md.
 
     Ids are Kodi's (xbmc/dialogs/GUIDialogSelect.cpp): 1 heading, 2 item count, 3 plain list,
@@ -14,9 +14,13 @@
     <defaultcontrol>3</defaultcontrol>
     <include>Kozie.Sheet.Motion</include>
     <controls>
-        <include>Kozie.Sheet.Back</include>
         <control type="group">
             <left>Kozie.Sheet.Left</left>
+            <top>Kozie.Sheet.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Sheet.W"/>
+                <param name="h" value="Kozie.Sheet.H"/>
+            </include>
             <control type="label" id="1">
                 <left>Kozie.Sheet.Inset</left>
                 <top>Kozie.Sheet.HeadingTop</top>
@@ -32,7 +36,7 @@
                 <width>Kozie.Sheet.InnerW</width>
                 <height>Kozie.Sheet.CountH</height>
                 <aligny>center</aligny>
-                <font>Kozie.Meta</font>
+                <font>Kozie.Body</font>
                 <textcolor>Kozie.TextDim</textcolor>
             </control>
             <control type="list" id="3">

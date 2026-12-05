@@ -11,9 +11,13 @@
     <defaultcontrol>996</defaultcontrol>
     <include>Kozie.Sheet.Motion</include>
     <controls>
-        <include>Kozie.Sheet.Back</include>
         <control type="group">
             <left>Kozie.Sheet.Left</left>
+            <top>Kozie.Sheet.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Sheet.W"/>
+                <param name="h" value="Kozie.Sheet.H"/>
+            </include>
             <control type="label">
                 <left>Kozie.Sheet.Inset</left>
                 <top>Kozie.Sheet.HeadingTop</top>
@@ -39,7 +43,7 @@
                 <top>Kozie.Sheet.ListTop</top>
                 <width>Kozie.Sheet.InnerW</width>
                 <height>Kozie.Sheet.ListH</height>
-                <itemgap>Kozie.Gap</itemgap>
+                <itemgap>Kozie.Item.Gap</itemgap>
             </control>
         </control>
     </controls>

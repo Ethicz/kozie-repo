@@ -11,11 +11,10 @@
         <control type="group">
             <left>Kozie.Busy.Left</left>
             <top>Kozie.Busy.Top</top>
-            <control type="image">
-                <width>Kozie.Busy.Size</width>
-                <height>Kozie.Busy.Size</height>
-                <texture colordiffuse="Kozie.Shade" border="Kozie.Panel.Slice">kozie/panel.png</texture>
-            </control>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Busy.Size"/>
+                <param name="h" value="Kozie.Busy.Size"/>
+            </include>
             <control type="image">
                 <left>Kozie.Busy.Inset</left>
                 <top>Kozie.Busy.Inset</top>

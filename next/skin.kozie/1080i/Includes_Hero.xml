@@ -3,7 +3,9 @@
     <!--
         Kozie.Hero: the focused title, big, at the top of the page, over its fan art filling the
         whole screen. The art darkens to the left (behind the text) and to the bottom (behind
-        the rows), as in the concept.
+        the rows). A small red word says what it is (Movie, Series, Episode); then the logo, or
+        the title in big capitals when there is no logo; year, rating, genres and running time;
+        the plot.
         It reads ListItem with no container id, which Kodi points at whichever list has
         focus. It shows only for films and shows: not for the rail (also a list) or
         genre tiles, which have nothing to feature.
@@ -30,6 +32,16 @@
                 <height>Kozie.Hero.FadeH</height>
                 <texture colordiffuse="Kozie.Ground">kozie/fade-bottom.png</texture>
             </control>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Hero.KickerTop</top>
+                <width>Kozie.Hero.TextW</width>
+                <height>Kozie.Hero.KickerH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Red</textcolor>
+                <label>[UPPERCASE]$VAR[Kozie.Hero.Kind][/UPPERCASE]</label>
+            </control>
             <control type="group">
                 <left>Kozie.Page.Left</left>
                 <top>Kozie.Hero.TextTop</top>
@@ -45,9 +57,9 @@
                     <height>Kozie.Hero.LogoH</height>
                     <aligny>bottom</aligny>
                     <wrapmultiline>true</wrapmultiline>
-                    <font>Kozie.Display</font>
+                    <font>Kozie.Hero</font>
                     <textcolor>Kozie.Text</textcolor>
-                    <label>$INFO[ListItem.Title]</label>
+                    <label>[UPPERCASE]$INFO[ListItem.Title][/UPPERCASE]</label>
                     <visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
                 </control>
             </control>
@@ -56,9 +68,9 @@
                 <top>Kozie.Hero.MetaTop</top>
                 <width>Kozie.Hero.TextW</width>
                 <height>Kozie.Hero.MetaH</height>
-                <font>Kozie.Meta</font>
+                <font>Kozie.Body</font>
                 <textcolor>Kozie.TextDim</textcolor>
-                <label>$VAR[Kozie.Hero.Meta]</label>
+                <label>$VAR[Kozie.Hero.Meta]$VAR[Kozie.Hero.Runtime]</label>
             </control>
             <control type="textbox">
                 <left>Kozie.Page.Left</left>
@@ -74,10 +86,24 @@
 
     <expression name="Kozie.Hero.HasTitle">String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)</expression>
 
-    <!-- Year, age rating and genres, joined by dots, skipping whatever is missing. -->
+    <!-- Year, age rating and genres, joined by bullets, skipping whatever is missing. The running
+         time follows in the label itself. -->
     <variable name="Kozie.Hero.Meta">
-        <value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]$INFO[ListItem.Mpaa,  ·  ]$INFO[ListItem.Genre,  ·  ]</value>
-        <value condition="!String.IsEmpty(ListItem.Mpaa)">$INFO[ListItem.Mpaa]$INFO[ListItem.Genre,  ·  ]</value>
+        <value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]$INFO[ListItem.Mpaa,  •  ]$INFO[ListItem.Genre,  •  ]</value>
+        <value condition="!String.IsEmpty(ListItem.Mpaa)">$INFO[ListItem.Mpaa]$INFO[ListItem.Genre,  •  ]</value>
         <value>$INFO[ListItem.Genre]</value>
+    </variable>
+
+    <!-- Running time: "2h 18m", or "52m" under an hour. -->
+    <variable name="Kozie.Hero.Runtime">
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Duration(mins),60)">$INFO[ListItem.Duration(h),  •  ,h]$INFO[ListItem.Duration(m), ,m]</value>
+        <value>$INFO[ListItem.Duration(mins),  •  ,m]</value>
+    </variable>
+
+    <!-- The small red word above the title: what kind of title this is. -->
+    <variable name="Kozie.Hero.Kind">
+        <value condition="String.IsEqual(ListItem.DBType,movie)">$LOCALIZE[31080]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$LOCALIZE[31082]</value>
+        <value>$LOCALIZE[31081]</value>
     </variable>
 </includes>

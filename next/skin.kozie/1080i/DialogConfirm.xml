@@ -22,11 +22,10 @@
         <control type="group">
             <left>Kozie.Dialog.Left</left>
             <top>Kozie.Dialog.Top</top>
-            <control type="image">
-                <width>Kozie.Dialog.W</width>
-                <height>Kozie.Dialog.H</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
-            </control>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Dialog.W"/>
+                <param name="h" value="Kozie.Dialog.H"/>
+            </include>
             <control type="grouplist" id="90">
                 <left>Kozie.Dialog.Inset</left>
                 <top>Kozie.Dialog.Inset</top>

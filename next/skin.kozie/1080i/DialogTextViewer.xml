@@ -18,11 +18,10 @@
         <control type="group">
             <left>Kozie.Reader.Left</left>
             <top>Kozie.Reader.Top</top>
-            <control type="image">
-                <width>Kozie.Reader.W</width>
-                <height>Kozie.Reader.H</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
-            </control>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Reader.W"/>
+                <param name="h" value="Kozie.Reader.H"/>
+            </include>
             <control type="label" id="1">
                 <left>Kozie.Sheet.Inset</left>
                 <top>Kozie.Dialog.Inset</top>

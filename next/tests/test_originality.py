@@ -33,10 +33,11 @@ KODI_ONE_WAY = {
 
 # Open-licence fonts by other authors; their licence files ship beside them.
 THIRD_PARTY_FONTS = {
-    "Inter-Regular.ttf": "Inter-OFL.txt",
-    "Inter-Bold.ttf": "Inter-OFL.txt",
+    "InterDisplay-Regular.ttf": "InterDisplay-OFL.txt",
+    "InterDisplay-Medium.ttf": "InterDisplay-OFL.txt",
+    "InterDisplay-SemiBold.ttf": "InterDisplay-OFL.txt",
+    "InterDisplay-Bold.ttf": "InterDisplay-OFL.txt",
     "fa-solid-900.ttf": "FontAwesome-OFL.txt",
-    "Outfit-SemiBold.ttf": "Outfit-OFL.txt",
 }
 
 
@@ -87,7 +88,7 @@ class NoArcticFuseFiles(unittest.TestCase):
 
     def test_images_are_ours(self):
         # make_media.py draws them all, except the Kozie mark.
-        drawn = {"white.png", "ring.png", "panel.png", "dot.png", "spinner.png", "switch.png", "knob.png",
+        drawn = {"white.png", "ring.png", "panel.png", "tile-edge.png", "sheet.png", "sheet-edge.png", "dot.png", "spinner.png", "switch.png", "knob.png",
                  "fade-left.png", "fade-bottom.png"}
         drawn |= {f"mask-{card}.png" for card in ("Poster", "Wide", "Tile")}
         drawn |= {"DefaultIconInfo.png", "DefaultIconWarning.png", "DefaultIconError.png"}

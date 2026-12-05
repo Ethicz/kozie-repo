@@ -17,8 +17,10 @@ MEDIA = OUT.parent
 ICON_FONT = Path(__file__).resolve().parents[1] / "skin.kozie" / "fonts" / "fa-solid-900.ttf"
 NOTE_ICONS = {"DefaultIconInfo.png": ("\uf05a", (255, 255, 255)),
               "DefaultIconWarning.png": ("\uf071", (255, 255, 255)),
-              "DefaultIconError.png": ("\uf057", (242, 13, 48))}   # Kozie red, the one accent
-RADIUS = 8          # the one corner radius: cards, buttons and panels, px at 1080p
+              "DefaultIconError.png": ("\uf057", (230, 46, 66))}   # Kozie red, the one accent
+RADIUS = 10         # tiles: cards, buttons, rows, px at 1080p
+SHEET = 24          # floating panels: dialogs, sheets, the keyboard, the open side menu
+EDGE = 2            # a panel's or card's thin border
 RING = 4            # focus ring thickness
 DOT = 12            # the "on" mark on a toggle key (Shift, Caps, Symbols)
 CARDS = {"Poster": (192, 288), "Wide": (384, 216), "Tile": (288, 160)}
@@ -101,6 +103,9 @@ def main():
     # 9-slice: the skin stretches the middle and keeps the corners (border=16).
     rounded((48, 48), RADIUS + RING, outline=RING).save(OUT / "ring.png")
     rounded((48, 48), RADIUS).save(OUT / "panel.png")
+    rounded((48, 48), RADIUS, outline=EDGE).save(OUT / "tile-edge.png")
+    rounded((96, 96), SHEET).save(OUT / "sheet.png")
+    rounded((96, 96), SHEET, outline=EDGE).save(OUT / "sheet-edge.png")
     rounded((DOT, DOT), DOT // 2).save(OUT / "dot.png")
     spinner((SPINNER, SPINNER), SPINNER_WIDTH).save(OUT / "spinner.png")
     rounded(SWITCH, SWITCH[1] // 2).save(OUT / "switch.png")       # on/off track (a pill)

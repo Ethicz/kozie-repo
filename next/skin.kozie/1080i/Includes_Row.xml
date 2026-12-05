@@ -29,6 +29,7 @@
         <param name="path"/>
         <param name="card">Poster</param>
         <param name="caption">false</param>
+        <param name="title">false</param>
         <param name="last">5199</param>
         <param name="keep">false</param>
         <param name="left">9000</param>
@@ -38,7 +39,7 @@
                 <width>Kozie.Rows.W</width>
                 <height>Kozie.Row.LabelH</height>
                 <aligny>top</aligny>
-                <font>Kozie.Heading</font>
+                <font>Kozie.Title</font>
                 <textcolor>Kozie.Text</textcolor>
                 <label>$PARAM[label]</label>
                 <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])">Conditional</animation>
@@ -60,6 +61,7 @@
                         <param name="card" value="$PARAM[card]"/>
                         <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
                         <param name="caption" value="$PARAM[caption]"/>
+                        <param name="title" value="$PARAM[title]"/>
                     </include>
                 </itemlayout>
                 <focusedlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].H">
@@ -67,6 +69,7 @@
                         <param name="card" value="$PARAM[card]"/>
                         <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
                         <param name="caption" value="$PARAM[caption]"/>
+                        <param name="title" value="$PARAM[title]"/>
                         <param name="focused" value="Control.HasFocus($PARAM[id])"/>
                     </include>
                 </focusedlayout>

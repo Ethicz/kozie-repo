@@ -27,6 +27,16 @@
             <texture colordiffuse="Kozie.Shade">kozie/white.png</texture>
             <visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
         </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Search.TitleTop</top>
+            <width>Kozie.Search.BoxW</width>
+            <height>Kozie.Search.TitleH</height>
+            <aligny>center</aligny>
+            <font>Kozie.Display</font>
+            <textcolor>Kozie.Text</textcolor>
+            <label>$LOCALIZE[31006]</label>
+        </control>
         <control type="group">
             <left>Kozie.Page.Left</left>
             <top>Kozie.Search.BoxTop</top>
@@ -49,7 +59,7 @@
                 <width>Kozie.Search.TextW</width>
                 <height>Kozie.Search.BoxH</height>
                 <aligny>center</aligny>
-                <font>Kozie.Heading</font>
+                <font>Kozie.Title</font>
                 <textcolor>Kozie.Text</textcolor>
                 <label>$INFO[Window(Home).Property(Kozie.Search.Query)]</label>
                 <visible>!String.IsEmpty(Window(Home).Property(Kozie.Search.Query))</visible>
@@ -59,7 +69,7 @@
                 <width>Kozie.Search.TextW</width>
                 <height>Kozie.Search.BoxH</height>
                 <aligny>center</aligny>
-                <font>Kozie.Heading</font>
+                <font>Kozie.Title</font>
                 <textcolor>Kozie.TextDim</textcolor>
                 <label>$LOCALIZE[31040]</label>
                 <visible>String.IsEmpty(Window(Home).Property(Kozie.Search.Query))</visible>
@@ -157,7 +167,7 @@
             <top>Kozie.Search.ResultsTop</top>
             <width>Kozie.Search.ResultsW</width>
             <height>Kozie.Row.LabelH</height>
-            <font>Kozie.Heading</font>
+            <font>Kozie.Title</font>
             <textcolor>Kozie.TextDim</textcolor>
             <label>$LOCALIZE[31046]</label>
             <visible>$EXP[Kozie.Search.Nothing]</visible>

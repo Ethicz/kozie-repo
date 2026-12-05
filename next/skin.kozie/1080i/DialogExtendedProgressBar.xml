@@ -12,11 +12,10 @@
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-        <control type="image">
-            <width>Kozie.Toast.W</width>
-            <height>Kozie.Toast.H</height>
-            <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
-        </control>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Toast.W"/>
+            <param name="h" value="Kozie.Toast.H"/>
+        </include>
         <control type="label" id="30">
             <left>Kozie.Toast.Inset</left>
             <top>Kozie.Toast.Inset</top>
