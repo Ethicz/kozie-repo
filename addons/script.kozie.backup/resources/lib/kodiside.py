@@ -206,7 +206,7 @@ def restore():
     try:
         manifest, files = archive.open_backup(_read(path))
     except archive.BadBackup as exc:
-        xbmc.log("[Kozie Backup] refused %s: %s" % (os.path.basename(path), exc), xbmc.LOGWARNING)
+        xbmc.log("[Kozie Backup] refused %s: %s" % (os.path.basename(path), exc), xbmc.LOGDEBUG)
         d.ok(t("title"), t("bad_backup"))
         return False
     names = dict((a, n) for a, n in archive.KNOWN_ADDONS)
@@ -224,7 +224,7 @@ def restore():
         try:
             _restore_addon(addon_id, entry, files)
         except (OSError, RuntimeError, ET.ParseError, UnicodeDecodeError, archive.BadBackup) as exc:
-            xbmc.log("[Kozie Backup] %s not restored: %s" % (addon_id, exc), xbmc.LOGWARNING)
+            xbmc.log("[Kozie Backup] %s not restored: %s" % (addon_id, exc), xbmc.LOGDEBUG)
             failed.append(names.get(addon_id, addon_id))
     _restore_kodi(manifest, files)
     message = t("restored") + ("[CR]" + t("restore_partly") % ", ".join(failed) if failed else "")

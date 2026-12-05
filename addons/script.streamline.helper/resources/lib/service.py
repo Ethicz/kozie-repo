@@ -15,7 +15,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from . import appearance, homerows, kodi, rowcopy, search, subtitlelift, subtitles, titlepage, tmdbh
+from . import appearance, homerows, kodi, rowcopy, search, subtitlelift, subtitles, tmdbh
 from .text import addon, t
 
 SKIN = "skin.streamline"
@@ -66,7 +66,7 @@ def _once(flag, step):
     try:
         done = step()
     except (OSError, RuntimeError, ValueError, TypeError) as exc:
-        xbmc.log("[Kozie] %s step failed: %s" % (flag, kodi.redact(str(exc))), xbmc.LOGWARNING)
+        xbmc.log("[Kozie] %s step failed: %s" % (flag, kodi.redact(str(exc))), xbmc.LOGDEBUG)
         return
     if done is not None and done is not False:
         addon().setSettingBool(flag, True)
@@ -83,6 +83,7 @@ def first_run_steps():
     _once("subs_font_done", appearance.apply_subtitle_font)
     _once("parent_item_done", appearance.hide_parent_folder_item)
     _once("ok_info_done", appearance.ok_opens_title_page)
+    _once("contrast_lower_done", appearance.lowercase_contrast_file)
     try:
         rowcopy.remember_once()
     except OSError:
@@ -92,7 +93,7 @@ def first_run_steps():
         try:
             homerows.publish_all()  # every start: the rows files are the source, the skin follows
         except (OSError, RuntimeError, ValueError) as exc:
-            xbmc.log("[Kozie] rows not published: %s" % kodi.redact(str(exc)), xbmc.LOGWARNING)
+            xbmc.log("[Kozie] rows not published: %s" % kodi.redact(str(exc)), xbmc.LOGDEBUG)
 
 
 def voice_hint():
@@ -145,7 +146,7 @@ class Monitor(xbmc.Monitor):
         try:
             look_to_kodi()
         except (RuntimeError, ValueError, TypeError) as exc:
-            xbmc.log("[Kozie] look settings failed: %s" % exc, xbmc.LOGWARNING)
+            xbmc.log("[Kozie] look settings failed: %s" % exc, xbmc.LOGDEBUG)
 
 
 class Player(xbmc.Player):
@@ -154,11 +155,10 @@ class Player(xbmc.Player):
         self.monitor = monitor
         self._lift_running = False
 
-    # The title page and the season page are dialogs: they would stay over the video they
-    # started. They close once it starts, not on OK, so backing out of a player's own
-    # choices (which source, which player) leaves her where she was.
+    # The title page is a dialog: it would stay over the video it started. It closes once the
+    # video starts, not on OK, so backing out of a player's own choices (which source, which
+    # player) leaves her on it. (The season page closes itself the same way: seasonpage.py.)
     def _close_pages(self):
-        xbmc.executebuiltin("Dialog.Close(%d,true)" % titlepage.SEASON_PAGE)
         xbmc.executebuiltin("Dialog.Close(movieinformation,true)")
 
     def onPlayBackStarted(self):
@@ -214,7 +214,7 @@ def run():
     try:
         _install_keymap()
     except OSError as exc:
-        xbmc.log("[Kozie] keymap install failed: %s" % exc, xbmc.LOGWARNING)
+        xbmc.log("[Kozie] keymap install failed: %s" % exc, xbmc.LOGDEBUG)
     def tmdbh_defaults():
         # Every start (it only fills settings that are empty): if TMDb Helper's settings are
         # ever reset, rows like Continue Watching would otherwise ask her to "choose a sync provider".
@@ -253,12 +253,12 @@ def run():
             try:  # each on its own: one failing step (another TMDb Helper version) can't block the rest
                 step()
             except Exception as exc:
-                xbmc.log("[Kozie] TMDb Helper step %s skipped: %s" % (step.__name__, exc), xbmc.LOGWARNING)
+                xbmc.log("[Kozie] TMDb Helper step %s skipped: %s" % (step.__name__, exc), xbmc.LOGDEBUG)
     for step in (first_run_steps, voice_hint):
         try:
             step()
         except Exception as exc:  # keep the service (subtitles, look sync) running whatever happens
-            xbmc.log("[Kozie] start step %s skipped: %s" % (step.__name__, exc), xbmc.LOGWARNING)
+            xbmc.log("[Kozie] start step %s skipped: %s" % (step.__name__, exc), xbmc.LOGDEBUG)
     try:
         look_from_kodi()
     except (RuntimeError, ValueError, TypeError):

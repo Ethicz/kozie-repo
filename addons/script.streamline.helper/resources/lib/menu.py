@@ -97,7 +97,7 @@ def show():
         from . import hub
         return hub.open_hub()
     except Exception:  # noqa: BLE001  (a missing skin file must not lock the viewer out)
-        xbmc.log("Kozie Helper: settings screen unavailable, using the list", xbmc.LOGWARNING)
+        xbmc.log("Kozie Helper: settings screen unavailable, using the list", xbmc.LOGDEBUG)
         return classic()
 
 
@@ -105,8 +105,7 @@ def classic():
     d = xbmcgui.Dialog()
     while True:
         items = [
-            ("suite", "Manage Kozie installation"),
-            ("connections", "Players & connected services"),
+            ("suite", t("suite_title")),
             ("rows", t("act_rows")),
             ("lists", t("act_lists")),
             ("trakt", t("act_trakt")),
@@ -128,9 +127,6 @@ def classic():
         if key == "suite":
             from . import suite
             suite.show()
-        elif key == "connections":
-            from . import suite
-            suite.connections()
         elif key == "rows":
             rows.run()
         elif key == "lists":

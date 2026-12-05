@@ -37,6 +37,7 @@
                 <param name="id" value="5101"/>
                 <param name="label" value="$VAR[Kozie.Info.SeasonLabel]"/>
                 <param name="path" value="$VAR[Kozie.Info.Episodes]"/>
+                <param name="tail" value=""/>
                 <param name="card" value="Wide"/>
                 <param name="click" value="PlayMedia($ESCINFO[ListItem.FileNameAndPath])"/>
                 <!-- Its address changes with the season, so it must stay on screen (see Kozie.Row). -->
@@ -48,7 +49,8 @@
                 <param name="id" value="5102"/>
                 <param name="label" value="$LOCALIZE[31094]"/>
                 <param name="path" value="$VAR[Kozie.Info.Seasons]"/>
-                <!-- A season opens its own page of episodes (Custom_1104_Season.xml) over this one. -->
+                <param name="tail" value=""/>
+                <!-- A season opens the season page over this one (KozieSeason.xml, Kozie Helper). -->
                 <param name="click" value="RunScript(script.streamline.helper,action=season,id=$INFO[ListItem.Property(tmdb_id)],season=$INFO[Container(5102).ListItem.Season])"/>
                 <param name="left" value="5102"/>
                 <param name="back" value="SetFocus(9001)"/>

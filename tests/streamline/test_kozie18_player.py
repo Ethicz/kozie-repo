@@ -22,7 +22,7 @@ def block(text, start_marker, end_marker):
 
 class SubtitleSizeNoPopup(unittest.TestCase):
     def test_size_change_shows_no_notification(self):
-        default = read(HELPER, "default.py")
+        default = read(HELPER, "resources", "lib", "actions.py")
         branch = block(default, 'if action == "subs_size_next":', "\n    if ")
         self.assertNotIn("notify", branch)
 

@@ -148,7 +148,7 @@ class TrackPicker(xbmcgui.WindowXMLDialog):
         self.setFocusId(self.LIST)
 
     def fill(self, first=False):
-        size_name = appearance.subtitle_size()[0] if self.kind == "subtitles" else ""
+        size_name = appearance.size_label(appearance.subtitle_size()[0]) if self.kind == "subtitles" else ""
         self.shown = rows(self.kind, _props(self.player_id), _language_name, _words(), size_name, _flag_of)
         lst = self.getControl(self.LIST)
         keep = lst.getSelectedPosition()

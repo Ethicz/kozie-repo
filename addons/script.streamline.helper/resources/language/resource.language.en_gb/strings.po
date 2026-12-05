@@ -536,3 +536,347 @@ msgstr ""
 msgctxt "#32211"
 msgid "Specials"
 msgstr ""
+
+msgctxt "#32300"
+msgid "Accounts"
+msgstr ""
+
+msgctxt "#32301"
+msgid "Sign in to Trakt."
+msgstr ""
+
+msgctxt "#32302"
+msgid "Playing"
+msgstr ""
+
+msgctxt "#32303"
+msgid "What happens when you press Play."
+msgstr ""
+
+msgctxt "#32304"
+msgid "Home rows"
+msgstr ""
+
+msgctxt "#32305"
+msgid "Choose what shows up on Home."
+msgstr ""
+
+msgctxt "#32306"
+msgid "Look"
+msgstr ""
+
+msgctxt "#32307"
+msgid "Text size, contrast and motion."
+msgstr ""
+
+msgctxt "#32308"
+msgid "More"
+msgstr ""
+
+msgctxt "#32309"
+msgid "Setup, backups and advanced options."
+msgstr ""
+
+msgctxt "#32310"
+msgid "Kodi"
+msgstr ""
+
+msgctxt "#32311"
+msgid "Kodi's own settings, add-ons and power."
+msgstr ""
+
+msgctxt "#32312"
+msgid "On"
+msgstr ""
+
+msgctxt "#32313"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32314"
+msgid "Trakt"
+msgstr ""
+
+msgctxt "#32315"
+msgid "Connected"
+msgstr ""
+
+msgctxt "#32316"
+msgid "Not connected"
+msgstr ""
+
+msgctxt "#32317"
+msgid "Watched history, watchlists and your own lists."
+msgstr ""
+
+msgctxt "#32318"
+msgid "Set"
+msgstr ""
+
+msgctxt "#32319"
+msgid "Ask every time"
+msgstr ""
+
+msgctxt "#32320"
+msgid "Movies play with"
+msgstr ""
+
+msgctxt "#32321"
+msgid "TMDb Helper's player for movies."
+msgstr ""
+
+msgctxt "#32322"
+msgid "Episodes play with"
+msgstr ""
+
+msgctxt "#32323"
+msgid "TMDb Helper's player for episodes."
+msgstr ""
+
+msgctxt "#32324"
+msgid "Subtitles from"
+msgstr ""
+
+msgctxt "#32325"
+msgid "Kozie's recommended subtitle service."
+msgstr ""
+
+msgctxt "#32326"
+msgid "Not set up"
+msgstr ""
+
+msgctxt "#32327"
+msgid "Add a4kSubtitles, Kozie's recommended subtitle service."
+msgstr ""
+
+msgctxt "#32328"
+msgid "Find subtitles by themselves"
+msgstr ""
+
+msgctxt "#32329"
+msgid "When a video has none in your language, Kozie loads them for you."
+msgstr ""
+
+msgctxt "#32330"
+msgid "Edit Home rows"
+msgstr ""
+
+msgctxt "#32331"
+msgid "Add, remove, rename and reorder rows."
+msgstr ""
+
+msgctxt "#32332"
+msgid "Trakt lists on Home"
+msgstr ""
+
+msgctxt "#32333"
+msgid "Pick which of your Trakt lists show up."
+msgstr ""
+
+msgctxt "#32334"
+msgid "Save my rows to a file"
+msgstr ""
+
+msgctxt "#32335"
+msgid "A backup you can load on another device."
+msgstr ""
+
+msgctxt "#32336"
+msgid "Load rows from a file"
+msgstr ""
+
+msgctxt "#32337"
+msgid "Use a backup you saved before."
+msgstr ""
+
+msgctxt "#32338"
+msgid "Subtitle size"
+msgstr ""
+
+msgctxt "#32339"
+msgid "Small, Medium, Large or Extra large. Also in the player's Subtitles list."
+msgstr ""
+
+msgctxt "#32340"
+msgid "Subtitle line length"
+msgstr ""
+
+msgctxt "#32341"
+msgid "%d characters"
+msgstr ""
+
+msgctxt "#32342"
+msgid "As the file has it"
+msgstr ""
+
+msgctxt "#32343"
+msgid "Subtitles Kozie finds are rewrapped so no line is longer. 42 is the usual rule."
+msgstr ""
+
+msgctxt "#32344"
+msgid "Bigger text"
+msgstr ""
+
+msgctxt "#32345"
+msgid "Makes every word on screen larger. Kodi reloads the screen."
+msgstr ""
+
+msgctxt "#32346"
+msgid "High contrast"
+msgstr ""
+
+msgctxt "#32347"
+msgid "Stronger colours for easier reading. Kodi reloads the screen."
+msgstr ""
+
+msgctxt "#32348"
+msgid "Reduce motion"
+msgstr ""
+
+msgctxt "#32349"
+msgid "Stops sliding and drifting backgrounds."
+msgstr ""
+
+msgctxt "#32350"
+msgid "Korean, Japanese and Chinese text"
+msgstr ""
+
+msgctxt "#32351"
+msgid "Shows every language, in a plainer font. Kodi reloads the screen."
+msgstr ""
+
+msgctxt "#32352"
+msgid "Run setup again"
+msgstr ""
+
+msgctxt "#32353"
+msgid "The first-time setup, from the start."
+msgstr ""
+
+msgctxt "#32356"
+msgid "Manage Kozie installation"
+msgstr ""
+
+msgctxt "#32357"
+msgid "Check for updates, repair or remove Kozie."
+msgstr ""
+
+msgctxt "#32358"
+msgid "All Kozie Helper settings"
+msgstr ""
+
+msgctxt "#32359"
+msgid "Every setting, in Kodi's settings screen."
+msgstr ""
+
+msgctxt "#32360"
+msgid "Back up or restore"
+msgstr ""
+
+msgctxt "#32361"
+msgid "Save TMDb Helper, Kozie and subtitle settings to a file, or load one."
+msgstr ""
+
+msgctxt "#32362"
+msgid "Kodi settings"
+msgstr ""
+
+msgctxt "#32363"
+msgid "Picture, sound, network, subtitles and more."
+msgstr ""
+
+msgctxt "#32364"
+msgid "Add-ons"
+msgstr ""
+
+msgctxt "#32365"
+msgid "Install, update or set up add-ons."
+msgstr ""
+
+msgctxt "#32366"
+msgid "Exit or power off"
+msgstr ""
+
+msgctxt "#32367"
+msgid "Leave Kodi, or restart or turn off this box."
+msgstr ""
+
+msgctxt "#32368"
+msgid "Trakt • Connected"
+msgstr ""
+
+msgctxt "#32369"
+msgid "Choose Trakt lists for Home"
+msgstr ""
+
+msgctxt "#32370"
+msgid "Sign out of Trakt"
+msgstr ""
+
+msgctxt "#32380"
+msgid "Manage Kozie"
+msgstr ""
+
+msgctxt "#32381"
+msgid "Check for updates"
+msgstr ""
+
+msgctxt "#32382"
+msgid "Repair installation"
+msgstr ""
+
+msgctxt "#32383"
+msgid "Uninstall Kozie (guided)"
+msgstr ""
+
+msgctxt "#32384"
+msgid "Checking for updates"
+msgstr ""
+
+msgctxt "#32385"
+msgid "Everything Kozie needs is installed."
+msgstr ""
+
+msgctxt "#32386"
+msgid "Missing or turned off: %s"
+msgstr ""
+
+msgctxt "#32387"
+msgid "Open the add-on manager?"
+msgstr ""
+
+msgctxt "#32388"
+msgid "Kodi installs what is missing and asks you to confirm."
+msgstr ""
+
+msgctxt "#32389"
+msgid "Repair could not finish. Nothing was removed."
+msgstr ""
+
+msgctxt "#32390"
+msgid "Get Kozie ready to remove? Your other add-ons and your own files stay as they are."
+msgstr ""
+
+msgctxt "#32391"
+msgid "Ready. Switch to Estuary first, then uninstall Kozie, Kozie Helper and the Kozie Repository in Kodi."
+msgstr ""
+
+msgctxt "#32392"
+msgid "Could not finish. Nothing was removed."
+msgstr ""
+
+msgctxt "#32393"
+msgid "Small"
+msgstr ""
+
+msgctxt "#32394"
+msgid "Medium"
+msgstr ""
+
+msgctxt "#32395"
+msgid "Large"
+msgstr ""
+
+msgctxt "#32396"
+msgid "Extra large"
+msgstr ""

@@ -14,7 +14,7 @@ XML = os.path.join(SKIN, "1080i")
 TEAM_C_FILES = [
     "1080i/Font.xml", "1080i/Includes_Font.xml", "1080i/Includes_Lists.xml",
     "1080i/Includes_Textures.xml", "1080i/Includes_Colors.xml", "1080i/Includes_Objects.xml",
-    "colors/defaults.xml", "colors/High contrast.xml",
+    "colors/defaults.xml", "colors/high contrast.xml",
 ]
 SIZE_KEYS = ["size_itsy", "size_hint", "size_tiny", "size_mini", "size_main", "size_midi",
              "size_head", "size_huge", "size_main_x2", "size_midi_x2", "size_huge_x2"]

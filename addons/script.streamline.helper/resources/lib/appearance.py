@@ -44,7 +44,7 @@ COLORS_SETTING = "lookandfeel.skincolors"
 FONT_NORMAL, FONT_LARGE = "Default", "Large"
 # Kozie 2: the same styles in Kodi's arial.ttf, for Korean, Japanese and Chinese text.
 FONT_ALL = "All languages"
-COLORS_NORMAL, COLORS_HIGH = "SKINDEFAULT", "High contrast"
+COLORS_NORMAL, COLORS_HIGH = "SKINDEFAULT", "high contrast"   # file names are lower case (2.0.3)
 
 
 def get(setting):
@@ -87,10 +87,21 @@ def subtitle_size():
     return ("%s px" % px if isinstance(px, int) else "Medium"), px
 
 
+def size_label(name):
+    """A size's name as she reads it (in her language); a size set outside Kozie as it is."""
+    from .text import t
+    keys = {"Small": "size_small", "Medium": "size_medium", "Large": "size_large", "Extra large": "size_xl"}
+    return t(keys[name]) if name in keys else name
+
+
+def size_labels():
+    return [size_label(n) for n, _ in SUBTITLE_SIZES]
+
+
 def publish_subtitle_size():
     """The player's Subtitles list shows the current size from this Home property."""
     name, _ = subtitle_size()
-    xbmcgui.Window(10000).setProperty("Kozie.SubtitleSize", name)
+    xbmcgui.Window(10000).setProperty("Kozie.SubtitleSize", size_label(name))
     return name
 
 
@@ -189,7 +200,7 @@ def install_subtitle_font():
                 shutil.copyfile(os.path.join(src, name), tmp)
                 os.replace(tmp, target)
     except OSError as exc:
-        xbmc.log("[Kozie] subtitle font copy failed: %s" % exc, xbmc.LOGWARNING)
+        xbmc.log("[Kozie] subtitle font copy failed: %s" % exc, xbmc.LOGDEBUG)
         return False
     return True
 
@@ -305,6 +316,18 @@ def set_high_contrast(on):
     if current.lower() not in (COLORS_HIGH.lower(), COLORS_HIGH.lower() + ".xml"):
         return True  # never touch any other colour file
     return put(COLORS_SETTING, COLORS_NORMAL)
+
+
+def lowercase_contrast_file():
+    """Once (2.0.3): the High contrast colour file is now "high contrast.xml" (Kodi's add-on rules
+    want lower-case file names). Point Kodi at the new name if it used the old one. None if Kodi
+    could not be asked."""
+    current = get(COLORS_SETTING)
+    if current is None:
+        return None
+    if str(current) in ("High contrast", "High contrast.xml"):
+        return put(COLORS_SETTING, COLORS_HIGH)
+    return True
 
 
 # ---------------------------------------------------------------- OK opens the title page

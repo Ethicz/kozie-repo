@@ -382,7 +382,7 @@ add-on id, so boxes update in place; name "Kozie"), with Kozie Helper 2.0.0 and 
 - Rows on Home, Movies and TV come from Kozie Helper's row files (homerows.py publishes them as
   skin strings; Includes_Slots.xml, next/tools/make_slots.py, 12 rows a page). On the update
   every page starts from Kozie 2's rows once (Jimmy: his few custom rows he adds by hand).
-- Bigger text (Large font set), High contrast (colors/High contrast.xml), Reduce motion (sheets
+- Bigger text (Large font set), High contrast (colors/high contrast.xml), Reduce motion (sheets
   and the keyboard fade instead of sliding).
 - Setup wizard (wizard.py), offered once after the update and in Kozie Settings > More: set up
   (Kozie's defaults, Trakt and lists, players, subtitles, look, a backup) or restore a backup.
@@ -413,6 +413,27 @@ hero under the logo, no Movie / Series word, the menu's red bar centred.
 - The player options in Kozie Settings say they are TMDb Helper's own setting (they always were);
   "Refresh player list" is gone. No extra message after backing out of Trakt sign-in.
 - The played part of the seek bar sat under the track; it now fills it.
+
+## Kozie 2.0.3 (5 Dec 2026): best practices from other skins, Kodi's add-on rules
+
+Jimmy: "Find all the best themes and take their best practices but not the code", then "make a
+skin so good that Kodi would want it in the repository". Patterns only; no code was looked at.
+- Season page rebuilt as a Kozie Helper window (seasonpage.py + KozieSeason.xml): seasons down
+  the left switch the episodes in place, and it opens on the next episode to watch (Titan
+  BINGIE's season/episode view, Netflix). Extra non-season entries from TMDb Helper are dropped;
+  Specials go last.
+- TMDb's score leads the hero's details line ("★ 6.1"), as FENtastic and Nimbus show ratings.
+- "1h" instead of "1h 0m".
+- Kodi add-on rules (kodi.wiki/view/Add-on_rules), checked with kodi-addon-checker: LICENSE.txt
+  in every add-on, solid icons, a short entry point (actions.py), every on-screen word in Kozie
+  Settings and Manage Kozie localized, debug-level logging only, lower-case colour file
+  ("high contrast.xml", moved over once), Timers.xml, no focus warnings on Kozie Helper's
+  windows, no empty addresses requested on a film's title page. Manage Kozie rewritten; its
+  duplicate players list is gone (Kozie Settings > Playing has it).
+- Still between Kozie and the official repository: its dependencies. TMDb Helper there is 5.4.16
+  (Kozie needs 6.22.2), the Kodi sync module isn't there, and Kozie Helper and Kozie Backup
+  would each need their own submission. The POV and Seren screens would have to go from an
+  official edition.
 
 ## Risk to watch
 

@@ -49,32 +49,40 @@ if __name__ == "__main__":
 
 
 class SeasonPageTests(unittest.TestCase):
-    """Jimmy, 5 Dec 2026: a season opens its episodes on a page of their own."""
+    """Jimmy, 5 Dec 2026: a season opens its episodes on a page of their own. Seasons switch on
+    the same page and it starts on the next episode to watch (as Netflix and Titan BINGIE do)."""
 
     SKIN = os.path.abspath(os.path.join(HERE, "..", "..", "addons", "skin.streamline", "1080i"))
 
-    def test_props(self):
-        show = {"title": "The Gilded Age", "art": {"clearlogo": "logo.png", "fanart": "fan.jpg"}}
-        props = titlepage.season_page_props("81723", 2, show)
-        self.assertEqual(props["Path"], "plugin://plugin.video.themoviedb.helper/"
-                                        "?info=episodes&tmdb_type=tv&tmdb_id=81723&season=2")
-        self.assertEqual((props["Show"], props["Logo"], props["Fanart"]),
-                         ("The Gilded Age", "logo.png", "fan.jpg"))
-        self.assertEqual(set(props), set(titlepage.SEASON_PROPS))
+    def test_only_real_seasons_specials_last(self):
+        from resources.lib import seasonpage
+        files = [{"season": 0}, {"season": 2}, {"season": 1}, {"label": "Anticipated"}, {"season": 1}]
+        self.assertEqual([n for n, _ in seasonpage.real_seasons(files)], [1, 2, 0])
+
+    def test_starts_on_the_next_episode(self):
+        from resources.lib import seasonpage
+        self.assertEqual(seasonpage.first_unwatched([{"playcount": 1}, {"playcount": 1}, {"playcount": 0}]), 2)
+        self.assertEqual(seasonpage.first_unwatched([{"playcount": 1}]), 0)   # all watched: the first
+        self.assertEqual(seasonpage.first_unwatched([]), 0)
+
+    def test_addresses(self):
+        from resources.lib import seasonpage
+        self.assertEqual(seasonpage.episodes_path("81723", 2), "plugin://plugin.video.themoviedb.helper/"
+                                                                "?info=episodes&tmdb_type=tv&tmdb_id=81723&season=2")
 
     def test_bad_input_opens_nothing(self):
-        self.assertFalse(titlepage.open_season("81723&x=1", "2"))
-        self.assertFalse(titlepage.open_season("81723", "two"))
+        from resources.lib import seasonpage
+        self.assertFalse(seasonpage.open_page("81723&x=1", "2"))
+        self.assertFalse(seasonpage.open_page("81723", "two"))
 
     def test_seasons_row_opens_the_page(self):
         with open(os.path.join(self.SKIN, "DialogVideoInfo.xml"), encoding="utf-8") as f:
             info = f.read()
         self.assertIn("action=season,id=$INFO[ListItem.Property(tmdb_id)],season=$INFO[Container(5102).ListItem.Season]", info)
-        with open(os.path.join(self.SKIN, "Custom_1104_Season.xml"), encoding="utf-8") as f:
+        with open(os.path.join(self.SKIN, "KozieSeason.xml"), encoding="utf-8") as f:
             page = f.read()
-        self.assertIn('id="%d"' % titlepage.SEASON_PAGE, page)
-        for name in titlepage.SEASON_PROPS:
-            self.assertIn("Kozie.SeasonPage.%s" % name, page)
+        for needed in ('id="60"', 'id="50"', "Kozie.Season.Show", "Kozie.Season.Loading"):
+            self.assertIn(needed, page)
 
     def test_action_is_allowed(self):
         sys.path.insert(0, HELPER)

@@ -142,7 +142,7 @@
                     <height>Kozie.Hero.MetaH</height>
                     <font>Kozie.Body</font>
                     <textcolor>Kozie.TextDim</textcolor>
-                    <label>$VAR[Kozie.Hero.Meta]$VAR[Kozie.Hero.Runtime]</label>
+                    <label>$VAR[Kozie.Hero.Score]$VAR[Kozie.Hero.Meta]$VAR[Kozie.Hero.Runtime]</label>
                 </control>
                 <control type="textbox">
                     <left>Kozie.Page.Left</left>
@@ -167,6 +167,12 @@
 
     <expression name="Kozie.Hero.HasTitle">String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)</expression>
 
+    <!-- TMDb's score first, brighter than the rest of the line: "★ 7.8  •  ". Nothing when TMDb
+         has none. -->
+    <variable name="Kozie.Hero.Score">
+        <value condition="!String.IsEmpty(ListItem.Rating) + !String.IsEqual(ListItem.Rating,0.0)">[COLOR Kozie.Text]★ $INFO[ListItem.Rating][/COLOR]  •  </value>
+    </variable>
+
     <!-- Year, age rating and genres, joined by bullets, skipping whatever is missing. The running
          time follows in the label itself. -->
     <variable name="Kozie.Hero.Meta">
@@ -180,6 +186,7 @@
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(ListItem.Property(TotalSeasons),1)">  •  1 $LOCALIZE[31096]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(TotalSeasons))">$INFO[ListItem.Property(TotalSeasons),  •  , ]$LOCALIZE[31097]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow)"></value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Duration(mins),60) + Integer.IsEqual(ListItem.Duration(m),0)">$INFO[ListItem.Duration(h),  •  ,h]</value>
         <value condition="Integer.IsGreaterOrEqual(ListItem.Duration(mins),60)">$INFO[ListItem.Duration(h),  •  ,h]$INFO[ListItem.Duration(m), ,m]</value>
         <value>$INFO[ListItem.Duration(mins),  •  ,m]</value>
     </variable>

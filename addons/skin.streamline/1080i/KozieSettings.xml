@@ -10,7 +10,6 @@
     closes.
 -->
 <window>
-    <defaultcontrol>100</defaultcontrol>
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>

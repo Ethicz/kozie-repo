@@ -209,7 +209,7 @@ class LookToggleTests(unittest.TestCase):
             self.assertTrue(appearance.set_big_text(True))
             self.assertTrue(appearance.set_high_contrast(True))
             self.assertEqual(rpc.values["lookandfeel.font"], "Large")
-            self.assertEqual(rpc.values["lookandfeel.skincolors"], "High contrast")
+            self.assertEqual(rpc.values["lookandfeel.skincolors"], "high contrast")
             self.assertTrue(appearance.big_text_on() and appearance.high_contrast_on())
             self.assertTrue(appearance.set_big_text(False))
             self.assertTrue(appearance.set_high_contrast(False))
@@ -683,3 +683,13 @@ class SubtitleSizeTests(unittest.TestCase):
         service = open(os.path.join(HELPER, "resources", "lib", "service.py"), encoding="utf-8").read()
         self.assertIn('_once("subs_size17_done", appearance.smaller_default_subtitles)', service)
 
+
+
+class LowercaseContrastTests(unittest.TestCase):
+    def test_old_name_moves_once(self):
+        with FakeRPC({"lookandfeel.skincolors": "High contrast"}) as rpc:
+            self.assertTrue(appearance.lowercase_contrast_file())
+            self.assertEqual(rpc.values["lookandfeel.skincolors"], "high contrast")
+        with FakeRPC({"lookandfeel.skincolors": "SKINDEFAULT"}) as rpc:
+            self.assertTrue(appearance.lowercase_contrast_file())
+            self.assertEqual(rpc.values["lookandfeel.skincolors"], "SKINDEFAULT")

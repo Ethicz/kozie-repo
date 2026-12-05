@@ -353,15 +353,13 @@
     <constant name="Kozie.Pointer">40</constant>
 
     <!-- Browse grid: the page title, a count, then posters eight across. -->
-    <!-- Season page (Custom_1104_Season.xml): the show and season on the left, its episodes in a
-         column on the right, each a still with its number, name, length and story beside it. -->
-    <constant name="Kozie.Season.HeadTop">120</constant>
-    <constant name="Kozie.Season.HeadW">480</constant>
+    <!-- Season page (KozieSeason.xml, Kozie Helper's seasonpage.py): the show and its seasons
+         on the left, the chosen season's episodes in a column on the right, each a still with
+         its number, name, length and story beside it. -->
+    <constant name="Kozie.Season.HeadTop">80</constant>
     <constant name="Kozie.Season.LogoH">160</constant>
-    <constant name="Kozie.Season.NameTop">300</constant>
-    <constant name="Kozie.Season.NameH">80</constant>
-    <constant name="Kozie.Season.CountTop">384</constant>
-    <constant name="Kozie.Season.CountH">40</constant>
+    <constant name="Kozie.Season.MenuTop">296</constant>
+    <constant name="Kozie.Season.MenuH">720</constant>
     <constant name="Kozie.Season.ListLeft">720</constant>
     <constant name="Kozie.Season.ListTop">72</constant>
     <constant name="Kozie.Season.ListW">1140</constant>
@@ -376,6 +374,8 @@
     <constant name="Kozie.Season.MetaH">36</constant>
     <constant name="Kozie.Season.PlotTop">106</constant>
     <constant name="Kozie.Season.PlotH">126</constant>
+    <constant name="Kozie.Season.SpinLeft">1258</constant>
+    <constant name="Kozie.Season.SpinTop">508</constant>
     <constant name="Kozie.Grid.TitleTop">56</constant>
     <constant name="Kozie.Grid.TitleH">80</constant>
     <constant name="Kozie.Grid.CountTop">136</constant>

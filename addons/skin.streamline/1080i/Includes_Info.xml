@@ -23,11 +23,14 @@
         <value>$VAR[Kozie.Hero.Name]</value>
     </variable>
 
+    <!-- Shows only. Each carries TMDb Helper's widget ending itself (the rows pass an empty
+         tail), so a film's page asks for nothing at all instead of a bare "&widget=..." -->
     <variable name="Kozie.Info.Episodes">
-        <value condition="$EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[Window(movieinformation).Property(Kozie.Season)]</value>
+        <value condition="$EXP[Kozie.Info.IsShow] + String.IsEmpty(Window(movieinformation).Property(Kozie.Season))">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=1&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+        <value condition="$EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[Window(movieinformation).Property(Kozie.Season)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Info.Seasons">
-        <value condition="$EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]</value>
+        <value condition="$EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <!-- The show's next episode, once there is watch history to go on (Trakt or Kodi's own). -->
     <variable name="Kozie.Info.NextUp">
@@ -52,7 +55,7 @@
         <value>$LOCALIZE[31095]$INFO[Window(movieinformation).Property(Kozie.Season), ]</value>
     </variable>
 
-    <!-- One episode on the season page (Custom_1104_Season.xml): its still (with how far she
+    <!-- One episode on the season page (KozieSeason.xml): its still (with how far she
          got, and a tick once watched), then its number and name, length and air date, story. -->
     <include name="Kozie.Season.Episode">
         <param name="focused">false</param>
@@ -96,9 +99,11 @@
             </control>
         </definition>
     </include>
-    <!-- "52m  •  2024-03-04": the running time ("1h 5m" from an hour), then when it aired. -->
+    <!-- "52m  •  2024-03-04": the running time ("1h 5m" from an hour, "1h" on the hour), then
+         when it aired. -->
     <variable name="Kozie.Season.Meta">
         <value condition="String.IsEmpty(ListItem.Duration)">$INFO[ListItem.Premiered]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Duration(mins),60) + Integer.IsEqual(ListItem.Duration(m),0)">$INFO[ListItem.Duration(h),,h]$INFO[ListItem.Premiered,  •  ]</value>
         <value condition="Integer.IsGreaterOrEqual(ListItem.Duration(mins),60)">$INFO[ListItem.Duration(h),,h]$INFO[ListItem.Duration(m), ,m]$INFO[ListItem.Premiered,  •  ]</value>
         <value>$INFO[ListItem.Duration(mins),,m]$INFO[ListItem.Premiered,  •  ]</value>
     </variable>

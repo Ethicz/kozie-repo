@@ -11,17 +11,18 @@ import xbmcaddon
 import xbmcgui
 
 from . import appearance, kodi, rows, subtitles, tmdbh, trakt, wizard
+from .text import t
 
 HELPER = "script.streamline.helper"
 ICON = "special://skin/extras/icons/%s.png"
 
 SECTIONS = (
-    ("accounts", "Accounts", "Sign in to Trakt.", "user-lock"),
-    ("playing", "Playing", "What happens when you press Play.", "circle-play"),
-    ("rows", "Home rows", "Choose what shows up on Home.", "rectangle-list"),
-    ("look", "Look", "Text size, contrast and motion.", "palette"),
-    ("more", "More", "Setup, backups and advanced options.", "gears"),
-    ("kodi", "Kodi", "Kodi's own settings, add-ons and power.", "sliders"),
+    ("accounts", t("hub_01"), t("hub_02"), "user-lock"),
+    ("playing", t("hub_03"), t("hub_04"), "circle-play"),
+    ("rows", t("hub_05"), t("hub_06"), "rectangle-list"),
+    ("look", t("hub_07"), t("hub_08"), "palette"),
+    ("more", t("hub_09"), t("hub_10"), "gears"),
+    ("kodi", t("hub_11"), t("hub_12"), "sliders"),
 )
 
 
@@ -31,7 +32,7 @@ def _opt(key, label, value="", desc="", state=""):
 
 
 def _onoff(on):
-    return ("On", "on") if on else ("Off", "off")
+    return (t("hub_13"), "on") if on else (t("hub_14"), "off")
 
 
 # ---------- state readers (flags only, never secrets) ----------
@@ -54,61 +55,60 @@ def _wait_for_dialogs(start=5, settle=2, total=300):
 def options(section):
     if section == "accounts":
         trakt_on = trakt.connected()
-        out = [_opt("trakt", "Trakt", "Connected" if trakt_on else "Not connected",
-                    "Watched history, watchlists and your own lists.", "on" if trakt_on else "off")]
+        out = [_opt("trakt", t("hub_15"), t("hub_16") if trakt_on else t("hub_17"),
+                    t("hub_18"), "on" if trakt_on else "off")]
         return out
     if section == "playing":
         def player(kind):
             on = tmdbh.has_default_player(kind)
-            return ("Set", "on") if on else ("Ask every time", "off")
+            return (t("hub_19"), "on") if on else (t("hub_20"), "off")
         mv, ms = player("movie")
         tv, ts = player("tv")
         # TMDb Helper's own default-player setting, through its own picker: one setting, not a copy.
-        out = [_opt("player_movie", "Movies play with", mv, "TMDb Helper's player for movies.", ms),
-               _opt("player_tv", "Episodes play with", tv, "TMDb Helper's player for episodes.", ts)]
+        out = [_opt("player_movie", t("hub_21"), mv, t("hub_22"), ms),
+               _opt("player_tv", t("hub_23"), tv, t("hub_24"), ts)]
         if subtitles.a4k_installed():
-            out.append(_opt("subs_service", "Subtitles from", "a4kSubtitles",
-                            "Kozie's recommended subtitle service.", "on"))
+            out.append(_opt("subs_service", t("hub_25"), "a4kSubtitles",
+                            t("hub_26"), "on"))
         else:
-            out.append(_opt("subs_service", "Subtitles from", "Not set up",
-                            "Add a4kSubtitles, Kozie's recommended subtitle service.", "warn"))
+            out.append(_opt("subs_service", t("hub_25"), t("hub_27"),
+                            t("hub_28"), "warn"))
         a, s = _onoff(xbmcaddon.Addon(HELPER).getSettingBool("auto_subtitles"))
-        out.append(_opt("auto_subs", "Find subtitles by themselves", a,
-                        "When a video has none in your language, Kozie loads them for you.", s))
+        out.append(_opt("auto_subs", t("hub_29"), a,
+                        t("hub_30"), s))
         return out
     if section == "rows":
-        return [_opt("rows", "Edit Home rows", "", "Add, remove, rename and reorder rows."),
-                _opt("lists", "Trakt lists on Home", "", "Pick which of your Trakt lists show up."),
-                _opt("export", "Save my rows to a file", "", "A backup you can load on another device."),
-                _opt("import", "Load rows from a file", "", "Use a backup you saved before.")]
+        return [_opt("rows", t("hub_31"), "", t("hub_32")),
+                _opt("lists", t("hub_33"), "", t("hub_34")),
+                _opt("export", t("hub_35"), "", t("hub_36")),
+                _opt("import", t("hub_37"), "", t("hub_38"))]
     if section == "look":
         b, bs = _onoff(appearance.big_text_on())
         c, cs = _onoff(appearance.high_contrast_on())
         m, ms = _onoff(appearance.reduce_motion_on())
         size, _ = appearance.subtitle_size()
         n = subtitles.line_limit()
-        out = [_opt("subsize", "Subtitle size", size, "Small, Medium, Large or Extra large. Also in the player's Subtitles list."),
-               _opt("sublines", "Subtitle line length", ("%d characters" % n) if n else "As the file has it",
-                    "Subtitles Kozie finds are rewrapped so no line is longer. 42 is the usual rule."),
-               _opt("bigtext", "Bigger text", b, "Makes every word on screen larger. Kodi reloads the screen.", bs),
-               _opt("contrast", "High contrast", c, "Stronger colours for easier reading. Kodi reloads the screen.", cs),
-               _opt("motion", "Reduce motion", m, "Stops sliding and drifting backgrounds.", ms)]
+        out = [_opt("subsize", t("hub_39"), appearance.size_label(size), t("hub_40")),
+               _opt("sublines", t("hub_41"), (t("hub_42") % n) if n else t("hub_43"),
+                    t("hub_44")),
+               _opt("bigtext", t("hub_45"), b, t("hub_46"), bs),
+               _opt("contrast", t("hub_47"), c, t("hub_48"), cs),
+               _opt("motion", t("hub_49"), m, t("hub_50"), ms)]
         if appearance.all_languages_available():
             a, as_ = _onoff(appearance.all_languages_on())
-            out.append(_opt("alllang", "Korean, Japanese and Chinese text", a,
-                            "Shows every language, in a plainer font. Kodi reloads the screen.", as_))
+            out.append(_opt("alllang", t("hub_51"), a,
+                            t("hub_52"), as_))
         return out
     if section == "more":
-        out = [_opt("wizard", "Run setup again", "", "The first-time setup, from the start."),
-               _opt("connections", "Players and connected services", "", "What is installed and working."),
-               _opt("suite", "Manage Kozie installation", "", "Check for updates, repair or remove Kozie.")]
-        out.append(_opt("helper_settings", "All Kozie Helper settings", "", "Every setting, in Kodi's settings screen."))
-        out.append(_opt("backup", "Back up or restore", "", "Save TMDb Helper, Kozie and subtitle settings to a file, or load one."))
+        out = [_opt("wizard", t("hub_53"), "", t("hub_54")),
+               _opt("suite", t("hub_57"), "", t("hub_58"))]
+        out.append(_opt("helper_settings", t("hub_59"), "", t("hub_60")))
+        out.append(_opt("backup", t("hub_61"), "", t("hub_62")))
         return out
     if section == "kodi":
-        return [_opt("kodi_settings", "Kodi settings", "", "Picture, sound, network, subtitles and more."),
-                _opt("addons", "Add-ons", "", "Install, update or set up add-ons."),
-                _opt("power", "Exit or power off", "", "Leave Kodi, or restart or turn off this box.")]
+        return [_opt("kodi_settings", t("hub_63"), "", t("hub_64")),
+                _opt("addons", t("hub_65"), "", t("hub_66")),
+                _opt("power", t("hub_67"), "", t("hub_68"))]
     return []
 
 
@@ -123,7 +123,7 @@ def run(key):
     d = xbmcgui.Dialog()
     if key == "trakt":
         if trakt.connected():
-            i = d.select("Trakt • Connected", ["Choose Trakt lists for Home", "Sign out of Trakt"])
+            i = d.select(t("hub_69"), [t("hub_70"), t("hub_71")])
             if i == 0:
                 wizard.choose_lists()
             elif i == 1:
@@ -154,14 +154,14 @@ def run(key):
     elif key == "subsize":
         names = [n for n, _ in appearance.SUBTITLE_SIZES]
         current, _ = appearance.subtitle_size()
-        i = d.select("Subtitle size", names, preselect=names.index(current) if current in names else 1)
+        i = d.select(t("hub_39"), appearance.size_labels(), preselect=names.index(current) if current in names else 1)
         if i >= 0:
             appearance.set_subtitle_size(appearance.SUBTITLE_SIZES[i][1])
     elif key == "sublines":
         choices = [32, 36, 42, 48, 0]
-        names = ["%d characters" % c if c else "As the file has it" for c in choices]
+        names = [t("hub_42") % c if c else t("hub_43") for c in choices]
         current = subtitles.line_limit()
-        i = d.select("Subtitle line length", names, preselect=choices.index(current) if current in choices else 2)
+        i = d.select(t("hub_41"), names, preselect=choices.index(current) if current in choices else 2)
         if i >= 0:
             xbmcaddon.Addon(HELPER).setSettingInt("subs_line_chars", choices[i])
     elif key == "bigtext":
@@ -174,9 +174,6 @@ def run(key):
         menu.reduce_motion()
     elif key == "wizard":
         wizard.run()
-    elif key == "connections":
-        from . import suite
-        suite.connections()
     elif key == "suite":
         from . import suite
         suite.show()

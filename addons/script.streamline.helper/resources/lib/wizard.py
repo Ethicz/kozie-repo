@@ -52,7 +52,7 @@ def apply_defaults():
         try:
             step()
         except (OSError, RuntimeError, ValueError, TypeError) as exc:
-            xbmc.log("[Kozie] setup step %s: %s" % (step.__name__, kodi.redact(str(exc))), xbmc.LOGWARNING)
+            xbmc.log("[Kozie] setup step %s: %s" % (step.__name__, kodi.redact(str(exc))), xbmc.LOGDEBUG)
 
 
 YES_FIRST = getattr(xbmcgui, "DLG_YESNO_YES_BTN", None)  # Kodi 20+: which button has focus
@@ -89,10 +89,10 @@ def _subtitles(d):
     a.setSettingBool("auto_subtitles", _yes(d, t("w2_autosubs"), t("wiz_yes"), t("wiz_no"), True))
     names = [n for n, _ in appearance.SUBTITLE_SIZES]
     current, _ = appearance.subtitle_size()
-    i = d.select(t("w2_subsize"), names, preselect=names.index(current) if current in names else 1)
+    i = d.select(t("w2_subsize"), appearance.size_labels(), preselect=names.index(current) if current in names else 1)
     if i >= 0:
         appearance.set_subtitle_size(appearance.SUBTITLE_SIZES[i][1])
-    labels = ["%d characters" % c if c else "As the file has it" for c in LINE_CHOICES]
+    labels = [t("hub_42") % c if c else t("hub_43") for c in LINE_CHOICES]
     now = subtitles.line_limit()
     i = d.select(t("w2_lines"), labels, preselect=LINE_CHOICES.index(now) if now in LINE_CHOICES else 2)
     if i >= 0:
