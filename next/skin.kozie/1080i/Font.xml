@@ -15,5 +15,6 @@
         <font><name>Kozie.Meta</name><filename>InterDisplay-Medium.ttf</filename><size>26</size></font>
         <font><name>Kozie.Small</name><filename>InterDisplay-Regular.ttf</filename><size>26</size></font>
         <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>30</size></font>
+        <font><name>Kozie.IconLarge</name><filename>fa-solid-900.ttf</filename><size>48</size></font>
     </fontset>
 </fonts>

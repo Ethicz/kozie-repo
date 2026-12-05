@@ -38,7 +38,30 @@
                 <font>Kozie.Title</font>
                 <textcolor>Kozie.Text</textcolor>
                 <label>$INFO[ListItem.Label]</label>
-                <visible>!$PARAM[caption]</visible>
+                <visible>!$PARAM[caption] + !$EXP[Kozie.Card.IsNextPage]</visible>
+            </control>
+            <control type="group">
+                <visible>$EXP[Kozie.Card.IsNextPage]</visible>
+                <control type="label">
+                    <top>Kozie.Card.$PARAM[card].NextTop</top>
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.NextArrowH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.IconLarge</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>&#xf061;</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Card.$PARAM[card].NextTextTop</top>
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.NextTextH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Title</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
             </control>
             <control type="image">
                 <width>Kozie.Card.$PARAM[card].W</width>
@@ -144,6 +167,9 @@
             </control>
         </definition>
     </include>
+
+    <!-- TMDb Helper's "Next page" item, the last card of a long list. -->
+    <expression name="Kozie.Card.IsNextPage">String.EndsWith(ListItem.Art(icon),nextpage.png)</expression>
 
     <!-- A card's own title: an episode reads as its show. -->
     <variable name="Kozie.Card.Title">

@@ -93,6 +93,17 @@
     <constant name="Kozie.Card.Wide.BarW">352</constant>
     <constant name="Kozie.Card.Tile.BarTop">138</constant>
     <constant name="Kozie.Card.Tile.BarW">256</constant>
+    <!-- The "Next page" card at the end of a grid: an arrow, the words under it, centred. -->
+    <constant name="Kozie.Card.NextArrowH">64</constant>
+    <constant name="Kozie.Card.NextTextH">44</constant>
+    <constant name="Kozie.Card.Poster.NextTop">90</constant>
+    <constant name="Kozie.Card.Person.NextTop">90</constant>
+    <constant name="Kozie.Card.Wide.NextTop">54</constant>
+    <constant name="Kozie.Card.Tile.NextTop">26</constant>
+    <constant name="Kozie.Card.Poster.NextTextTop">158</constant>
+    <constant name="Kozie.Card.Person.NextTextTop">158</constant>
+    <constant name="Kozie.Card.Wide.NextTextTop">122</constant>
+    <constant name="Kozie.Card.Tile.NextTextTop">94</constant>
     <!-- Watched: a tick on a dark disc in the top-right corner. -->
     <constant name="Kozie.Card.Tick">40</constant>
     <constant name="Kozie.Card.TickTop">10</constant>
