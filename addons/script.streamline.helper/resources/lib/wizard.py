@@ -54,8 +54,13 @@ def apply_defaults():
             xbmc.log("[Kozie] setup step %s: %s" % (step.__name__, kodi.redact(str(exc))), xbmc.LOGWARNING)
 
 
-def _yes(d, text, yes, no):
-    return d.yesno(t("w2_title"), text, nolabel=no, yeslabel=yes)
+YES_FIRST = getattr(xbmcgui, "DLG_YESNO_YES_BTN", None)  # Kodi 20+: which button has focus
+
+
+def _yes(d, text, yes, no, yes_first=False):
+    """A yes/no step. yes_first puts focus on yes, for Kozie's recommended answer."""
+    kwargs = {"defaultbutton": YES_FIRST} if yes_first and YES_FIRST is not None else {}
+    return d.yesno(t("w2_title"), text, nolabel=no, yeslabel=yes, **kwargs)
 
 
 def _trakt(d):
@@ -76,11 +81,11 @@ def _players(d):
 
 
 def _subtitles(d):
-    if not subtitles.a4k_installed() and _yes(d, t("w2_a4k"), t("w2_install"), t("wiz_later")):
+    if not subtitles.a4k_installed() and _yes(d, t("w2_a4k"), t("w2_install"), t("wiz_later"), True):
         if subtitles.install_a4k():
             subtitles.use_a4k_by_default()
     a = addon()
-    a.setSettingBool("auto_subtitles", _yes(d, t("w2_autosubs"), t("wiz_yes"), t("wiz_no")))
+    a.setSettingBool("auto_subtitles", _yes(d, t("w2_autosubs"), t("wiz_yes"), t("wiz_no"), True))
     names = [n for n, _ in appearance.SUBTITLE_SIZES]
     current, _ = appearance.subtitle_size()
     i = d.select(t("w2_subsize"), names, preselect=names.index(current) if current in names else 1)

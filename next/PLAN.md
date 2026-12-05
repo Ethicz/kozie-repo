@@ -1,4 +1,4 @@
-# Kozie Next: the theme, built from scratch
+# Kozie 2 (built as Kozie Next): the theme, built from scratch
 
 Branch `kozie-next`. Add-on id `skin.kozie`. Lives in `next/`, outside `addons/`, so the repository
 builder (which only reads `addons/` and only ships `SHIP`) can never publish it. Nothing here reaches
@@ -372,6 +372,29 @@ or restore. Not in the repository builder's SHIP list yet: it ships when Jimmy s
 - Saves to any folder Kodi can write (USB, network share), with the newest 3 also kept on the
   box. Tests: tests/backup. Checked on the test copy: backup built, a TMDb Helper setting changed
   and restored.
+
+## Released as Kozie 2.0 (5 Dec 2026)
+
+Jimmy (4 Dec, late): "push this as the current version of Kozie. An update to the original
+theme. Not noted as separate." The skin moved to `addons/skin.streamline` as Kozie 2.0.0 (same
+add-on id, so boxes update in place; name "Kozie"), with Kozie Helper 2.0.0 and Kozie Backup
+1.0.0 in the repository. What went with it:
+- Rows on Home, Movies and TV come from Kozie Helper's row files (homerows.py publishes them as
+  skin strings; Includes_Slots.xml, next/tools/make_slots.py, 12 rows a page). On the update
+  every page starts from Kozie 2's rows once (Jimmy: his few custom rows he adds by hand).
+- Bigger text (Large font set), High contrast (colors/High contrast.xml), Reduce motion (sheets
+  and the keyboard fade instead of sliding).
+- Setup wizard (wizard.py), offered once after the update and in Kozie Settings > More: set up
+  (Kozie's defaults, Trakt and lists, players, subtitles, look, a backup) or restore a backup.
+- Touch pass (Jimmy: "every single nook and cranny ... touch compatible"), on the test copy with
+  a mouse as the finger: cards, rows (wheel), side menu, Search keys, title page, Kozie Settings,
+  Kodi settings, pop-ups, keyboard, long-press menu, player. Fixed: the side menu took taps across
+  its open width (now only its strip, `hitrect`); tapping the picture now puts the player controls
+  away; tapping or dragging the bar seeks; a tap outside any sheet closes it; pop-up text shows
+  six lines before scrolling. Not checkable here: real swipes (Kodi's pan gesture) on a phone or
+  tablet.
+- Tests for the retired 1.x skin removed; the helper's own tests kept and updated.
+- Not yet TV-checked by Jimmy: everything in M1 to M6 and the above.
 
 ## Risk to watch
 

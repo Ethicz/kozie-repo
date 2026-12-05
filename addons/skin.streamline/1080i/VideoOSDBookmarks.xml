@@ -15,6 +15,7 @@
         <include content="Kozie.Player.Shade">
             <param name="top" value="false"/>
         </include>
+        <include>Kozie.TapToClose</include>
         <control type="group">
             <left>Kozie.Player.Edge</left>
             <top>Kozie.Chapters.Top</top>

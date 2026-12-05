@@ -122,6 +122,21 @@
     </include>
 
     <!--
+        Kozie.TapToClose: touch, a tap anywhere outside a sheet closes it, as Back does. An
+        invisible button under the whole screen; it goes first in a window's controls so the sheet
+        sits on top of it, and nothing navigates to it, so a remote never lands there.
+    -->
+    <include name="Kozie.TapToClose">
+        <control type="button" id="9990">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texturefocus/>
+            <texturenofocus/>
+            <onclick>Action(Back)</onclick>
+        </control>
+    </include>
+
+    <!--
         Kozie.Sheet.Motion: a floating panel slides in from the right as it opens and back out as it closes.
         Goes at the top of a window, beside its other window-level tags.
     -->

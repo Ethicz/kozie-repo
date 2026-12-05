@@ -62,7 +62,7 @@ msgid "Not now"
 msgstr ""
 
 msgctxt "#32013"
-msgid "You can connect Trakt any time: open Kozie Helper in Add-ons."
+msgid "You can connect Trakt any time in Kozie Settings > Accounts."
 msgstr ""
 
 msgctxt "#32014"
@@ -70,7 +70,7 @@ msgid "Less movement on screen"
 msgstr ""
 
 msgctxt "#32015"
-msgid "Trakt isn't connected yet. That's OK, Home works without it.[CR][CR]To try again later, open Kozie Helper in Add-ons and choose Connect Trakt."
+msgid "Trakt isn't connected yet. That's OK, Home works without it.[CR][CR]To try again later, open Kozie Settings > Accounts > Trakt."
 msgstr ""
 
 msgctxt "#32017"
@@ -178,7 +178,7 @@ msgid "Choose where to save the file, such as a USB stick"
 msgstr ""
 
 msgctxt "#32051"
-msgid "Saved as kozie-rows.json.[CR][CR]On the other device, open Kozie Helper and choose Load Home rows from a file."
+msgid "Saved as kozie-rows.json.[CR][CR]On the other device, open Kozie Settings > Home rows and choose Load rows from a file."
 msgstr ""
 
 msgctxt "#32052"
@@ -294,7 +294,7 @@ msgid "Popular, trending and Top 10"
 msgstr ""
 
 msgctxt "#32091"
-msgid "No Trakt lists found. Connect Trakt first from the Kozie Helper menu."
+msgid "No Trakt lists found. Connect Trakt first in Kozie Settings > Accounts."
 msgstr ""
 
 msgctxt "#32092"
@@ -490,7 +490,7 @@ msgid "Longest subtitle line"
 msgstr ""
 
 msgctxt "#32200"
-msgid "Anything to make Kozie easier to see?"
+msgid "Make Kozie easier to see?"
 msgstr ""
 
 msgctxt "#32201"
@@ -514,7 +514,7 @@ msgid "Save a backup of this setup, to put it back later or on another box?"
 msgstr ""
 
 msgctxt "#32206"
-msgid "Save a backup"
+msgid "Back up"
 msgstr ""
 
 msgctxt "#32207"

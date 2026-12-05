@@ -8,6 +8,7 @@
     <defaultcontrol>9000</defaultcontrol>
     <include>Kozie.Sheet.Motion</include>
     <controls>
+        <include>Kozie.TapToClose</include>
         <control type="group">
             <left>Kozie.Sheet.Left</left>
             <top>Kozie.Sheet.Top</top>

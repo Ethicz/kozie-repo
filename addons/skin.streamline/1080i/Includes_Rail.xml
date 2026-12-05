@@ -49,6 +49,10 @@
                 <top>Kozie.Rail.Top</top>
                 <width>Kozie.Rail.OpenW</width>
                 <height>Kozie.Rail.ListH</height>
+                <!-- Touch and mouse: only the narrow strip answers, never the open menu's width,
+                     so a tap on the page next to it (a key, the first card) isn't taken. Kodi places a
+                     hit area in the parent's coordinates, hence y is the list's own top. -->
+                <hitrect x="0" y="Kozie.Rail.Top" w="Kozie.Rail.W" h="Kozie.Rail.ListH"/>
                 <orientation>vertical</orientation>
                 <onright>$PARAM[content]</onright>
                 <onback>$PARAM[back]</onback>

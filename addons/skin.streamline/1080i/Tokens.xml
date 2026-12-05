@@ -149,6 +149,9 @@
     <constant name="Kozie.Player.BarTop">896</constant>
     <constant name="Kozie.Player.SeekBarTop">964</constant>
     <constant name="Kozie.Player.BarH">8</constant>
+    <!-- The bar's touch strip (VideoOSD 9901): taller than the bar so a finger finds it. -->
+    <constant name="Kozie.Player.SeekTop">876</constant>
+    <constant name="Kozie.Player.SeekH">48</constant>
     <constant name="Kozie.Player.MarkTop">-4</constant>
     <constant name="Kozie.Player.MarkH">16</constant>
     <constant name="Kozie.Player.TimesTop">20</constant>
@@ -446,14 +449,14 @@
     <constant name="Kozie.Keyboard.ClearW">205</constant>
 
     <!-- Dialog: the yes/no, OK and progress pop-up, centred. Its content is a column centred
-         inside the panel; the text grows with what it says, up to four lines, then scrolls. -->
+         inside the panel; the text grows with what it says, up to six lines, then scrolls. -->
     <constant name="Kozie.Dialog.Left">480</constant>
-    <constant name="Kozie.Dialog.Top">320</constant>
+    <constant name="Kozie.Dialog.Top">280</constant>
     <constant name="Kozie.Dialog.W">960</constant>
-    <constant name="Kozie.Dialog.H">440</constant>
+    <constant name="Kozie.Dialog.H">520</constant>
     <constant name="Kozie.Dialog.Inset">56</constant>
     <constant name="Kozie.Dialog.InnerW">848</constant>
-    <constant name="Kozie.Dialog.InnerH">328</constant>
+    <constant name="Kozie.Dialog.InnerH">408</constant>
     <constant name="Kozie.Dialog.Space">20</constant>
     <constant name="Kozie.Dialog.HeadingH">56</constant>
     <constant name="Kozie.Dialog.ButtonW">196</constant>
@@ -696,6 +699,6 @@
     <!-- Dialog text sized to what it says: one line at least, four at most (then it scrolls).
          Kodi doesn't resolve constants in an auto height's min/max, so the numbers live here. -->
     <include name="Kozie.Dialog.TextHeight">
-        <height min="40" max="160">auto</height>
+        <height min="40" max="236">auto</height>
     </include>
 </includes>

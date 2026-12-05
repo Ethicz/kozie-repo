@@ -5,7 +5,8 @@
     Subtitles and the next episode on the right. Down opens the chapters. Layout and behaviour:
     next/screens/player.md.
 
-    Ids are ours: 9100 left buttons (9101-9103), 9200 right buttons (9201-9203). Audio and
+    Ids are ours: 9100 left buttons (9101-9103), 9200 right buttons (9201-9203); for touch, 9900
+    (tap the picture to put the controls away) and 9901 (tap or drag the bar to jump). Audio and
     Subtitles open Kozie Helper's track list (tracks.py), drawn by script-kozie-tracks.xml.
 -->
 <window>
@@ -14,6 +15,15 @@
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
         <include>Kozie.Player.Shade</include>
+        <!-- Touch: a tap on the picture, away from the controls, puts them away again. Nothing
+             navigates here, so a remote never lands on it. -->
+        <control type="button" id="9900">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texturefocus/>
+            <texturenofocus/>
+            <onclick>Dialog.Close(videoosd)</onclick>
+        </control>
         <include>Kozie.Player.Header</include>
         <!-- The bar and buttons give way to the chapters strip while it is open. -->
         <control type="group">
@@ -21,6 +31,18 @@
             <include content="Kozie.Player.Bar">
                 <param name="top" value="Kozie.Player.BarTop"/>
             </include>
+            <!-- Touch: tap or drag along the bar to jump there. Invisible (the bar above shows
+                 where you are) and outside the remote's path, like 9900. -->
+            <control type="slider" id="9901">
+                <left>Kozie.Player.Edge</left>
+                <top>Kozie.Player.SeekTop</top>
+                <width>Kozie.Player.W</width>
+                <height>Kozie.Player.SeekH</height>
+                <action>seek</action>
+                <texturesliderbar/>
+                <textureslidernib/>
+                <textureslidernibfocus/>
+            </control>
 
             <control type="grouplist" id="9100">
                 <left>Kozie.Player.Edge</left>
