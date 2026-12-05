@@ -516,10 +516,12 @@
     <constant name="Kozie.Sources.ListH">792</constant>
     <constant name="Kozie.Sources.Row">80</constant>
     <constant name="Kozie.Sources.Step">96</constant>
+    <!-- The quality as a tag: the row's left end in black, a red line, then the rest. -->
     <constant name="Kozie.Sources.QualityLeft">28</constant>
-    <constant name="Kozie.Sources.QualityW">150</constant>
-    <constant name="Kozie.Sources.TextLeft">196</constant>
-    <constant name="Kozie.Sources.TextW">1076</constant>
+    <constant name="Kozie.Sources.TagW">172</constant>
+    <constant name="Kozie.Sources.Divider">3</constant>
+    <constant name="Kozie.Sources.TextLeft">199</constant>
+    <constant name="Kozie.Sources.TextW">1073</constant>
     <constant name="Kozie.Sources.Line1Top">8</constant>
     <constant name="Kozie.Sources.Line1H">36</constant>
     <constant name="Kozie.Sources.Line2Top">44</constant>
@@ -661,6 +663,8 @@
     <constant name="Kozie.Toast.BarTop">100</constant>
     <!-- Corners that must not stretch, in panel.png and the button images -->
     <constant name="Kozie.Panel.Slice">16</constant>
+    <!-- tag.png keeps its rounded left end; its square right edge stretches. -->
+    <constant name="Kozie.Tag.Slice">16,16,0,16</constant>
     <!-- Corners that must not stretch in sheet.png and sheet-edge.png (24 px radius) -->
     <constant name="Kozie.Sheet.Slice">32</constant>
 

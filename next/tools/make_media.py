@@ -60,6 +60,14 @@ def glass(size, radius, fall=0.14):
     return img
 
 
+def tag_left(size, radius):
+    """A tile's left end: rounded on the left, square on the right, so a dark tag can sit inside
+    a rounded row and meet the rest of it along a straight edge (POV's source quality)."""
+    w, h = size
+    img = rounded((w + radius * 2, h), radius)
+    return img.crop((0, 0, w, h))
+
+
 def palette(*names):
     """Colours from colors/defaults.xml, as RGBA, for the few pictures that must carry their own
     colour (Kodi draws a radio button's state as one picture and can't tint its parts apart)."""
@@ -220,6 +228,7 @@ def main():
     rounded((48, 48), RADIUS + RING, outline=RING).save(OUT / "ring.png")
     rounded((48, 48), RADIUS).save(OUT / "panel.png")              # flat: focus, red markers
     glass((48, 48), RADIUS).save(OUT / "glass.png")                # resting tiles, rows, buttons
+    tag_left((48, 48), RADIUS).save(OUT / "tag.png")               # a row's left-end tag (border 16,16,0,16)
     glass((96, 96), SHEET, fall=0.10).save(OUT / "glass-sheet.png")  # floating panels
     rounded((4, 16), 2).save(OUT / "tick.png")                     # a chapter mark on the seek bar
     rounded((48, 48), RADIUS, outline=EDGE).save(OUT / "tile-edge.png")

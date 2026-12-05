@@ -50,6 +50,31 @@
                 <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
                 <visible>$PARAM[focused]</visible>
             </control>
+            <!-- The quality as a tag: the row's left end in black, white letters, a red line
+                 after it. It stays the same with focus; the rest of the row turns white. -->
+            <control type="group">
+                <visible>!String.IsEqual(ListItem.Property(tikiskins.perform_full_search),true)</visible>
+                <control type="image">
+                    <width>Kozie.Sources.TagW</width>
+                    <height>Kozie.Sources.Row</height>
+                    <texture border="Kozie.Tag.Slice" colordiffuse="Kozie.Black">kozie/tag.png</texture>
+                </control>
+                <control type="image">
+                    <left>Kozie.Sources.TagW</left>
+                    <width>Kozie.Sources.Divider</width>
+                    <height>Kozie.Sources.Row</height>
+                    <texture colordiffuse="Kozie.Red">kozie/white.png</texture>
+                </control>
+                <control type="label">
+                    <width>Kozie.Sources.TagW</width>
+                    <height>Kozie.Sources.Row</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Title</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[ListItem.Property(tikiskins.quality)]</label>
+                </control>
+            </control>
             <control type="group">
                 <visible>!$PARAM[focused]</visible>
                 <include content="Kozie.Sources.Words">
@@ -68,8 +93,8 @@
         </definition>
     </include>
 
-    <!-- A source's words: the quality big on the left; how it plays, the service and the size;
-         under that POV's details and the file's name. The last item reads "Search all sources". -->
+    <!-- A source's words, after its quality tag: how it plays, the service and the size; under
+         that POV's details and the file's name. The last item reads "Search all sources". -->
     <include name="Kozie.Sources.Words">
         <param name="colour"/>
         <param name="dim"/>
@@ -77,15 +102,6 @@
         <definition>
             <control type="group">
                 <visible>!String.IsEqual(ListItem.Property(tikiskins.perform_full_search),true)</visible>
-                <control type="label">
-                    <left>Kozie.Sources.QualityLeft</left>
-                    <width>Kozie.Sources.QualityW</width>
-                    <height>Kozie.Sources.Row</height>
-                    <aligny>center</aligny>
-                    <font>Kozie.Title</font>
-                    <textcolor>$PARAM[colour]</textcolor>
-                    <label>$INFO[ListItem.Property(tikiskins.quality)]</label>
-                </control>
                 <control type="label">
                     <left>Kozie.Sources.TextLeft</left>
                     <top>Kozie.Sources.Line1Top</top>
