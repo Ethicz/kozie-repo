@@ -31,6 +31,8 @@ WORDS = {
     "no_undo": (32025, "There is no restore to undo on this box."),
     "undo_ask": (32026, "Put back this box's settings from before the restore (saved %s)?"),
     "undone": (32027, "Done. Restart Kodi so every add-on picks it up."),
+    "use_kozie": (32028, "This profile isn't using Kozie yet. Switch to Kozie now?"),
+    "switch": (32029, "Switch"),
 }
 
 

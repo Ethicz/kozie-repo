@@ -628,6 +628,13 @@ Jimmy picked the next three ("you decide"):
 - Send recent errors: Kozie Settings > More. Only what Recent errors shows (redacted), after a
   yes, to Kodi's own paste service; shows the short code. Checked on the test Kodi end to end.
 
+## Kozie Backup 1.0.3 (6 Dec 2026)
+
+A new Kodi profile made with "Copy default settings" still starts in Estuary. After restoring a
+backup that has Kozie in it, on a profile not using Kozie, Kozie Backup asks "Switch to Kozie
+now?" and sets lookandfeel.skin; Kodi then asks to keep it (the answer must be Yes, or Kodi puts
+the old skin back). No restart question after a switch.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

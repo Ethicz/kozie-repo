@@ -120,3 +120,11 @@ msgstr ""
 msgctxt "#32027"
 msgid "Done. Restart Kodi so every add-on picks it up."
 msgstr ""
+
+msgctxt "#32028"
+msgid "This profile isn't using Kozie yet. Switch to Kozie now?"
+msgstr ""
+
+msgctxt "#32029"
+msgid "Switch"
+msgstr ""

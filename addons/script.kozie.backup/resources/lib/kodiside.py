@@ -198,6 +198,27 @@ def _restore_kodi(manifest, files):
             f.write(files[archive.FAVOURITES])
 
 
+KOZIE = "skin.streamline"
+
+
+def _offer_kozie(d, manifest):
+    """A new Kodi profile starts in Estuary even when it copies the main one's settings. After
+    restoring a Kozie backup there, offer to switch this profile to Kozie (Kodi then asks to keep
+    it). True when switched: the skin loads fresh, so no restart question."""
+    if KOZIE not in manifest.get("addons", {}) or not xbmc.getCondVisibility("System.HasAddon(%s)" % KOZIE):
+        return False
+    if xbmc.getSkinDir() == KOZIE:
+        return False
+    if not d.yesno(t("title"), t("restored") + "[CR]" + t("use_kozie"), nolabel=t("later"), yeslabel=t("switch")):
+        return False
+    try:
+        _rpc("Settings.SetSettingValue", {"setting": "lookandfeel.skin", "value": KOZIE})
+    except (RuntimeError, ValueError) as exc:
+        xbmc.log("[Kozie Backup] couldn't switch to Kozie: %s" % exc, xbmc.LOGDEBUG)
+        return False
+    return True
+
+
 def restore():
     d = xbmcgui.Dialog()
     path = d.browse(1, t("pick_backup"), "files", ".zip", False, False, LOCAL)
@@ -228,6 +249,8 @@ def restore():
             failed.append(names.get(addon_id, addon_id))
     _restore_kodi(manifest, files)
     message = t("restored") + ("[CR]" + t("restore_partly") % ", ".join(failed) if failed else "")
+    if _offer_kozie(d, manifest):
+        return not failed
     if d.yesno(t("title"), message + "[CR]" + t("restart_ask"), nolabel=t("later"), yeslabel=t("restart")):
         xbmc.executebuiltin("RestartApp")
     return not failed
