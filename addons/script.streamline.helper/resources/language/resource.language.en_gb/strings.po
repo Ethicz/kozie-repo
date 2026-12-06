@@ -61,10 +61,6 @@ msgctxt "#32021"
 msgid "Next you'll see a website and a short code. On your phone, go to the website and type the code.[CR][CR]Kozie moves on by itself when you're done."
 msgstr ""
 
-msgctxt "#32022"
-msgid "Trakt is connected. Next, tick the lists you want on Home, then choose OK."
-msgstr ""
-
 msgctxt "#32030"
 msgid "Tick the lists to show on Home"
 msgstr ""
@@ -321,14 +317,6 @@ msgctxt "#32181"
 msgid "Track %s"
 msgstr ""
 
-msgctxt "#32182"
-msgid "Add to list"
-msgstr ""
-
-msgctxt "#32183"
-msgid "My List"
-msgstr ""
-
 msgctxt "#32184"
 msgid "Your other lists"
 msgstr ""
@@ -338,7 +326,7 @@ msgid "Set up Kozie"
 msgstr ""
 
 msgctxt "#32188"
-msgid "Welcome to Kozie 2. Kozie's settings go on in one go, then a few quick choices. Everything can be changed later in Kozie Settings."
+msgid "Welcome to Kozie. A few quick choices and you're ready. You can change any of them later in Kozie Settings."
 msgstr ""
 
 msgctxt "#32189"
@@ -354,71 +342,15 @@ msgid "Skip for now"
 msgstr ""
 
 msgctxt "#32192"
-msgid "Do you use Trakt? Connect it for My List, your lists on Home and watched ticks."
-msgstr ""
-
-msgctxt "#32193"
-msgid "Choose the player TMDb Helper uses for films and for episodes now? Otherwise it asks each time you press Play."
-msgstr ""
-
-msgctxt "#32194"
-msgid "Choose now"
-msgstr ""
-
-msgctxt "#32195"
-msgid "Ask each time"
-msgstr ""
-
-msgctxt "#32196"
-msgid "Install a4kSubtitles, Kozie's recommended subtitle service?"
-msgstr ""
-
-msgctxt "#32197"
-msgid "When a video has no subtitles in your language, should Kozie find some by itself?"
+msgid "Do you use Trakt? Connect it for My List, Continue Watching and watched ticks.[CR][CR]You'll see a website and a short code to type on your phone."
 msgstr ""
 
 msgctxt "#32198"
 msgid "Subtitle size"
 msgstr ""
 
-msgctxt "#32199"
-msgid "Longest subtitle line"
-msgstr ""
-
-msgctxt "#32200"
-msgid "Make Kozie easier to see?"
-msgstr ""
-
-msgctxt "#32201"
-msgid "Bigger text"
-msgstr ""
-
-msgctxt "#32202"
-msgid "High contrast"
-msgstr ""
-
-msgctxt "#32203"
-msgid "Reduce motion"
-msgstr ""
-
-msgctxt "#32204"
-msgid "Korean, Japanese and Chinese text"
-msgstr ""
-
-msgctxt "#32205"
-msgid "Save a backup of this setup, to put it back later or on another box?"
-msgstr ""
-
-msgctxt "#32206"
-msgid "Back up"
-msgstr ""
-
 msgctxt "#32207"
 msgid "Kozie is set up. Enjoy!"
-msgstr ""
-
-msgctxt "#32208"
-msgid "Install"
 msgstr ""
 
 msgctxt "#32209"
@@ -438,7 +370,7 @@ msgid "Accounts"
 msgstr ""
 
 msgctxt "#32301"
-msgid "Sign in to Trakt."
+msgid "Trakt and who's watching."
 msgstr ""
 
 msgctxt "#32302"
@@ -470,7 +402,7 @@ msgid "More"
 msgstr ""
 
 msgctxt "#32309"
-msgid "Setup, backups and advanced options."
+msgid "Updates, setup, backups and add-ons."
 msgstr ""
 
 msgctxt "#32310"
@@ -478,7 +410,7 @@ msgid "Kodi"
 msgstr ""
 
 msgctxt "#32311"
-msgid "Kodi's own settings, add-ons and power."
+msgid "Kodi's own settings, and exit or power off."
 msgstr ""
 
 msgctxt "#32312"
@@ -503,10 +435,6 @@ msgstr ""
 
 msgctxt "#32317"
 msgid "Watched history, watchlists and your own lists."
-msgstr ""
-
-msgctxt "#32318"
-msgid "Set"
 msgstr ""
 
 msgctxt "#32319"
@@ -593,22 +521,6 @@ msgctxt "#32339"
 msgid "Small, Medium, Large or Extra large. Also in the player's Subtitles list."
 msgstr ""
 
-msgctxt "#32340"
-msgid "Subtitle line length"
-msgstr ""
-
-msgctxt "#32341"
-msgid "%d characters"
-msgstr ""
-
-msgctxt "#32342"
-msgid "As the file has it"
-msgstr ""
-
-msgctxt "#32343"
-msgid "Subtitles Kozie finds are rewrapped so no line is longer. 42 is the usual rule."
-msgstr ""
-
 msgctxt "#32344"
 msgid "Bigger text"
 msgstr ""
@@ -654,7 +566,7 @@ msgid "Manage Kozie installation"
 msgstr ""
 
 msgctxt "#32357"
-msgid "Check for updates, repair or remove Kozie."
+msgid "Repair Kozie, or get it ready to remove."
 msgstr ""
 
 msgctxt "#32360"
@@ -689,12 +601,8 @@ msgctxt "#32367"
 msgid "Leave Kodi, or restart or turn off this box."
 msgstr ""
 
-msgctxt "#32368"
-msgid "Trakt • Connected"
-msgstr ""
-
 msgctxt "#32370"
-msgid "Sign out of Trakt"
+msgid "Sign out"
 msgstr ""
 
 msgctxt "#32380"
@@ -711,10 +619,6 @@ msgstr ""
 
 msgctxt "#32383"
 msgid "Uninstall Kozie (guided)"
-msgstr ""
-
-msgctxt "#32384"
-msgid "Checking for updates"
 msgstr ""
 
 msgctxt "#32385"
@@ -770,7 +674,7 @@ msgid "Open Kozie Settings"
 msgstr ""
 
 msgctxt "#32398"
-msgid "You're signed in. Choose which Trakt lists show on Home in Home rows."
+msgid "You're signed in. Watched ticks, Continue Watching and My List stay in step with Trakt."
 msgstr ""
 
 msgctxt "#32399"
@@ -783,4 +687,88 @@ msgstr ""
 
 msgctxt "#32401"
 msgid "Removed %d saved pictures"
+msgstr ""
+
+msgctxt "#32410"
+msgid "No episodes yet."
+msgstr ""
+
+msgctxt "#32411"
+msgid "Couldn't load this season. Check the internet, then try again."
+msgstr ""
+
+msgctxt "#32412"
+msgid "Couldn't load the seasons."
+msgstr ""
+
+msgctxt "#32413"
+msgid "Check the internet connection, then try again."
+msgstr ""
+
+msgctxt "#32470"
+msgid "Find subtitles"
+msgstr ""
+
+msgctxt "#32471"
+msgid "Search online"
+msgstr ""
+
+msgctxt "#32472"
+msgid "That was the last episode."
+msgstr ""
+
+msgctxt "#32500"
+msgid "Profiles"
+msgstr ""
+
+msgctxt "#32501"
+msgid "Add a person, or change a name or picture."
+msgstr ""
+
+msgctxt "#32502"
+msgid "Sign in first"
+msgstr ""
+
+msgctxt "#32503"
+msgid "Stay signed in"
+msgstr ""
+
+msgctxt "#32504"
+msgid "a4kSubtitles finds subtitles for you. There's nothing to set up."
+msgstr ""
+
+msgctxt "#32505"
+msgid "Pictures are already tidy."
+msgstr ""
+
+msgctxt "#32506"
+msgid "Kozie looks for a newer version and installs it."
+msgstr ""
+
+msgctxt "#32507"
+msgid "Couldn't check for updates. Check the internet connection, then try again."
+msgstr ""
+
+msgctxt "#32508"
+msgid "Kozie is up to date (%s)."
+msgstr ""
+
+msgctxt "#32509"
+msgid "%s is installing. This takes about a minute."
+msgstr ""
+
+msgctxt "#32510"
+msgid "%s is installed. The screen reloads by itself if it needs to."
+msgstr ""
+
+msgctxt "#32511"
+msgid "%s is ready to install. In the list that opens next, choose it, then Update."
+msgstr ""
+
+msgctxt "#32512"
+msgid "Trakt is connected. Continue Watching and My List now follow your account."
+msgstr ""
+
+msgctxt "#32513"
+msgid "and"
 msgstr ""

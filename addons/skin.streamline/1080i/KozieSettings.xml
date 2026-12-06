@@ -34,7 +34,7 @@
             <aligny>center</aligny>
             <font>Kozie.Heading</font>
             <textcolor>Kozie.Text</textcolor>
-            <label>Kozie</label>
+            <label>$LOCALIZE[31390]</label>
         </control>
         <control type="label">
             <left>Kozie.Page.Left</left>

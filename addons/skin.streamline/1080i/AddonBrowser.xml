@@ -10,6 +10,9 @@
     <views>50</views>
     <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <include>Kozie.Plain.Browse</include>
+        <!-- "N add-ons" only over real add-ons, not over Kodi's menus of folders. -->
+        <include content="Kozie.Plain.Browse">
+            <param name="countif" value="Container.Content(addons)"/>
+        </include>
     </controls>
 </window>

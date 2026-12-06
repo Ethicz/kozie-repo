@@ -123,6 +123,10 @@ class NoDeadCode(unittest.TestCase):
             pattern = re.escape(".".join(parts[:i])) + r"\.\$PARAM\[\w+\]\." + re.escape(".".join(parts[i + 1:]))
             if re.search(pattern, rest):
                 return True
+        # Tokens built from more than one $PARAM, e.g. Kozie.Card.$PARAM[card].$PARAM[fit]
+        pattern = r"\.".join(r"(?:%s|\$PARAM\[\w+\])" % re.escape(part) for part in parts)
+        if re.search(pattern, rest):
+            return True
         # Variables named by a $PARAM, e.g. $VAR[Kozie.Art.$PARAM[card]]
         prefix = ".".join(parts[:-1])
         return bool(re.search(re.escape(prefix) + r"\.\$PARAM\[\w+\]", rest))

@@ -6,6 +6,8 @@ OK changes an option; the screen then refreshes its states.
 
 Security: this screen never reads a key, token or password. Trakt state comes from TMDb Helper's
 TMDbHelper.TraktIsAuth flag; signing in and out goes through TMDb Helper's own screens."""
+import time
+
 import xbmc
 import xbmcaddon
 import xbmcgui
@@ -27,12 +29,22 @@ SECTIONS = (
 
 
 
-def _opt(key, label, value="", desc="", state=""):
-    return {"key": key, "label": label, "value": value, "desc": desc, "state": state}
+def _opt(key, label, value="", desc="", state="", switch=""):
+    """One option. state: "warn" paints the value red. switch: "on" or "off" draws a switch
+    instead of the value (the skin reads this, never the words, so a translation can't break
+    it)."""
+    return {"key": key, "label": label, "value": value, "desc": desc, "state": state, "switch": switch}
 
 
-def _onoff(on):
-    return (t("hub_13"), "on") if on else (t("hub_14"), "off")
+def _toggle(key, label, on, desc):
+    return _opt(key, label, t("hub_13") if on else t("hub_14"), desc, switch="on" if on else "off")
+
+
+def _version(addon_id):
+    try:
+        return xbmcaddon.Addon(addon_id).getAddonInfo("version")
+    except RuntimeError:
+        return ""
 
 
 # ---------- sections ----------
@@ -41,65 +53,63 @@ def options(section):
     if section == "accounts":
         trakt_on = trakt.connected()
         out = [_opt("trakt", t("hub_15"), t("hub_16") if trakt_on else t("hub_17"),
-                    t("hub_18"), "on" if trakt_on else "off")]
+                    t("hub_18"), "" if trakt_on else "warn")]
+        out.append(_opt("profiles", t("prof_label"), kodi.info("System.ProfileName"), t("prof_desc")))
         return out
     if section == "playing":
         def player(kind):
-            on = tmdbh.has_default_player(kind)
-            return (t("hub_19"), "on") if on else (t("hub_20"), "off")
-        mv, ms = player("movie")
-        tv, ts = player("tv")
+            name = tmdbh.default_player_name(kind)
+            return name or t("hub_20")
         # TMDb Helper's own default-player setting, through its own picker: one setting, not a copy.
-        out = [_opt("player_movie", t("hub_21"), mv, t("hub_22"), ms),
-               _opt("player_tv", t("hub_23"), tv, t("hub_24"), ts)]
+        out = [_opt("player_movie", t("hub_21"), player("movie"), t("hub_22")),
+               _opt("player_tv", t("hub_23"), player("tv"), t("hub_24"))]
         if subtitles.a4k_installed():
-            out.append(_opt("subs_service", t("hub_25"), "a4kSubtitles",
-                            t("hub_26"), "on"))
+            out.append(_opt("subs_service", t("hub_25"), "a4kSubtitles", t("hub_26")))
         else:
-            out.append(_opt("subs_service", t("hub_25"), t("hub_27"),
-                            t("hub_28"), "warn"))
-        a, s = _onoff(xbmcaddon.Addon(HELPER).getSettingBool("auto_subtitles"))
-        out.append(_opt("auto_subs", t("hub_29"), a,
-                        t("hub_30"), s))
+            out.append(_opt("subs_service", t("hub_25"), t("hub_27"), t("hub_28"), "warn"))
+        out.append(_toggle("auto_subs", t("hub_29"),
+                           xbmcaddon.Addon(HELPER).getSettingBool("auto_subtitles"), t("hub_30")))
         return out
     if section == "rows":
+        if trakt.connected():
+            lists = _opt("lists", t("hub_33"), "", t("hub_34"))
+        else:
+            lists = _opt("lists", t("hub_33"), t("lists_signin_first"), t("hub_34"))
         return [_opt("rows", t("hub_31"), "", t("hub_32")),
-                _opt("lists", t("hub_33"), "", t("hub_34")),
+                lists,
                 _opt("export", t("hub_35"), "", t("hub_36")),
                 _opt("import", t("hub_37"), "", t("hub_38"))]
     if section == "look":
-        b, bs = _onoff(appearance.big_text_on())
-        c, cs = _onoff(appearance.high_contrast_on())
-        m, ms = _onoff(appearance.reduce_motion_on())
         size, _ = appearance.subtitle_size()
-        n = subtitles.line_limit()
         out = [_opt("subsize", t("hub_39"), appearance.size_label(size), t("hub_40")),
-               _opt("sublines", t("hub_41"), (t("hub_42") % n) if n else t("hub_43"),
-                    t("hub_44")),
-               _opt("bigtext", t("hub_45"), b, t("hub_46"), bs),
-               _opt("contrast", t("hub_47"), c, t("hub_48"), cs),
-               _opt("motion", t("hub_49"), m, t("hub_50"), ms)]
+               _toggle("bigtext", t("hub_45"), appearance.big_text_on(), t("hub_46")),
+               _toggle("contrast", t("hub_47"), appearance.high_contrast_on(), t("hub_48")),
+               _toggle("motion", t("hub_49"), appearance.reduce_motion_on(), t("hub_50"))]
         if appearance.all_languages_available():
-            a, as_ = _onoff(appearance.all_languages_on())
-            out.append(_opt("alllang", t("hub_51"), a,
-                            t("hub_52"), as_))
+            out.append(_toggle("alllang", t("hub_51"), appearance.all_languages_on(), t("hub_52")))
         return out
     if section == "more":
-        out = [_opt("wizard", t("hub_53"), "", t("hub_54")),
-               _opt("suite", t("hub_57"), "", t("hub_58"))]
-        out.append(_opt("backup", t("hub_61"), "", t("hub_62")))
-        out.append(_opt("pictures", t("pictures_clear"), "", t("pictures_clear_desc")))
-        return out
+        return [_opt("updates", t("suite_updates"), "Kozie %s" % _version("skin.streamline"), t("upd_desc")),
+                _opt("wizard", t("hub_53"), "", t("hub_54")),
+                _opt("backup", t("hub_61"), "", t("hub_62")),
+                _opt("pictures", t("pictures_clear"), "", t("pictures_clear_desc")),
+                _opt("addons", t("hub_65"), "", t("hub_66")),
+                _opt("suite", t("hub_57"), "", t("hub_58"))]
     if section == "kodi":
         return [_opt("kodi_settings", t("hub_63"), "", t("hub_64")),
-                _opt("addons", t("hub_65"), "", t("hub_66")),
                 _opt("power", t("hub_67"), "", t("hub_68"))]
     return []
 
 
-# Options that reload the skin, restart setup or open a window of Kodi's own (which this
-# screen, a dialog, would cover): the screen closes first, then they run.
-CLOSE_FIRST = ("bigtext", "contrast", "alllang", "wizard", "suite", "kodi_settings", "addons", "power")
+# Options that reload the skin, or open a window of Kodi's own (which this screen, a dialog,
+# would cover): the screen closes first, they run, and Kozie Settings opens again where she
+# was once she is back (open_hub). Everything else runs on top of the screen.
+RELOADS = ("bigtext", "contrast", "alllang")
+KODI_WINDOWS = {"kodi_settings": "ActivateWindow(settings)",
+                "addons": "ActivateWindow(addonbrowser)",
+                "profiles": "ActivateWindow(profiles)",
+                "power": "ActivateWindow(shutdownmenu)"}
+CLOSE_FIRST = RELOADS + ("wizard",) + tuple(KODI_WINDOWS)
 
 
 def run(key):
@@ -109,13 +119,15 @@ def run(key):
     if key == "trakt":
         if trakt.connected():
             # Which Trakt lists show on Home lives in Home rows; here, only signing out.
-            if d.yesno(t("hub_69"), t("trakt_signed_in"), nolabel=t("wiz_later"), yeslabel=t("hub_71")):
+            # Back or "Stay signed in" (focused) keep her signed in; only "Sign out" signs out.
+            if d.yesno(t("hub_15"), t("trakt_signed_in"), nolabel=t("trakt_stay"), yeslabel=t("hub_71"),
+                       **_focus_no()):
                 kodi.run_and_wait("RunScript(%s,revoke_trakt)" % tmdbh.TMDB_HELPER)
         else:
-            menu.trakt_and_lists()
+            menu.connect_trakt()
     elif key == "subs_service":
         if subtitles.a4k_installed():
-            xbmcaddon.Addon(subtitles.A4K).openSettings()
+            d.ok(t("hub_25"), t("subs_service_note"))
         elif subtitles.install_a4k():
             subtitles.use_a4k_by_default()
     elif key == "auto_subs":
@@ -128,7 +140,8 @@ def run(key):
     elif key == "rows":
         rows.run()
     elif key == "lists":
-        wizard.choose_lists()
+        if trakt.connected() or menu.connect_trakt():
+            wizard.choose_lists()
     elif key == "export":
         menu.export_rows()
     elif key == "import":
@@ -139,13 +152,6 @@ def run(key):
         i = d.select(t("hub_39"), appearance.size_labels(), preselect=names.index(current) if current in names else 1)
         if i >= 0:
             appearance.set_subtitle_size(appearance.SUBTITLE_SIZES[i][1])
-    elif key == "sublines":
-        choices = [32, 36, 42, 48, 0]
-        names = [t("hub_42") % c if c else t("hub_43") for c in choices]
-        current = subtitles.line_limit()
-        i = d.select(t("hub_41"), names, preselect=choices.index(current) if current in choices else 2)
-        if i >= 0:
-            xbmcaddon.Addon(HELPER).setSettingInt("subs_line_chars", choices[i])
     elif key == "bigtext":
         menu.big_text()
     elif key == "contrast":
@@ -156,30 +162,35 @@ def run(key):
         menu.reduce_motion()
     elif key == "wizard":
         wizard.run()
+    elif key == "updates":
+        from . import suite
+        suite.check_updates()
     elif key == "suite":
         from . import suite
         suite.show()
-    elif key == "kodi_settings":
-        xbmc.executebuiltin("ActivateWindow(settings)")
-    elif key == "addons":
-        xbmc.executebuiltin("ActivateWindow(addonbrowser)")
+    elif key in KODI_WINDOWS:
+        xbmc.executebuiltin(KODI_WINDOWS[key])
     elif key == "pictures":
         from . import upkeep
         removed = upkeep.tidy_pictures(days=upkeep.CLEAR_NOW_DAYS)
-        kodi.notify(t("pictures_cleared") % removed, t("pictures_clear"))
+        kodi.notify((t("pictures_cleared") % removed) if removed else t("pictures_tidy"), t("pictures_clear"))
     elif key == "backup":
         if kodi.has_addon("script.kozie.backup"):
             xbmc.executebuiltin("RunScript(script.kozie.backup)")
         else:
             xbmc.executebuiltin("InstallAddon(script.kozie.backup)")
-    elif key == "power":
-        xbmc.executebuiltin("ActivateWindow(shutdownmenu)")
+
+
+def _focus_no():
+    no = getattr(xbmcgui, "DLG_YESNO_NO_BTN", None)   # Kodi 20+: which button has focus
+    return {"defaultbutton": no} if no is not None else {}
 
 
 class Hub(xbmcgui.WindowXMLDialog):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.section = 0
+        self.option = -1      # >= 0: open with this option focused (coming back from an action)
         self.after = None
 
     def onInit(self):
@@ -194,7 +205,12 @@ class Hub(xbmcgui.WindowXMLDialog):
         menu.addItems(items)
         menu.selectItem(self.section)
         self.fill()
-        self.setFocusId(100)
+        if self.option >= 0:
+            lst = self.getControl(200)
+            lst.selectItem(max(0, min(self.option, lst.size() - 1)))
+            self.setFocusId(200)
+        else:
+            self.setFocusId(100)
 
     def fill(self, keep=None):
         key, label, about, _ = SECTIONS[self.section]
@@ -208,6 +224,7 @@ class Hub(xbmcgui.WindowXMLDialog):
             li = xbmcgui.ListItem(o["label"], o["value"])
             li.setProperty("desc", o["desc"])
             li.setProperty("state", o["state"])
+            li.setProperty("switch", o["switch"])
             li.setProperty("key", o["key"])
             out.append(li)
         lst.addItems(out)
@@ -225,6 +242,11 @@ class Hub(xbmcgui.WindowXMLDialog):
 
     def onAction(self, action):
         if action.getId() in (xbmcgui.ACTION_PREVIOUS_MENU, xbmcgui.ACTION_NAV_BACK):
+            # Back steps out of the options to the sections first, as every TV app does;
+            # Back on the sections closes. The Menu key always closes.
+            if action.getId() == xbmcgui.ACTION_NAV_BACK and self.getFocusId() == 200:
+                self.setFocusId(100)
+                return
             self.close()
             return
         if self.getFocusId() == 100:
@@ -244,6 +266,7 @@ class Hub(xbmcgui.WindowXMLDialog):
             return
         if key in CLOSE_FIRST:
             self.after = key
+            self.option = self.getControl(200).getSelectedPosition()
             self.close()
             return
         run(key)
@@ -252,12 +275,67 @@ class Hub(xbmcgui.WindowXMLDialog):
         self.setFocusId(200)
 
 
-def open_hub(section=0):
+TOKEN = "Kozie.Hub.Token"     # Home window property: the newest Kozie Settings session
+COMING_BACK = 3600            # stop waiting to reopen after an hour
+
+
+def _back_from(key, origin, token, monitor):
+    """After an option that closed Kozie Settings: True when Kozie Settings should open again.
+    Skin reloads and setup: as soon as they are done. Kodi's own windows: once she backs out of
+    them to where she opened Kozie Settings from. Not when she went somewhere else (Home key,
+    a video), opened Kozie Settings again herself, or Kodi is closing."""
+    if key in RELOADS or key == "wizard":
+        # Kodi reloads the skin a moment after a look change; wait for it to settle.
+        return not monitor.waitForAbort(2)
+    if key not in KODI_WINDOWS:
+        return True
+    home = xbmcgui.Window(10000)
+    opened = False
+    for i in range(int(COMING_BACK / 0.5)):
+        if monitor.waitForAbort(0.5) or home.getProperty(TOKEN) != token:
+            return False
+        if kodi.cond("Player.HasVideo"):
+            return False
+        here = xbmcgui.getCurrentWindowId()
+        dialog = kodi.top_dialog()
+        if key == "power":
+            if dialog not in (9999, None) and dialog != origin[1]:
+                opened = True
+            elif opened or i > 10:
+                return True
+            continue
+        if not opened:
+            opened = here != origin[0]
+            if not opened and i > 10:
+                return False      # it never opened
+            continue
+        if here == origin[0] and dialog in (9999, None, origin[1]):
+            return True
+        if here == 10000 and origin[0] != 10000:
+            return False          # she pressed Home
+    return False
+
+
+def open_hub(section=0, option=-1):
     path = xbmcaddon.Addon(HELPER).getAddonInfo("path")
-    win = Hub("KozieSettings.xml", path, "Default", "1080i")
-    win.section = section if 0 <= section < len(SECTIONS) else 0
-    win.doModal()
-    after = win.after
-    del win
-    if after:
+    token = str(time.time())
+    home = xbmcgui.Window(10000)
+    home.setProperty(TOKEN, token)
+    monitor = xbmc.Monitor()
+    while True:
+        origin = (xbmcgui.getCurrentWindowId(), kodi.top_dialog())
+        win = Hub("KozieSettings.xml", path, "Default", "1080i")
+        win.section = section if 0 <= section < len(SECTIONS) else 0
+        win.option = option
+        win.doModal()
+        after, section, option = win.after, win.section, win.option
+        del win
+        if not after:
+            return
+        # Kodi refuses to open a window while a dialog is still closing: let this one go first.
+        for _ in range(40):
+            if not kodi.cond("System.HasActiveModalDialog") or monitor.waitForAbort(0.05):
+                break
         run(after)
+        if not _back_from(after, origin, token, monitor) or home.getProperty(TOKEN) != token:
+            return

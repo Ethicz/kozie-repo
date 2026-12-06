@@ -4,18 +4,30 @@
         Kozie.Page.Column: the rows column shared by Home, Movies and TV Shows.
         Put Kozie.Row includes inside the call; they land where <nested/> is.
         Id 5000; rows use 5101 upwards (see Includes_Row.xml).
-          up  where Up from the first row goes (default: nowhere; the title page goes to its buttons)
+          up    where Up from the first row goes (default: nowhere; the title page goes to its buttons)
+          top, h, gap, lead   the column's placement. Home, Movies and TV Shows pass the
+                Kozie.Rows.Page* set with Kozie.Slot's matching rows: every focused row's title then
+                sits at the same height (600) whichever way you scroll, and the next row's title
+                always shows below it. Kodi scrolls a column just enough to show the focused list:
+                up, it lines the list's top (its title above it) with the column's top; down, its
+                bottom with the column's bottom. Each list there is one height (Card.*.PageListH, the
+                cards plus room for the next title) and drops Rows.PageDrop below its title's slot,
+                so both land the title at 600.
     -->
     <include name="Kozie.Page.Column">
         <param name="up">5000</param>
+        <param name="top">Kozie.Rows.Top</param>
+        <param name="h">Kozie.Rows.H</param>
+        <param name="gap">Kozie.Rows.Gap</param>
+        <param name="lead">Kozie.Rows.Lead</param>
         <definition>
             <control type="grouplist" id="5000">
                 <left>Kozie.Page.Left</left>
-                <top>Kozie.Rows.Top</top>
+                <top>$PARAM[top]</top>
                 <width>Kozie.Rows.W</width>
-                <height>Kozie.Rows.H</height>
+                <height>$PARAM[h]</height>
                 <orientation>vertical</orientation>
-                <itemgap>Kozie.Rows.Gap</itemgap>
+                <itemgap>$PARAM[gap]</itemgap>
                 <usecontrolcoords>true</usecontrolcoords>
                 <onup>$PARAM[up]</onup>
                 <include>Kozie.Scroll</include>
@@ -23,7 +35,7 @@
                      lower than every row after a scroll; this lead takes up the difference. -->
                 <control type="image" id="5098">
                     <width>Kozie.Rows.W</width>
-                    <height>Kozie.Rows.Lead</height>
+                    <height>$PARAM[lead]</height>
                 </control>
                 <nested/>
             </control>
@@ -48,6 +60,14 @@
             <onload>SetFocus(9000,$PARAM[rail],absolute)</onload>
             <onload>SetFocus(5000)</onload>
             <onload>Control.Move(5000,-99)</onload>
+            <!-- Rows take a moment to start asking; "nothing to show" waits until they have. -->
+            <onload>ClearProperty(Kozie.Rows.Settled,home)</onload>
+            <onload>CancelAlarm(KozieRowsSettled,true)</onload>
+            <onload>AlarmClock(KozieRowsSettled,SetProperty(Kozie.Rows.Settled,1,home),00:03,silent)</onload>
+            <!-- Then focus where it belongs, once the rows have arrived (Kozie Helper
+                 homerows.settle: only if nobody has pressed anything meanwhile). -->
+            <onload>CancelAlarm(KozieRowsSettle,true)</onload>
+            <onload>AlarmClock(KozieRowsSettle,RunScript(script.streamline.helper,action=settle),00:03,silent)</onload>
             <onload condition="String.IsEmpty(Window(Home).Property(Kozie.Rows.Retry))">AlarmClock(KozieRowsRetry,SetProperty(Kozie.Rows.Retry,1,Home),00:10,silent)</onload>
         </definition>
     </include>
@@ -57,6 +77,7 @@
         <value condition="!String.IsEmpty(Container.PluginCategory)">$INFO[Container.PluginCategory]</value>
         <value condition="!String.IsEmpty(Container.ListItem.TVShowTitle)">$INFO[Container.ListItem.TVShowTitle]</value>
         <value condition="!String.StartsWith(Container.FolderPath,plugin://)">$INFO[Container.FolderName]</value>
+        <value>$INFO[Container.FolderName]</value>
     </variable>
 
     <!--
@@ -86,6 +107,159 @@
     <variable name="Kozie.Search.PeopleLabel">
         <value>$LOCALIZE[31050]</value>
     </variable>
-    <!-- A search came back empty in all three rows. -->
-    <expression name="Kozie.Search.Nothing">!String.IsEmpty(Window(Home).Property(Kozie.Search.QueryUrl)) + Integer.IsEqual(Container(7101).NumItems,0) + Integer.IsEqual(Container(7102).NumItems,0) + Integer.IsEqual(Container(7103).NumItems,0) + !Container(7101).IsUpdating + !Container(7102).IsUpdating + !Container(7103).IsUpdating</expression>
+    <!-- Search, read from the rows' unseen loaders (7111-7113): something to show, still looking,
+         or a search that came back empty in all three. -->
+    <expression name="Kozie.Search.Any">Integer.IsGreater(Container(7111).NumItems,0) | Integer.IsGreater(Container(7112).NumItems,0) | Integer.IsGreater(Container(7113).NumItems,0)</expression>
+    <expression name="Kozie.Search.Busy">!$EXP[Kozie.Search.Any] + [Container(7111).IsUpdating | Container(7112).IsUpdating | Container(7113).IsUpdating]</expression>
+    <expression name="Kozie.Search.Nothing">!String.IsEmpty(Window(Home).Property(Kozie.Search.QueryUrl)) + !$EXP[Kozie.Search.Any] + !Container(7111).IsUpdating + !Container(7112).IsUpdating + !Container(7113).IsUpdating</expression>
+
+    <!--
+        Home, Movies and TV Shows while their rows load, and when there is nothing to show.
+        Kozie.Rows.Any: some row has cards. Kozie.Rows.Busy: some row is still asking TMDb Helper.
+        Rows are 5101-5136 on each of the three pages (Includes_Slots.xml).
+    -->
+    <expression name="Kozie.Rows.Any">Integer.IsGreater(Container(5101).NumItems,0) | Integer.IsGreater(Container(5102).NumItems,0) | Integer.IsGreater(Container(5103).NumItems,0) | Integer.IsGreater(Container(5104).NumItems,0) | Integer.IsGreater(Container(5105).NumItems,0) | Integer.IsGreater(Container(5106).NumItems,0) | Integer.IsGreater(Container(5107).NumItems,0) | Integer.IsGreater(Container(5108).NumItems,0) | Integer.IsGreater(Container(5109).NumItems,0) | Integer.IsGreater(Container(5110).NumItems,0) | Integer.IsGreater(Container(5111).NumItems,0) | Integer.IsGreater(Container(5112).NumItems,0) | Integer.IsGreater(Container(5113).NumItems,0) | Integer.IsGreater(Container(5114).NumItems,0) | Integer.IsGreater(Container(5115).NumItems,0) | Integer.IsGreater(Container(5116).NumItems,0) | Integer.IsGreater(Container(5117).NumItems,0) | Integer.IsGreater(Container(5118).NumItems,0) | Integer.IsGreater(Container(5119).NumItems,0) | Integer.IsGreater(Container(5120).NumItems,0) | Integer.IsGreater(Container(5121).NumItems,0) | Integer.IsGreater(Container(5122).NumItems,0) | Integer.IsGreater(Container(5123).NumItems,0) | Integer.IsGreater(Container(5124).NumItems,0) | Integer.IsGreater(Container(5125).NumItems,0) | Integer.IsGreater(Container(5126).NumItems,0) | Integer.IsGreater(Container(5127).NumItems,0) | Integer.IsGreater(Container(5128).NumItems,0) | Integer.IsGreater(Container(5129).NumItems,0) | Integer.IsGreater(Container(5130).NumItems,0) | Integer.IsGreater(Container(5131).NumItems,0) | Integer.IsGreater(Container(5132).NumItems,0) | Integer.IsGreater(Container(5133).NumItems,0) | Integer.IsGreater(Container(5134).NumItems,0) | Integer.IsGreater(Container(5135).NumItems,0) | Integer.IsGreater(Container(5136).NumItems,0)</expression>
+    <expression name="Kozie.Rows.Busy">Container(5101).IsUpdating | Container(5102).IsUpdating | Container(5103).IsUpdating | Container(5104).IsUpdating | Container(5105).IsUpdating | Container(5106).IsUpdating | Container(5107).IsUpdating | Container(5108).IsUpdating | Container(5109).IsUpdating | Container(5110).IsUpdating | Container(5111).IsUpdating | Container(5112).IsUpdating | Container(5113).IsUpdating | Container(5114).IsUpdating | Container(5115).IsUpdating | Container(5116).IsUpdating | Container(5117).IsUpdating | Container(5118).IsUpdating | Container(5119).IsUpdating | Container(5120).IsUpdating | Container(5121).IsUpdating | Container(5122).IsUpdating | Container(5123).IsUpdating | Container(5124).IsUpdating | Container(5125).IsUpdating | Container(5126).IsUpdating | Container(5127).IsUpdating | Container(5128).IsUpdating | Container(5129).IsUpdating | Container(5130).IsUpdating | Container(5131).IsUpdating | Container(5132).IsUpdating | Container(5133).IsUpdating | Container(5134).IsUpdating | Container(5135).IsUpdating | Container(5136).IsUpdating</expression>
+    <expression name="Kozie.Rows.Loading">!$EXP[Kozie.Rows.Any] + $EXP[Kozie.Rows.Busy]</expression>
+    <expression name="Kozie.Rows.None">!$EXP[Kozie.Rows.Any] + !$EXP[Kozie.Rows.Busy] + !String.IsEmpty(Window(Home).Property(Kozie.Rows.Settled))</expression>
+
+    <!-- A turning circle and a word beside it ("Loading your rows", "Searching"). -->
+    <include name="Kozie.Rows.Spinner">
+        <param name="label"/>
+        <definition>
+            <control type="image">
+                <width>Kozie.Busy.SpinSize</width>
+                <height>Kozie.Busy.SpinSize</height>
+                <texture colordiffuse="Kozie.TextDim">kozie/spinner.png</texture>
+                <animation effect="rotate" end="-360" center="auto" time="Kozie.Time.Spin" loop="true" condition="true">Conditional</animation>
+            </control>
+            <control type="label">
+                <left>Kozie.Loading.TextLeft</left>
+                <width>Kozie.Loading.TextW</width>
+                <height>Kozie.Busy.SpinSize</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$PARAM[label]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!-- The rows are loading and none has anything yet. Goes on the page, after the column. -->
+    <include name="Kozie.Rows.Loading">
+        <control type="group">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Loading.Top</top>
+            <visible>$EXP[Kozie.Rows.Loading]</visible>
+            <animation effect="fade" start="0" end="100" time="Kozie.Time.Quick" delay="Kozie.Loading.Delay">Visible</animation>
+            <animation effect="fade" time="Kozie.Time.Quick">Hidden</animation>
+            <include content="Kozie.Rows.Spinner">
+                <param name="label" value="$LOCALIZE[31514]"/>
+            </include>
+        </control>
+    </include>
+
+    <!--
+        Kozie.Rows.Empty: nothing to show and nothing still loading (no internet, or TMDb Helper
+        turned off). Goes first in the rows column, so the page's focus lands on Try again.
+        Try again asks every row once more: a new Kozie.Rows.Retry changes every row's address, and
+        Kozie.Rows.Wake keeps rows on screen long enough to load (as homerows.publish_all does).
+        Focus goes back to the rows once they have had time to arrive (homerows.settle).
+    -->
+    <include name="Kozie.Rows.Empty">
+        <control type="group">
+            <top>Kozie.Rows.Reach</top>
+            <width>Kozie.Empty.W</width>
+            <height>Kozie.Empty.MsgH</height>
+            <visible>$EXP[Kozie.Rows.None]</visible>
+            <animation effect="fade" start="0" end="100" time="Kozie.Time.Quick" delay="Kozie.Loading.Delay">Visible</animation>
+            <control type="label">
+                <width>Kozie.Empty.W</width>
+                <height>Kozie.Empty.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$LOCALIZE[31510]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Empty.LineTop</top>
+                <width>Kozie.Empty.W</width>
+                <height>Kozie.Empty.LineH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Rows.EmptyWhy]</label>
+            </control>
+        </control>
+        <control type="grouplist" id="5090">
+            <top>Kozie.Empty.ButtonsReach</top>
+            <width>Kozie.Empty.W</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <onleft>9000</onleft>
+            <visible>$EXP[Kozie.Rows.None]</visible>
+            <animation effect="fade" start="0" end="100" time="Kozie.Time.Quick" delay="Kozie.Loading.Delay">Visible</animation>
+            <control type="button" id="5091">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31513]</label>
+                <include>Kozie.Button.Look</include>
+                <onclick>SetProperty(Kozie.Rows.Retry,$INFO[System.Time(hh:mm:ss)],Home)</onclick>
+                <onclick>CancelAlarm(KozieRowsWake,true)</onclick>
+                <onclick>SetProperty(Kozie.Rows.Wake,1,Home)</onclick>
+                <onclick>AlarmClock(KozieRowsWake,ClearProperty(Kozie.Rows.Wake,home),00:15,silent)</onclick>
+                <onclick>CancelAlarm(KozieRowsSettle,true)</onclick>
+                <onclick>AlarmClock(KozieRowsSettle,RunScript(script.streamline.helper,action=settle),00:08,silent)</onclick>
+            </control>
+            <control type="button" id="5092">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31002]</label>
+                <include>Kozie.Button.Look</include>
+                <onclick>RunScript(script.streamline.helper,action=settings)</onclick>
+            </control>
+        </control>
+    </include>
+    <variable name="Kozie.Rows.EmptyWhy">
+        <value condition="!System.AddonIsEnabled(plugin.video.themoviedb.helper)">$LOCALIZE[31512]</value>
+        <value>$LOCALIZE[31511]</value>
+    </variable>
+
+    <!--
+        Kozie.Now.Playing: a small "Now playing" button at the top right of Home, Movies and TV
+        Shows while a video plays behind them (Back from the player leaves it playing). OK goes back
+        to the video. Up from the first row reaches it (Kozie.Page.Column up=5096).
+    -->
+    <include name="Kozie.Now.Playing">
+        <control type="grouplist" id="5096">
+            <left>Kozie.Now.Left</left>
+            <top>Kozie.Now.Top</top>
+            <width>Kozie.Now.W</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <visible>Player.HasVideo</visible>
+            <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+            <control type="button" id="5095">
+                <include>Kozie.Now.Size</include>
+                <height>Kozie.Key.H</height>
+                <label>$VAR[Kozie.Now.Label]</label>
+                <include>Kozie.Button.Look</include>
+                <onclick>ActivateWindow(fullscreenvideo)</onclick>
+                <ondown>5000</ondown>
+                <onleft>9000</onleft>
+                <onback>SetFocus(5000)</onback>
+            </control>
+        </control>
+    </include>
+    <!-- The pill's words: the show and episode, the film's clean name (the same one the player
+         shows, Kozie.Player.Name), or just "Now playing" when all Kodi has is a file name. -->
+    <expression name="Kozie.Now.IsFileName">String.EndsWith(VideoPlayer.Title,.mkv) | String.EndsWith(VideoPlayer.Title,.mp4) | String.EndsWith(VideoPlayer.Title,.avi) | String.EndsWith(VideoPlayer.Title,.m4v) | String.EndsWith(VideoPlayer.Title,.mov) | String.EndsWith(VideoPlayer.Title,.ts) | String.EndsWith(VideoPlayer.Title,.webm) | String.EndsWith(VideoPlayer.Title,.wmv) | String.EndsWith(VideoPlayer.Title,.iso) | String.EndsWith(VideoPlayer.Title,.strm)</expression>
+    <variable name="Kozie.Now.Label">
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$LOCALIZE[31517]: $INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season,  •  S,]$INFO[VideoPlayer.Episode, E,]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(Kozie.Player.Name))">$LOCALIZE[31517]: $INFO[Window(Home).Property(Kozie.Player.Name)]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Title) + !$EXP[Kozie.Now.IsFileName]">$LOCALIZE[31517]: $INFO[VideoPlayer.Title]</value>
+        <value>$LOCALIZE[31517]</value>
+    </variable>
 </includes>

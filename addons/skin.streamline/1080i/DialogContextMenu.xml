@@ -6,6 +6,7 @@
     Ids are Kodi's (xbmc/dialogs/GUIDialogContextMenu.cpp): 996 the list Kodi fills with copies
     of button 1000 (ids 1001 and up). No 999 on purpose: with that background image Kodi moves the
     menu next to whatever had focus; without it the menu stays in the middle where it belongs.
+    The panel fits the rows (Kozie.Fit.Menu.*), counted from the buttons Kodi made: 1001 to 1007.
 -->
 <window>
     <defaultcontrol>996</defaultcontrol>
@@ -17,16 +18,30 @@
         <include>Kozie.TapToClose</include>
         <control type="group">
             <left>Kozie.Modal.Left</left>
-            <top>Kozie.Modal.Top</top>
-            <include content="Kozie.Panel">
-                <param name="w" value="Kozie.Sheet.W"/>
-                <param name="h" value="Kozie.Modal.H"/>
+            <top>Kozie.Modal.MenuTop</top>
+            <include content="Kozie.Fit.Menu.Slides">
+                <param name="c1" value="!Control.IsVisible(1002)"/>
+                <param name="c2" value="Control.IsVisible(1002) + !Control.IsVisible(1003)"/>
+                <param name="c3" value="Control.IsVisible(1003) + !Control.IsVisible(1004)"/>
+                <param name="c4" value="Control.IsVisible(1004) + !Control.IsVisible(1005)"/>
+                <param name="c5" value="Control.IsVisible(1005) + !Control.IsVisible(1006)"/>
+                <param name="c6" value="Control.IsVisible(1006) + !Control.IsVisible(1007)"/>
+                <param name="c7" value="Control.IsVisible(1007)"/>
+            </include>
+            <include content="Kozie.Fit.Menu.Panels">
+                <param name="c1" value="!Control.IsVisible(1002)"/>
+                <param name="c2" value="Control.IsVisible(1002) + !Control.IsVisible(1003)"/>
+                <param name="c3" value="Control.IsVisible(1003) + !Control.IsVisible(1004)"/>
+                <param name="c4" value="Control.IsVisible(1004) + !Control.IsVisible(1005)"/>
+                <param name="c5" value="Control.IsVisible(1005) + !Control.IsVisible(1006)"/>
+                <param name="c6" value="Control.IsVisible(1006) + !Control.IsVisible(1007)"/>
+                <param name="c7" value="Control.IsVisible(1007)"/>
             </include>
             <control type="label">
                 <left>Kozie.Sheet.Inset</left>
-                <top>Kozie.Sheet.HeadingTop</top>
+                <top>Kozie.Modal.HeadingTop</top>
                 <width>Kozie.Sheet.InnerW</width>
-                <height>Kozie.Sheet.HeadingH</height>
+                <height>Kozie.Modal.HeadingH</height>
                 <aligny>center</aligny>
                 <font>Kozie.Heading</font>
                 <textcolor>Kozie.Text</textcolor>
@@ -34,20 +49,18 @@
             </control>
             <control type="button" id="1000">
                 <left>Kozie.Sheet.Inset</left>
-                <top>Kozie.Sheet.ListTop</top>
+                <top>Kozie.Modal.ListTop</top>
                 <width>Kozie.Sheet.InnerW</width>
                 <height>Kozie.Item.H</height>
-                <font>Kozie.Body</font>
-                <align>left</align>
-                <textoffsetx>Kozie.Item.TextLeft</textoffsetx>
-                <include>Kozie.Button.Look</include>
+                <include>Kozie.Row.Look</include>
             </control>
             <control type="grouplist" id="996">
                 <left>Kozie.Sheet.Inset</left>
-                <top>Kozie.Sheet.ListTop</top>
+                <top>Kozie.Modal.ListTop</top>
                 <width>Kozie.Sheet.InnerW</width>
                 <height>Kozie.Modal.MenuListH</height>
                 <itemgap>Kozie.Item.Gap</itemgap>
+                <include>Kozie.Scroll</include>
             </control>
         </control>
     </controls>

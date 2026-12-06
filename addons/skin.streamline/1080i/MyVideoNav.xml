@@ -2,8 +2,9 @@
 <!--
     Browse: Kodi's Videos window. Genre tiles, My List and any folder from a row open here (see
     next/screens/browse.md). Back goes up a folder; Kodi handles that itself.
-    Nine views (Includes_Browse.xml); the View button at the top right moves to the next one, and
-    Kodi remembers the choice for each kind of folder.
+    Nine views (Includes_Browse.xml), each shown only for folders it suits; the View button at the
+    top right lists those (Kozie Helper views.py), and Kodi remembers the choice for each kind of
+    folder.
     Ids: 50-58 the views (Kodi's view ids), 60 the View button, 9000 rail.
 -->
 <window>
@@ -53,7 +54,7 @@
                     <wrapmultiline>true</wrapmultiline>
                     <font>Kozie.Display</font>
                     <textcolor>Kozie.Text</textcolor>
-                    <label>$INFO[ListItem.Label]</label>
+                    <label>$VAR[Kozie.Browse.Name]</label>
                     <visible>String.IsEmpty(ListItem.Art(clearlogo))</visible>
                 </control>
                 <control type="label">
@@ -63,7 +64,8 @@
                     <aligny>center</aligny>
                     <font>Kozie.Body</font>
                     <textcolor>Kozie.TextDim</textcolor>
-                    <label>$VAR[Kozie.Hero.Score]$VAR[Kozie.Hero.Meta]$VAR[Kozie.Hero.Runtime]</label>
+                    <label>$VAR[Kozie.Meta.Line]</label>
+                    <visible>$EXP[Kozie.Meta.HasScore] | $EXP[Kozie.Meta.HasMain] | $EXP[Kozie.Meta.HasLength]</visible>
                 </control>
                 <control type="textbox">
                     <top>Kozie.Showcase.PlotTop</top>
@@ -116,7 +118,8 @@
             <height>Kozie.Key.H</height>
             <label>$VAR[Kozie.Browse.ViewLabel]</label>
             <include>Kozie.Button.Look</include>
-            <onclick>Container.NextViewMode</onclick>
+            <onclick>RunScript(script.streamline.helper,action=views)</onclick>
+            <visible>Integer.IsGreater(Container.NumItems,0)</visible>
             <!-- Kodi sends focus on to whichever view is showing. -->
             <ondown>50</ondown>
             <onleft>9000</onleft>
@@ -133,12 +136,14 @@
             <param name="card" value="Wide"/>
             <param name="label" value="31418"/>
             <param name="type" value="wide"/>
+            <param name="show" value="$EXP[Kozie.Browse.Titles]"/>
         </include>
         <include content="Kozie.Browse.Wall">
             <param name="id" value="52"/>
             <param name="card" value="Square"/>
             <param name="label" value="31419"/>
             <param name="type" value="icon"/>
+            <param name="show" value="$EXP[Kozie.Browse.Plain]"/>
         </include>
         <control type="panel" id="53">
             <left>Kozie.Page.Left</left>
@@ -149,6 +154,7 @@
             <onleft>9000</onleft>
             <onup>60</onup>
             <viewtype label="31420">bigicon</viewtype>
+            <visible>$EXP[Kozie.Browse.People]</visible>
             <include>Kozie.Scroll</include>
             <itemlayout width="Kozie.Round.Step" height="Kozie.Round.StepV">
                 <include>Kozie.Browse.Face</include>
@@ -164,12 +170,14 @@
             <param name="card" value="Poster"/>
             <param name="label" value="31421"/>
             <param name="type" value="bigwrap"/>
+            <param name="show" value="$EXP[Kozie.Browse.Films]"/>
         </include>
         <include content="Kozie.Browse.Spotlight">
             <param name="row" value="55"/>
             <param name="card" value="Wide"/>
             <param name="label" value="31422"/>
             <param name="type" value="bigwide"/>
+            <param name="show" value="$EXP[Kozie.Browse.Titles] + !Container.Content(seasons) + !Container.Content(sets)"/>
         </include>
         <control type="group">
             <visible>Control.IsVisible(56)</visible>
@@ -191,6 +199,7 @@
             <onleft>9000</onleft>
             <onup>60</onup>
             <viewtype label="31423">info</viewtype>
+            <visible>$EXP[Kozie.Browse.Titles]</visible>
             <include>Kozie.Scroll</include>
             <itemlayout width="Kozie.Browse.ListW" height="Kozie.Browse.RowStep">
                 <include>Kozie.Browse.DetailRow</include>
@@ -227,6 +236,7 @@
             <onleft>9000</onleft>
             <onup>60</onup>
             <viewtype label="31425">biglist</viewtype>
+            <visible>$EXP[Kozie.Browse.Titles] + !Container.Content(videos) + !Container.Content(musicvideos)</visible>
             <include>Kozie.Scroll</include>
             <itemlayout width="Kozie.Showcase.ListW" height="Kozie.Showcase.ItemH">
                 <include>Kozie.Browse.ShowcaseRow</include>
@@ -240,6 +250,7 @@
 
         <include content="Kozie.Rail">
             <param name="current" value="browse"/>
+            <param name="also" value="$EXP[Kozie.Rail.BrowsePage]"/>
             <param name="content" value="50"/>
             <param name="back" value="SetFocus(50)"/>
         </include>

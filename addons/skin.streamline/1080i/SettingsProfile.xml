@@ -60,7 +60,7 @@
                 <textureradioonnofocus>kozie/switch-on.png</textureradioonnofocus>
                 <textureradioofffocus>kozie/switch-off.png</textureradioofffocus>
                 <textureradiooffnofocus>kozie/switch-off.png</textureradiooffnofocus>
-                <include>Kozie.Button.Look</include>
+                <include>Kozie.Form.RowLook</include>
             </control>
             <control type="button" id="5">
                 <width>Kozie.People.OptionsW</width>
@@ -70,7 +70,7 @@
                 <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
                 <label>$LOCALIZE[31178]</label>
                 <label2>$INFO[System.ProfileAutoLogin]</label2>
-                <include>Kozie.Button.Look</include>
+                <include>Kozie.Form.RowLook</include>
             </control>
         </control>
     </controls>

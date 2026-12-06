@@ -143,6 +143,57 @@ def has_default_player(kind):
     return bool(a is not None and key and a.getSettingString(key))
 
 
+PLAYER_FILE = re.compile(r"^[\w.\-]{1,120}\.json$")
+PLAYERS = "special://profile/addon_data/%s/players/" % TMDB_HELPER
+KODI_TAGS = re.compile(r"\[/?(?:COLOR[^\]]*|B|I|UPPERCASE|LOWERCASE|CAPITALIZE|LIGHT)\]", re.I)
+
+
+def player_name(value):
+    """The name to show for TMDb Helper's stored player ("<file>.json <mode>"): the "name" in
+    that player file, or the file's name tidied up. Empty when nothing is stored. Only a plain
+    file name inside TMDb Helper's own players folder is ever opened."""
+    filename = (value or "").split(" ", 1)[0].strip()
+    if not filename:
+        return ""
+    name = ""
+    if PLAYER_FILE.fullmatch(filename):
+        try:
+            import json
+            import xbmcvfs
+            with xbmcvfs.File(PLAYERS + filename) as f:
+                data = json.loads(f.read() or "{}")
+            name = str(data.get("name", "")) if isinstance(data, dict) else ""
+        except (ImportError, OSError, ValueError, RuntimeError, TypeError, AttributeError):
+            name = ""
+    if not name:
+        base = filename[:-5] if filename.endswith(".json") else filename
+        base = base.split(".")[-1] if base.startswith(("direct.", "play.")) else base
+        name = base.replace("_", " ").replace("-", " ").replace(".", " ").strip().title()
+    return KODI_TAGS.sub("", name).strip()[:40]
+
+
+def default_player_name(kind):
+    """The default player's name for "movie" or "tv", or "" when she is asked every time."""
+    a = _tmdbh()
+    key = {"movie": "default_player_movies", "tv": "default_player_episodes"}.get(kind)
+    if a is None or not key:
+        return ""
+    try:
+        return player_name(a.getSettingString(key))
+    except (RuntimeError, TypeError):
+        return ""
+
+
+def player_count():
+    """How many players TMDb Helper has to choose from (its players folder)."""
+    try:
+        import xbmcvfs
+        _dirs, files = xbmcvfs.listdir(PLAYERS)
+    except (ImportError, OSError, RuntimeError, TypeError, ValueError):
+        return 0
+    return len([f for f in files if PLAYER_FILE.fullmatch(f)])
+
+
 def clear_default_players_using(filenames):
     """Clear TMDb Helper's default movie/episode player when it points at one of these player files
     (TMDb Helper stores "<file>.json <mode>"). Used when Kozie retires files it once installed."""

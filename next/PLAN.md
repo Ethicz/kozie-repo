@@ -467,6 +467,32 @@ skin so good that Kodi would want it in the repository". Patterns only; no code 
   profile keeps its own TMDb Helper Trakt sign-in, so its own Continue Watching and My List.
   The menu list now fits seven items.
 
+## Kozie 2.1.0 (5 Dec 2026): the "no clunk" pass
+
+Jimmy: "no conditional logic anywhere... buttons show up as blank rectangles." Three reviewers
+(Kodi skinning, UI on the rig, UX flows) found about 120 issues; five builders fixed them, each
+owning its own files. Reports: /home/claude/scratch/audit_{kodi,ui,ux}.md (session scratch).
+
+- Pop-ups size to their rows (1-7, then scroll) and confirm dialogs to their text; solid panels,
+  stronger dim; disabled buttons hidden (add-on details) or faint; menu rows clear at rest.
+- Title page: works for library and add-on items, Resume / Start over / Trailer only when they
+  work, opens on the next-up season, no Seasons row for one season, captioned seasons, no TMDb
+  Helper placeholder art, meta line with bullets only between parts that exist.
+- Stop reopens the title or season page the video started from (returnto.py).
+- Rows pages: loading and "Nothing to show right now" states with Try again; one row anchor;
+  search rows collapse when empty; views offered only for content they suit, picked from a list.
+- Side menu: keeps the last card's picture, hides rows above, soft fade; "Switch profile" for
+  Kodi's default profile name; Back on Home's menu opens Power with focus on Cancel.
+- Player: Find subtitles, ENG/OFF tags under Audio and Subtitles, focused-button names, seek and
+  pause only when possible, Audio only with 2+ tracks, cleaned titles, Next episode via TMDb
+  Helper, paused screen.
+- Kozie Settings: Back steps back, actions return to where she was, Check for updates reports
+  the result (and runs quietly once a day), 5-step setup, one-press My List.
+- New windows: FileBrowser, DialogMediaSource, DialogColorPicker, DialogSlider,
+  DialogFullScreenInfo, DialogPlayerProcessInfo, MusicOSD, MusicVisualisation.
+- Known left: first-letter profile tiles (not possible in a skin); red bar on Kodi's own settings
+  categories (no hook); title-page rows anchor lower once scrolled.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

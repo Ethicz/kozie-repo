@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The player's technical details (the "o" key): how the video and sound are being decoded, and
+    how busy the box is. Plain lines on a panel in the top-left corner, over the picture. Lines
+    Kodi has nothing for are left out, so there are no empty rows.
+-->
+<window>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <control type="group">
+            <left>Kozie.Player.Edge</left>
+            <top>Kozie.Process.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Process.W"/>
+                <param name="h" value="Kozie.Process.H"/>
+            </include>
+            <control type="grouplist">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.Inset</top>
+                <width>Kozie.Process.InnerW</width>
+                <height>Kozie.Process.InnerH</height>
+                <include content="Kozie.Process.Line">
+                    <param name="label" value="$LOCALIZE[31593]"/>
+                    <param name="info" value="$INFO[Player.Process(videodecoder)]$INFO[Player.Process(videohwdecoder),  •  ,]"/>
+                    <param name="show" value="!String.IsEmpty(Player.Process(videodecoder))"/>
+                </include>
+                <include content="Kozie.Process.Line">
+                    <param name="label" value="$LOCALIZE[31596]"/>
+                    <param name="info" value="$INFO[Player.Process(videowidth)]$INFO[Player.Process(videoheight),×,]$INFO[Player.Process(pixformat),  •  ,]$INFO[Player.Process(deintmethod),  •  ,]"/>
+                    <param name="show" value="!String.IsEmpty(Player.Process(videowidth))"/>
+                </include>
+                <include content="Kozie.Process.Line">
+                    <param name="label" value="$LOCALIZE[31597]"/>
+                    <param name="info" value="$INFO[Player.Process(videofps)]$INFO[Player.Process(videodar),  •  ,]"/>
+                    <param name="show" value="!String.IsEmpty(Player.Process(videofps))"/>
+                </include>
+                <include content="Kozie.Process.Line">
+                    <param name="label" value="$LOCALIZE[31594]"/>
+                    <param name="info" value="$INFO[Player.Process(audiodecoder)]$INFO[Player.Process(audiochannels),  •  ,]$INFO[Player.Process(audiosamplerate),  •  , Hz]$INFO[Player.Process(audiobitspersample),  •  , bit]"/>
+                    <param name="show" value="!String.IsEmpty(Player.Process(audiodecoder))"/>
+                </include>
+                <include content="Kozie.Process.Line">
+                    <param name="label" value="$LOCALIZE[31600]"/>
+                    <param name="info" value="$INFO[System.CpuUsage]"/>
+                    <param name="show" value="!String.IsEmpty(System.CpuUsage)"/>
+                </include>
+                <include content="Kozie.Process.Line">
+                    <param name="label" value="$LOCALIZE[31601]"/>
+                    <param name="info" value="$INFO[System.Memory(used.percent)]"/>
+                    <param name="show" value="!String.IsEmpty(System.Memory(used.percent))"/>
+                </include>
+                <include content="Kozie.Process.Line">
+                    <param name="label" value="$LOCALIZE[31602]"/>
+                    <param name="info" value="$INFO[Player.CacheLevel,,%]"/>
+                    <param name="show" value="!String.IsEmpty(Player.CacheLevel)"/>
+                </include>
+            </control>
+        </control>
+    </controls>
+</window>

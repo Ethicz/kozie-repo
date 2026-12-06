@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The Info key during a video: what is playing, its story, and how far in, over a soft shade,
+    without the player's buttons. The remote keeps working as in the player: Left and Right
+    skip, Up and Down jump further, OK opens the player's controls, Info or Back closes this.
+    999: a see-through button over the whole screen that passes the remote on (ours).
+-->
+<window>
+    <defaultcontrol>999</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <include>Kozie.Player.Shade</include>
+        <include>Kozie.Player.Header</include>
+        <control type="textbox">
+            <left>Kozie.Player.Edge</left>
+            <top>Kozie.PlayInfo.PlotTop</top>
+            <width>Kozie.PlayInfo.PlotW</width>
+            <height>Kozie.PlayInfo.PlotH</height>
+            <font>Kozie.Body</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <label>$INFO[VideoPlayer.Plot]</label>
+            <visible>!String.IsEmpty(VideoPlayer.Plot)</visible>
+        </control>
+        <include content="Kozie.Player.Bar">
+            <param name="top" value="Kozie.Player.BarTop"/>
+        </include>
+        <control type="button" id="999">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texturefocus/>
+            <texturenofocus/>
+            <onleft>StepBack</onleft>
+            <onright>StepForward</onright>
+            <onup>ChapterOrBigStepForward</onup>
+            <ondown>ChapterOrBigStepBack</ondown>
+            <onclick>OSD</onclick>
+        </control>
+    </controls>
+</window>

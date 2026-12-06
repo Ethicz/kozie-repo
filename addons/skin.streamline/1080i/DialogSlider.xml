@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    A quick slider Kodi pops up (audio or subtitle delay from the remote, a slider setting): what
+    it changes and its value on one line, the slider under it. Left and Right change it, Back
+    closes. A small panel low on the screen, so the picture stays in view.
+    Ids are Kodi's (xbmc/dialogs/GUIDialogSlider.cpp): 10 what it changes, 12 its value,
+    11 the slider.
+-->
+<window>
+    <defaultcontrol>11</defaultcontrol>
+    <include>Kozie.Modal.Motion</include>
+    <controls>
+        <control type="group">
+            <left>Kozie.Slide.Left</left>
+            <top>Kozie.Slide.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Slide.W"/>
+                <param name="h" value="Kozie.Slide.H"/>
+            </include>
+            <control type="label" id="10">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Slide.TextTop</top>
+                <width>Kozie.Slide.InnerW</width>
+                <height>Kozie.Slide.TextH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+            </control>
+            <control type="label" id="12">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Slide.TextTop</top>
+                <width>Kozie.Slide.InnerW</width>
+                <height>Kozie.Slide.TextH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.TextDim</textcolor>
+            </control>
+            <control type="slider" id="11">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Slide.BarTop</top>
+                <width>Kozie.Slide.InnerW</width>
+                <height>Kozie.Form.Nib</height>
+                <texturesliderbar border="Kozie.Form.SliderEnd,0,Kozie.Form.SliderEnd,0" colordiffuse="Kozie.ButtonMain">kozie/slider.png</texturesliderbar>
+                <textureslidernib>kozie/slider-knob.png</textureslidernib>
+                <textureslidernibfocus>kozie/slider-knob.png</textureslidernibfocus>
+            </control>
+        </control>
+    </controls>
+</window>

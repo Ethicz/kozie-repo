@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 """Kozie Helper's simple actions (Kozie Settings and the setup wizard use them)."""
+import xbmc
 import xbmcgui
 
-from . import appearance, rowcopy, trakt, wizard
+from . import appearance, kodi, rowcopy, trakt
 from .text import t, addon
 
 HELPER = "script.streamline.helper"
+MY_LIST = "plugin://plugin.video.themoviedb.helper/?info=sync_watchlist&tmdb_type=both"
 
 
 def big_text(mode="toggle"):
@@ -28,15 +30,28 @@ def high_contrast(mode="toggle"):
     return False
 
 
-def trakt_and_lists():
-    """Connect Trakt (friendly intro first), then pick the lists for Home."""
-    d = xbmcgui.Dialog()
-    if not trakt.connected() and not trakt.intro():
+def connect_trakt():
+    """Connect Trakt: one friendly screen, Trakt's code, then a short "connected" note. Kozie's
+    default rows (Continue Watching, My List) start working at once; which other Trakt lists show
+    on Home is a choice in Kozie Settings > Home rows, not a step here. Returns True when
+    connected."""
+    if trakt.connected():
+        return True
+    if not trakt.intro():
         return False  # she backed out of the first screen: nothing more to say
     if trakt.sign_in(explain=False):
-        d.ok(t("trakt_title"), t("trakt_done"))
-        return wizard.choose_lists()
-    d.ok(t("kozie"), t("wiz_signin_failed"))
+        kodi.notify(t("trakt_connected"), t("trakt_title"))
+        return True
+    xbmcgui.Dialog().ok(t("kozie"), t("wiz_signin_failed"))
+    return False
+
+
+def open_my_list():
+    """The side menu's My List: signed in, it opens; not yet, sign in first and then open it,
+    so she gets what she asked for."""
+    if connect_trakt():
+        xbmc.executebuiltin("ActivateWindow(Videos,%s,return)" % MY_LIST)
+        return True
     return False
 
 

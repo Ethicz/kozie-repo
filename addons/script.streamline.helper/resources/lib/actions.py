@@ -16,15 +16,21 @@
                                                                  Kozie 2: a season's own page of
                                                                  episodes (seasonpage.py)
     RunScript(script.streamline.helper,action=addtolist,type=movie,id=550)
-                                                                 Kozie 2: the title page's Add to
-                                                                 list sheet (addtolist.py)
+                                                                 the title page's My List button:
+                                                                 signs in first when needed
+    RunScript(script.streamline.helper,action=otherlists,type=movie,id=550)
+                                                                 the account's other lists
+    RunScript(script.streamline.helper,action=mylist)              the side menu's My List
+                                                                 (signs in first when needed)
+    RunScript(script.streamline.helper,action=updates)             check for Kozie updates now
 
 Only the names in ACTIONS do anything; everything else is ignored."""
 import sys
 
 ACTIONS = ("menu", "settings", "wizard", "traktlists", "trakt", "bigtext", "contrast", "motion",
            "export", "import", "traktlists_reapply", "rows",
-           "subs_size_next", "title", "season", "tracks", "addtolist")
+           "subs_size_next", "title", "season", "tracks", "addtolist", "views", "settle",
+           "otherlists", "mylist", "updates")
 MODES = ("toggle", "on", "off")
 
 
@@ -61,7 +67,13 @@ def main(argv=None):
         return wizard.choose_lists()
     if action == "trakt":
         from resources.lib import menu
-        return menu.trakt_and_lists()
+        return menu.connect_trakt()
+    if action == "mylist":
+        from resources.lib import menu
+        return menu.open_my_list()
+    if action == "updates":
+        from resources.lib import suite
+        return suite.check_updates()
     if action == "bigtext":
         from resources.lib import menu
         return menu.big_text(mode)
@@ -82,7 +94,10 @@ def main(argv=None):
         return tracks.open_picker(params.get("type", ""))
     if action == "addtolist":
         from resources.lib import addtolist
-        return addtolist.open_menu(params.get("type", ""), params.get("id", ""))
+        return addtolist.add_to_my_list(params.get("type", ""), params.get("id", ""))
+    if action == "otherlists":
+        from resources.lib import addtolist
+        return addtolist.other_lists(params.get("type", ""), params.get("id", ""))
     if action == "title":
         from resources.lib import titlepage
         return titlepage.open_title(params.get("type", ""), params.get("id", ""))
@@ -94,6 +109,14 @@ def main(argv=None):
         # notification there lands on top of the list and the player controls.
         from resources.lib import appearance
         return appearance.next_subtitle_size()
+    if action == "settle":
+        # Kozie 2.1: Home, Movies and TV Shows once their rows have arrived (homerows.settle).
+        from resources.lib import homerows
+        return homerows.settle()
+    if action == "views":
+        # Kozie 2.1: the browse screen's View button (views.py).
+        from resources.lib import views
+        return views.choose()
     if action == "traktlists_reapply":
         from resources.lib import rowcopy
         return rowcopy.reapply()

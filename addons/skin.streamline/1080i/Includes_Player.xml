@@ -79,6 +79,14 @@
             <control type="group">
                 <left>Kozie.Player.Edge</left>
                 <top>$PARAM[top]</top>
+                <!-- A dark rim round the bar: the red reads even over a red picture. -->
+                <control type="image">
+                    <left>Kozie.Player.BarRim</left>
+                    <top>Kozie.Player.BarRim</top>
+                    <width>Kozie.Player.BarRimW</width>
+                    <height>Kozie.Player.BarRimH</height>
+                    <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
+                </control>
                 <control type="progress">
                     <width>Kozie.Player.W</width>
                     <height>Kozie.Player.BarH</height>
@@ -134,18 +142,44 @@
         </definition>
     </include>
 
-    <!-- A round-cornered icon button (Font Awesome glyph), the same shape as every Kozie button. -->
+    <!--
+        Kozie.Player.Button: a round-cornered icon button (Font Awesome glyph), the same shape as
+        every Kozie button.
+          id, glyph   the button's id and icon
+          show        when the button is there at all (the row closes up when it isn't)
+        Kozie.Player.Tag: the short words under a button in the row below ("ENG", "OFF"), with the
+        button's own show, so the two rows stay in step. Grouplists only walk their own children,
+        so the tags can't sit inside the buttons' row.
+    -->
     <include name="Kozie.Player.Button">
         <param name="id"/>
         <param name="glyph"/>
+        <param name="show">true</param>
         <definition>
             <control type="button" id="$PARAM[id]">
                 <width>Kozie.Key.H</width>
                 <height>Kozie.Key.H</height>
                 <font>Kozie.Icon</font>
                 <label>$PARAM[glyph]</label>
+                <visible>$PARAM[show]</visible>
                 <include>Kozie.Button.Look</include>
                 <nested/>
+            </control>
+        </definition>
+    </include>
+    <include name="Kozie.Player.Tag">
+        <param name="tag"></param>
+        <param name="show">true</param>
+        <definition>
+            <control type="label">
+                <width>Kozie.Key.H</width>
+                <height>Kozie.Player.TagH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$PARAM[tag]</label>
+                <visible>$PARAM[show]</visible>
             </control>
         </definition>
     </include>
@@ -330,7 +364,35 @@
     <!-- An episode reads as its show; then the episode, or the year for a film; then the chapter. -->
     <variable name="Kozie.Player.Title">
         <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(Kozie.Player.Name))">$INFO[Window(Home).Property(Kozie.Player.Name)]</value>
         <value>$INFO[VideoPlayer.Title]</value>
+    </variable>
+    <!-- The paused screen's second line: the episode, or the film's year. -->
+    <variable name="Kozie.Player.Episode">
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, E,]$INFO[VideoPlayer.Title,  •  ,]</value>
+        <value>$INFO[VideoPlayer.Year]</value>
+    </variable>
+
+    <!-- The name of the focused player button, under the bar in the middle. -->
+    <variable name="Kozie.Player.FocusName">
+        <value condition="Control.HasFocus(9101) + [Player.Paused | Player.Forwarding | Player.Rewinding]">$LOCALIZE[31090]</value>
+        <value condition="Control.HasFocus(9101)">$LOCALIZE[31550]</value>
+        <value condition="Control.HasFocus(9104)">$LOCALIZE[31110]</value>
+        <value condition="Control.HasFocus(9102)">$LOCALIZE[31551]</value>
+        <value condition="Control.HasFocus(9103)">$LOCALIZE[31552]</value>
+        <value condition="Control.HasFocus(9201)">$LOCALIZE[31553]</value>
+        <value condition="Control.HasFocus(9202)">$LOCALIZE[31554]</value>
+        <value condition="Control.HasFocus(9203)">$LOCALIZE[31105]</value>
+    </variable>
+
+    <!-- The language tags under Audio and Subtitles ("ENG", "OFF"). Nothing when Kodi doesn't
+         know the language ("und" is "undetermined"). -->
+    <variable name="Kozie.Player.AudioTag">
+        <value condition="!String.IsEmpty(VideoPlayer.AudioLanguage) + !String.IsEqual(VideoPlayer.AudioLanguage,und)">[UPPERCASE]$INFO[VideoPlayer.AudioLanguage][/UPPERCASE]</value>
+    </variable>
+    <variable name="Kozie.Player.SubtitleTag">
+        <value condition="!VideoPlayer.SubtitlesEnabled">[UPPERCASE]$LOCALIZE[31555][/UPPERCASE]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.SubtitlesLanguage) + !String.IsEqual(VideoPlayer.SubtitlesLanguage,und)">[UPPERCASE]$INFO[VideoPlayer.SubtitlesLanguage][/UPPERCASE]</value>
     </variable>
     <variable name="Kozie.Player.Sub">
         <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, E,]$INFO[VideoPlayer.Title,  •  ,]$VAR[Kozie.Player.Chapter]</value>

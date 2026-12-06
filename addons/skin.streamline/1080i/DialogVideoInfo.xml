@@ -1,24 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
     The title page: what OK on a film or show opens. Home's hero, a row of buttons, then rows of
-    cards (episodes and seasons for a show, cast, more like this). Layout and behaviour:
+    cards (episodes and seasons for a show, more like this, cast). Layout and behaviour:
     next/screens/title-page.md.
 
     Kodi's info screen (xbmc/video/dialogs/GUIDialogVideoInfo.cpp). In it ListItem is always the
     title the page was opened for, even while a row has focus, so the hero and every address read
-    it directly. None of Kodi's own button ids are used: each button says what it does.
-    Ids: 9001 the buttons (9101 Play, 9104 Add to list), 5000 the rows column, rows
-    5101-5104, 70 the show's next episode (hidden, read by Play).
-    Window property Kozie.Season: the season the episodes row shows.
+    it directly (a row's own OK reads the card it is on). None of Kodi's own button ids are used:
+    each button says what it does.
+    Ids: 9001 the buttons (9101 Play or Resume, 9102 Start over, 9103 Trailer, 9104 My List),
+    5000 the rows column, rows 5101-5104, 70 the show's next episode (hidden, read by Play).
+    Window properties: Kozie.Season, the season the episodes row shows when the page is a season's
+    or an episode's; Kozie.Info.Wake, set for the first seconds (the episodes row stays on screen
+    while its address settles, then hides if the season is empty); Kozie.Info.Landed, once Down
+    has put her on the next episode.
+    Home property Kozie.Return, set as the page opens: what to reopen when she stops a video
+    started here (Kozie Helper returnto.py): "title|<tv or movie>|<id>"; the Trailer button makes
+    it "trailer|..." (reopened when the trailer ends, too).
 -->
 <window>
     <defaultcontrol>9001</defaultcontrol>
-    <!-- Kodi keeps this screen in memory with its last focus; a new title always starts on Play. -->
+    <!-- First, with focus on the buttons (so ListItem is this title, not a card), note what the
+         page is: every condition on it reads these (Includes_Info.xml says why). -->
     <onload>SetFocus(9001,0,absolute)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Type,$INFO[ListItem.DBType],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Tmdb,$INFO[ListItem.Property(tmdb_id)],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Id,$VAR[Kozie.Info.IdAtOpen],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Seasons,$INFO[ListItem.Property(TotalSeasons)],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Percent,$INFO[ListItem.PercentPlayed],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.File,$ESCINFO[ListItem.FileNameAndPath],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Trailer,$ESCINFO[ListItem.Trailer],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Logo,$ESCINFO[ListItem.Art(clearlogo)],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Name,$ESCVAR[Kozie.Hero.Name],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Meta,$ESCVAR[Kozie.Meta.Line],movieinformation)</onload>
+    <onload condition="String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),season) | String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),episode)">SetProperty(Kozie.Season,$INFO[ListItem.Season],movieinformation)</onload>
+    <onload condition="!String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),season) + !String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),episode)">ClearProperty(Kozie.Season,movieinformation)</onload>
+    <!-- A video started from here comes back here when she stops it (Kozie Helper returnto.py). -->
+    <onload condition="$EXP[Kozie.Info.HasId]">SetProperty(Kozie.Return,title|$VAR[Kozie.Info.TmdbType]|$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)],home)</onload>
+    <onload condition="!$EXP[Kozie.Info.HasId]">ClearProperty(Kozie.Return,home)</onload>
+    <!-- Kodi keeps this screen in memory with its last focus and scroll; a new title always
+         starts at the top, on Play. Focusing the first row that has cards scrolls the rows
+         column back up; then Play. -->
+    <onload condition="Integer.IsGreater(Container(5101).NumItems,0)">SetFocus(5101,0,absolute)</onload>
+    <onload condition="!Integer.IsGreater(Container(5101).NumItems,0) + Integer.IsGreater(Container(5102).NumItems,0)">SetFocus(5102,0,absolute)</onload>
+    <onload condition="!Integer.IsGreater(Container(5101).NumItems,0) + !Integer.IsGreater(Container(5102).NumItems,0) + Integer.IsGreater(Container(5103).NumItems,0)">SetFocus(5103,0,absolute)</onload>
+    <onload condition="!Integer.IsGreater(Container(5101).NumItems,0) + !Integer.IsGreater(Container(5102).NumItems,0) + !Integer.IsGreater(Container(5103).NumItems,0) + Integer.IsGreater(Container(5104).NumItems,0)">SetFocus(5104,0,absolute)</onload>
+    <onload>SetFocus(9001,0,absolute)</onload>
+    <!-- The same on the way out, while the rows still have their cards. -->
+    <onunload condition="Integer.IsGreater(Container(5101).NumItems,0)">SetFocus(5101,0,absolute)</onunload>
+    <onunload condition="!Integer.IsGreater(Container(5101).NumItems,0) + Integer.IsGreater(Container(5102).NumItems,0)">SetFocus(5102,0,absolute)</onunload>
+    <onunload condition="!Integer.IsGreater(Container(5101).NumItems,0) + !Integer.IsGreater(Container(5102).NumItems,0) + Integer.IsGreater(Container(5103).NumItems,0)">SetFocus(5103,0,absolute)</onunload>
+    <onunload condition="!Integer.IsGreater(Container(5101).NumItems,0) + !Integer.IsGreater(Container(5102).NumItems,0) + !Integer.IsGreater(Container(5103).NumItems,0) + Integer.IsGreater(Container(5104).NumItems,0)">SetFocus(5104,0,absolute)</onunload>
     <onload>ClearProperty(Kozie.MenuHeading,home)</onload>
     <onunload>ClearProperty(Kozie.MenuHeading,home)</onunload>
-    <onload condition="String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)">SetProperty(Kozie.Season,$INFO[ListItem.Season],movieinformation)</onload>
-    <onload condition="!String.IsEqual(ListItem.DBType,season) + !String.IsEqual(ListItem.DBType,episode)">SetProperty(Kozie.Season,1,movieinformation)</onload>
+    <onload>ClearProperty(Kozie.Info.Landed,movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Wake,1,movieinformation)</onload>
+    <onload>CancelAlarm(KozieInfoWake,true)</onload>
+    <onload>AlarmClock(KozieInfoWake,ClearProperty(Kozie.Info.Wake,movieinformation),00:06,silent)</onload>
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
@@ -29,6 +67,11 @@
         </control>
         <include content="Kozie.Hero">
             <param name="name" value="$VAR[Kozie.Info.Name]"/>
+            <param name="meta" value="$VAR[Kozie.Info.Meta]"/>
+            <param name="plot" value="$VAR[Kozie.Info.Plot]"/>
+            <param name="always" value="true"/>
+            <param name="plotscroll" value="false"/>
+            <param name="nologo" value="String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.Logo))"/>
         </include>
 
         <include content="Kozie.Page.Column">
@@ -40,8 +83,9 @@
                 <param name="tail" value=""/>
                 <param name="card" value="Wide"/>
                 <param name="click" value="PlayMedia($ESCINFO[ListItem.FileNameAndPath])"/>
-                <!-- Its address changes with the season, so it must stay on screen (see Kozie.Row). -->
-                <param name="keep" value="$EXP[Kozie.Info.IsShow]"/>
+                <!-- Its address settles once the next episode is known: it stays on screen until
+                     then (Kodi only loads a row that is on screen), then hides if empty. -->
+                <param name="keep" value="$EXP[Kozie.Info.IsShow] + [!String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Wake)) | Container(70).IsUpdating]"/>
                 <param name="left" value="5101"/>
                 <param name="back" value="SetFocus(9001)"/>
             </include>
@@ -50,6 +94,8 @@
                 <param name="label" value="$LOCALIZE[31094]"/>
                 <param name="path" value="$VAR[Kozie.Info.Seasons]"/>
                 <param name="tail" value=""/>
+                <!-- Each poster says which season it is: seasons often share one picture. -->
+                <param name="caption" value="true"/>
                 <!-- A season opens the season page over this one (KozieSeason.xml, Kozie Helper). -->
                 <param name="click" value="RunScript(script.streamline.helper,action=season,id=$INFO[ListItem.Property(tmdb_id)],season=$INFO[Container(5102).ListItem.Season])"/>
                 <param name="left" value="5102"/>
@@ -57,28 +103,55 @@
             </include>
             <include content="Kozie.Row">
                 <param name="id" value="5103"/>
-                <param name="label" value="$LOCALIZE[31092]"/>
-                <param name="path" value="$VAR[Kozie.Info.Cast]"/>
-                <param name="card" value="Person"/>
-                <param name="names" value="true"/>
-                <!-- plugin_category names the grid after the person (TMDb Helper hands it back). -->
-                <param name="click" value="ActivateWindow(Videos,&quot;$INFO[ListItem.FolderPath]&amp;plugin_category=$INFO[ListItem.Label]&quot;,return)"/>
-                <param name="close" value="true"/>
+                <param name="label" value="$LOCALIZE[31093]"/>
+                <param name="path" value="$VAR[Kozie.Info.More]"/>
+                <param name="tail" value=""/>
+                <param name="click" value="RunScript(script.streamline.helper,action=title,type=$INFO[ListItem.DBType],id=$INFO[ListItem.Property(tmdb_id)])"/>
                 <param name="left" value="5103"/>
                 <param name="back" value="SetFocus(9001)"/>
             </include>
             <include content="Kozie.Row">
                 <param name="id" value="5104"/>
-                <param name="label" value="$LOCALIZE[31093]"/>
-                <param name="path" value="$VAR[Kozie.Info.More]"/>
-                <param name="click" value="RunScript(script.streamline.helper,action=title,type=$INFO[ListItem.DBType],id=$INFO[ListItem.Property(tmdb_id)])"/>
+                <param name="label" value="$LOCALIZE[31092]"/>
+                <param name="path" value="$VAR[Kozie.Info.Cast]"/>
+                <param name="tail" value=""/>
+                <param name="card" value="Person"/>
+                <param name="names" value="true"/>
+                <!-- plugin_category names the grid after the person (TMDb Helper hands it back). -->
+                <param name="click" value="ActivateWindow(Videos,&quot;$INFO[ListItem.FolderPath]&amp;plugin_category=$INFO[ListItem.Label]&quot;,return)"/>
+                <param name="close" value="true"/>
                 <param name="left" value="5104"/>
                 <param name="back" value="SetFocus(9001)"/>
             </include>
         </include>
-        <include>Kozie.Rows.Edge</include>
+        <include content="Kozie.Rows.Edge">
+            <param name="always" value="true"/>
+        </include>
 
-        <!-- The buttons come after the rows and their soft edge, so they stay on top of both. -->
+        <!-- How far into it she is, under Resume. -->
+        <control type="progress">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Info.BarTop</top>
+            <width>Kozie.Info.PlayW</width>
+            <height>Kozie.Card.Progress</height>
+            <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+            <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+            <info>ListItem.PercentPlayed</info>
+            <visible>$EXP[Kozie.Info.Started] + !$EXP[Kozie.Info.NextStarted] + ControlGroup(9001).HasFocus()</visible>
+        </control>
+        <control type="progress">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Info.BarTop</top>
+            <width>Kozie.Info.PlayW</width>
+            <height>Kozie.Card.Progress</height>
+            <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+            <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+            <info>Container(70).ListItemAbsolute(0).PercentPlayed</info>
+            <visible>$EXP[Kozie.Info.NextStarted] + ControlGroup(9001).HasFocus()</visible>
+        </control>
+
+        <!-- The buttons come after the rows and their soft edge, so they stay on top of both.
+             Each shows only when it can do something. -->
         <control type="grouplist" id="9001">
             <left>Kozie.Page.Left</left>
             <top>Kozie.Info.ButtonsTop</top>
@@ -86,8 +159,14 @@
             <height>Kozie.Key.H</height>
             <orientation>horizontal</orientation>
             <itemgap>Kozie.Item.Gap</itemgap>
-            <!-- Always the first row, not whichever row Kodi remembers from the last title. -->
+            <!-- Always the first row, not whichever row Kodi remembers from the last title. A show:
+                 the first time, Down lands on the episode Play names. -->
             <ondown condition="$EXP[Kozie.Info.IsShow]">5101</ondown>
+            <ondown condition="$EXP[Kozie.Info.IsTvShow] + Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Landed)) + Control.HasFocus(5101)">SetFocus(5101,$INFO[Container(70).ListItemAbsolute(0).Episode],absolute)</ondown>
+            <ondown condition="$EXP[Kozie.Info.IsTvShow] + Integer.IsGreater(Container(70).NumItems,0) + String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Landed)) + Control.HasFocus(5101)">Control.Move(5101,-1)</ondown>
+            <ondown condition="$EXP[Kozie.Info.IsEpisode] + String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Landed)) + Control.HasFocus(5101)">SetFocus(5101,$INFO[ListItem.Episode],absolute)</ondown>
+            <ondown condition="$EXP[Kozie.Info.IsEpisode] + String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Landed)) + Control.HasFocus(5101)">Control.Move(5101,-1)</ondown>
+            <ondown condition="$EXP[Kozie.Info.IsShow]">SetProperty(Kozie.Info.Landed,1,movieinformation)</ondown>
             <ondown condition="!$EXP[Kozie.Info.IsShow]">5103</ondown>
             <control type="button" id="9101">
                 <width>Kozie.Info.PlayW</width>
@@ -96,20 +175,43 @@
                 <!-- The main action: a lighter tile at rest. -->
                 <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texturenofocus>
                 <include>Kozie.Button.Look</include>
-                <onclick condition="String.IsEqual(ListItem.DBType,movie)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
-                <onclick condition="String.IsEqual(ListItem.DBType,episode)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode])</onclick>
-                <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[Container(70).ListItemAbsolute(0).Season]&amp;episode=$INFO[Container(70).ListItemAbsolute(0).Episode])</onclick>
-                <onclick condition="!String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(ListItem.DBType,episode) + !Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=1&amp;episode=1)</onclick>
+                <onclick condition="$EXP[Kozie.Info.HasId]">SetProperty(Kozie.Return,title|$VAR[Kozie.Info.TmdbType]|$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)],home)</onclick>
+                <onclick condition="$EXP[Kozie.Info.FromTmdb] + $EXP[Kozie.Info.IsMovie]">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
+                <onclick condition="$EXP[Kozie.Info.FromTmdb] + $EXP[Kozie.Info.IsEpisode]">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode])</onclick>
+                <onclick condition="$EXP[Kozie.Info.IsShowOrSeason] + $EXP[Kozie.Info.HasId] + Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;season=$INFO[Container(70).ListItemAbsolute(0).Season]&amp;episode=$INFO[Container(70).ListItemAbsolute(0).Episode])</onclick>
+                <onclick condition="$EXP[Kozie.Info.IsShowOrSeason] + $EXP[Kozie.Info.HasId] + !Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;season=$VAR[Kozie.Info.SeasonNumber]&amp;episode=1)</onclick>
+                <!-- Not one of TMDb Helper's: Kodi plays the file itself, from where she stopped. -->
+                <onclick condition="!$EXP[Kozie.Info.IsShowOrSeason] + ![$EXP[Kozie.Info.FromTmdb] + [$EXP[Kozie.Info.IsMovie] | $EXP[Kozie.Info.IsEpisode]]]">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+                <!-- A library show TMDb doesn't know: open its folder. -->
+                <onclick condition="$EXP[Kozie.Info.IsShowOrSeason] + !$EXP[Kozie.Info.HasId]">Dialog.Close(movieinformation)</onclick>
+                <onclick condition="$EXP[Kozie.Info.IsShowOrSeason] + !$EXP[Kozie.Info.HasId]">ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)</onclick>
             </control>
-            <!-- Add to list: Kozie Helper's sheet (addtolist.py): My List (the Trakt watchlist)
-                 first, then the account's other lists. Not signed in: Kozie's Trakt sign-in. -->
+            <control type="button" id="9102">
+                <width>Kozie.Info.ListW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31471]</label>
+                <include>Kozie.Button.Look</include>
+                <visible>$EXP[Kozie.Info.CanStartOver]</visible>
+                <onclick>PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
+            </control>
+            <control type="button" id="9103">
+                <width>Kozie.Info.ListW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31472]</label>
+                <include>Kozie.Button.Look</include>
+                <visible>!String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.Trailer))</visible>
+                <onclick condition="$EXP[Kozie.Info.HasId]">SetProperty(Kozie.Return,trailer|$VAR[Kozie.Info.TmdbType]|$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)],home)</onclick>
+                <onclick>PlayMedia($ESCINFO[ListItem.Trailer])</onclick>
+            </control>
+            <!-- My List: one press adds the title to the Trakt watchlist, or takes it off
+                 (Kozie Helper addtolist.py, which signs her in first when needed). -->
             <control type="button" id="9104">
                 <width>Kozie.Info.ListW</width>
                 <height>Kozie.Key.H</height>
-                <label>$LOCALIZE[31160]</label>
+                <label>$LOCALIZE[31005]</label>
                 <include>Kozie.Button.Look</include>
-                <onclick condition="!$EXP[Kozie.Info.TraktReady]">RunScript(script.streamline.helper,action=trakt)</onclick>
-                <onclick condition="$EXP[Kozie.Info.TraktReady]">RunScript(script.streamline.helper,action=addtolist,type=$VAR[Kozie.Info.TmdbType],id=$INFO[ListItem.Property(tmdb_id)])</onclick>
+                <visible>$EXP[Kozie.Info.HasId]</visible>
+                <onclick>RunScript(script.streamline.helper,action=addtolist,type=$VAR[Kozie.Info.TmdbType],id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)])</onclick>
             </control>
         </control>
 

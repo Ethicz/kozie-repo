@@ -79,7 +79,7 @@
             </control>
             <control type="group">
                 <left>Kozie.Settings.PanelLeft</left>
-                <animation effect="slide" end="-490,0" time="0" condition="!$PARAM[categories]">Conditional</animation>
+                <animation effect="slide" end="Kozie.Form.NoCategoryShift,0" time="0" condition="!$PARAM[categories]">Conditional</animation>
                 <control type="grouplist" id="5">
                     <top>Kozie.Form.ListTop</top>
                     <width>Kozie.Settings.PanelW</width>
@@ -101,8 +101,9 @@
         </definition>
     </include>
 
-    <!-- What Kodi copies: one of each, hidden until copied. Rows are tiles like Kozie's lists:
-         raised at rest, white with dark text under focus. -->
+    <!-- What Kodi copies: one of each, hidden until copied. Rows look like Kozie Settings' rows:
+         words only at rest, a white tile with dark words under focus (Kozie.Form.RowLook).
+         Settings Kodi switches off (greyed out) keep faint words. -->
     <include name="Kozie.Form.Templates">
         <control type="button" id="7">
             <width>Kozie.Settings.PanelW</width>
@@ -110,7 +111,7 @@
             <align>left</align>
             <font>Kozie.Body</font>
             <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
-            <include>Kozie.Button.Look</include>
+            <include>Kozie.Form.RowLook</include>
         </control>
         <control type="radiobutton" id="8">
             <width>Kozie.Settings.PanelW</width>
@@ -125,7 +126,7 @@
             <textureradioonnofocus>kozie/switch-on.png</textureradioonnofocus>
             <textureradioofffocus>kozie/switch-off.png</textureradioofffocus>
             <textureradiooffnofocus>kozie/switch-off.png</textureradiooffnofocus>
-            <include>Kozie.Button.Look</include>
+            <include>Kozie.Form.RowLook</include>
         </control>
         <control type="spincontrolex" id="9">
             <width>Kozie.Settings.PanelW</width>
@@ -135,13 +136,15 @@
             <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
             <spinwidth>Kozie.Form.Arrow</spinwidth>
             <spinheight>Kozie.Form.Arrow</spinheight>
-            <textureup colordiffuse="Kozie.TextDim">kozie/chevron-right.png</textureup>
-            <texturedown colordiffuse="Kozie.TextDim">kozie/chevron-left.png</texturedown>
+            <!-- The arrow without sub-focus shows on the white focused row too: a grey that
+                 reads on white and on the dark page alike. -->
+            <textureup colordiffuse="Kozie.ButtonMain">kozie/chevron-right.png</textureup>
+            <texturedown colordiffuse="Kozie.ButtonMain">kozie/chevron-left.png</texturedown>
             <textureupfocus colordiffuse="Kozie.Ground">kozie/chevron-right.png</textureupfocus>
             <texturedownfocus colordiffuse="Kozie.Ground">kozie/chevron-left.png</texturedownfocus>
             <textureupdisabled colordiffuse="Kozie.Edge">kozie/chevron-right.png</textureupdisabled>
             <texturedowndisabled colordiffuse="Kozie.Edge">kozie/chevron-left.png</texturedowndisabled>
-            <include>Kozie.Button.Look</include>
+            <include>Kozie.Form.RowLook</include>
         </control>
         <control type="button" id="10">
             <width>Kozie.Settings.MenuW</width>
@@ -149,12 +152,15 @@
             <align>left</align>
             <font>Kozie.Title</font>
             <textoffsetx>Kozie.Settings.MenuTextLeft</textoffsetx>
-            <include>Kozie.Button.Look</include>
+            <include>Kozie.Form.RowLook</include>
         </control>
+        <!-- Kodi's rule between groups: hidden. The next group's heading, a whole row tall,
+             already parts them, and every item stays one step tall (whole rows at the bottom). -->
         <control type="image" id="11">
             <width>Kozie.Settings.PanelW</width>
             <height>Kozie.Form.SepH</height>
             <texture colordiffuse="Kozie.Edge">kozie/white.png</texture>
+            <visible>false</visible>
         </control>
         <control type="edit" id="12">
             <width>Kozie.Settings.PanelW</width>
@@ -162,7 +168,7 @@
             <align>left</align>
             <font>Kozie.Body</font>
             <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
-            <include>Kozie.Button.Look</include>
+            <include>Kozie.Form.RowLook</include>
         </control>
         <control type="sliderex" id="13">
             <width>Kozie.Settings.PanelW</width>
@@ -176,15 +182,18 @@
             <texturesliderbar border="Kozie.Form.SliderEnd,0,Kozie.Form.SliderEnd,0" colordiffuse="Kozie.ButtonMain">kozie/slider.png</texturesliderbar>
             <textureslidernib>kozie/slider-knob.png</textureslidernib>
             <textureslidernibfocus>kozie/slider-knob.png</textureslidernibfocus>
-            <include>Kozie.Button.Look</include>
+            <include>Kozie.Form.RowLook</include>
         </control>
-        <!-- A group's heading inside a page: red, like the kind of title on a title page. -->
+        <!-- A group's heading inside a page: quiet grey words; red stays an accent, not text. -->
         <control type="label" id="14">
             <width>Kozie.Settings.PanelW</width>
             <height>Kozie.Form.GroupH</height>
-            <aligny>bottom</aligny>
+            <!-- Low in its row, nearer the settings it heads than the ones above it. -->
+            <aligny>top</aligny>
+            <textoffsety>Kozie.Form.GroupTextY</textoffsety>
+            <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
             <font>Kozie.Meta</font>
-            <textcolor>Kozie.Red</textcolor>
+            <textcolor>Kozie.TextDim</textcolor>
         </control>
         <control type="colorbutton" id="15">
             <width>Kozie.Settings.PanelW</width>
@@ -197,6 +206,20 @@
             <colorposx>Kozie.Form.SwitchLeft</colorposx>
             <include>Kozie.Button.Look</include>
         </control>
+    </include>
+
+    <!-- Kozie.Form.RowLook: a settings row or category in Kodi's own settings. Nothing behind
+         the words at rest; white with dark words under focus; faint words when Kodi greys a
+         setting out. Goes inside a button, radiobutton, spincontrolex, edit, sliderex or
+         colorbutton (the control sets its size and font). -->
+    <include name="Kozie.Form.RowLook">
+        <texturenofocus/>
+        <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texturefocus>
+        <textcolor>Kozie.TextDim</textcolor>
+        <focusedcolor>Kozie.Ground</focusedcolor>
+        <disabledcolor>Kozie.Track</disabledcolor>
+        <pulseonselect>false</pulseonselect>
+        <aligny>center</aligny>
     </include>
 
     <!-- One tile in Kodi's settings menu (Settings.xml): raised at rest, white under focus. -->
@@ -311,7 +334,7 @@
                     <aligny>center</aligny>
                     <font>Kozie.IconLarge</font>
                     <textcolor>Kozie.TextDim</textcolor>
-                    <label>&#xf12e;</label>
+                    <label>$VAR[Kozie.Addon.Glyph]</label>
                     <visible>$EXP[Kozie.Addon.StockIcon]</visible>
                 </control>
             </control>
@@ -384,7 +407,26 @@
         <value condition="!String.IsEmpty(ListItem.Thumb)">$INFO[ListItem.Thumb]</value>
         <value>$INFO[ListItem.Icon]</value>
     </variable>
-    <!-- Kodi's own stock pictures for its add-on folders aren't in Kozie: show a puzzle piece. -->
+    <!-- Kodi's own stock pictures for its add-on folders aren't in Kozie: a glyph that says what
+         the folder holds (a puzzle piece for anything else). -->
+    <variable name="Kozie.Addon.Glyph">
+        <value condition="String.Contains(ListItem.Icon,Update)">&#xf021;</value>
+        <value condition="String.Contains(ListItem.Icon,Zip)">&#xf1c6;</value>
+        <value condition="String.Contains(ListItem.Icon,Search)">&#xf002;</value>
+        <value condition="String.Contains(ListItem.Icon,Repo)">&#xf187;</value>
+        <value condition="String.Contains(ListItem.Icon,Installed) | String.Contains(ListItem.Icon,MyAddons)">&#xf0ae;</value>
+        <value condition="String.Contains(ListItem.Icon,Video) | String.Contains(ListItem.Icon,Movie) | String.Contains(ListItem.Icon,TvInfo)">&#xf008;</value>
+        <value condition="String.Contains(ListItem.Icon,Music) | String.Contains(ListItem.Icon,Album) | String.Contains(ListItem.Icon,Artist) | String.Contains(ListItem.Icon,Audio) | String.Contains(ListItem.Icon,Lyrics)">&#xf001;</value>
+        <value condition="String.Contains(ListItem.Icon,Picture) | String.Contains(ListItem.Icon,Image)">&#xf03e;</value>
+        <value condition="String.Contains(ListItem.Icon,Subtitle)">&#xf20a;</value>
+        <value condition="String.Contains(ListItem.Icon,Service)">&#xf013;</value>
+        <value condition="String.Contains(ListItem.Icon,Weather)">&#xf0c2;</value>
+        <value condition="String.Contains(ListItem.Icon,Game) | String.Contains(ListItem.Icon,Peripheral)">&#xf11b;</value>
+        <value condition="String.Contains(ListItem.Icon,Skin) | String.Contains(ListItem.Icon,Screensaver) | String.Contains(ListItem.Icon,Visuali)">&#xf53f;</value>
+        <value condition="String.Contains(ListItem.Icon,Language)">&#xf1ab;</value>
+        <value condition="String.Contains(ListItem.Icon,PVR)">&#xf26c;</value>
+        <value>&#xf12e;</value>
+    </variable>
     <expression name="Kozie.Addon.StockIcon">String.IsEmpty(ListItem.Thumb) + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]</expression>
 
     <!--
@@ -400,6 +442,7 @@
         <param name="count">$LOCALIZE[31141]</param>
         <param name="one">$LOCALIZE[31190]</param>
         <param name="title">$INFO[Container.FolderName]</param>
+        <param name="countif">true</param>
         <definition>
             <control type="image">
                 <left>Kozie.Rail.MarkLeft</left>
@@ -427,7 +470,7 @@
                 <textcolor>Kozie.TextDim</textcolor>
                 <label>$INFO[Container(50).NumItems,, $PARAM[count]]</label>
                 <visible>!Integer.IsEqual(Container(50).NumItems,1)</visible>
-                <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+                <visible>Integer.IsGreater(Container(50).NumItems,0) + $PARAM[countif]</visible>
             </control>
             <control type="label">
                 <left>Kozie.Page.Left</left>
@@ -438,7 +481,7 @@
                 <textcolor>Kozie.TextDim</textcolor>
                 <label>$INFO[Container(50).NumItems,, $PARAM[one]]</label>
                 <visible>Integer.IsEqual(Container(50).NumItems,1)</visible>
-                <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+                <visible>Integer.IsGreater(Container(50).NumItems,0) + $PARAM[countif]</visible>
             </control>
             <control type="list" id="50">
                 <left>Kozie.Page.Left</left>
@@ -464,13 +507,14 @@
     -->
     <include name="Kozie.Profile">
         <param name="focused">false</param>
+        <param name="tint">Kozie.Surface</param>
         <definition>
             <control type="group">
                 <left>Kozie.Profiles.PicLeft</left>
                 <control type="image">
                     <width>Kozie.Card.Profile.W</width>
                     <height>Kozie.Card.Profile.H</height>
-                    <texture colordiffuse="Kozie.Surface" diffuse="kozie/mask-Profile.png">kozie/white.png</texture>
+                    <texture colordiffuse="$PARAM[tint]" diffuse="kozie/mask-Profile.png">kozie/white.png</texture>
                 </control>
                 <control type="label">
                     <width>Kozie.Card.Profile.W</width>
@@ -518,6 +562,15 @@
             </control>
         </definition>
     </include>
+    <!-- Each person's tile colour on "Who's watching?", by place in the row (1st, 2nd... 5th,
+         then round again), so no two people side by side look the same. -->
+    <variable name="Kozie.Profile.Tint">
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,1) | Integer.IsEqual(ListItem.CurrentItem,6) | Integer.IsEqual(ListItem.CurrentItem,11)">Kozie.Tint1</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,2) | Integer.IsEqual(ListItem.CurrentItem,7) | Integer.IsEqual(ListItem.CurrentItem,12)">Kozie.Tint2</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,3) | Integer.IsEqual(ListItem.CurrentItem,8) | Integer.IsEqual(ListItem.CurrentItem,13)">Kozie.Tint3</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,4) | Integer.IsEqual(ListItem.CurrentItem,9) | Integer.IsEqual(ListItem.CurrentItem,14)">Kozie.Tint4</value>
+        <value>Kozie.Tint5</value>
+    </variable>
     <!-- A person's own picture; Kodi's stock one is left out (the outline shows instead). -->
     <variable name="Kozie.Profile.Picture">
         <value condition="!String.StartsWith(ListItem.Icon,Default)">$INFO[ListItem.Icon]</value>
@@ -688,13 +741,132 @@
     <include name="Kozie.Form.Button">
         <param name="id"/>
         <param name="label"/>
+        <param name="show">true</param>
         <definition>
             <control type="button" id="$PARAM[id]">
                 <width>Kozie.Form.ButtonW</width>
                 <height>Kozie.Key.H</height>
                 <label>$PARAM[label]</label>
+                <visible>$PARAM[show]</visible>
                 <include>Kozie.Button.Look</include>
             </control>
         </definition>
     </include>
+    <!-- Kozie.Process.Line: one line of the player's technical details (DialogPlayerProcessInfo):
+         what it is, dim, and Kodi's value; left out when Kodi has no value. -->
+    <include name="Kozie.Process.Line">
+        <param name="label"/>
+        <param name="info"/>
+        <param name="show">true</param>
+        <definition>
+            <control type="group">
+                <width>Kozie.Process.InnerW</width>
+                <height>Kozie.Process.LineH</height>
+                <visible>$PARAM[show]</visible>
+                <control type="label">
+                    <width>Kozie.Process.NameW</width>
+                    <height>Kozie.Process.LineH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$PARAM[label]</label>
+                </control>
+                <control type="label">
+                    <left>Kozie.Process.ValueLeft</left>
+                    <width>Kozie.Process.ValueW</width>
+                    <height>Kozie.Process.LineH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$PARAM[info]</label>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Kozie.Music.NowPlaying: the cover, the song, the artist and the album (music screens).
+         Lines Kodi has nothing for are left out. -->
+    <include name="Kozie.Music.NowPlaying">
+        <control type="group">
+            <left>Kozie.Player.Edge</left>
+            <top>Kozie.Music.ArtTop</top>
+            <control type="image">
+                <width>Kozie.Music.Art</width>
+                <height>Kozie.Music.Art</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/glass.png</texture>
+            </control>
+            <control type="label">
+                <width>Kozie.Music.Art</width>
+                <height>Kozie.Music.Art</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.IconLarge</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>&#xf001;</label>
+            </control>
+            <control type="image">
+                <width>Kozie.Music.Art</width>
+                <height>Kozie.Music.Art</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Quick</fadetime>
+                <texture background="true" diffuse="kozie/mask-Square.png">$INFO[Player.Art(thumb)]</texture>
+                <visible>!String.IsEmpty(Player.Art(thumb))</visible>
+            </control>
+        </control>
+        <control type="group">
+            <left>Kozie.Music.TextLeft</left>
+            <control type="label">
+                <top>Kozie.Music.TitleTop</top>
+                <width>Kozie.Music.TextW</width>
+                <height>Kozie.Music.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Display</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[MusicPlayer.Title]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.ArtistTop</top>
+                <width>Kozie.Music.TextW</width>
+                <height>Kozie.Music.LineH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[MusicPlayer.Artist]</label>
+                <visible>!String.IsEmpty(MusicPlayer.Artist)</visible>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.AlbumTop</top>
+                <width>Kozie.Music.TextW</width>
+                <height>Kozie.Music.LineH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[MusicPlayer.Album]$INFO[MusicPlayer.Year,  •  ,]</label>
+                <visible>!String.IsEmpty(MusicPlayer.Album)</visible>
+            </control>
+        </control>
+    </include>
+    <!-- Kozie.Music.Button: one of the music controls, Kozie.Player.Button with what OK does.
+         id, glyph, show as Kozie.Player.Button; click the action -->
+    <include name="Kozie.Music.Button">
+        <param name="id"/>
+        <param name="glyph"/>
+        <param name="show">true</param>
+        <param name="click"/>
+        <definition>
+            <include content="Kozie.Player.Button">
+                <param name="id" value="$PARAM[id]"/>
+                <param name="glyph" value="$PARAM[glyph]"/>
+                <param name="show" value="$PARAM[show]"/>
+                <nested>
+                    <onclick>$PARAM[click]</onclick>
+                </nested>
+            </include>
+        </definition>
+    </include>
+    <!-- Play or Pause on the music controls: the glyph for what OK will do. -->
+    <variable name="Kozie.Music.PlayGlyph">
+        <value condition="Player.Paused | Player.Forwarding | Player.Rewinding">&#xf04b;</value>
+        <value>&#xf04c;</value>
+    </variable>
 </includes>

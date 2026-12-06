@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Controls while music plays: Previous, Play or Pause, Stop, Next, Shuffle and Repeat in one row
+    under the progress bar. Shuffle and Repeat light up (a red dot, as Kozie marks a key that
+    stays on) when they are on. Back hides the controls.
+    9100 the row: ours.
+-->
+<window>
+    <defaultcontrol always="true">9101</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <include content="Kozie.Player.Shade">
+            <param name="top" value="false"/>
+        </include>
+        <control type="grouplist" id="9100">
+            <left>Kozie.Player.Edge</left>
+            <top>Kozie.Player.ButtonsTop</top>
+            <width>Kozie.Player.W</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <include content="Kozie.Music.Button">
+                <param name="id" value="9105"/>
+                <param name="glyph" value="&#xf048;"/>
+                <param name="click" value="PlayerControl(Previous)"/>
+            </include>
+            <include content="Kozie.Music.Button">
+                <param name="id" value="9101"/>
+                <param name="glyph" value="$VAR[Kozie.Music.PlayGlyph]"/>
+                <param name="click" value="PlayerControl(Play)"/>
+            </include>
+            <include content="Kozie.Music.Button">
+                <param name="id" value="9102"/>
+                <param name="glyph" value="&#xf04d;"/>
+                <param name="click" value="PlayerControl(Stop)"/>
+            </include>
+            <include content="Kozie.Music.Button">
+                <param name="id" value="9103"/>
+                <param name="glyph" value="&#xf051;"/>
+                <param name="show" value="MusicPlayer.HasNext"/>
+                <param name="click" value="PlayerControl(Next)"/>
+            </include>
+            <include content="Kozie.Music.Button">
+                <param name="id" value="9106"/>
+                <param name="glyph" value="&#xf074;"/>
+                <param name="show" value="Integer.IsGreater(Playlist.Length(music),1)"/>
+                <param name="click" value="PlayerControl(Random)"/>
+            </include>
+            <include content="Kozie.Music.Button">
+                <param name="id" value="9107"/>
+                <param name="glyph" value="&#xf01e;"/>
+                <param name="click" value="PlayerControl(Repeat)"/>
+            </include>
+        </control>
+        <!-- On-marks for Shuffle and Repeat, over their buttons' top-right corners. -->
+        <control type="image">
+            <left>Kozie.Music.ShuffleDot</left>
+            <top>Kozie.Music.DotTop</top>
+            <width>Kozie.Dot</width>
+            <height>Kozie.Dot</height>
+            <texture colordiffuse="Kozie.Red">kozie/dot.png</texture>
+            <visible>Playlist.IsRandom + Control.IsVisible(9106) + Control.IsVisible(9103)</visible>
+        </control>
+        <control type="image">
+            <left>Kozie.Music.RepeatDot</left>
+            <top>Kozie.Music.DotTop</top>
+            <width>Kozie.Dot</width>
+            <height>Kozie.Dot</height>
+            <texture colordiffuse="Kozie.Red">kozie/dot.png</texture>
+            <visible>[Playlist.IsRepeat | Playlist.IsRepeatOne] + Control.IsVisible(9106) + Control.IsVisible(9103)</visible>
+        </control>
+    </controls>
+</window>

@@ -2,13 +2,66 @@
 <!--
     The bar alone: shown while paused, seeking or skipping, when the full controls are closed.
     Lower than in the full controls, under where Kozie Helper lifts subtitles while it shows.
-    Layout: next/screens/player.md.
+    Paused for a moment, the picture dims and says what you're watching (title, episode, story),
+    as on Netflix. Layout: next/screens/player.md.
 -->
 <window>
     <visible>Window.IsVisible(fullscreenvideo) + ![Window.IsVisible(videoosd) | Window.IsVisible(videobookmarks) | Window.IsVisible(subtitlesearch) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdvideosettings)] + [Player.Paused | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding] + !Player.Caching</visible>
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
+        <control type="group">
+            <visible>Player.Paused + Player.HasVideo + !System.HasActiveModalDialog</visible>
+            <!-- A pause is often a moment's: wait before dimming, whether the bar opened with the
+                 pause (WindowOpen) or was already up for a seek (Visible). -->
+            <animation effect="fade" start="0" end="100" time="Kozie.Time.Move" delay="Kozie.Time.ReadDelay">WindowOpen</animation>
+            <animation effect="fade" start="0" end="100" time="Kozie.Time.Move" delay="Kozie.Time.ReadDelay">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick">Hidden</animation>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
+            </control>
+            <control type="group">
+                <left>Kozie.Player.Edge</left>
+                <top>Kozie.Paused.Top</top>
+                <control type="label">
+                    <width>Kozie.Paused.W</width>
+                    <height>Kozie.Paused.KickerH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>[UPPERCASE]$LOCALIZE[31556][/UPPERCASE]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Paused.TitleTop</top>
+                    <width>Kozie.Paused.W</width>
+                    <height>Kozie.Paused.TitleH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Display</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$VAR[Kozie.Player.Title]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Paused.SubTop</top>
+                    <width>Kozie.Paused.W</width>
+                    <height>Kozie.Paused.SubH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Title</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$VAR[Kozie.Player.Episode]</label>
+                </control>
+                <control type="textbox">
+                    <top>Kozie.Paused.PlotTop</top>
+                    <width>Kozie.Paused.W</width>
+                    <height>Kozie.Paused.PlotH</height>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$INFO[VideoPlayer.Plot]</label>
+                    <visible>!String.IsEmpty(VideoPlayer.Plot)</visible>
+                </control>
+            </control>
+        </control>
         <include content="Kozie.Player.Shade">
             <param name="top" value="false"/>
         </include>

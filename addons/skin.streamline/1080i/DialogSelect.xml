@@ -9,6 +9,9 @@
     buttons (OK in a multi-select), 7 Cancel. Kodi shows one of the two lists and hides the other.
     6 is Kozie's one source picker: whichever add-on asks, sources look the same.
     9001 the button row: ours.
+    The panel fits the rows (Kozie.Fit.Select.*): a two-choice list is a small panel with Cancel
+    right under it, still in the middle of the screen. The item count only shows when the list
+    is longer than the panel and scrolls.
 -->
 <window>
     <defaultcontrol>3</defaultcontrol>
@@ -19,31 +22,43 @@
         <control type="group">
             <left>Kozie.Modal.Left</left>
             <top>Kozie.Modal.Top</top>
-            <include content="Kozie.Panel">
-                <param name="w" value="Kozie.Sheet.W"/>
-                <param name="h" value="Kozie.Modal.H"/>
-            </include>
+            <include>Kozie.Fit.Select.Centre</include>
+            <include>Kozie.Fit.Select.Panels</include>
             <control type="label" id="1">
                 <left>Kozie.Sheet.Inset</left>
-                <top>Kozie.Sheet.HeadingTop</top>
+                <top>Kozie.Modal.HeadingTop</top>
                 <width>Kozie.Sheet.InnerW</width>
-                <height>Kozie.Sheet.HeadingH</height>
+                <height>Kozie.Modal.HeadingH</height>
                 <aligny>center</aligny>
                 <font>Kozie.Heading</font>
                 <textcolor>Kozie.Text</textcolor>
+                <visible>!$EXP[Kozie.Select.Scrolls]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Modal.HeadingTop</top>
+                <width>Kozie.Modal.HeadingNarrowW</width>
+                <height>Kozie.Modal.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[Control.GetLabel(1)]</label>
+                <visible>$EXP[Kozie.Select.Scrolls]</visible>
             </control>
             <control type="label" id="2">
-                <left>Kozie.Sheet.Inset</left>
-                <top>Kozie.Sheet.CountTop</top>
-                <width>Kozie.Sheet.InnerW</width>
-                <height>Kozie.Sheet.CountH</height>
+                <left>Kozie.Modal.CountLeft</left>
+                <top>Kozie.Modal.HeadingTop</top>
+                <width>Kozie.Modal.CountW</width>
+                <height>Kozie.Modal.HeadingH</height>
+                <align>right</align>
                 <aligny>center</aligny>
-                <font>Kozie.Body</font>
+                <font>Kozie.Meta</font>
                 <textcolor>Kozie.TextDim</textcolor>
+                <visible>$EXP[Kozie.Select.Scrolls]</visible>
             </control>
             <control type="list" id="3">
                 <left>Kozie.Sheet.Inset</left>
-                <top>Kozie.Sheet.ListTop</top>
+                <top>Kozie.Modal.ListTop</top>
                 <width>Kozie.Sheet.InnerW</width>
                 <height>Kozie.Modal.ListH</height>
                 <!-- Up at the top stays put (a list with no onup wraps to the bottom). -->
@@ -61,9 +76,9 @@
             </control>
             <control type="list" id="6">
                 <left>Kozie.Sheet.Inset</left>
-                <top>Kozie.Sheet.ListTop</top>
+                <top>Kozie.Modal.ListTop</top>
                 <width>Kozie.Sheet.InnerW</width>
-                <height>Kozie.Modal.ListH</height>
+                <height>Kozie.Modal.DetailListH</height>
                 <onup>6</onup>
                 <ondown>9001</ondown>
                 <include>Kozie.Scroll</include>
@@ -83,20 +98,21 @@
                 <height>Kozie.Key.H</height>
                 <orientation>horizontal</orientation>
                 <itemgap>Kozie.Gap</itemgap>
+                <include>Kozie.Fit.Select.Buttons</include>
                 <onup condition="Control.IsVisible(3)">3</onup>
                 <onup condition="Control.IsVisible(6)">6</onup>
                 <control type="button" id="5">
-                    <width>Kozie.Sheet.ButtonW</width>
+                    <include>Kozie.Dialog.ButtonSize</include>
                     <height>Kozie.Key.H</height>
                     <include>Kozie.Button.Look</include>
                 </control>
                 <control type="button" id="8">
-                    <width>Kozie.Sheet.ButtonW</width>
+                    <include>Kozie.Dialog.ButtonSize</include>
                     <height>Kozie.Key.H</height>
                     <include>Kozie.Button.Look</include>
                 </control>
                 <control type="button" id="7">
-                    <width>Kozie.Sheet.ButtonW</width>
+                    <include>Kozie.Dialog.ButtonSize</include>
                     <height>Kozie.Key.H</height>
                     <include>Kozie.Button.Look</include>
                 </control>

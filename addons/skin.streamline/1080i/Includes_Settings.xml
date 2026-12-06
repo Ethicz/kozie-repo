@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
     <!--
-        Kozie.Settings.Section: one section in the left list. A raised tile with dim text at rest;
-        white under focus; while you are in its options, the open section keeps a red bar on its
-        left edge, as the side menu marks the page you are on.
+        Kozie.Settings.Section: one section in the left list. Words only at rest (no tile), a
+        white tile with dark words under focus; while you are in its options, the open section
+        keeps white words and a red bar on its left edge, as the side menu marks the page you are
+        on. Kodi's own settings mark their open category the same way (Kozie.Form.Category).
           focused  this row has focus
           current  this row is the open section and the options have focus
     -->
@@ -11,12 +12,6 @@
         <param name="focused">false</param>
         <param name="current">false</param>
         <definition>
-            <control type="image">
-                <width>Kozie.Settings.MenuW</width>
-                <height>Kozie.Settings.ItemH</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
-                <visible>!$PARAM[focused]</visible>
-            </control>
             <control type="image">
                 <width>Kozie.Settings.MenuW</width>
                 <height>Kozie.Settings.ItemH</height>
@@ -67,10 +62,12 @@
     </include>
 
     <!--
-        Kozie.Settings.Option: one option as a bordered card. Name, and its description
-        underneath. On the right the current setting: a switch for On/Off (red when on),
-        otherwise the value with a chevron (red when it needs attention, Kozie Helper's "warn").
-        Focus is a white outline around the card, as in the Kozie design package.
+        Kozie.Settings.Option: one option. At rest: its name, its description underneath in dim
+        words, and on the right its current setting, with no tile behind (a thin rule under
+        each option keeps them apart). Under focus: a white tile, dark words, the same as every
+        other list in Kozie. An option without a description has its name in the middle.
+        On the right: a switch when Property(switch) is on or off (red when on), otherwise the
+        value with a chevron (red when it needs attention: Property(state) warn).
           focused  this row has focus
     -->
     <include name="Kozie.Settings.Option">
@@ -79,20 +76,39 @@
             <control type="image">
                 <width>Kozie.Settings.PanelW</width>
                 <height>Kozie.Option.H</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/glass.png</texture>
-            </control>
-            <control type="image">
-                <width>Kozie.Settings.PanelW</width>
-                <height>Kozie.Option.H</height>
-                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Edge">kozie/tile-edge.png</texture>
-                <visible>!$PARAM[focused]</visible>
-            </control>
-            <control type="image">
-                <width>Kozie.Settings.PanelW</width>
-                <height>Kozie.Option.H</height>
-                <texture border="Kozie.Ring.Slice" colordiffuse="Kozie.Text">kozie/ring.png</texture>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
                 <visible>$PARAM[focused]</visible>
             </control>
+            <control type="image">
+                <top>Kozie.Option.RuleTop</top>
+                <width>Kozie.Settings.PanelW</width>
+                <height>Kozie.Settings.Rule</height>
+                <texture colordiffuse="Kozie.Edge">kozie/white.png</texture>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="group">
+                <visible>!$PARAM[focused]</visible>
+                <include content="Kozie.Settings.OptionWords">
+                    <param name="colour" value="Kozie.Text"/>
+                    <param name="dim" value="Kozie.TextDim"/>
+                    <param name="knob" value="Kozie.Text"/>
+                </include>
+            </control>
+            <control type="group">
+                <visible>$PARAM[focused]</visible>
+                <include content="Kozie.Settings.OptionWords">
+                    <param name="colour" value="Kozie.Ground"/>
+                    <param name="dim" value="Kozie.Ground"/>
+                    <param name="knob" value="Kozie.Text"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="Kozie.Settings.OptionWords">
+        <param name="colour"/>
+        <param name="dim"/>
+        <param name="knob"/>
+        <definition>
             <control type="label">
                 <left>Kozie.Option.TextLeft</left>
                 <top>Kozie.Option.LabelTop</top>
@@ -100,9 +116,21 @@
                 <height>Kozie.Option.LabelH</height>
                 <aligny>center</aligny>
                 <font>Kozie.Title</font>
-                <textcolor>Kozie.Text</textcolor>
-                <selectedcolor>Kozie.Text</selectedcolor>
+                <textcolor>$PARAM[colour]</textcolor>
+                <selectedcolor>$PARAM[colour]</selectedcolor>
                 <label>$INFO[ListItem.Label]</label>
+                <visible>!String.IsEmpty(ListItem.Property(desc))</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Option.TextLeft</left>
+                <width>Kozie.Option.TextW</width>
+                <height>Kozie.Option.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>$PARAM[colour]</textcolor>
+                <selectedcolor>$PARAM[colour]</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>String.IsEmpty(ListItem.Property(desc))</visible>
             </control>
             <control type="label">
                 <left>Kozie.Option.TextLeft</left>
@@ -111,8 +139,8 @@
                 <height>Kozie.Option.DescH</height>
                 <aligny>center</aligny>
                 <font>Kozie.Small</font>
-                <textcolor>Kozie.TextDim</textcolor>
-                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <textcolor>$PARAM[dim]</textcolor>
+                <selectedcolor>$PARAM[dim]</selectedcolor>
                 <label>$INFO[ListItem.Property(desc)]</label>
             </control>
             <control type="label">
@@ -122,10 +150,10 @@
                 <align>right</align>
                 <aligny>center</aligny>
                 <font>Kozie.Button</font>
-                <textcolor>Kozie.Text</textcolor>
-                <selectedcolor>Kozie.Text</selectedcolor>
-                <label>$INFO[ListItem.Label2]  ›</label>
-                <visible>!String.IsEqual(ListItem.Label2,On) + !String.IsEqual(ListItem.Label2,Off) + !String.IsEqual(ListItem.Property(state),warn)</visible>
+                <textcolor>$PARAM[colour]</textcolor>
+                <selectedcolor>$PARAM[colour]</selectedcolor>
+                <label>$INFO[ListItem.Label2,,  ›]</label>
+                <visible>String.IsEmpty(ListItem.Property(switch)) + !String.IsEqual(ListItem.Property(state),warn)</visible>
             </control>
             <control type="label">
                 <left>Kozie.Option.ValueLeft</left>
@@ -136,8 +164,8 @@
                 <font>Kozie.Button</font>
                 <textcolor>Kozie.Red</textcolor>
                 <selectedcolor>Kozie.Red</selectedcolor>
-                <label>$INFO[ListItem.Label2]  ›</label>
-                <visible>!String.IsEqual(ListItem.Label2,On) + !String.IsEqual(ListItem.Label2,Off) + String.IsEqual(ListItem.Property(state),warn)</visible>
+                <label>$INFO[ListItem.Label2,,  ›]</label>
+                <visible>String.IsEmpty(ListItem.Property(switch)) + String.IsEqual(ListItem.Property(state),warn)</visible>
             </control>
             <control type="image">
                 <left>Kozie.Switch.Left</left>
@@ -145,7 +173,7 @@
                 <width>Kozie.Switch.W</width>
                 <height>Kozie.Switch.H</height>
                 <texture colordiffuse="Kozie.Red">kozie/switch.png</texture>
-                <visible>String.IsEqual(ListItem.Label2,On)</visible>
+                <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
             </control>
             <control type="image">
                 <left>Kozie.Switch.Left</left>
@@ -153,23 +181,23 @@
                 <width>Kozie.Switch.W</width>
                 <height>Kozie.Switch.H</height>
                 <texture colordiffuse="Kozie.ButtonMain">kozie/switch.png</texture>
-                <visible>String.IsEqual(ListItem.Label2,Off)</visible>
+                <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
             </control>
             <control type="image">
                 <left>Kozie.Knob.OnLeft</left>
                 <top>Kozie.Knob.Top</top>
                 <width>Kozie.Knob</width>
                 <height>Kozie.Knob</height>
-                <texture colordiffuse="Kozie.Text">kozie/knob.png</texture>
-                <visible>String.IsEqual(ListItem.Label2,On)</visible>
+                <texture colordiffuse="$PARAM[knob]">kozie/knob.png</texture>
+                <visible>String.IsEqual(ListItem.Property(switch),on)</visible>
             </control>
             <control type="image">
                 <left>Kozie.Knob.OffLeft</left>
                 <top>Kozie.Knob.Top</top>
                 <width>Kozie.Knob</width>
                 <height>Kozie.Knob</height>
-                <texture colordiffuse="Kozie.Text">kozie/knob.png</texture>
-                <visible>String.IsEqual(ListItem.Label2,Off)</visible>
+                <texture colordiffuse="$PARAM[knob]">kozie/knob.png</texture>
+                <visible>String.IsEqual(ListItem.Property(switch),off)</visible>
             </control>
         </definition>
     </include>
@@ -179,6 +207,7 @@
         <param name="id"/>
         <param name="label"/>
         <param name="visible">true</param>
+        <param name="click"/>
         <definition>
             <control type="button" id="$PARAM[id]">
                 <width>Kozie.Settings.MenuW</width>
@@ -187,7 +216,8 @@
                 <font>Kozie.Title</font>
                 <textoffsetx>Kozie.Settings.MenuTextLeft</textoffsetx>
                 <label>$PARAM[label]</label>
-                <include>Kozie.Button.Look</include>
+                <onclick>$PARAM[click]</onclick>
+                <include>Kozie.Form.RowLook</include>
                 <visible>$PARAM[visible]</visible>
             </control>
         </definition>

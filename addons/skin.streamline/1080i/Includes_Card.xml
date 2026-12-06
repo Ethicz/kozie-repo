@@ -34,7 +34,20 @@
                 <font>Kozie.CardTitle</font>
                 <textcolor>Kozie.Text</textcolor>
                 <label>$INFO[ListItem.Label]</label>
-                <visible>!$PARAM[caption] + !$EXP[Kozie.Card.IsNextPage]</visible>
+                <!-- Only for a title with no picture at all (not while one loads), and not on cast
+                     photos, which print the name under the picture already. -->
+                <visible>!$PARAM[caption] + !$PARAM[names] + !$EXP[Kozie.Card.IsNextPage] + !$EXP[Kozie.Art.Has.$PARAM[card]]</visible>
+            </control>
+            <!-- A person with no photo: a quiet outline of a person instead of an empty tile. -->
+            <control type="label">
+                <width>Kozie.Card.$PARAM[card].W</width>
+                <height>Kozie.Card.$PARAM[card].H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.IconLarge</font>
+                <textcolor>Kozie.TextFaint</textcolor>
+                <label>&#xf007;</label>
+                <visible>$EXP[Kozie.Card.NoPhoto.$PARAM[card]]</visible>
             </control>
             <control type="group">
                 <visible>$EXP[Kozie.Card.IsNextPage]</visible>
@@ -65,6 +78,25 @@
                 <aspectratio>scale</aspectratio>
                 <fadetime>Kozie.Time.Quick</fadetime>
                 <texture background="true" diffuse="kozie/mask-$PARAM[card].png">$PARAM[art]</texture>
+            </control>
+            <!-- An episode with no still of its own shows the show's picture, dimmed, with a play
+                 sign, so it reads as "an episode" rather than a repeat of the show. -->
+            <control type="group">
+                <visible>String.IsEqual(ListItem.DBType,episode) + !$EXP[Kozie.Art.HasStill] + $EXP[Kozie.Art.Has.Wide]</visible>
+                <control type="image">
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.$PARAM[card].H</height>
+                    <texture colordiffuse="Kozie.Dim" diffuse="kozie/mask-$PARAM[card].png">kozie/white.png</texture>
+                </control>
+                <control type="label">
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.$PARAM[card].H</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.IconLarge</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>&#xf04b;</label>
+                </control>
             </control>
             <control type="group">
                 <visible>$PARAM[caption]</visible>
@@ -148,27 +180,53 @@
     <!-- TMDb Helper's "Next page" item, the last card of a long list. -->
     <expression name="Kozie.Card.IsNextPage">String.EndsWith(ListItem.Art(icon),nextpage.png)</expression>
 
-    <!-- Which picture each card shape prefers, best first. -->
+    <!-- Which picture each card shape prefers, best first. TMDb Helper's own stand-in pictures
+         (its logo, a calendar, "next page") are never used: a title without a picture of its own
+         gets Kozie's plain tile with its name instead. Kozie.Art.Has.<shape> says whether there is
+         a real picture, so the name only shows on titles that have none. -->
+    <expression name="Kozie.Art.HasPosterArt">!String.IsEmpty(ListItem.Art(poster)) + !String.Contains(ListItem.Art(poster),themoviedb.helper/resources/icons)</expression>
+    <expression name="Kozie.Art.HasThumb">!String.IsEmpty(ListItem.Art(thumb)) + !String.Contains(ListItem.Art(thumb),themoviedb.helper/resources/icons)</expression>
+    <expression name="Kozie.Art.HasIcon">!String.IsEmpty(ListItem.Art(icon)) + !String.Contains(ListItem.Art(icon),themoviedb.helper/resources/icons)</expression>
+    <expression name="Kozie.Art.HasLandscape">!String.IsEmpty(ListItem.Art(landscape)) + !String.Contains(ListItem.Art(landscape),themoviedb.helper/resources/icons)</expression>
+    <expression name="Kozie.Art.HasFanart">!String.IsEmpty(ListItem.Art(fanart)) + !String.Contains(ListItem.Art(fanart),themoviedb.helper/resources/icons)</expression>
+    <expression name="Kozie.Art.HasShowFanart">!String.IsEmpty(ListItem.Art(tvshow.fanart)) + !String.Contains(ListItem.Art(tvshow.fanart),themoviedb.helper/resources/icons)</expression>
+    <!-- An episode's own still. -->
+    <expression name="Kozie.Art.HasStill">String.IsEqual(ListItem.DBType,episode) + $EXP[Kozie.Art.HasThumb]</expression>
+    <expression name="Kozie.Art.Has.Poster">$EXP[Kozie.Art.HasPosterArt] | $EXP[Kozie.Art.HasThumb]</expression>
+    <expression name="Kozie.Art.Has.Square">$EXP[Kozie.Art.HasIcon] | $EXP[Kozie.Art.HasThumb] | $EXP[Kozie.Art.HasPosterArt]</expression>
+    <expression name="Kozie.Art.Has.Person">$EXP[Kozie.Art.HasThumb]</expression>
+    <expression name="Kozie.Art.Has.Wide">$EXP[Kozie.Art.HasLandscape] | $EXP[Kozie.Art.HasFanart] | $EXP[Kozie.Art.HasShowFanart] | $EXP[Kozie.Art.HasThumb]</expression>
+    <expression name="Kozie.Art.Has.Tile">$EXP[Kozie.Art.HasFanart]</expression>
+    <!-- Only people get the outline; other cards print their title instead. -->
+    <expression name="Kozie.Card.NoPhoto.Person">!$EXP[Kozie.Art.HasThumb]</expression>
+    <expression name="Kozie.Card.NoPhoto.Poster">false</expression>
+    <expression name="Kozie.Card.NoPhoto.Square">false</expression>
+    <expression name="Kozie.Card.NoPhoto.Wide">false</expression>
+    <expression name="Kozie.Card.NoPhoto.Tile">false</expression>
+
     <variable name="Kozie.Art.Poster">
-        <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
-        <value>$INFO[ListItem.Art(thumb)]</value>
+        <value condition="$EXP[Kozie.Art.HasPosterArt]">$INFO[ListItem.Art(poster)]</value>
+        <value condition="$EXP[Kozie.Art.HasThumb]">$INFO[ListItem.Art(thumb)]</value>
     </variable>
     <!-- Square tiles (browse "Squares"): an add-on's or folder's own icon, else its thumb. -->
     <variable name="Kozie.Art.Square">
-        <value condition="!String.IsEmpty(ListItem.Art(icon))">$INFO[ListItem.Art(icon)]</value>
-        <value condition="!String.IsEmpty(ListItem.Thumb)">$INFO[ListItem.Thumb]</value>
-        <value>$INFO[ListItem.Art(poster)]</value>
+        <value condition="$EXP[Kozie.Art.HasIcon]">$INFO[ListItem.Art(icon)]</value>
+        <value condition="$EXP[Kozie.Art.HasThumb]">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="$EXP[Kozie.Art.HasPosterArt]">$INFO[ListItem.Art(poster)]</value>
     </variable>
     <variable name="Kozie.Art.Person">
-        <value>$INFO[ListItem.Art(thumb)]</value>
+        <value condition="$EXP[Kozie.Art.HasThumb]">$INFO[ListItem.Art(thumb)]</value>
     </variable>
+    <!-- Wide: an episode's still; else the title's landscape or fan art (an episode without a
+         still: the show's, dimmed under a play sign by Kozie.Card). -->
     <variable name="Kozie.Art.Wide">
-        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
-        <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
-        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
-        <value>$INFO[ListItem.Art(thumb)]</value>
+        <value condition="$EXP[Kozie.Art.HasStill]">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="$EXP[Kozie.Art.HasLandscape]">$INFO[ListItem.Art(landscape)]</value>
+        <value condition="$EXP[Kozie.Art.HasFanart]">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="$EXP[Kozie.Art.HasShowFanart]">$INFO[ListItem.Art(tvshow.fanart)]</value>
+        <value condition="$EXP[Kozie.Art.HasThumb]">$INFO[ListItem.Art(thumb)]</value>
     </variable>
     <variable name="Kozie.Art.Tile">
-        <value>$INFO[ListItem.Art(fanart)]</value>
+        <value condition="$EXP[Kozie.Art.HasFanart]">$INFO[ListItem.Art(fanart)]</value>
     </variable>
 </includes>

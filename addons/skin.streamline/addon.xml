@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.streamline" name="Kozie" version="2.0.5" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.1.0" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
         <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
-        <import addon="script.streamline.helper" version="2.0.4"/>
+        <import addon="script.streamline.helper" version="2.1.0"/>
         <import addon="script.kozie.backup" version="1.0.0"/>
         <import addon="service.upnext" version="1.4.1"/>
     </requires>
@@ -17,7 +17,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.0.5: when Kodi has more than one profile, the menu shows who is watching and switches profile.</news>
+        <news>Kozie 2.1.0: pop-ups fit what is in them, no more empty buttons, loading and empty messages, Resume and Start over, Stop goes back to the title, Find subtitles, language tags under Audio and Subtitles, clearer player controls, a 5-step setup, Check for updates that says what happened, and the Kodi screens Kozie was missing.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>

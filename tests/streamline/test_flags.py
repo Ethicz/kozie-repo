@@ -60,11 +60,11 @@ class TrackRows(unittest.TestCase):
                            flag_of=lambda s: flags.country(s.get("language"), s.get("name"), TWO))
         self.assertEqual(rows[0]["flag"], "mx")
 
-    def test_off_and_size_have_none(self):
+    def test_find_off_and_size_have_none(self):
         words = {k: text.STRINGS["tracks_" + k][1] for k in tracks.WORD_KEYS}
         rows = tracks.rows("subtitles", {"subtitles": []}, {}.get, words, "Medium",
                            flag_of=lambda s: "us")
-        self.assertEqual([r["flag"] for r in rows], ["", ""])
+        self.assertEqual([r["flag"] for r in rows], ["", "", ""])   # Find subtitles, Off, size
 
 
 if __name__ == "__main__":

@@ -106,12 +106,6 @@
                         <property name="glyph">&#xf05a;</property>
                         <property name="window">systeminfo</property>
                     </item>
-                    <item>
-                        <label>$LOCALIZE[31138]</label>
-                        <label2>$LOCALIZE[31139]</label2>
-                        <property name="glyph">&#xf03a;</property>
-                        <property name="window">eventlog</property>
-                    </item>
             </content>
         </control>
     </controls>

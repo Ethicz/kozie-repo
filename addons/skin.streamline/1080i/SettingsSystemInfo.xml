@@ -49,6 +49,13 @@
                 <param name="id" value="100"/>
                 <param name="label" value="$LOCALIZE[31176]"/>
             </include>
+            <!-- Kodi's event log lives here, not as a tenth tile alone on the settings menu's
+                 last row. -->
+            <include content="Kozie.Page.Category">
+                <param name="id" value="9010"/>
+                <param name="label" value="$LOCALIZE[31138]"/>
+                <param name="click" value="ActivateWindow(eventlog)"/>
+            </include>
         </control>
         <control type="image">
             <left>Kozie.Settings.SplitLeft</left>

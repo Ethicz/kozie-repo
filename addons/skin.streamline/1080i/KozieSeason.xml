@@ -7,10 +7,12 @@
     the video starts. Back closes it.
 
     Kozie Helper's side: 60 the seasons (Label, Property(season)), 50 the episodes (episode
-    details, art, watched and resume). Window properties Kozie.Season.Show, .Logo, .Fanart, and
-    .Loading while a season's episodes load.
+    details, art, watched and resume). Window properties Kozie.Season.Show, .Logo, .Fanart,
+    .Loading while seasons or episodes load, and .Note: what to say when a season has nothing to
+    show ("No episodes yet.", or that it couldn't be loaded).
 -->
 <window>
+    <defaultcontrol>50</defaultcontrol>
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
@@ -93,6 +95,18 @@
             <texture colordiffuse="Kozie.Text">kozie/spinner.png</texture>
             <animation effect="rotate" end="-360" center="auto" time="Kozie.Time.Spin" loop="true" condition="true">Conditional</animation>
             <visible>!String.IsEmpty(Window.Property(Kozie.Season.Loading))</visible>
+        </control>
+        <control type="label">
+            <left>Kozie.Season.ListLeft</left>
+            <top>Kozie.Season.SpinTop</top>
+            <width>Kozie.Season.ListW</width>
+            <height>Kozie.Busy.SpinSize</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>Kozie.Body</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <label>$INFO[Window.Property(Kozie.Season.Note)]</label>
+            <visible>String.IsEmpty(Window.Property(Kozie.Season.Loading)) + !Integer.IsGreater(Container(50).NumItems,0)</visible>
         </control>
     </controls>
 </window>

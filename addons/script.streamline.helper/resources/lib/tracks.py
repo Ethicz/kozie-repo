@@ -3,13 +3,21 @@
 
 RunScript(script.streamline.helper,action=tracks,type=audio|subtitles) opens a small picker over
 the playing video. Each row is a language name with a short note beside it ("Commentary",
-"5.1", "SDH"), a tick on the one playing, Off first for subtitles and the subtitle size last.
-OK switches straight away and the list stays open, so you can hear or see the change.
+"5.1", "SDH"), a tick on the one playing, Off first for subtitles with "Find subtitles" right under
+it (first of all when the video has none), and the subtitle size last. OK switches straight away
+and the list stays open, so you can hear or see the change; Find subtitles opens Kodi's search.
+
+The player's other helpers live here too: action=tracks,type=next plays the next episode when
+Kodi has no playlist to step through (TMDb Helper plays one episode at a time), and
+publish_player_info() leaves what the player controls can't read for themselves on the Home window
+(how many audio tracks there are, and a name for a video that only has a file name).
 
 Kozie 2 draws the window (its own script-kozie-tracks.xml replaces the plain one here).
 Kodi's JSON-RPC gives everything needed: Player.GetProperties for the tracks, Player.SetAudioStream
 and Player.SetSubtitle to switch."""
+import os
 import re
+from urllib.parse import quote
 
 import xbmc
 import xbmcgui
@@ -81,8 +89,12 @@ def rows(kind, props, language_name, words, size_name="", flag_of=None):
         return out
     enabled = bool(props.get("subtitleenabled"))
     shown = (props.get("currentsubtitle") or {}).get("index") if enabled else None
-    out.append({"label": words["off"], "label2": "", "action": "off", "value": None, "current": not enabled,
-                "flag": ""})
+    off = {"label": words["off"], "label2": "", "action": "off", "value": None, "current": not enabled,
+           "flag": ""}
+    search = {"label": words["search"], "label2": words["search_note"], "action": "search", "value": None,
+              "current": False, "flag": ""}
+    # Nothing to pick from: finding subtitles is the likely wish, so it comes first.
+    out.extend([off, search] if props.get("subtitles") else [search, off])
     for n, s in enumerate(props.get("subtitles") or [], 1):
         out.append({"label": track_label(s, n, language_name, words), "label2": notes("subtitles", s, words),
                     "action": "subtitle", "value": s.get("index"), "current": enabled and s.get("index") == shown,
@@ -90,6 +102,17 @@ def rows(kind, props, language_name, words, size_name="", flag_of=None):
     out.append({"label": words["size"], "label2": size_name, "action": "size", "value": None, "current": False,
                 "flag": ""})
     return out
+
+
+# Symbols for rows that have no flag (the skin draws them in Kozie's icon font).
+GLYPHS = {"search": "\uf002", "off": "\uf05e", "size": "\uf031"}
+
+
+def first_row(shown):
+    """Where the list opens: on the track in use; with no subtitles at all, on Find subtitles."""
+    if not any(r["action"] == "subtitle" for r in shown) and shown and shown[0]["action"] == "search":
+        return 0
+    return next((i for i, r in enumerate(shown) if r["current"]), 0)
 
 
 def switch(row, player_id):
@@ -105,7 +128,7 @@ def switch(row, player_id):
 
 # ---- Kodi side -------------------------------------------------------------------------------
 
-WORD_KEYS = ("off", "size", "commentary", "described", "sdh", "forced", "ch_mono", "ch_stereo", "ch_many", "track")
+WORD_KEYS = ("off", "search", "search_note", "size", "commentary", "described", "sdh", "forced", "ch_mono", "ch_stereo", "ch_many", "track")
 
 
 def _words():
@@ -159,10 +182,11 @@ class TrackPicker(xbmcgui.WindowXMLDialog):
             li.select(row["current"])   # the skin's list row ticks a selected item
             li.setProperty("action", row["action"])
             li.setProperty("flag", row.get("flag", ""))
+            li.setProperty("glyph", GLYPHS.get(row["action"], ""))
             items.append(li)
         lst.addItems(items)
         if first:
-            keep = next((i for i, r in enumerate(self.shown) if r["current"]), 0)
+            keep = first_row(self.shown)
         lst.selectItem(max(0, min(keep, len(items) - 1)))
 
     def onClick(self, control_id):
@@ -172,6 +196,10 @@ class TrackPicker(xbmcgui.WindowXMLDialog):
         if not 0 <= pos < len(self.shown):
             return
         row = self.shown[pos]
+        if row["action"] == "search":
+            self.close()
+            xbmc.executebuiltin("ActivateWindow(subtitlesearch)")
+            return
         if row["action"] == "size":
             appearance.next_subtitle_size()
         else:
@@ -182,6 +210,8 @@ class TrackPicker(xbmcgui.WindowXMLDialog):
 
 
 def open_picker(kind):
+    if kind == "next":
+        return play_next()
     if kind not in KINDS:
         return False
     player_id = _video_player()
@@ -193,3 +223,90 @@ def open_picker(kind):
     win.doModal()
     del win
     return True
+
+
+# ---- The next episode, and what the player controls can't read -------------------------------
+
+TMDBH = "plugin://plugin.video.themoviedb.helper/"
+VIDEO_EXTENSIONS = (".mkv", ".mp4", ".m4v", ".avi", ".mov", ".wmv", ".webm", ".ts", ".m2ts", ".mpg",
+                    ".mpeg", ".flv", ".strm", ".iso")
+
+
+def next_target(season, episode, episodes, seasons):
+    """(season, episode) to play after this one, or None after the last.
+    episodes: the episode numbers in this season, seasons: the show's season numbers; both empty
+    when they couldn't be looked up, and then the next number is the best guess. Specials (season 0)
+    don't run on into season 1."""
+    if not episodes and not seasons:
+        return season, episode + 1
+    later = sorted(n for n in episodes if n > episode)
+    if later:
+        return season, later[0]
+    if season == 0:
+        return None
+    after = sorted(n for n in seasons if n > season)
+    return (after[0], 1) if after else None
+
+
+def play_path(show_id, title, season, episode):
+    """TMDb Helper's play address: by the show's TMDb id, or by its name when there is none."""
+    who = "tmdb_id=%s" % show_id if show_id else "query=%s" % quote(title)
+    return "%s?info=play&tmdb_type=tv&%s&season=%s&episode=%s" % (TMDBH, who, season, episode)
+
+
+def plain_name(title):
+    """"The.Last.Ride.mkv" -> "The Last Ride": a name for a video that only has its file name."""
+    stem, ext = os.path.splitext(title or "")
+    if ext.lower() not in VIDEO_EXTENSIONS:
+        return ""
+    return re.sub(r"[._]+", " ", stem).strip()
+
+
+def _numbers(path, key):
+    try:
+        files = jsonrpc("Files.GetDirectory", {"directory": path, "media": "video",
+                                               "properties": [key]}).get("files") or []
+    except (RuntimeError, AttributeError):
+        return []
+    return [f[key] for f in files if isinstance(f.get(key), int) and f[key] >= 0]
+
+
+def _number(label):
+    try:
+        return int(xbmc.getInfoLabel(label))
+    except ValueError:
+        return None
+
+
+def play_next():
+    """The player's Next episode button when there is no playlist: find the episode after the one
+    playing (the next season's first after a season's last) and have TMDb Helper play it."""
+    season, episode = _number("VideoPlayer.Season"), _number("VideoPlayer.Episode")
+    title = xbmc.getInfoLabel("VideoPlayer.TVShowTitle")
+    if season is None or episode is None or not title:
+        return False
+    show_id = xbmc.getInfoLabel("VideoPlayer.UniqueID(tvshow.tmdb)")
+    episodes = seasons = []
+    if show_id:
+        episodes = _numbers("%s?info=episodes&tmdb_type=tv&tmdb_id=%s&season=%s" % (TMDBH, show_id, season),
+                            "episode")
+        seasons = _numbers("%s?info=seasons&tmdb_type=tv&tmdb_id=%s" % (TMDBH, show_id), "season")
+    target = next_target(season, episode, episodes, seasons)
+    if target is None:
+        xbmcgui.Dialog().notification(title, t("next_last"), xbmcgui.NOTIFICATION_INFO, 4000)
+        return False
+    xbmc.executebuiltin("Dialog.Close(videoosd)")
+    xbmc.executebuiltin("RunPlugin(%s)" % play_path(show_id, title, *target))
+    return True
+
+
+def publish_player_info():
+    """Called when a video starts or changes track set (Kozie Helper's service): how many audio
+    tracks it has (the Audio button hides with only one) and a readable name when Kodi only has the
+    file name (Kozie.Player.Name). Both on the Home window, cleared for the next video."""
+    home = xbmcgui.Window(10000)
+    player_id = _video_player()
+    props = _props(player_id) if player_id is not None else None
+    count = len((props or {}).get("audiostreams") or [])
+    home.setProperty("Kozie.Player.AudioCount", str(count) if props else "")
+    home.setProperty("Kozie.Player.Name", plain_name(xbmc.getInfoLabel("VideoPlayer.Title")))

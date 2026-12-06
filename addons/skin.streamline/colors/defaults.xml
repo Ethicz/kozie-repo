@@ -18,8 +18,9 @@
     <color name="Kozie.Text">FFF6F6F7</color>
     <!-- Supporting text: white, a little see-through, so it sits back like frosted lettering. -->
     <color name="Kozie.TextDim">BCF6F6F7</color>
-    <!-- Panels: dialogs, sheets, the keyboard, the open side menu. -->
-    <color name="Kozie.Surface">EE1B1E23</color>
+    <!-- Panels: dialogs, sheets, the keyboard, the open side menu. Solid (2.1): the page behind a
+         pop-up used to show through its words. -->
+    <color name="Kozie.Surface">FF1B1E23</color>
     <!-- A panel's thin edge, and rules: a faint white rim, like the edge of a pane of glass. -->
     <color name="Kozie.Edge">2EFFFFFF</color>
     <!-- The side menu's strip. -->
@@ -29,11 +30,24 @@
     <!-- How much of the video has loaded ahead, behind the red progress. -->
     <color name="Kozie.Cache">66F6F6F7</color>
     <color name="Kozie.Scrim">B3000000</color>
+    <!-- Behind a pop-up (choices, messages, the keyboard): darker than the scrim on art, so the
+         page underneath steps right back. -->
+    <color name="Kozie.ModalScrim">CC000000</color>
     <!-- The hero art's darkening, behind text: the ground colour, slightly see-through. -->
     <color name="Kozie.Shade">EB0B0D10</color>
     <color name="Kozie.Track">4DF6F6F7</color>
-    <!-- Resting buttons, keys, rows and the side menu's current page: raised grey glass. -->
-    <color name="Kozie.Button">D92C3038</color>
+    <!-- Resting buttons, keys and the side menu's current page: a raised grey tile, solid. Rows in a
+         list have no tile at rest, only their words (Kozie.Item). -->
+    <color name="Kozie.Button">FF2C3038</color>
+    <!-- A button Kodi has switched off (it can't do anything here): faint words, no tile. -->
+    <color name="Kozie.TextFaint">66F6F6F7</color>
     <!-- The main action at rest (Done): a lighter tile. Focus is always solid white. -->
-    <color name="Kozie.ButtonMain">D93F444D</color>
+    <color name="Kozie.ButtonMain">FF3F444D</color>
+    <!-- Profile tiles on "Who's watching?": five quiet tints, one per profile in turn, so people
+         tell their tiles apart. Dark and muted, white words read on every one. -->
+    <color name="Kozie.Tint1">FF35506E</color>
+    <color name="Kozie.Tint2">FF5E4A6E</color>
+    <color name="Kozie.Tint3">FF2F5E58</color>
+    <color name="Kozie.Tint4">FF6E5238</color>
+    <color name="Kozie.Tint5">FF6B3E48</color>
 </colors>

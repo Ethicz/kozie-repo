@@ -5,15 +5,19 @@
     Window(Home).Property(Kozie.Search.Query) and a URL-safe copy in Kozie.Search.QueryUrl.
     Digit keys are labelled $NUMBER[n]: a bare number would be read as a Kodi string id.
     Before anything is typed the rows show what's trending; then Movies, TV Shows and People.
-    Ids: 7000 keys (QWERTY, ten columns), 7001 Space/Delete/Clear/Done, 7002 the box (opens
-    Kodi's full keyboard: NotifyAll(Kozie,SearchType)), 7100 results column,
-    7101-7103 rows (71010-71030 their headings), 9000 rail.
+    Ids: 7000 keys (QWERTY, ten columns), 7001 Space/Delete/Clear/Done, 7002 the box (a tap opens
+    the device's own keyboard: NotifyAll(Kozie,SearchType); the remote never lands on it, so there
+    is only ever one keyboard on screen), 7100 results column, 7101-7103 rows (71010-71030 their
+    headings), 7111-7113 their unseen loaders (a row shows once its loader has results, so empty
+    rows leave no gaps), 9000 rail.
 -->
 <window type="window" id="1103">
     <defaultcontrol>7000</defaultcontrol>
     <onload>Control.Move(9000,0)</onload>
     <!-- Always start on the keys: Kodi would otherwise bring back the menu she left from. -->
     <onload>SetFocus(7000)</onload>
+    <!-- Coming back to a search: straight to the results, so one OK opens one. -->
+    <onload condition="!String.IsEmpty(Window(Home).Property(Kozie.Search.Query))">SetFocus(7100)</onload>
     <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
         <!-- The focused result's art fills the screen, dimmed under the keys (as in the concept). -->
@@ -100,7 +104,7 @@
             <orientation>vertical</orientation>
             <onleft>9000</onleft>
             <onright>7100</onright>
-            <onup>7002</onup>
+            <onup>7000</onup>
             <ondown>7001</ondown>
             <onback>SetFocus(9000)</onback>
             <itemlayout width="Kozie.Key.Step" height="Kozie.Key.StepV">
@@ -179,7 +183,7 @@
                 <item><label>$LOCALIZE[31042]</label><onclick>NotifyAll(Kozie,SearchKey_del)</onclick></item>
                 <item><label>$LOCALIZE[31043]</label><onclick>NotifyAll(Kozie,SearchKey_clear)</onclick></item>
                 <!-- Done: off the keys and onto the results (or what's trending, before typing). -->
-                <item><label>$LOCALIZE[31060]</label><onclick>SetFocus(7100)</onclick></item>
+                <item><label>$LOCALIZE[31060]</label><onclick condition="$EXP[Kozie.Search.Any]">SetFocus(7100)</onclick></item>
             </content>
         </control>
         <control type="label">
@@ -192,11 +196,32 @@
             <label>$LOCALIZE[31046]</label>
             <visible>$EXP[Kozie.Search.Nothing]</visible>
         </control>
+        <control type="group">
+            <left>Kozie.Search.ResultsLeft</left>
+            <top>Kozie.Search.ResultsTop</top>
+            <visible>$EXP[Kozie.Search.Busy]</visible>
+            <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+            <include content="Kozie.Rows.Spinner">
+                <param name="label" value="$LOCALIZE[31515]"/>
+            </include>
+        </control>
+        <include content="Kozie.Row.Loader">
+            <param name="loader" value="7111"/>
+            <param name="path" value="$VAR[Kozie.Search.Movies]"/>
+        </include>
+        <include content="Kozie.Row.Loader">
+            <param name="loader" value="7112"/>
+            <param name="path" value="$VAR[Kozie.Search.Shows]"/>
+        </include>
+        <include content="Kozie.Row.Loader">
+            <param name="loader" value="7113"/>
+            <param name="path" value="$VAR[Kozie.Search.People]"/>
+        </include>
         <control type="grouplist" id="7100">
             <left>Kozie.Search.ResultsLeft</left>
             <top>Kozie.Search.ResultsTop</top>
             <width>Kozie.Search.ResultsW</width>
-            <height>Kozie.Search.ResultsH</height>
+            <height>Kozie.Search.ResultsFitH</height>
             <orientation>vertical</orientation>
             <include>Kozie.Scroll</include>
             <include content="Kozie.Row">
@@ -206,7 +231,7 @@
                 <param name="last" value="7199"/>
                 <param name="left" value="7000"/>
                 <param name="back" value="SetFocus(7000)"/>
-                <param name="keep" value="true"/>
+                <param name="keep" value="Integer.IsGreater(Container(7111).NumItems,0)"/>
             </include>
             <include content="Kozie.Row">
                 <param name="id" value="7102"/>
@@ -215,17 +240,19 @@
                 <param name="last" value="7199"/>
                 <param name="left" value="7000"/>
                 <param name="back" value="SetFocus(7000)"/>
-                <param name="keep" value="true"/>
+                <param name="keep" value="Integer.IsGreater(Container(7112).NumItems,0)"/>
             </include>
             <include content="Kozie.Row">
                 <param name="id" value="7103"/>
                 <param name="label" value="$VAR[Kozie.Search.PeopleLabel]"/>
                 <param name="path" value="$VAR[Kozie.Search.People]"/>
+                <param name="card" value="Person"/>
+                <param name="names" value="true"/>
                 <param name="click" value="ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)"/>
                 <param name="last" value="7199"/>
                 <param name="left" value="7000"/>
                 <param name="back" value="SetFocus(7000)"/>
-                <param name="keep" value="true"/>
+                <param name="keep" value="Integer.IsGreater(Container(7113).NumItems,0)"/>
             </include>
         </control>
         <include content="Kozie.Rail">

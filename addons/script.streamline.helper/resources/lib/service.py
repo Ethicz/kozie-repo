@@ -15,7 +15,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from . import appearance, homerows, kodi, rowcopy, search, subtitlelift, subtitles, tmdbh, upkeep
+from . import appearance, homerows, kodi, returnto, rowcopy, search, subtitlelift, subtitles, tmdbh, upkeep
 from .text import addon, t
 
 SKIN = "skin.streamline"
@@ -156,6 +156,7 @@ class Player(xbmc.Player):
         super().__init__()
         self.monitor = monitor
         self._lift_running = False
+        self.back_to = None   # the page to reopen when she stops this video (returnto.py)
 
     # The title page is a dialog: it would stay over the video it started. It closes once the
     # video starts, not on OK, so backing out of a player's own choices (which source, which
@@ -164,12 +165,21 @@ class Player(xbmc.Player):
         xbmc.executebuiltin("Dialog.Close(movieinformation,true)")
 
     def onPlayBackStarted(self):
+        # Before the pages close: a video started from the title page or the season page will
+        # bring her back there when she stops it. Anything else (Home, Up Next) won't.
+        # (Kodi can report one start more than once; only a fresh Kozie.Return changes it.)
+        home = xbmcgui.Window(10000)
+        value = home.getProperty(returnto.PROPERTY)
+        if value:
+            self.back_to = returnto.armed(value, xbmc.getCondVisibility(returnto.PAGES_OPEN))
+            home.clearProperty(returnto.PROPERTY)
         if xbmc.getCondVisibility("Player.HasVideo"):
             self._close_pages()
 
     def onAVStarted(self):
         if xbmc.getCondVisibility("Player.HasVideo"):
             self._close_pages()
+        self._publish_player_info()
         subtitles.on_playback_started(self.monitor)
         threading.Thread(target=self._cover_fallback, name="kozie-cover", daemon=True).start()
         # Subtitles picked in Kodi's own list get the same tidying as Kozie's (subtitles.py).
@@ -178,6 +188,24 @@ class Player(xbmc.Player):
         if not self._lift_running:
             self._lift_running = True
             threading.Thread(target=self._follow_for_lift, name="kozie-subtitle-lift", daemon=True).start()
+
+    def onAVChange(self):
+        self._publish_player_info()
+
+    # The player's Audio button and title read these (tracks.py, VideoOSD.xml).
+    @staticmethod
+    def _publish_player_info():
+        try:
+            from . import tracks
+            tracks.publish_player_info()
+        except Exception as exc:  # never let it stop the service
+            xbmc.log("[Kozie] player info not published: %s" % exc, xbmc.LOGDEBUG)
+
+    @staticmethod
+    def _clear_player_info():
+        home = xbmcgui.Window(10000)
+        home.clearProperty("Kozie.Player.AudioCount")
+        home.clearProperty("Kozie.Player.Name")
 
     def _follow_for_lift(self):
         # Subtitles sit above the playback bar while it is up (subtitlelift.py).
@@ -205,9 +233,23 @@ class Player(xbmc.Player):
 
     def onPlayBackStopped(self):
         self._player_gone()
+        self._clear_player_info()
+        self._go_back(stopped=True)
+
+    def onPlayBackEnded(self):
+        self._clear_player_info()
+        self._go_back(stopped=False)
+
+    def _go_back(self, stopped):
+        target, self.back_to = self.back_to, None
+        command = returnto.command(target, stopped)
+        if command:
+            threading.Thread(target=returnto.reopen, args=(command, self.monitor),
+                             name="kozie-return", daemon=True).start()
 
     # Not on PlayBackEnded: the next episode of a playlist starts straight after it and must not get the cover.
     def onPlayBackError(self):
+        self.back_to = None
         self._player_gone()
 
 
@@ -297,6 +339,11 @@ def run():
         tick += 1
         if tick % 3600 == 60:   # a minute after start, then hourly: tidy pictures if it's time
             _tidy_pictures_if_due(monitor)
+            try:   # and look for a newer Kozie once a day, without a word unless there is one
+                from . import suite
+                suite.check_quietly_if_due()
+            except Exception as exc:
+                xbmc.log("[Kozie] update check skipped: %s" % exc, xbmc.LOGDEBUG)
         if addon().getSettingBool("wizard2_done") or xbmc.getSkinDir() != SKIN:
             continue
         # Kozie 2's setup wizard, once (also after the update from Kozie 1), when Home has

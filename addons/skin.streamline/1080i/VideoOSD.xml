@@ -2,15 +2,17 @@
 <!--
     The player controls (OK or Menu while a video plays). What is playing and the time at the top,
     the bar, then icon buttons: play or pause, stop, back and forward 10 seconds on the left; Audio,
-    Subtitles and the next episode on the right. Down opens the chapters. Layout and behaviour:
-    next/screens/player.md.
+    Subtitles and the next episode on the right, each with the language in use under it ("ENG",
+    "OFF"). The focused button's name shows in the middle. Buttons that can't do anything are left
+    out: seeking on a live stream, pausing what can't pause, Audio with one track, Next episode
+    after a film. Down opens the chapters. Layout and behaviour: next/screens/player.md.
 
     Ids are ours: 9100 left buttons (9101 play, 9104 stop, 9102-9103 seek), 9200 right buttons (9201-9203); for touch, 9900
     (tap the picture to put the controls away) and 9901 (tap or drag the bar to jump). Audio and
     Subtitles open Kozie Helper's track list (tracks.py), drawn by script-kozie-tracks.xml.
 -->
 <window>
-    <defaultcontrol>9101</defaultcontrol>
+    <defaultcontrol>9100</defaultcontrol>
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
@@ -34,6 +36,7 @@
             <!-- Touch: tap or drag along the bar to jump there. Invisible (the bar above shows
                  where you are) and outside the remote's path, like 9900. -->
             <control type="slider" id="9901">
+                <visible>Player.SeekEnabled</visible>
                 <left>Kozie.Player.Edge</left>
                 <top>Kozie.Player.SeekTop</top>
                 <width>Kozie.Player.W</width>
@@ -56,6 +59,7 @@
                 <include content="Kozie.Player.Button">
                     <param name="id" value="9101"/>
                     <param name="glyph" value="$VAR[Kozie.Player.PlayGlyph]"/>
+                    <param name="show" value="Player.PauseEnabled"/>
                     <onclick>PlayerControl(Play)</onclick>
                 </include>
                 <!-- Stop: back to where she started the video from. -->
@@ -67,27 +71,54 @@
                 <include content="Kozie.Player.Button">
                     <param name="id" value="9102"/>
                     <param name="glyph" value="&#xf04a;"/>
+                    <param name="show" value="Player.SeekEnabled"/>
                     <onclick>Seek(-10)</onclick>
                 </include>
                 <include content="Kozie.Player.Button">
                     <param name="id" value="9103"/>
                     <param name="glyph" value="&#xf04e;"/>
+                    <param name="show" value="Player.SeekEnabled"/>
                     <onclick>Seek(10)</onclick>
                 </include>
             </control>
 
-            <!-- A quiet reminder that chapters are one press away. -->
+            <!-- In the middle: the focused button's name, and a quiet reminder that chapters are
+                 one press away. The name sits on the button row alone when there are none. -->
             <control type="label">
-                <left>Kozie.Player.HintLeft</left>
+                <left>Kozie.Player.NameLeft</left>
                 <top>Kozie.Player.ButtonsTop</top>
                 <width>Kozie.Player.HintW</width>
                 <height>Kozie.Key.H</height>
                 <align>center</align>
                 <aligny>center</aligny>
-                <font>Kozie.Small</font>
-                <textcolor>Kozie.TextDim</textcolor>
-                <label>$LOCALIZE[31103]</label>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$VAR[Kozie.Player.FocusName]</label>
+                <visible>!Integer.IsGreater(Player.ChapterCount,1)</visible>
+            </control>
+            <control type="group">
+                <left>Kozie.Player.NameLeft</left>
                 <visible>Integer.IsGreater(Player.ChapterCount,1)</visible>
+                <control type="label">
+                    <top>Kozie.Player.ButtonsTop</top>
+                    <width>Kozie.Player.HintW</width>
+                    <height>Kozie.Player.NameH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$VAR[Kozie.Player.FocusName]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Player.HintTop</top>
+                    <width>Kozie.Player.HintW</width>
+                    <height>Kozie.Player.HintH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Small</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$LOCALIZE[31103]</label>
+                </control>
             </control>
 
             <control type="grouplist" id="9200">
@@ -100,21 +131,49 @@
                 <itemgap>Kozie.Item.Gap</itemgap>
                 <onleft>9100</onleft>
                 <ondown condition="Integer.IsGreater(Player.ChapterCount,1)">ActivateWindow(videobookmarks)</ondown>
+                <!-- Audio: only with more than one track to choose (Kozie Helper counts them
+                     when the video starts; until it has, the button shows). -->
                 <include content="Kozie.Player.Button">
                     <param name="id" value="9201"/>
-                    <param name="glyph" value="&#xf028;"/>
+                    <param name="glyph" value="&#xf1ab;"/>
+                    <param name="show" value="!String.IsEqual(Window(Home).Property(Kozie.Player.AudioCount),1) + !String.IsEqual(Window(Home).Property(Kozie.Player.AudioCount),0)"/>
                     <onclick>RunScript(script.streamline.helper,action=tracks,type=audio)</onclick>
                 </include>
+                <!-- Subtitles: always; the list can search for some when there are none. -->
                 <include content="Kozie.Player.Button">
                     <param name="id" value="9202"/>
                     <param name="glyph" value="&#xf20a;"/>
                     <onclick>RunScript(script.streamline.helper,action=tracks,type=subtitles)</onclick>
                 </include>
+                <!-- Next episode: the playlist's next, or for a show's episode the one after it
+                     (TMDb Helper plays one at a time, so Kozie Helper finds and starts it). -->
                 <include content="Kozie.Player.Button">
                     <param name="id" value="9203"/>
                     <param name="glyph" value="&#xf051;"/>
-                    <visible>Integer.IsGreater(Playlist.Length(video),Playlist.Position(video))</visible>
-                    <onclick>PlayerControl(Next)</onclick>
+                    <param name="show" value="Integer.IsGreater(Playlist.Length(video),Playlist.Position(video)) | [!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(VideoPlayer.Episode) + System.HasAddon(plugin.video.themoviedb.helper)]"/>
+                    <onclick condition="Integer.IsGreater(Playlist.Length(video),Playlist.Position(video))">PlayerControl(Next)</onclick>
+                    <onclick condition="!Integer.IsGreater(Playlist.Length(video),Playlist.Position(video))">RunScript(script.streamline.helper,action=tracks,type=next)</onclick>
+                </include>
+            </control>
+
+            <!-- Under Audio and Subtitles: the language in use, in step with the buttons above. -->
+            <control type="grouplist">
+                <left>Kozie.Player.Edge</left>
+                <top>Kozie.Player.TagRowTop</top>
+                <width>Kozie.Player.W</width>
+                <height>Kozie.Player.TagH</height>
+                <orientation>horizontal</orientation>
+                <align>right</align>
+                <itemgap>Kozie.Item.Gap</itemgap>
+                <include content="Kozie.Player.Tag">
+                    <param name="tag" value="$VAR[Kozie.Player.AudioTag]"/>
+                    <param name="show" value="!String.IsEqual(Window(Home).Property(Kozie.Player.AudioCount),1) + !String.IsEqual(Window(Home).Property(Kozie.Player.AudioCount),0)"/>
+                </include>
+                <include content="Kozie.Player.Tag">
+                    <param name="tag" value="$VAR[Kozie.Player.SubtitleTag]"/>
+                </include>
+                <include content="Kozie.Player.Tag">
+                    <param name="show" value="Integer.IsGreater(Playlist.Length(video),Playlist.Position(video)) | [!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(VideoPlayer.Episode) + System.HasAddon(plugin.video.themoviedb.helper)]"/>
                 </include>
             </control>
         </control>

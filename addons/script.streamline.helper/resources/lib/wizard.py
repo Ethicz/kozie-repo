@@ -1,21 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Kozie's setup wizard (Kozie 2): Kozie's settings in one go, then a few quick choices.
+"""Kozie's setup (Kozie 2.1): at most five short steps, then Kozie is ready.
 
-Offered once after the update to Kozie 2 or on a fresh install (service.py), and any time from
-Kozie Settings > More > Run setup again. Every step can be skipped (Back), and everything it
-sets can be changed later in Kozie Settings.
+Offered once on a fresh install or a big update (service.py), and any time from Kozie Settings >
+More > Run setup again. Every step can be skipped (Back), and everything can be changed later in
+Kozie Settings.
 
-    1. Set up, restore a backup (Kozie Backup), or skip.
-    2. Kozie's defaults, silently: plain subtitles at 42 characters a line, Inter Display for
-       subtitles, a4kSubtitles as the subtitle service once installed, OK opening title pages,
-       TMDb Helper's thread limit, no ".." items, Kozie 2's rows. Only settings still at Kodi's
-       own default are changed, as everywhere in Kozie Helper.
-    3. Trakt (sign-in, then the lists for Home).
-    4. TMDb Helper's player for films and for episodes.
-    5. Subtitles: a4kSubtitles, finding them by themselves, size, line length.
-    6. Look: bigger text, high contrast, reduce motion, Korean, Japanese and Chinese text.
-    7. Save a backup (Kozie Backup).
-Look changes that reload the skin are applied last, so the wizard isn't cut off halfway.
+    1. Welcome: Set up, Restore a backup (Kozie Backup), or Skip.
+    2. Trakt: Connect or Not now (Kozie's default rows need no further choice).
+    3. The player, only when TMDb Helper has more than one to choose from.
+    4. Subtitle size (and Kodi's own confirmation to add a4kSubtitles, when it is missing).
+    5. All set.
+Done silently, only where a setting is still at Kodi's own default, as everywhere in Kozie
+Helper: plain subtitles at 42 characters a line, Inter Display, a4kSubtitles as the subtitle
+service, subtitles found by themselves, OK opening title pages, TMDb Helper's thread limit, no ".."
+items, Kozie's rows. Look options (bigger text, contrast, motion, other scripts) are left as they
+are: they live in Kozie Settings > Look.
 """
 import xbmc
 import xbmcgui
@@ -24,7 +23,6 @@ from . import appearance, homerows, kodi, rowcopy, subtitles, tmdbh, trakt, trak
 from .text import t, addon
 
 BACKUP = "script.kozie.backup"
-LINE_CHOICES = (32, 36, 42, 48, 0)
 
 
 def choose_lists():
@@ -66,66 +64,45 @@ def _yes(d, text, yes, no, yes_first=False):
 
 def _trakt(d):
     if trakt.connected():
-        return choose_lists()
-    if _yes(d, t("w2_trakt"), t("wiz_connect"), t("wiz_later")) and trakt.sign_in():
-        d.ok(t("trakt_title"), t("trakt_done"))
-        return choose_lists()
+        return True
+    if not _yes(d, t("w2_trakt"), t("wiz_connect"), t("wiz_later"), True):
+        return False
+    if trakt.sign_in(explain=False):
+        kodi.notify(t("trakt_connected"), t("trakt_title"))
+        return True
+    d.ok(t("kozie"), t("wiz_signin_failed"))
     return False
 
 
-def _players(d):
-    if not kodi.has_addon(tmdbh.TMDB_HELPER):
+def _players():
+    """TMDb Helper's player pickers, only when there is a real choice and none is set yet."""
+    if not kodi.has_addon(tmdbh.TMDB_HELPER) or tmdbh.player_count() < 2:
         return
-    if _yes(d, t("w2_players"), t("w2_choose"), t("w2_ask")):
+    if not tmdbh.has_default_player("movie"):
         tmdbh.choose_default_player("movie")
+    if not tmdbh.has_default_player("tv"):
         tmdbh.choose_default_player("tv")
 
 
 def _subtitles(d):
-    if not subtitles.a4k_installed() and _yes(d, t("w2_a4k"), t("w2_install"), t("wiz_later"), True):
-        if subtitles.install_a4k():
-            subtitles.use_a4k_by_default()
-    a = addon()
-    a.setSettingBool("auto_subtitles", _yes(d, t("w2_autosubs"), t("wiz_yes"), t("wiz_no"), True))
+    if not subtitles.a4k_installed() and subtitles.install_a4k():
+        subtitles.use_a4k_by_default()
     names = [n for n, _ in appearance.SUBTITLE_SIZES]
     current, _ = appearance.subtitle_size()
     i = d.select(t("w2_subsize"), appearance.size_labels(), preselect=names.index(current) if current in names else 1)
     if i >= 0:
         appearance.set_subtitle_size(appearance.SUBTITLE_SIZES[i][1])
-    labels = [t("hub_42") % c if c else t("hub_43") for c in LINE_CHOICES]
-    now = subtitles.line_limit()
-    i = d.select(t("w2_lines"), labels, preselect=LINE_CHOICES.index(now) if now in LINE_CHOICES else 2)
-    if i >= 0:
-        a.setSettingInt("subs_line_chars", LINE_CHOICES[i])
 
 
-def _look(d):
-    """Returns the changes to make at the very end (they reload the skin)."""
-    options = [("big", t("w2_look_big"), appearance.big_text_on()),
-               ("contrast", t("w2_look_contrast"), appearance.high_contrast_on()),
-               ("motion", t("w2_look_motion"), appearance.reduce_motion_on())]
-    if appearance.all_languages_available():
-        options.append(("cjk", t("w2_look_cjk"), appearance.all_languages_on()))
-    picked = d.multiselect(t("w2_look"), [label for _, label, _ in options],
-                           preselect=[i for i, o in enumerate(options) if o[2]])
-    if picked is None:
-        return {}
-    return {key: (i in picked) for i, (key, _, _) in enumerate(options)}
-
-
-def _apply_look(look):
-    if "motion" in look:
-        appearance.set_reduce_motion(look["motion"])
-    if "contrast" in look:
-        appearance.set_high_contrast(look["contrast"])
-    # One font set at a time: all languages wins over bigger text when both are ticked.
-    if look.get("cjk"):
-        appearance.set_all_languages(True)
-    else:
-        if "cjk" in look:
-            appearance.set_all_languages(False)
-        if "big" in look:
-            appearance.set_big_text(look["big"])
+def _welcome(d, has_backup):
+    """Step 1: "set", "restore" or "skip"."""
+    if has_backup and hasattr(d, "yesnocustom"):
+        # One screen, three buttons: Skip, Restore a backup, Set up (focused).
+        kwargs = {"defaultbutton": YES_FIRST} if YES_FIRST is not None else {}
+        pick = d.yesnocustom(t("w2_title"), t("w2_welcome"), t("w2_restore"),
+                             nolabel=t("w2_skip"), yeslabel=t("w2_fresh"), **kwargs)
+        return {1: "set", 2: "restore"}.get(pick, "skip")
+    return "set" if _yes(d, t("w2_welcome"), t("w2_fresh"), t("w2_skip"), True) else "skip"
 
 
 def run():
@@ -134,22 +111,15 @@ def run():
     a.setSettingBool("wizard_done", True)
     a.setSettingBool("wizard2_done", True)  # offered once; Kozie Settings can run it again
     has_backup = kodi.has_addon(BACKUP)
-    choices = [t("w2_fresh")] + ([t("w2_restore")] if has_backup else []) + [t("w2_skip")]
-    d.ok(t("w2_title"), t("w2_welcome"))
-    i = d.select(t("w2_title"), choices)
-    if i < 0 or choices[i] == t("w2_skip"):
-        apply_defaults()
-        return False
-    if choices[i] == t("w2_restore"):
+    pick = _welcome(d, has_backup)
+    if pick == "restore":
         kodi.run_and_wait("RunScript(%s,restore)" % BACKUP)
         return True
     apply_defaults()
+    if pick == "skip":
+        return False
     _trakt(d)
-    _players(d)
+    _players()
     _subtitles(d)
-    look = _look(d)
-    if has_backup and _yes(d, t("w2_backup"), t("w2_backup_now"), t("wiz_later")):
-        kodi.run_and_wait("RunScript(%s,backup)" % BACKUP)
     d.ok(t("w2_title"), t("w2_done"))
-    _apply_look(look)
     return True

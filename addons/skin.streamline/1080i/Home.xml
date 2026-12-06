@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
     Home: the hero, the seven Kozie rows, and the rail.
-    Ids: 5000 rows column, 5101-5136 rows (three per row, one per card shape; Kozie.Slot), 9000 rail.
+    Ids: 5000 rows column, 5090-5092 nothing-to-show buttons, 5095-5096 Now playing, 5101-5136 rows (three per row, one per card shape; Kozie.Slot), 9000 rail.
 -->
 <window>
     <defaultcontrol>5000</defaultcontrol>
@@ -10,13 +10,24 @@
     <controls>
         <include>Kozie.Hero</include>
         <include content="Kozie.Page.Column">
+            <param name="up" value="5096"/>
+            <param name="top" value="Kozie.Rows.PageTop"/>
+            <param name="h" value="Kozie.Rows.PageH"/>
+            <param name="gap" value="Kozie.Rows.PageGap"/>
+            <param name="lead" value="Kozie.Rows.PageLead"/>
+            <!-- Nothing to show: a message and Try again, first so the page's focus lands there. -->
+            <include>Kozie.Rows.Empty</include>
             <!-- The page's rows, as Kozie Helper keeps them (Kozie Settings > Home rows). -->
             <include>Kozie.Slots.Home</include>
         </include>
         <include>Kozie.Rows.Edge</include>
+        <include>Kozie.Rows.Loading</include>
+        <include>Kozie.Now.Playing</include>
         <include content="Kozie.Rail">
             <param name="current" value="home"/>
-            <param name="back" value="SetFocus(5000)"/>
+            <!-- Back on the open menu at Home: the power menu (Exit and the rest), as TV apps ask
+                 before leaving. -->
+            <param name="back" value="ActivateWindow(shutdownmenu)"/>
         </include>
     </controls>
 </window>

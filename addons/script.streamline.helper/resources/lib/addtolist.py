@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Kozie 2's title page: Add to list, the page's one list button (Jimmy, 4 Dec, late).
+"""Kozie's title page: My List in one press.
 
-One sheet headed "Add to list": My List (the Trakt watchlist, which the side menu's My List
-shows) first, then "Your other lists", which opens TMDb Helper's own pick-a-list (every list on
-the account, and New list). TMDb Helper does the adding, and takes a title off a list it is
-already on. TMDb Helper's picker can't be told which list to use, so the other lists stay one
-step further in.
+OK on the title page's list button puts the title on My List (the Trakt watchlist, which the
+side menu's My List shows), or takes it off when it is already there. TMDb Helper does the
+adding and says what it did. Not signed in to Trakt yet: Kozie's Trakt sign-in first, then the
+title goes on My List, so she gets what she asked for (UX audit P1-4, 5 Dec 2026).
+
+The account's other lists are one step further away, from the title's Options:
 
     RunScript(script.streamline.helper,action=addtolist,type=movie,id=550)
+    RunScript(script.streamline.helper,action=otherlists,type=movie,id=550)
 """
 import xbmc
 import xbmcgui
@@ -28,18 +30,26 @@ def command(choice, kind, tmdb_id):
         TMDB_HELPER, tmdb_type(kind), valid_id(tmdb_id), choice)
 
 
-def _heading():
-    xbmcgui.Window(10000).setProperty(HEADING, t("list_heading"))
+def _signed_in():
+    from resources.lib import menu
+    return menu.connect_trakt()
 
 
-def open_menu(kind, tmdb_id):
-    if not command("watchlist", kind, tmdb_id):
+def add_to_my_list(kind, tmdb_id):
+    """My List in one press (signing in first when needed). Returns True when TMDb Helper was
+    asked to do it."""
+    cmd = command("watchlist", kind, tmdb_id)
+    if not cmd or not _signed_in():
         return False
-    _heading()
-    i = xbmcgui.Dialog().contextmenu([t("list_mylist"), t("list_other")])
-    if i < 0:
+    xbmc.executebuiltin(cmd)
+    return True
+
+
+def other_lists(kind, tmdb_id):
+    """TMDb Helper's pick-a-list (every list on the account, and New list)."""
+    cmd = command("userlist", kind, tmdb_id)
+    if not cmd or not _signed_in():
         return False
-    if CHOICES[i] == "userlist":
-        _heading()  # the sheet cleared it on closing; TMDb Helper's picker is the same sheet
-    xbmc.executebuiltin(command(CHOICES[i], kind, tmdb_id))
+    xbmcgui.Window(10000).setProperty(HEADING, t("list_other"))
+    xbmc.executebuiltin(cmd)
     return True

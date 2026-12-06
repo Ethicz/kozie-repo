@@ -24,12 +24,13 @@ from resources.lib import hub, subtitles, tmdbh, trakt  # noqa: E402  (Kozie Hel
 
 def _opts(section, a4k=False):
     with mock.patch.object(trakt, "connected", return_value=False), \
-            mock.patch.object(tmdbh, "has_default_player", return_value=False), \
+            mock.patch.object(tmdbh, "default_player_name", return_value=""), \
             mock.patch.object(subtitles, "a4k_installed", return_value=a4k), \
             mock.patch("resources.lib.appearance.big_text_on", return_value=False), \
             mock.patch("resources.lib.appearance.high_contrast_on", return_value=False), \
             mock.patch("resources.lib.appearance.reduce_motion_on", return_value=False):
-        return hub.options(section)
+        with mock.patch.object(hub, "_version", return_value="2.1.0"):
+            return hub.options(section)
 
 
 class HubTests(unittest.TestCase):
@@ -38,17 +39,37 @@ class HubTests(unittest.TestCase):
 
     def test_kodi_screens_close_the_hub_first(self):
         # Kodi's own windows open behind a dialog; Jimmy, 5 Dec 2026: "can't get into kodi settings".
-        self.assertEqual([o["key"] for o in _opts("kodi")],
-                         ["kodi_settings", "addons", "power"])
-        for key in ("kodi_settings", "addons", "power"):
+        self.assertEqual([o["key"] for o in _opts("kodi")], ["kodi_settings", "power"])
+        for key in ("kodi_settings", "addons", "power", "profiles"):
             self.assertIn(key, hub.CLOSE_FIRST)
+
+    def test_pop_up_actions_keep_the_screen_open(self):
+        # UI audit P1-13: Manage Kozie and Check for updates are pop-ups over Kozie Settings.
+        for key in ("suite", "updates", "pictures", "backup", "subsize", "trakt"):
+            self.assertNotIn(key, hub.CLOSE_FIRST)
+
+    def test_more_starts_with_check_for_updates_and_its_version(self):
+        more = _opts("more")
+        self.assertEqual(more[0]["key"], "updates")
+        self.assertTrue(more[0]["value"].startswith("Kozie"))
+        self.assertIn("addons", [o["key"] for o in more])
+
+    def test_switches_are_marked_by_a_property_not_words(self):
+        look = {o["key"]: o for o in _opts("look")}
+        self.assertEqual(look["motion"]["switch"], "off")
+        self.assertEqual(look["subsize"]["switch"], "")
+        self.assertNotIn("sublines", look)   # removed: Kozie keeps 42 characters
+
+    def test_trakt_lists_ask_to_sign_in_first(self):
+        rows = {o["key"]: o for o in _opts("rows")}
+        self.assertEqual(rows["lists"]["value"], "Sign in first")
 
     def test_every_section_has_options(self):
         for key, *_ in hub.SECTIONS:
             self.assertTrue(_opts(key), key)
 
-    def test_accounts_is_trakt_only(self):
-        self.assertEqual([o["key"] for o in _opts("accounts")], ["trakt"])
+    def test_accounts_is_trakt_and_profiles(self):
+        self.assertEqual([o["key"] for o in _opts("accounts")], ["trakt", "profiles"])
 
     def test_playing_offers_subtitles(self):
         keys = [o["key"] for o in _opts("playing")]

@@ -166,3 +166,23 @@ def publish_all():
         kodi.builtin("CancelAlarm(KozieRowsWake,true)")
         kodi.builtin("AlarmClock(KozieRowsWake,ClearProperty(%s,home),%s,silent)" % (WAKE, WAKE_FOR))
     return changed
+
+
+ROW_PAGES = "Window.IsActive(home) | Window.IsActive(1101) | Window.IsActive(1102)"
+
+
+def settle():
+    """Home, Movies and TV Shows, a moment after opening (Kozie.Page.Open) or after Try again:
+    put the page's focus where it belongs once the rows have arrived.
+
+    A row above the focused one can still be loading when the page opens and then turn out
+    empty and hide, which leaves the column scrolled past the row that has focus; focusing the
+    column again brings it back into view. And when no row was ready as the page opened, focus
+    stayed on the menu: it moves to the rows, but only if nobody has pressed anything since, so
+    it never takes the menu away from someone using it. Returns True when it moved focus."""
+    if not kodi.cond(ROW_PAGES) or kodi.cond("System.HasActiveModalDialog | System.HasVisibleModalDialog"):
+        return False
+    if kodi.cond("ControlGroup(5000).HasFocus") or (kodi.cond("Control.HasFocus(9000)") and kodi.cond("System.IdleTime(2)")):
+        kodi.builtin("SetFocus(5000)")
+        return True
+    return False

@@ -28,7 +28,14 @@
         <effect type="slide" start="0,0" end="0,Kozie.Keyboard.SlideH" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
     </animation>
     <controls>
-        <!-- No scrim: the page above stays as it is. The keyboard floats on its own panel. -->
+        <!-- The page above stays in view (search results update as you type), only dimmed from
+             the bottom up, so the keys stand out. A tap above the keyboard cancels, as Back does. -->
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.ModalScrim">kozie/fade-bottom.png</texture>
+        </control>
+        <include>Kozie.TapToClose</include>
         <control type="group">
             <left>Kozie.Keyboard.Left</left>
             <top>Kozie.Keyboard.Top</top>

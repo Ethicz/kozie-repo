@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
     Who's watching? (Kodi's profile picker, shown at start when Kodi is set to ask): each person's
-    picture in a centred row with the name under it. OK starts Kodi as that person.
-    Ids are Kodi's (xbmc/profiles/windows/GUIWindowLoginScreen.cpp): 52 the people.
+    picture in a centred row with the name under it. OK starts Kodi as that person. Under the row,
+    two quiet buttons: Manage profiles (Kodi's own edit menu for the person in focus) and Power,
+    so a remote is never stuck here.
+    Ids are Kodi's (xbmc/profiles/windows/GUIWindowLoginScreen.cpp): 52 the people; 9000 is ours.
 -->
 <window>
     <defaultcontrol>52</defaultcontrol>
@@ -34,6 +36,7 @@
             <width>Kozie.Profiles.W</width>
             <height>Kozie.Profiles.H</height>
             <orientation>horizontal</orientation>
+            <ondown>9000</ondown>
             <include>Kozie.Scroll</include>
             <!-- Five people fill the row; fewer slide right to stay centred. -->
             <animation effect="slide" end="Kozie.Profiles.Shift1,0" time="0" condition="Integer.IsEqual(Container(52).NumItems,1)">Conditional</animation>
@@ -41,13 +44,40 @@
             <animation effect="slide" end="Kozie.Profiles.Shift3,0" time="0" condition="Integer.IsEqual(Container(52).NumItems,3)">Conditional</animation>
             <animation effect="slide" end="Kozie.Profiles.Shift4,0" time="0" condition="Integer.IsEqual(Container(52).NumItems,4)">Conditional</animation>
             <itemlayout width="Kozie.Profiles.Step" height="Kozie.Profiles.H">
-                <include>Kozie.Profile</include>
+                <include content="Kozie.Profile">
+                    <param name="tint" value="$VAR[Kozie.Profile.Tint]"/>
+                </include>
             </itemlayout>
             <focusedlayout width="Kozie.Profiles.Step" height="Kozie.Profiles.H">
                 <include content="Kozie.Profile">
                     <param name="focused" value="Control.HasFocus(52)"/>
+                    <param name="tint" value="$VAR[Kozie.Profile.Tint]"/>
                 </include>
             </focusedlayout>
+        </control>
+        <control type="grouplist" id="9000">
+            <top>Kozie.Profiles.ButtonsTop</top>
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <align>center</align>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <onup>52</onup>
+            <control type="button" id="9001">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31557]</label>
+                <onclick>SetFocus(52)</onclick>
+                <onclick>Action(ContextMenu)</onclick>
+                <include>Kozie.Button.Look</include>
+            </control>
+            <control type="button" id="9002">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31180]</label>
+                <onclick>ActivateWindow(shutdownmenu)</onclick>
+                <include>Kozie.Button.Look</include>
+            </control>
         </control>
     </controls>
 </window>

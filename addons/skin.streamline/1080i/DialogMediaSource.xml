@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Add or edit a source (Videos > Files > Add videos, the file manager's Add source): the folders
+    in the source with Browse, Add and Remove under them, the source's name, then OK or Cancel.
+    One column: Down walks from the folders to their buttons, the name, and OK.
+    Ids are Kodi's (xbmc/dialogs/GUIDialogMediaSource.cpp): 2 heading, 10 the folders, 11 Browse,
+    13 Add, 14 Remove, 12 the name, 18 OK, 19 Cancel. Add and Remove only show when Kodi lets
+    them work (no greyed-out tiles); OK stays, faint, until the source has a folder and a name.
+-->
+<window>
+    <defaultcontrol>10</defaultcontrol>
+    <include>Kozie.Modal.Motion</include>
+    <controls>
+        <include>Kozie.Modal.Scrim</include>
+        <control type="group">
+            <left>Kozie.Source.Left</left>
+            <top>Kozie.Source.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Source.W"/>
+                <param name="h" value="Kozie.Source.H"/>
+            </include>
+            <control type="label" id="2">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.Inset</top>
+                <width>Kozie.Source.InnerW</width>
+                <height>Kozie.Dialog.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+            </control>
+            <control type="grouplist" id="9000">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Source.ColumnTop</top>
+                <width>Kozie.Source.InnerW</width>
+                <height>Kozie.Source.ColumnH</height>
+                <itemgap>Kozie.Source.Gap</itemgap>
+                <control type="list" id="10">
+                    <width>Kozie.Source.InnerW</width>
+                    <height>Kozie.Source.ListH</height>
+                    <include>Kozie.Scroll</include>
+                    <itemlayout width="Kozie.Source.InnerW" height="Kozie.Item.Step">
+                        <include content="Kozie.Item">
+                            <param name="w" value="Kozie.Source.InnerW"/>
+                            <param name="labelw" value="Kozie.Source.LabelW"/>
+                        </include>
+                    </itemlayout>
+                    <focusedlayout width="Kozie.Source.InnerW" height="Kozie.Item.Step">
+                        <include content="Kozie.Item">
+                            <param name="focused" value="Control.HasFocus(10)"/>
+                            <param name="w" value="Kozie.Source.InnerW"/>
+                            <param name="labelw" value="Kozie.Source.LabelW"/>
+                        </include>
+                    </focusedlayout>
+                </control>
+                <control type="grouplist" id="9001">
+                    <width>Kozie.Source.InnerW</width>
+                    <height>Kozie.Key.H</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>Kozie.Item.Gap</itemgap>
+                    <include content="Kozie.Form.Button">
+                        <param name="id" value="11"/>
+                        <param name="label" value="$LOCALIZE[31605]"/>
+                    </include>
+                    <include content="Kozie.Form.Button">
+                        <param name="id" value="13"/>
+                        <param name="show" value="Control.IsEnabled(13)"/>
+                        <param name="label" value="$LOCALIZE[31606]"/>
+                    </include>
+                    <include content="Kozie.Form.Button">
+                        <param name="id" value="14"/>
+                        <param name="show" value="Control.IsEnabled(14)"/>
+                        <param name="label" value="$LOCALIZE[31607]"/>
+                    </include>
+                </control>
+                <control type="edit" id="12">
+                    <width>Kozie.Source.InnerW</width>
+                    <height>Kozie.Form.RowH</height>
+                    <align>left</align>
+                    <font>Kozie.Body</font>
+                    <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
+                    <label>$LOCALIZE[31590]</label>
+                    <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texturenofocus>
+                    <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texturefocus>
+                    <textcolor>Kozie.Text</textcolor>
+                    <focusedcolor>Kozie.Ground</focusedcolor>
+                    <aligny>center</aligny>
+                </control>
+                <control type="grouplist" id="9002">
+                    <width>Kozie.Source.InnerW</width>
+                    <height>Kozie.Key.H</height>
+                    <orientation>horizontal</orientation>
+                    <align>right</align>
+                    <itemgap>Kozie.Item.Gap</itemgap>
+                    <include content="Kozie.Form.Button">
+                        <param name="id" value="19"/>
+                        <param name="label" value="$LOCALIZE[31112]"/>
+                    </include>
+                    <include content="Kozie.Form.Button">
+                        <param name="id" value="18"/>
+                        <param name="label" value="$LOCALIZE[31111]"/>
+                    </include>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

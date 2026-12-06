@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Playing music full screen: Kodi's visualisation (when one is chosen) behind a dimmed
+    backdrop, the cover on the left, the song, artist and album beside it, and how far in.
+    OK opens the music controls (MusicOSD.xml); Back returns to where you were.
+    Ids are Kodi's: 2 the visualisation.
+-->
+<window>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
+        </control>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <aspectratio>scale</aspectratio>
+            <fadetime>Kozie.Time.Quick</fadetime>
+            <texture background="true">$INFO[Player.Art(fanart)]</texture>
+            <visible>!String.IsEmpty(Player.Art(fanart))</visible>
+        </control>
+        <control type="visualisation" id="2">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+        </control>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Shade">kozie/white.png</texture>
+        </control>
+        <include>Kozie.Music.NowPlaying</include>
+        <include content="Kozie.Player.Bar">
+            <param name="top" value="Kozie.Player.BarTop"/>
+        </include>
+    </controls>
+</window>

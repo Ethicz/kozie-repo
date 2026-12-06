@@ -5,22 +5,25 @@
     POV's side: 2020 the options; each item's words in its property tikiskins.context.label.
 -->
 <window>
+    <defaultcontrol always="true">2020</defaultcontrol>
     <include>Kozie.Modal.Motion</include>
     <controls>
         <include>Kozie.Modal.Scrim</include>
         <include>Kozie.TapToClose</include>
         <control type="group">
             <left>Kozie.Modal.Left</left>
-            <top>Kozie.Modal.Top</top>
-            <include content="Kozie.Panel">
-                <param name="w" value="Kozie.Sheet.W"/>
-                <param name="h" value="Kozie.Modal.H"/>
+            <top>Kozie.Modal.MenuTop</top>
+            <include content="Kozie.Fit.List.Slides">
+                <param name="items" value="Container(2020).NumItems"/>
+            </include>
+            <include content="Kozie.Fit.List.Panels">
+                <param name="items" value="Container(2020).NumItems"/>
             </include>
             <control type="label">
                 <left>Kozie.Sheet.Inset</left>
-                <top>Kozie.Sheet.HeadingTop</top>
+                <top>Kozie.Modal.HeadingTop</top>
                 <width>Kozie.Sheet.InnerW</width>
-                <height>Kozie.Sheet.HeadingH</height>
+                <height>Kozie.Modal.HeadingH</height>
                 <aligny>center</aligny>
                 <font>Kozie.Heading</font>
                 <textcolor>Kozie.Text</textcolor>
@@ -28,7 +31,7 @@
             </control>
             <control type="list" id="2020">
                 <left>Kozie.Sheet.Inset</left>
-                <top>Kozie.Sheet.ListTop</top>
+                <top>Kozie.Modal.ListTop</top>
                 <width>Kozie.Sheet.InnerW</width>
                 <height>Kozie.Modal.MenuListH</height>
                 <onup>2020</onup>

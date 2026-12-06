@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
     Under the video. Kozie shows nothing over a playing picture; only a calm cover while a video
-    starts: black, its name, and a small spinner, until the first frame is ready.
+    starts: black, its name, and a small spinner, until the first frame is ready. (The paused
+    screen is in DialogSeekBar.xml: Kodi draws this window's controls under the picture.)
 -->
 <window>
     <controls>

@@ -23,12 +23,6 @@ KODI_ONE_WAY = {
         "show the focused item's fan art, loaded in the background",
     '<aspectratio align="left" aligny="bottom">keep</aspectratio>':
         "keep a logo's shape, pinned bottom-left",
-    '<value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>':
-        "use the poster when there is one (also in Kodi's own Estuary)",
-    '<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>':
-        "use the landscape art when there is one",
-    '<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>':
-        "use the fan art when there is one (also in Kodi's own Estuary)",
     '<usecontrolcoords>true</usecontrolcoords>':
         "Kodi's on switch for a grouplist placing controls by their own top (also in Estuary)",
 }

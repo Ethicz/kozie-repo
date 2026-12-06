@@ -27,7 +27,7 @@ CARDS = {"Poster": (192, 288), "Wide": (384, 216), "Tile": (288, 160),
          "Person": (192, 288),
          "Square": (216, 216),   # browse: add-ons, folders, music, channels
 
-         "Profile": (200, 200)}  # a picture on "Who's watching?"   # a cast photo: poster-sized, with a name and character under it
+         "Profile": (260, 260)}  # a picture on "Who's watching?"   # a cast photo: poster-sized, with a name and character under it
 SCALE = 4           # draw large, shrink: smooth corners without a blur
 ROUND = 200         # browse "Faces" view: a person's round picture
 SPINNER, SPINNER_WIDTH = 64, 6   # loading spinner size and ring width

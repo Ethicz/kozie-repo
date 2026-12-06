@@ -10,11 +10,8 @@
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-        <control type="image">
-            <width>Kozie.Screen.W</width>
-            <height>Kozie.Screen.H</height>
-            <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
-        </control>
+        <include>Kozie.Modal.Scrim</include>
+        <include>Kozie.TapToClose</include>
         <control type="group">
             <left>Kozie.Numeric.Left</left>
             <top>Kozie.Numeric.Top</top>
@@ -34,13 +31,15 @@
             <control type="group">
                 <left>Kozie.Dialog.Inset</left>
                 <top>Kozie.Numeric.DisplayTop</top>
-                <!-- One field across the pad; the arrows sit inside its ends, plain until focused. -->
+                <!-- One field across the pad. A time, date or address has parts: arrows inside the
+                     field's ends step between them. A PIN or plain number has none, so no arrows. -->
                 <control type="image">
                     <width>Kozie.Numeric.InnerW</width>
                     <height>Kozie.Numeric.DisplayH</height>
                     <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
                 </control>
                 <control type="button" id="20">
+                    <visible>$EXP[Kozie.Numeric.HasParts]</visible>
                     <width>Kozie.Key.W</width>
                     <height>Kozie.Numeric.DisplayH</height>
                     <label>&#xf053;</label>
@@ -59,8 +58,12 @@
                     <aligny>center</aligny>
                     <font>Kozie.Display</font>
                     <textcolor>Kozie.Text</textcolor>
+                    <!-- A time or date shows whole ("1:23"): Kodi draws the part being typed in
+                         the text colour and the rest in this one. -->
+                    <disabledcolor>Kozie.TextFaint</disabledcolor>
                 </control>
                 <control type="button" id="22">
+                    <visible>$EXP[Kozie.Numeric.HasParts]</visible>
                     <left>Kozie.Numeric.NextLeft</left>
                     <width>Kozie.Key.W</width>
                     <height>Kozie.Numeric.DisplayH</height>
@@ -155,8 +158,8 @@
                     <top>Kozie.Numeric.Row3</top>
                     <width>Kozie.Numeric.KeyW</width>
                     <height>Kozie.Key.H</height>
-                    <label>$LOCALIZE[31042]</label>
-                    <font>Kozie.Meta</font>
+                    <label>&#xf55a;</label>
+                    <font>Kozie.Icon</font>
                     <include>Kozie.Button.Look</include>
                     <onup>17</onup><onright>10</onright>
                 </control>

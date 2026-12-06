@@ -338,10 +338,6 @@ msgctxt "#31138"
 msgid "Event log"
 msgstr ""
 
-msgctxt "#31139"
-msgid "What Kodi has been doing"
-msgstr ""
-
 msgctxt "#31140"
 msgid "Auto-update"
 msgstr ""
@@ -372,10 +368,6 @@ msgstr ""
 
 msgctxt "#31152"
 msgid "items"
-msgstr ""
-
-msgctxt "#31160"
-msgid "Add to list"
 msgstr ""
 
 msgctxt "#31170"
@@ -580,4 +572,137 @@ msgstr ""
 
 msgctxt "#31392"
 msgid "Kozie, bigger text"
+msgstr ""
+
+msgctxt "#31550"
+msgid "Pause"
+msgstr ""
+
+msgctxt "#31551"
+msgid "Back 10 seconds"
+msgstr ""
+
+msgctxt "#31552"
+msgid "Forward 10 seconds"
+msgstr ""
+
+msgctxt "#31553"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#31554"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#31555"
+msgid "Off"
+msgstr ""
+
+msgctxt "#31556"
+msgid "You're watching"
+msgstr ""
+
+msgctxt "#31557"
+msgid "Manage profiles"
+msgstr ""
+
+msgctxt "#31510"
+msgid "Nothing to show right now."
+msgstr ""
+
+msgctxt "#31511"
+msgid "Check the internet connection, then try again."
+msgstr ""
+
+msgctxt "#31512"
+msgid "Part of Kozie is turned off. Kozie Settings can repair it."
+msgstr ""
+
+msgctxt "#31513"
+msgid "Try again"
+msgstr ""
+
+msgctxt "#31514"
+msgid "Loading your rows"
+msgstr ""
+
+msgctxt "#31515"
+msgid "Searching"
+msgstr ""
+
+msgctxt "#31516"
+msgid "Switch profile"
+msgstr ""
+
+msgctxt "#31517"
+msgid "Now playing"
+msgstr ""
+
+msgctxt "#31470"
+msgid "Resume"
+msgstr ""
+
+msgctxt "#31471"
+msgid "Start over"
+msgstr ""
+
+msgctxt "#31472"
+msgid "Trailer"
+msgstr ""
+
+msgctxt "#31473"
+msgid "Open"
+msgstr ""
+
+# 2.1 E
+msgctxt "#31590"
+msgid "Name"
+msgstr ""
+
+msgctxt "#31593"
+msgid "Video"
+msgstr ""
+
+msgctxt "#31594"
+msgid "Sound"
+msgstr ""
+
+msgctxt "#31596"
+msgid "Picture"
+msgstr ""
+
+msgctxt "#31597"
+msgid "Frame rate"
+msgstr ""
+
+msgctxt "#31600"
+msgid "Processor"
+msgstr ""
+
+msgctxt "#31601"
+msgid "Memory"
+msgstr ""
+
+msgctxt "#31602"
+msgid "Cache"
+msgstr ""
+
+msgctxt "#31603"
+msgid "New folder"
+msgstr ""
+
+msgctxt "#31604"
+msgid "Flip"
+msgstr ""
+
+msgctxt "#31605"
+msgid "Browse"
+msgstr ""
+
+msgctxt "#31606"
+msgid "Add"
+msgstr ""
+
+msgctxt "#31607"
+msgid "Remove"
 msgstr ""

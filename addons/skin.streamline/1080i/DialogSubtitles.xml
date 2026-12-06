@@ -8,7 +8,9 @@
     150 services, 120 subtitles, 130 shown when the video already has subtitles, 160 search by name.
 -->
 <window>
-    <defaultcontrol>120</defaultcontrol>
+    <!-- Opens on the services strip, which always has an item: the results list is empty while
+         searching and when nothing is found. Kodi moves focus to the results itself when they come. -->
+    <defaultcontrol always="true">150</defaultcontrol>
     <include>Kozie.Sheet.Motion</include>
     <controls>
         <include>Kozie.TapToClose</include>
@@ -43,7 +45,8 @@
                 <width>Kozie.Sheet.InnerW</width>
                 <height>Kozie.Subs.ServicesH</height>
                 <orientation>horizontal</orientation>
-                <ondown>120</ondown>
+                <ondown condition="Integer.IsGreater(Container(120).NumItems,0)">120</ondown>
+                <ondown condition="!Integer.IsGreater(Container(120).NumItems,0)">160</ondown>
                 <include>Kozie.Scroll</include>
                 <itemlayout width="Kozie.Subs.ServiceW" height="Kozie.Subs.ServicesH">
                     <include content="Kozie.Subs.Service"/>
@@ -87,7 +90,8 @@
                 <width>Kozie.Subs.ButtonW</width>
                 <height>Kozie.Key.H</height>
                 <label>$LOCALIZE[31186]</label>
-                <onup>120</onup>
+                <onup condition="Integer.IsGreater(Container(120).NumItems,0)">120</onup>
+                <onup condition="!Integer.IsGreater(Container(120).NumItems,0)">150</onup>
                 <include>Kozie.Button.Look</include>
             </control>
         </control>

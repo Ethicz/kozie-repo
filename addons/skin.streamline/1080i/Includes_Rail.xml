@@ -4,9 +4,12 @@
         Kozie.Rail: the left menu, on every page.
           current  which page this is: search, home, movies, tv (none on the browse grid)
           content  id to return to with Right or Back on Home (the page's rows or grid)
-          back     what Back does on the rail: Home closes it, other pages go Home
-        A strip of icons until it has focus; then the strip widens to show labels and the
-        page darkens beyond it (no floating panel: Jimmy, 4 Dec). Focus is a white tile; the page
+          back     what Back does on the rail: Home opens the power menu, other pages go Home
+          also     a condition marking one more item as the page you are on (the browse grid marks
+                   Movies, TV Shows or My List by what it shows)
+        A strip of icons until it has focus; then the labels show over a soft dark fade, so the
+        page behind dims instead of being cut off (no floating panel: Jimmy, 4 Dec). It stays a
+        strip while a pop-up is open over the page (Kozie.Rail.Open). Focus is a white tile; the page
         you are on a raised tile with a red bar on its left edge (red's one job here).
         Pages switch in place (ReplaceWindow), so Back never walks a trail of pages.
     -->
@@ -14,6 +17,7 @@
         <param name="current"/>
         <param name="content">5000</param>
         <param name="back">ReplaceWindow(home)</param>
+        <param name="also">false</param>
         <definition>
             <!-- The strip, always there. -->
             <control type="image">
@@ -21,20 +25,25 @@
                 <height>Kozie.Screen.H</height>
                 <texture colordiffuse="Kozie.Rail">kozie/white.png</texture>
             </control>
-            <!-- Open: the strip widens to hold the labels and the page darkens beyond it. -->
+            <!-- Open: the page dims a little and a dark fade runs from the strip well past the
+                 labels, so titles behind it melt away instead of being sliced by an edge. -->
             <control type="group">
-                <visible>Control.HasFocus(9000)</visible>
+                <visible>$EXP[Kozie.Rail.Open]</visible>
                 <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
                 <control type="image">
-                    <width>Kozie.Rail.OpenW</width>
-                    <height>Kozie.Screen.H</height>
-                    <texture colordiffuse="Kozie.Rail">kozie/white.png</texture>
-                </control>
-                <control type="image">
-                    <left>Kozie.Rail.OpenW</left>
                     <width>Kozie.Screen.W</width>
                     <height>Kozie.Screen.H</height>
-                    <texture colordiffuse="Kozie.Scrim">kozie/fade-left.png</texture>
+                    <texture colordiffuse="Kozie.Dim">kozie/white.png</texture>
+                </control>
+                <control type="image">
+                    <width>Kozie.Rail.FadeW</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Rail">kozie/fade-left.png</texture>
+                </control>
+                <control type="image">
+                    <width>Kozie.Rail.FadeW</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Rail">kozie/fade-left.png</texture>
                 </control>
             </control>
             <control type="image">
@@ -60,12 +69,14 @@
                 <itemlayout width="Kozie.Rail.OpenW" height="Kozie.Rail.ItemH">
                     <include content="Kozie.Rail.Item">
                         <param name="current" value="$PARAM[current]"/>
+                        <param name="also" value="$PARAM[also]"/>
                     </include>
                 </itemlayout>
                 <focusedlayout width="Kozie.Rail.OpenW" height="Kozie.Rail.ItemH">
                     <include content="Kozie.Rail.Item">
                         <param name="current" value="$PARAM[current]"/>
-                        <param name="focused" value="Control.HasFocus(9000)"/>
+                        <param name="also" value="$PARAM[also]"/>
+                        <param name="focused" value="$EXP[Kozie.Rail.Open]"/>
                     </include>
                 </focusedlayout>
                 <content>
@@ -97,14 +108,15 @@
                         <label>$LOCALIZE[31005]</label>
                         <property name="glyph">&#xf02e;</property>
                         <property name="page">mylist</property>
-                        <!-- My List is the Trakt watchlist; not signed in yet, so offer the sign-in. -->
+                        <!-- My List is the Trakt watchlist; not signed in yet, Kozie Helper signs her in
+                             and then opens it (action=mylist). -->
                         <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">ActivateWindow(Videos,plugin://plugin.video.themoviedb.helper/?info=sync_watchlist&amp;tmdb_type=both,return)</onclick>
-                        <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">RunScript(script.streamline.helper,action=trakt)</onclick>
+                        <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">RunScript(script.streamline.helper,action=mylist)</onclick>
                     </item>
                     <!-- Who's watching: the profile in use; OK goes back to the "Who's watching?"
                          picker (LoginScreen.xml). Only when there is more than one profile. -->
                     <item>
-                        <label>$INFO[System.ProfileName]</label>
+                        <label>$VAR[Kozie.Rail.Profile]</label>
                         <property name="glyph">&#xf2bd;</property>
                         <property name="page">profile</property>
                         <onclick>System.LogOff</onclick>
@@ -125,6 +137,7 @@
          while open, and the red bar on the page you are on. -->
     <include name="Kozie.Rail.Item">
         <param name="current"/>
+        <param name="also">false</param>
         <param name="focused">false</param>
         <definition>
             <control type="group">
@@ -134,13 +147,13 @@
                     <width>Kozie.Rail.TileW</width>
                     <height>Kozie.Rail.TileH</height>
                     <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
-                    <visible>!Control.HasFocus(9000) + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                    <visible>!$EXP[Kozie.Rail.Open] + [String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
                 </control>
                 <control type="image">
                     <width>Kozie.Rail.OpenTileW</width>
                     <height>Kozie.Rail.TileH</height>
                     <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
-                    <visible>Control.HasFocus(9000) + !$PARAM[focused] + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                    <visible>$EXP[Kozie.Rail.Open] + !$PARAM[focused] + [String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
                 </control>
                 <control type="image">
                     <width>Kozie.Rail.OpenTileW</width>
@@ -153,7 +166,7 @@
                     <width>Kozie.Rail.Marker</width>
                     <height>Kozie.Rail.MarkerH</height>
                     <texture colordiffuse="Kozie.Red">kozie/panel.png</texture>
-                    <visible>String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                    <visible>[String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
                 </control>
                 <!-- Icon: dark on the focus tile, white on the page you are on, dim elsewhere. -->
                 <control type="label">
@@ -174,7 +187,7 @@
                     <font>Kozie.Icon</font>
                     <textcolor>Kozie.Text</textcolor>
                     <label>$INFO[ListItem.Property(glyph)]</label>
-                    <visible>!$PARAM[focused] + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                    <visible>!$PARAM[focused] + [String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
                 </control>
                 <control type="label">
                     <width>Kozie.Rail.TileW</width>
@@ -184,10 +197,10 @@
                     <font>Kozie.Icon</font>
                     <textcolor>Kozie.TextDim</textcolor>
                     <label>$INFO[ListItem.Property(glyph)]</label>
-                    <visible>!$PARAM[focused] + !String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                    <visible>!$PARAM[focused] + ![String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
                 </control>
                 <control type="group">
-                    <visible>Control.HasFocus(9000)</visible>
+                    <visible>$EXP[Kozie.Rail.Open]</visible>
                     <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
                     <control type="label">
                         <left>Kozie.Rail.LabelLeft</left>
@@ -204,10 +217,10 @@
                         <width>Kozie.Rail.LabelW</width>
                         <height>Kozie.Rail.TileH</height>
                         <aligny>center</aligny>
-                        <font>Kozie.Button</font>
+                        <font>Kozie.Body</font>
                         <textcolor>Kozie.Text</textcolor>
                         <label>$INFO[ListItem.Label]</label>
-                        <visible>!$PARAM[focused] + String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                        <visible>!$PARAM[focused] + [String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
                     </control>
                     <control type="label">
                         <left>Kozie.Rail.LabelLeft</left>
@@ -217,10 +230,22 @@
                         <font>Kozie.Body</font>
                         <textcolor>Kozie.TextDim</textcolor>
                         <label>$INFO[ListItem.Label]</label>
-                        <visible>!$PARAM[focused] + !String.IsEqual(ListItem.Property(page),$PARAM[current])</visible>
+                        <visible>!$PARAM[focused] + ![String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
                     </control>
                 </control>
             </control>
         </definition>
     </include>
+
+    <!-- The menu is open: it has focus and no pop-up sits over the page. -->
+    <expression name="Kozie.Rail.Open">Control.HasFocus(9000) + !System.HasActiveModalDialog + !System.HasVisibleModalDialog</expression>
+    <!-- The profile item: the profile's name, or "Switch profile" while it still has Kodi's
+         default name for the first profile. -->
+    <variable name="Kozie.Rail.Profile">
+        <value condition="!String.IsEqual(System.ProfileName,Master user)">$INFO[System.ProfileName]</value>
+        <value>$LOCALIZE[31516]</value>
+    </variable>
+    <!-- The browse grid marks the page its folder belongs to. Read inside the rail's items, so
+         ListItem is the item and Container.Content the grid's folder. -->
+    <expression name="Kozie.Rail.BrowsePage">[String.IsEqual(ListItem.Property(page),mylist) + String.Contains(Container.FolderPath,sync_watchlist)] | [String.IsEqual(ListItem.Property(page),movies) + Container.Content(movies) + !String.Contains(Container.FolderPath,sync_watchlist)] | [String.IsEqual(ListItem.Property(page),tv) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !String.Contains(Container.FolderPath,sync_watchlist)]</expression>
 </includes>
