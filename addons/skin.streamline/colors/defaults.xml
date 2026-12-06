@@ -10,7 +10,7 @@
      top-to-bottom fall. Main text and focus stay solid. -->
 <colors>
     <color name="Kozie.Red">FFE62E42</color>
-    <color name="Kozie.Ground">FF08090C</color>
+    <color name="Kozie.Ground">FF060B12</color>
     <!-- Fully see-through: a progress bar drawn over another needs a background of its own,
          or Kodi sizes its fill wrong. -->
     <color name="Kozie.Clear">00FFFFFF</color>
@@ -23,25 +23,25 @@
     <color name="Kozie.TextDim">BCF6F6F7</color>
     <!-- Panels: dialogs, sheets, the keyboard, the open side menu. Solid (2.1): the page behind a
          pop-up used to show through its words. -->
-    <color name="Kozie.Surface">FF16181C</color>
+    <color name="Kozie.Surface">FF131922</color>
     <!-- A panel's thin edge, and rules: a faint white rim, like the edge of a pane of glass. -->
     <color name="Kozie.Edge">1FFFFFFF</color>
     <!-- The side menu's strip. -->
-    <color name="Kozie.Rail">FF0B0C0F</color>
+    <color name="Kozie.Rail">FF060C14</color>
     <!-- Over the hero's art: enough to keep white text readable on bright pictures. -->
     <color name="Kozie.Dim">26000000</color>
     <!-- How much of the video has loaded ahead, behind the red progress. -->
     <color name="Kozie.Cache">66F6F6F7</color>
-    <color name="Kozie.Scrim">B3050608</color>
+    <color name="Kozie.Scrim">B3040A12</color>
     <!-- Behind a pop-up (choices, messages, the keyboard): darker than the scrim on art, so the
          page underneath steps right back. -->
-    <color name="Kozie.ModalScrim">D1050608</color>
+    <color name="Kozie.ModalScrim">99040A12</color>
     <!-- The hero art's darkening, behind text: the ground colour, slightly see-through. -->
-    <color name="Kozie.Shade">F208090C</color>
+    <color name="Kozie.Shade">F206101A</color>
     <color name="Kozie.Track">4DF6F6F7</color>
     <!-- Resting buttons, keys and the side menu's current page: a raised grey tile, solid. Rows in a
          list have no tile at rest, only their words (Kozie.Item). -->
-    <color name="Kozie.Button">FF24272D</color>
+    <color name="Kozie.Button">FF212A36</color>
     <!-- A button Kodi has switched off (it can't do anything here): faint words, no tile. -->
     <color name="Kozie.TextFaint">66F6F6F7</color>
     <!-- The main action at rest (Done): a lighter tile. Focus is always solid white. -->
@@ -58,8 +58,8 @@
     <!-- The soft shadow under a focused card (shadow.png). -->
     <color name="Kozie.Glow">99000000</color>
     <!-- The hero's framing: corners (vignette.png) and the top edge (fade-top.png). -->
-    <color name="Kozie.Vignette">8C050608</color>
-    <color name="Kozie.TopFall">A6050608</color>
+    <color name="Kozie.Vignette">99040A12</color>
+    <color name="Kozie.TopFall">A6040A12</color>
     <!-- A clear logo drawn again under itself, offset, to lift white logos off bright pictures. -->
     <color name="Kozie.LogoShadow">66000000</color>
     <!-- Profile tiles on "Who's watching?": five quiet tints, one per profile in turn, so people
@@ -69,4 +69,10 @@
     <color name="Kozie.Tint3">FF2F5E58</color>
     <color name="Kozie.Tint4">FF6E5238</color>
     <color name="Kozie.Tint5">FF6B3E48</color>
+    <!-- 2.3 "Midnight" and smoked glass (Jimmy's picks): the theatre's shadows lean blue-teal; pop-up
+         panels are smoked glass, a little see-through over the lighter modal dim. Glass is only
+         for floating panels; tiles and cards stay on the solid Surface. GlassSolid is the same
+         look without see-through, for panels drawn from overlapping pieces (DialogConfirm). -->
+    <color name="Kozie.Glass">CC1E2530</color>
+    <color name="Kozie.GlassSolid">FF141B25</color>
 </colors>

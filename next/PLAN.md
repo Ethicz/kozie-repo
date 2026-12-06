@@ -526,6 +526,18 @@ Jimmy: "Movies and shows split, my own Trakt lists too, I should be able to choo
 - Not checked with real Trakt lists on the rig (no Trakt sync module there).
 - 2.2.1 side menu fade 720 px, one layer; 2.2.2 synopses autoscroll in every short plot box.
 
+## Kozie 2.4.0 (5 Dec 2026): Midnight and smoked glass
+
+Jimmy picked from options rendered on the rig (4 grades, 4 glass finishes): "3 Midnight" and
+"B Smoked glass".
+- Palette leans blue-teal: Ground 060B12, Surface 131922, Button 212A36, Rail 060C14, Shade,
+  Vignette, TopFall and both scrims tinted 040A12; grade.png regenerated from the palette.
+- New Kozie.Glass CC1E2530 for floating panels only (Kozie.Panel) over a lighter ModalScrim
+  99040A12; glass-sheet.png is make_media.smoked_sheet() (sheen plus a lit rim). DialogConfirm
+  uses Kozie.GlassSolid (its panel is three overlapping pieces). High contrast: no see-through.
+- Removed Kozie.Rows.Edge and edge-mask.png: on the title page it drew a lighter band where
+  its mask was half clear (the second picture plus grade double-composited).
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

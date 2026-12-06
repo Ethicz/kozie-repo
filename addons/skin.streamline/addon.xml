@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.streamline" name="Kozie" version="2.3.0" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.4.0" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
@@ -17,7 +17,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.3.0: My List is a rows page like Movies and TV Shows: Movies on My List, Shows on My List, and your own Trakt lists, each a row. Choose them in Kozie Settings, My List rows. Also in 2.2: a cinematic finish, scrolling synopses and a shorter side menu fade.</news>
+        <news>Kozie 2.4.0: Midnight, a cooler blue-teal grade for backdrops and shadows, and smoked glass pop-ups with a soft sheen and a lit rim. The light band behind title page buttons is gone. Kozie 2.3.0: My List is a rows page like Movies and TV Shows: Movies on My List, Shows on My List, and your own Trakt lists, each a row. Choose them in Kozie Settings, My List rows. Also in 2.2: a cinematic finish, scrolling synopses and a shorter side menu fade.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>

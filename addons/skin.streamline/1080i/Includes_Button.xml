@@ -183,8 +183,8 @@
         </definition>
     </include>
     <!--
-        Kozie.Panel: the floating panel every pop-up sits on. Surface colour, 24 px corners and a
-        thin edge, as in the Kozie design package.
+        Kozie.Panel: the floating panel every pop-up sits on. Smoked glass (Kozie.Glass over
+        glass-sheet.png: a soft sheen and a lit rim), 24 px corners and a thin edge.
           w, h  size tokens (a yes/no dialog's by default)
     -->
     <include name="Kozie.Panel">
@@ -195,7 +195,7 @@
             <control type="image">
                 <width>$PARAM[w]</width>
                 <height>$PARAM[h]</height>
-                <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Surface">kozie/glass-sheet.png</texture>
+                <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Glass">kozie/glass-sheet.png</texture>
                 <visible>$PARAM[show]</visible>
             </control>
             <control type="image">

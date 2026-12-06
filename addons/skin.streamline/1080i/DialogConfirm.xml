@@ -33,7 +33,7 @@
                 <control type="image">
                     <width>Kozie.Dialog.W</width>
                     <height>Kozie.Confirm.CapH</height>
-                    <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Surface">kozie/glass-sheet.png</texture>
+                    <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.GlassSolid">kozie/glass-sheet.png</texture>
                 </control>
             </control>
             <control type="group">
@@ -42,14 +42,14 @@
                 <control type="image">
                     <width>Kozie.Dialog.W</width>
                     <height>Kozie.Confirm.CapH</height>
-                    <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Surface">kozie/glass-sheet.png</texture>
+                    <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.GlassSolid">kozie/glass-sheet.png</texture>
                 </control>
             </control>
             <control type="image">
                 <top>Kozie.Confirm.MiddleTop</top>
                 <width>Kozie.Dialog.W</width>
                 <height>Kozie.Confirm.MiddleH</height>
-                <texture colordiffuse="Kozie.Surface">kozie/white.png</texture>
+                <texture colordiffuse="Kozie.GlassSolid">kozie/white.png</texture>
             </control>
             <!-- Kodi's text box: filled by Kodi, its words see-through (the copies in the column
                  show them). Kept "visible": Kodi only passes progress text to a box it can see. -->

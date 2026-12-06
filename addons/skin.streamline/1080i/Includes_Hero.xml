@@ -27,42 +27,6 @@
         tiles, which have nothing to feature. The title page passes its own name, meta, plot
         and nologo: there ListItem stays on the title while conditions follow the rows.
     -->
-    <!--
-        Kozie.Rows.Edge: the rows' soft top edge, for the title page (Home, Movies and TV Shows
-        fade the row above away as they scroll, so they need none). Goes right after the rows
-        column. Draws the hero's picture and grade again through edge-mask.png, which is clear
-        except for a band along the column's top: solid where Kodi cuts the column off, clear where
-        a focused row's title begins. A row scrolling up melts into the picture instead of being
-        chopped. Two layers; the same picture, so no extra memory.
-          always  true: show for any kind of video (the title page)
-          settle  true: the copy settles with the picture as the window opens
-    -->
-    <include name="Kozie.Rows.Edge">
-        <param name="always">false</param>
-        <param name="settle">false</param>
-        <definition>
-        <control type="group">
-            <!-- Not while the side menu is open: rows above the last one hide then, so there is
-                 nothing to melt, and the band would cut across the picture kept up behind it. -->
-            <visible>[$PARAM[always] | !Control.HasFocus(9000)] + [$PARAM[always] | $EXP[Kozie.Hero.HasTitle]]</visible>
-            <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
-            <control type="image">
-                <width>Kozie.Screen.W</width>
-                <height>Kozie.Screen.H</height>
-                <aspectratio>scale</aspectratio>
-                <fadetime>Kozie.Time.Scene</fadetime>
-                <texture background="true" diffuse="kozie/edge-mask.png">$INFO[ListItem.Art(fanart)]</texture>
-                <animation effect="zoom" start="Kozie.Motion.Settle" end="100" center="auto" time="Kozie.Time.Scene" tween="cubic" easing="out" condition="$PARAM[settle] + $EXP[Kozie.Motion]">WindowOpen</animation>
-            </control>
-            <control type="image">
-                <width>Kozie.Screen.W</width>
-                <height>Kozie.Screen.H</height>
-                <texture diffuse="kozie/edge-mask.png">kozie/grade.png</texture>
-            </control>
-        </control>
-        </definition>
-    </include>
-
     <include name="Kozie.Hero">
         <param name="name">$VAR[Kozie.Hero.Name]</param>
         <param name="meta">$VAR[Kozie.Meta.Line]</param>

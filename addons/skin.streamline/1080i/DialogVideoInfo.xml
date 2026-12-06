@@ -152,10 +152,9 @@
             </include>
         </include>
         </control>
-        <include content="Kozie.Rows.Edge">
-            <param name="always" value="true"/>
-            <param name="settle" value="true"/>
-        </include>
+        <!-- No second copy of the picture over the rows' top edge (2.3): drawn through a soft mask
+             it came out brighter than the picture where the mask was half clear, a light band
+             across the page. Rows above the focused one fade out anyway. -->
 
         <!-- How far into it she is, under Resume. -->
         <control type="progress">

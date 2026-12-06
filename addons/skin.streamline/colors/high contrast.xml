@@ -15,4 +15,8 @@
     <!-- 2.2: outline buttons and the rating badge, and tertiary words, stand out more. -->
     <color name="Kozie.Ghost">B3F6F6F7</color>
     <color name="Kozie.TextMute">E4F6F6F7</color>
+    <!-- 2.3: no see-through glass in high contrast. -->
+    <color name="Kozie.Glass">FF111317</color>
+    <color name="Kozie.GlassSolid">FF111317</color>
+    <color name="Kozie.ModalScrim">E6050608</color>
 </colors>

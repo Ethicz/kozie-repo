@@ -329,6 +329,33 @@ def grade():
     return img
 
 
+def smoked_sheet(size=96, top=0.92, bottom=0.78, rim=(1.0, 0.80), rim_w=1.5):
+    """Floating panels' smoked glass (2.3): a sheen from lighter at the top to darker at the foot,
+    and a lit rim, brightest at the top-left. White levels; the skin tints it Kozie.Glass. 9-slice
+    with SHEET corners (Kozie.Sheet.Slice)."""
+    rad = SHEET
+    img = rounded((size, size), rad)
+    px = img.load()
+    for y in range(size):
+        for x in range(size):
+            a = px[x, y][3]
+            if not a:
+                continue
+            v = top + (bottom - top) * (y / (size - 1)) ** 1.2
+            cx = min(max(x + 0.5, rad), size - rad)
+            cy = min(max(y + 0.5, rad), size - rad)
+            if (x + 0.5 < rad or x + 0.5 > size - rad) and (y + 0.5 < rad or y + 0.5 > size - rad):
+                d = rad - math.hypot(x + 0.5 - cx, y + 0.5 - cy)
+            else:
+                d = min(x + 0.5, y + 0.5, size - x - 0.5, size - y - 0.5)
+            k = max(0.0, min(1.0, rim_w - d + 0.5))
+            t = (x + y) / (2 * (size - 1))
+            v = v * (1 - k) + (rim[0] + (rim[1] - rim[0]) * t) * k
+            g = round(255 * v)
+            px[x, y] = (g, g, g, a)
+    return img
+
+
 def shadow():
     """A focused card's soft shadow: a rounded block blurred about 18 px, 96x96, 9-slice
     (Kozie.Shadow.Slice); tinted Kozie.Glow, drawn Kozie.Shadow.Pad larger than the card."""
@@ -377,7 +404,7 @@ def main():
     rounded((48, 48), RADIUS).save(OUT / "panel.png")              # flat: focus, red markers
     glass((48, 48), RADIUS).save(OUT / "glass.png")                # resting tiles, rows, buttons
     tag_left((48, 48), RADIUS).save(OUT / "tag.png")               # a row's left-end tag (border 16,16,0,16)
-    glass((96, 96), SHEET, fall=0.10).save(OUT / "glass-sheet.png")  # floating panels
+    smoked_sheet().save(OUT / "glass-sheet.png")                   # floating panels (2.3 smoked glass)
     rounded((4, 16), 2).save(OUT / "tick.png")                     # a chapter mark on the seek bar
     rounded((48, 48), RADIUS, outline=EDGE).save(OUT / "tile-edge.png")
     rounded((96, 96), SHEET, outline=EDGE).save(OUT / "sheet-edge.png")
@@ -407,7 +434,6 @@ def main():
     rounded((48, 48), 4, outline=1.5).save(OUT / "badge.png")      # the age rating's box
     rounded((64, 64), 32).save(OUT / "round.png")                  # a round player button, focused
     rounded((64, 64), 32, outline=2).save(OUT / "round-outline.png")   # ... and at rest
-    edge_mask().save(OUT / "edge-mask.png")                        # the rows' soft top edge
     print("wrote", sorted(p.name for p in OUT.glob("*.png")))
 
 

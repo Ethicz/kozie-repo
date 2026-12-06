@@ -51,8 +51,8 @@
 
     <!-- Rows: scroll up under the hero. Width runs to the screen edge so cards bleed off it. -->
     <!-- The rows column starts Kozie.Rows.Pad above where a focused row's title sits (600):
-         each row begins with that much empty space, and Kozie.Rows.Edge melts rows into the
-         picture across it as they scroll away (tools/make_media.py draws the mask to match). -->
+         each row begins with that much empty space; rows above the focused one fade out as
+         they scroll away. -->
     <constant name="Kozie.Rows.Top">540</constant>
     <constant name="Kozie.Rows.Pad">60</constant>
     <!-- How a row sits in the column (which places controls by their own top, usecontrolcoords):
