@@ -81,6 +81,7 @@ def options(section):
         return [_opt("rows", t("hub_31"), "", t("hub_32")),
                 lists,
                 mine,
+                _opt("defaults", t("rows_defaults"), "", t("rows_defaults_desc")),
                 _opt("export", t("hub_35"), "", t("hub_36")),
                 _opt("import", t("hub_37"), "", t("hub_38"))]
     if section == "look":
@@ -144,6 +145,10 @@ def run(key):
         tmdbh.choose_default_player("tv")
     elif key == "rows":
         rows.run()
+    elif key == "defaults":
+        from . import homerows
+        if d.yesno(t("rows_defaults"), t("rows_defaults_ask")) and homerows.load_defaults():
+            kodi.notify(t("rows_defaults_done"))
     elif key == "lists":
         if trakt.connected() or menu.connect_trakt():
             wizard.choose_lists()

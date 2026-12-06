@@ -130,6 +130,34 @@ def ensure_files():
     return True
 
 
+def load_defaults():
+    """Kozie Settings > Home rows > Load default rows: every page back to Kozie's own rows (Live
+    TV's "On now" second on Home when there are channels; her own Trakt lists rejoin My List on
+    the next fill), every skin string set again. The old files are kept beside them (.before).
+    True when done."""
+    from . import pvrlive
+    folder = xbmcvfs.translatePath(traktlists.NODES)
+    try:
+        os.makedirs(folder, exist_ok=True)
+        for page, filename in PAGES:
+            path = os.path.join(folder, filename)
+            if os.path.exists(path):
+                os.replace(path, path + ".before")
+            rows = default_rows(page)
+            if page == "Home" and kodi.cond("PVR.HasTVChannels"):
+                rows, _ = pvrlive.with_live_row(rows)
+            traktlists.save_rows(path, rows)
+    except OSError:
+        return False
+    try:
+        import xbmcaddon
+        xbmcaddon.Addon("script.streamline.helper").setSettingBool("mylist_seeded", False)
+    except RuntimeError:
+        pass
+    publish_all(force=True)
+    return True
+
+
 def start_fresh():
     """Once, on the update to Kozie 2: every page gets Kozie 2's rows (Jimmy, 4 Dec 2026: custom
     rows are few and get added again by hand). The old files are kept beside them (.kozie1)."""
@@ -159,9 +187,9 @@ WAKE = "Kozie.Rows.Wake"  # Home window property; see publish_all
 WAKE_FOR = "00:10"
 
 
-def publish_all():
-    """Hand every page's rows to the skin (only the strings that changed are set). Returns True
-    when anything changed.
+def publish_all(force=False):
+    """Hand every page's rows to the skin (only the strings that changed are set, or all of them
+    with force). Returns True when anything changed.
 
     Kodi only re-reads a list's address while the list is on screen, and a row hides itself
     while it has nothing in it, so a row that just got its address would never load. While
@@ -171,7 +199,7 @@ def publish_all():
     changed = False
     for page, filename in PAGES:
         for suffix, value in slots(_load(filename)):
-            changed = kodi.set_skin_string("Kozie.%s.%s" % (page, suffix), value) or changed
+            changed = kodi.set_skin_string("Kozie.%s.%s" % (page, suffix), value, force) or changed
     if changed:
         kodi.builtin("SetProperty(%s,1,home)" % WAKE)
         kodi.builtin("CancelAlarm(KozieRowsWake,true)")

@@ -836,3 +836,19 @@ msgstr ""
 msgctxt "#32682"
 msgid "Live TV isn't set up on this box yet."
 msgstr ""
+
+msgctxt "#32683"
+msgid "Load default rows"
+msgstr ""
+
+msgctxt "#32684"
+msgid "Puts Home, Movies, TV Shows and My List back to Kozie's own rows."
+msgstr ""
+
+msgctxt "#32685"
+msgid "Replace every page's rows with Kozie's own? Rows you added or renamed go away. Your Trakt sign-in stays."
+msgstr ""
+
+msgctxt "#32686"
+msgid "Kozie's rows are back."
+msgstr ""

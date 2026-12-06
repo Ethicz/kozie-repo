@@ -93,6 +93,9 @@ def first_run_steps():
         pass
     if xbmc.getSkinDir() == SKIN:
         _once("rows2_done", homerows.start_fresh)
+        # 2.5.3: once, every row string set again: earlier quick saves could leave an old
+        # address in a row (two rows under one title).
+        _once("rows_repair_253", lambda: homerows.publish_all(force=True) or True)
         try:
             homerows.publish_all()  # every start: the rows files are the source, the skin follows
         except (OSError, RuntimeError, ValueError) as exc:

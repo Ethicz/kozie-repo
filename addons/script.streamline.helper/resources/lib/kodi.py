@@ -29,14 +29,18 @@ def get_skin_string(name):
     return xbmc.getInfoLabel("Skin.String(%s)" % name)
 
 
-def set_skin_string(name, value):
+def set_skin_string(name, value, force=False):
+    """Set a skin string, or clear it for an empty value. Waits until Kodi has applied it: a
+    queued change would still read as the old value, so a second pass right after could skip a
+    string that was about to change and leave the old one behind (two rows under one title,
+    Kozie 2.5). force: set it even when it already reads the same."""
     value = value or ""
-    if get_skin_string(name) == value:
+    if not force and get_skin_string(name) == value:
         return False
     if value:
-        xbmc.executebuiltin("Skin.SetString(%s,%s)" % (name, _quote(value)))
+        xbmc.executebuiltin("Skin.SetString(%s,%s)" % (name, _quote(value)), True)
     else:
-        xbmc.executebuiltin("Skin.Reset(%s)" % name)
+        xbmc.executebuiltin("Skin.Reset(%s)" % name, True)
     return True
 
 

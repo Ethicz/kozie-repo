@@ -571,6 +571,19 @@ Look > "American English" installs it (Kodi asks) and switches, or goes back to 
 Jimmy: remove the American English switch for now. Look has no language row; the silent one-time
 switch stays for boxes that already have the English (US) pack.
 
+## Kozie Helper 2.5.3 (6 Dec 2026)
+
+Jimmy's box showed Home rows under the wrong titles and some titles twice. Cause: row strings were
+set with queued built-ins, so two quick passes in a row (start, then a Live TV or My List rebuild)
+could read a value that was about to change, skip it, and leave an old address in a slot. A slot
+with two shapes set draws two rows under one title.
+
+- Row strings are now set and cleared with wait=True, so each pass sees what Kodi really holds.
+- Once on update, every row string is set again (rows_repair_253), which clears old addresses.
+- Kozie Settings > Home rows > Load default rows: asks first (No is the default), then puts Home,
+  Movies, TV Shows and My List back to Kozie's own rows (On now stays second when there are
+  channels; her own Trakt lists rejoin My List). Old files stay beside them as .before.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

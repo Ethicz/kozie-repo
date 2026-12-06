@@ -70,3 +70,47 @@ class Slots(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from unittest import mock  # noqa: E402
+import tempfile  # noqa: E402
+from resources.lib import kodi  # noqa: E402
+
+
+class SkinStrings(unittest.TestCase):
+    """2.5.3: a row save waits for Kodi, and a forced pass sets every string again."""
+
+    def test_waits_for_kodi(self):
+        with mock.patch.object(kodi, "get_skin_string", return_value="old"), \
+                mock.patch.object(kodi.xbmc, "executebuiltin") as run:
+            self.assertTrue(kodi.set_skin_string("Kozie.Home.1.Wide", ""))
+        run.assert_called_once_with("Skin.Reset(Kozie.Home.1.Wide)", True)
+
+    def test_skips_when_same_unless_forced(self):
+        with mock.patch.object(kodi, "get_skin_string", return_value="x"), \
+                mock.patch.object(kodi.xbmc, "executebuiltin") as run:
+            self.assertFalse(kodi.set_skin_string("Kozie.Home.1.Label", "x"))
+            run.assert_not_called()
+            self.assertTrue(kodi.set_skin_string("Kozie.Home.1.Label", "x", force=True))
+            run.assert_called_once()
+
+
+class LoadDefaults(unittest.TestCase):
+    """Kozie Settings > Home rows > Load default rows."""
+
+    def test_every_page_back_to_kozies_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for _, filename in homerows.PAGES:   # her own rows before
+                with open(os.path.join(tmp, filename), "w", encoding="utf-8") as f:
+                    f.write("[]")
+            with mock.patch.object(homerows.xbmcvfs, "translatePath", return_value=tmp), \
+                    mock.patch.object(homerows.kodi, "cond", return_value=False), \
+                    mock.patch.object(homerows, "default_rows",
+                                      side_effect=lambda page: [row(page + " row", "info=popular&tmdb_type=movie", "Poster")]), \
+                    mock.patch.object(homerows, "publish_all") as publish:
+                self.assertTrue(homerows.load_defaults())
+                for page, filename in homerows.PAGES:
+                    saved = traktlists._load_rows(os.path.join(tmp, filename))
+                    self.assertEqual([r["label"] for r in saved], [page + " row"])
+                    self.assertTrue(os.path.exists(os.path.join(tmp, filename + ".before")))
+            publish.assert_called_once_with(force=True)
