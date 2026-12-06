@@ -41,9 +41,11 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="2.3.1" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="2.5.0" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
+		<!-- American English for Kodi's own words (upkeep.american_english switches to it once). -->
+		<import addon="resource.language.en_us" version="1.0.0"/>
 	</requires>
 	<extension point="xbmc.python.script" library="default.py">
 		<provides>executable</provides>
@@ -60,7 +62,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.kozie.backup" name="Kozie Backup" version="1.0.1" provider-name="Pixel Slasher">
+<addon id="script.kozie.backup" name="Kozie Backup" version="1.0.2" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -70,7 +72,7 @@
 	<extension point="xbmc.addon.metadata">
 		<platform>all</platform>
 		<summary lang="en_GB">Save and restore your Kozie setup: TMDb Helper, Kozie Helper, subtitles and more</summary>
-		<description lang="en_GB">Saves the settings of Kozie and the add-ons it works with (TMDb Helper and its players, Kozie Helper and your Home rows, Up Next, a4kSubtitles, Skin Variables, and POV or Seren if you use them) plus Kodi's subtitle and language settings and your favourites, into one file you can keep or move to another device. Sign-ins and API keys are left out unless you choose to include them. Restoring checks the file first, saves what you have now so you can undo, and never writes outside these add-ons' settings. Sends nothing anywhere.</description>
+		<description lang="en_GB">Saves the settings of Kozie and the add-ons it works with (TMDb Helper and its players, Kozie Helper and your Home rows, Up Next, a4kSubtitles, Skin Variables, and POV or Seren if you use them) plus Kodi's subtitle and language settings and your favorites, into one file you can keep or move to another device. Sign-ins and API keys are left out unless you choose to include them. Restoring checks the file first, saves what you have now so you can undo, and never writes outside these add-ons' settings. Sends nothing anywhere.</description>
 		<license>GPL-2.0-or-later</license>
 		<source>https://github.com/Ethicz/kozie-repo</source>
 		<assets>
@@ -78,12 +80,12 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" version="2.4.0" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.5.0" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
         <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
-        <import addon="script.streamline.helper" version="2.3.0"/>
+        <import addon="script.streamline.helper" version="2.5.0"/>
         <import addon="script.kozie.backup" version="1.0.0"/>
         <import addon="service.upnext" version="1.4.1"/>
     </requires>
@@ -96,7 +98,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.4.0: Midnight, a cooler blue-teal grade for backdrops and shadows, and smoked glass pop-ups with a soft sheen and a lit rim. The light band behind title page buttons is gone. Kozie 2.3.0: My List is a rows page like Movies and TV Shows: Movies on My List, Shows on My List, and your own Trakt lists, each a row. Choose them in Kozie Settings, My List rows. Also in 2.2: a cinematic finish, scrolling synopses and a shorter side menu fade.</news>
+        <news>Kozie 2.5.0: Live TV done properly: a channel list with what is on now and next, a TV guide, show info with Watch and Remind me, a channel banner and channel list while watching, Live TV in the menu and an On now row on Home. Music gets artist and album views, an album page, a now playing screen and round controls. Photos, the slideshow, Apps and Favorites are rebuilt. American English throughout, Kodi included. Kozie 2.4.0: Midnight grade and smoked glass.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
