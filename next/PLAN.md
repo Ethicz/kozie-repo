@@ -584,6 +584,13 @@ with two shapes set draws two rows under one title.
   Movies, TV Shows and My List back to Kozie's own rows (On now stays second when there are
   channels; her own Trakt lists rejoin My List). Old files stay beside them as .before.
 
+## Kozie Helper 2.5.4 (6 Dec 2026)
+
+Jimmy: a play fails with "TMDb error" and there's no way to see the log. Kozie Settings > More >
+Recent errors shows the newest errors and warnings from kodi.log (the end of the file only), newest
+first, each message once, with sign-ins, tokens and keys hidden (kodi.redact). Photograph it and
+send it.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

@@ -100,6 +100,7 @@ def options(section):
                 _opt("backup", t("hub_61"), "", t("hub_62")),
                 _opt("pictures", t("pictures_clear"), "", t("pictures_clear_desc")),
                 _opt("addons", t("hub_65"), "", t("hub_66")),
+                _opt("log", t("log_title"), "", t("log_desc")),
                 _opt("suite", t("hub_57"), "", t("hub_58"))]
     if section == "kodi":
         return [_opt("kodi_settings", t("hub_63"), "", t("hub_64")),
@@ -182,6 +183,9 @@ def run(key):
     elif key == "updates":
         from . import suite
         suite.check_updates()
+    elif key == "log":
+        from . import logview
+        logview.show()
     elif key == "suite":
         from . import suite
         suite.show()

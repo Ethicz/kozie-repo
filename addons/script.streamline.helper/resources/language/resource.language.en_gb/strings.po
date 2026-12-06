@@ -852,3 +852,23 @@ msgstr ""
 msgctxt "#32686"
 msgid "Kozie's rows are back."
 msgstr ""
+
+msgctxt "#32687"
+msgid "Recent errors"
+msgstr ""
+
+msgctxt "#32688"
+msgid "The newest problems from Kodi's log, newest first. Sign-ins and keys are hidden."
+msgstr ""
+
+msgctxt "#32689"
+msgid "No errors since Kodi last started."
+msgstr ""
+
+msgctxt "#32690"
+msgid "Error"
+msgstr ""
+
+msgctxt "#32691"
+msgid "Warning"
+msgstr ""
