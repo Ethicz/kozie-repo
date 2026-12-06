@@ -78,7 +78,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" version="2.2.0" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.2.1" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
@@ -96,7 +96,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.2.0 "Lights down": a cinematic finish on the same layout. Graded full-screen backdrops, a darker theatre palette, cinema type for titles, outlined age badges, cards that lift with a soft shadow, poster-style title pages, round player controls, a letterboxed pause screen, a title card when a video starts, and calmer motion (Reduce motion turns it off). Smoother too: Home and title pages draw far less.</news>
+        <news>Kozie 2.2.1: the side menu's dark fade stops just past the menu instead of covering most of the screen. Kozie 2.2.0 "Lights down": a cinematic finish on the same layout. Graded full-screen backdrops, a darker theatre palette, cinema type for titles, outlined age badges, cards that lift with a soft shadow, poster-style title pages, round player controls, a letterboxed pause screen, a title card when a video starts, and calmer motion (Reduce motion turns it off). Smoother too: Home and title pages draw far less.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
