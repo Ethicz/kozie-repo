@@ -591,6 +591,15 @@ Recent errors shows the newest errors and warnings from kodi.log (the end of the
 first, each message once, with sign-ins, tokens and keys hidden (kodi.redact). Photograph it and
 send it.
 
+## Kozie Helper 2.5.5 (6 Dec 2026)
+
+Jimmy's Recent errors photo: info=trakt_mylists failed with "ListDefault.get_items() missing 1
+required positional argument: 'tmdb_type'". TMDb Helper's Trakt module (1.3.x) serves that folder
+and needs tmdb_type, which its own menus send as both. Kozie now asks for trakt_mylists and
+trakt_likedlists with &tmdb_type=both (traktlists.MY_LISTS / LIKED_LISTS), so her own lists show
+up in the choosers and My List fills them in again. The reconfigured_players GetDirectory error in
+the same photo is harmless: that folder only exists after customizing a player.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

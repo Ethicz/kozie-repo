@@ -67,7 +67,8 @@ class Offered(unittest.TestCase):
     def test_watchlist_first_then_her_lists_no_liked(self):
         with mock.patch.object(traktlists, "_folder", return_value=OFFERED[2:]) as folder:
             out = mylists.options()
-        folder.assert_called_once_with("info=trakt_mylists")
+        # tmdb_type=both: TMDb Helper's Trakt module fails the folder without it (Jimmy's box)
+        folder.assert_called_once_with("info=trakt_mylists&tmdb_type=both")
         self.assertEqual([p for _, p, _ in out], [MOVIES, SHOWS, LIST_A, LIST_B])
 
 

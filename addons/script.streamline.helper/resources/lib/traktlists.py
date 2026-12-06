@@ -36,7 +36,11 @@ BUILT_IN = [  # (string key, TMDb Helper query, widget style, ticked the first t
     ("l_watch_tv", "info=sync_watchlist&tmdb_type=tv", "Poster", False),
     ("l_history", "info=sync_history&tmdb_type=both", "Landscape", False),
 ]
-LIST_FOLDERS = ["info=trakt_mylists", "info=trakt_likedlists"]
+# tmdb_type=both: TMDb Helper's Trakt module (1.3.x) needs it for these folders, as its own menus
+# send it; without it the folder fails ("get_items() missing ... 'tmdb_type'") and no list shows.
+MY_LISTS = "info=trakt_mylists&tmdb_type=both"
+LIKED_LISTS = "info=trakt_likedlists&tmdb_type=both"
+LIST_FOLDERS = [MY_LISTS, LIKED_LISTS]
 
 
 def safe_path(path):

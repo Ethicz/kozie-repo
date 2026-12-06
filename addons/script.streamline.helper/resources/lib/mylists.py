@@ -19,7 +19,7 @@ from . import kodi, traktlists
 from .text import t, addon
 
 MYLIST_FILE = "skinvariables-shortcut-1104widgets.json"
-OWN_LISTS = "info=trakt_mylists"
+OWN_LISTS = traktlists.MY_LISTS
 WATCHLIST = (  # (string key, TMDb Helper query): always offered, first on the page
     ("ml_movies", "info=sync_watchlist&tmdb_type=movie"),
     ("ml_shows", "info=sync_watchlist&tmdb_type=tv"),

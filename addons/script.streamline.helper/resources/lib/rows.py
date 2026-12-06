@@ -152,9 +152,9 @@ def _pick_new_row():
         return pvrlive.live_row()
     options = []
     if src == "trakt_mine":
-        options = traktlists._folder("info=trakt_mylists")
+        options = traktlists._folder(traktlists.MY_LISTS)
     elif src == "trakt_liked":
-        options = traktlists._folder("info=trakt_likedlists")
+        options = traktlists._folder(traktlists.LIKED_LISTS)
     elif src == "trakt_picks":
         options = [(t(key), q, style) for key, q, style, _ in traktlists.BUILT_IN]
     elif src == "genre_movie":
