@@ -559,6 +559,13 @@ with 12 channels and a two-day XMLTV guide, a tagged music library, 36 photos).
   name label moved from id 5096 (clashed with the Now playing pill) to 5089; Live TV info length
   as "30m"; Kozie.Glass D9 (less see-through).
 
+## Kozie Helper 2.5.1 (6 Dec 2026): English (US) optional
+
+Jimmy questioned the language pack. Kozie's own words never needed it; as a hard dependency it
+could block a Kozie Helper update on a box that can't reach Kodi's repository. Removed the
+import; the one-time switch still runs where the pack is already installed; Kozie Settings >
+Look > "American English" installs it (Kodi asks) and switches, or goes back to English (UK).
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

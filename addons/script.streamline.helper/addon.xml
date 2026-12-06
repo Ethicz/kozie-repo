@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="script.streamline.helper" name="Kozie Helper" version="2.5.0" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="2.5.1" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
-		<!-- American English for Kodi's own words (upkeep.american_english switches to it once). -->
-		<import addon="resource.language.en_us" version="1.0.0"/>
 	</requires>
 	<extension point="xbmc.python.script" library="default.py">
 		<provides>executable</provides>

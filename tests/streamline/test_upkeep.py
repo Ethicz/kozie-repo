@@ -126,3 +126,28 @@ class AmericanEnglish(unittest.TestCase):
     def test_kodi_not_answering(self):
         done, _ = self._run(None)
         self.assertIsNone(done)
+
+
+class LookAmericanEnglish(unittest.TestCase):
+    """Look > American English: installs Kodi's English (US) pack only when she asks."""
+
+    def test_on_installs_then_switches(self):
+        have = iter([False, True, True])
+        with mock.patch.object(upkeep.kodi, "has_addon", side_effect=lambda _a: next(have)), \
+                mock.patch.object(upkeep.kodi, "run_and_wait") as run, \
+                mock.patch.object(upkeep.appearance, "put", return_value=True) as put:
+            self.assertTrue(upkeep.set_us_english(True))
+        run.assert_called_once()
+        put.assert_called_once_with("locale.language", "resource.language.en_us")
+
+    def test_on_declined_changes_nothing(self):
+        with mock.patch.object(upkeep.kodi, "has_addon", return_value=False), \
+                mock.patch.object(upkeep.kodi, "run_and_wait"), \
+                mock.patch.object(upkeep.appearance, "put") as put:
+            self.assertFalse(upkeep.set_us_english(True))
+        put.assert_not_called()
+
+    def test_off_goes_back_to_uk(self):
+        with mock.patch.object(upkeep.appearance, "put", return_value=True) as put:
+            self.assertTrue(upkeep.set_us_english(False))
+        put.assert_called_once_with("locale.language", "resource.language.en_gb")

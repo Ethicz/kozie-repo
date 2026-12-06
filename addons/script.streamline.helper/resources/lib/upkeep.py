@@ -22,7 +22,7 @@ from . import appearance, kodi
 
 ENGLISH = "English"
 UK_ENGLISH = "resource.language.en_gb"   # Kodi's default
-US_ENGLISH = "resource.language.en_us"   # a Kozie Helper dependency, so Kodi installs it
+US_ENGLISH = "resource.language.en_us"   # Kodi's English (US) pack, installed only when asked
 # Pictures: posters, stills and logos never show taller than about 540 px in Kozie;
 # backgrounds sit under a shade, where 720 px looks as good as 1080 and decodes much faster.
 PICTURE_SIZES = (("imageres", "540"), ("fanartres", "720"))
@@ -49,8 +49,10 @@ def english_first():
 
 def american_english():
     """Kodi's own words in American English: switch Kodi's language from its default English (UK)
-    to English (US), once. Leaves any other language she chose alone. None (try again later) while
-    Kodi can't be asked or the English (US) pack isn't installed yet."""
+    to English (US), once, on a box that already has the English (US) pack (Kozie never needs it:
+    Kozie's own words are American English in any case; Look > American English installs it).
+    Leaves any other language she chose alone. None (look again next start) while Kodi can't be
+    asked or the pack isn't there."""
     language = appearance.get("locale.language")
     if language is None:
         return None
@@ -59,6 +61,21 @@ def american_english():
     if not kodi.has_addon(US_ENGLISH):
         return None
     return appearance.put("locale.language", US_ENGLISH) or None
+
+
+def us_english_on():
+    return appearance.get("locale.language") == US_ENGLISH
+
+
+def set_us_english(on):
+    """Look > American English. On: install Kodi's English (US) pack if needed (Kodi asks first),
+    then switch Kodi to it. Off: back to Kodi's default English (UK). True when done."""
+    if on and not kodi.has_addon(US_ENGLISH):
+        kodi.run_and_wait("InstallAddon(%s)" % US_ENGLISH, settle=3, total=180,
+                          done=lambda: kodi.has_addon(US_ENGLISH))
+        if not kodi.has_addon(US_ENGLISH):
+            return False
+    return bool(appearance.put("locale.language", US_ENGLISH if on else UK_ENGLISH))
 
 
 def merged_settings(text, sizes=PICTURE_SIZES):

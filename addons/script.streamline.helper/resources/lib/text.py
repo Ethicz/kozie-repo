@@ -233,6 +233,8 @@ STRINGS = {
     # 2.2 F: the cinema pass
     "cine_motion": (32600, "Slow picture motion"),
     "cine_motion_desc": (32601, "A slow push-in on still pictures. Best on fast boxes."),
+    "us_english": (32602, "American English"),
+    "us_english_desc": (32603, "Kodi's own menus in American English too, like Colors."),
     # 2.3 I: My List as rows
     "ml_movies": (32640, "Movies on My List"),
     "ml_shows": (32641, "Shows on My List"),

@@ -12,7 +12,7 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 
-from . import appearance, kodi, rows, subtitles, tmdbh, trakt, wizard
+from . import appearance, kodi, rows, subtitles, tmdbh, trakt, upkeep, wizard
 from .text import t
 
 HELPER = "script.streamline.helper"
@@ -89,7 +89,8 @@ def options(section):
                _toggle("bigtext", t("hub_45"), appearance.big_text_on(), t("hub_46")),
                _toggle("contrast", t("hub_47"), appearance.high_contrast_on(), t("hub_48")),
                _toggle("motion", t("hub_49"), appearance.reduce_motion_on(), t("hub_50")),
-               _toggle("cinematic", t("cine_motion"), appearance.cinematic_motion_on(), t("cine_motion_desc"))]
+               _toggle("cinematic", t("cine_motion"), appearance.cinematic_motion_on(), t("cine_motion_desc")),
+               _toggle("uslang", t("us_english"), upkeep.us_english_on(), t("us_english_desc"))]
         if appearance.all_languages_available():
             out.append(_toggle("alllang", t("hub_51"), appearance.all_languages_on(), t("hub_52")))
         return out
@@ -109,7 +110,7 @@ def options(section):
 # Options that reload the skin, or open a window of Kodi's own (which this screen, a dialog,
 # would cover): the screen closes first, they run, and Kozie Settings opens again where she
 # was once she is back (open_hub). Everything else runs on top of the screen.
-RELOADS = ("bigtext", "contrast", "alllang")
+RELOADS = ("bigtext", "contrast", "alllang", "uslang")
 KODI_WINDOWS = {"kodi_settings": "ActivateWindow(settings)",
                 "addons": "ActivateWindow(addonbrowser)",
                 "profiles": "ActivateWindow(profiles)",
@@ -172,6 +173,8 @@ def run(key):
         menu.reduce_motion()
     elif key == "cinematic":
         appearance.set_cinematic_motion(not appearance.cinematic_motion_on())
+    elif key == "uslang":
+        upkeep.set_us_english(not upkeep.us_english_on())
     elif key == "wizard":
         wizard.run()
     elif key == "updates":
