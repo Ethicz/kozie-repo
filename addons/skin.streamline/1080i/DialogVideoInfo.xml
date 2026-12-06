@@ -68,7 +68,7 @@
             <param name="meta" value="$VAR[Kozie.Info.Meta]"/>
             <param name="plot" value="$VAR[Kozie.Info.Plot]"/>
             <param name="always" value="true"/>
-            <param name="plotscroll" value="false"/>
+            <param name="plotscroll" value="true"/>
             <param name="nologo" value="String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.Logo))"/>
             <!-- Three lines of story here (Home shows two), and the arrival: the picture settles
                  from a little closer, the words rise into place. -->

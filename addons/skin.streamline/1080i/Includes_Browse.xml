@@ -194,6 +194,7 @@
             </include>
             <include content="Kozie.Browse.DetailText">
                 <param name="visible" value="$PARAM[focused]"/>
+                <param name="scroll" value="$PARAM[focused]"/>
                 <param name="title" value="Kozie.Ground"/>
                 <param name="dim" value="Kozie.Ground"/>
             </include>
@@ -201,6 +202,7 @@
     </include>
     <include name="Kozie.Browse.DetailText">
         <param name="visible"/>
+        <param name="scroll">false</param>
         <param name="title"/>
         <param name="dim"/>
         <definition>
@@ -234,6 +236,7 @@
                     <height>Kozie.Browse.PlotH</height>
                     <font>Kozie.Small</font>
                     <textcolor>$PARAM[dim]</textcolor>
+                    <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">$PARAM[scroll]</autoscroll>
                     <label>$INFO[ListItem.Plot]</label>
                 </control>
             </control>

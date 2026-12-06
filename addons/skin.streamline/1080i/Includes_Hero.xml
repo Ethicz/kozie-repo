@@ -69,7 +69,7 @@
         <param name="plot">$INFO[ListItem.Plot]</param>
         <param name="ploth">Kozie.Hero.PlotShortH</param>
         <param name="always">false</param>
-        <param name="plotscroll">false</param>
+        <param name="plotscroll">true</param>
         <param name="nologo">String.IsEmpty(ListItem.Art(clearlogo))</param>
         <param name="settle">false</param>
         <param name="rise">false</param>
@@ -364,6 +364,7 @@
                     <height>Kozie.Hero.PlotShortH</height>
                     <font>Kozie.Body</font>
                     <textcolor>Kozie.TextDim</textcolor>
+                    <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">true</autoscroll>
                     <label>$INFO[Window(Home).Property(Kozie.Hero.Last.Plot)]</label>
                 </control>
             </control>

@@ -69,6 +69,7 @@
                     <height>Kozie.Showcase.PlotH</height>
                     <font>Kozie.Body</font>
                     <textcolor>Kozie.TextDim</textcolor>
+                    <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">true</autoscroll>
                     <label>$INFO[ListItem.Plot]</label>
                 </control>
             </control>

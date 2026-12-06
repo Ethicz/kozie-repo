@@ -184,6 +184,7 @@
                 <height>Kozie.Season.PlotH</height>
                 <font>Kozie.Small</font>
                 <textcolor>Kozie.TextDim</textcolor>
+                <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">$PARAM[focused]</autoscroll>
                 <label>$INFO[ListItem.Plot]</label>
                 <visible>$PARAM[focused]</visible>
             </control>

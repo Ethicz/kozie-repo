@@ -86,6 +86,7 @@
                     <height>Kozie.Paused.PlotH</height>
                     <font>Kozie.Body</font>
                     <textcolor>Kozie.TextDim</textcolor>
+                    <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">true</autoscroll>
                     <label>$INFO[VideoPlayer.Plot]</label>
                     <visible>!String.IsEmpty(VideoPlayer.Plot)</visible>
                 </control>
