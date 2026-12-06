@@ -880,3 +880,43 @@ msgstr ""
 msgctxt "#32693"
 msgid "Hides movies still in theaters or not out yet. Ones you saved wait in Coming Soon."
 msgstr ""
+
+msgctxt "#32694"
+msgid "My List"
+msgstr ""
+
+msgctxt "#32695"
+msgid "Now ready to watch: %s"
+msgstr ""
+
+msgctxt "#32696"
+msgid "%d movies on your list are ready to watch"
+msgstr ""
+
+msgctxt "#32697"
+msgid "Can't play this yet"
+msgstr ""
+
+msgctxt "#32698"
+msgid "Nothing on this box is set up to play movies and shows yet. Ask the person who set up Kozie to check it."
+msgstr ""
+
+msgctxt "#32699"
+msgid "Send recent errors"
+msgstr ""
+
+msgctxt "#32700"
+msgid "Gives you a short code to share with whoever helps you with Kodi."
+msgstr ""
+
+msgctxt "#32701"
+msgid "Send the errors from Recent errors? Sign-ins and keys stay hidden. Anyone with the code can read them."
+msgstr ""
+
+msgctxt "#32702"
+msgid "Sent. Share this code:[CR][CR][B]%s[/B]"
+msgstr ""
+
+msgctxt "#32703"
+msgid "Couldn't send right now. Take a photo of Recent errors instead."
+msgstr ""

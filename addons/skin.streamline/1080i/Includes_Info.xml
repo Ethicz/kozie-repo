@@ -26,6 +26,8 @@
         Anything else (a library episode, another add-on's video) has none: the page then plays
         the file itself and leaves out what needs TMDb (Add to list, the rows).
     -->
+    <!-- Nothing on this box can play TMDb Helper titles (Kozie Helper playcheck.py). -->
+    <expression name="Kozie.NoPlayers">String.IsEqual(Window(Home).Property(Kozie.NoPlayers),1)</expression>
     <expression name="Kozie.Info.FromTmdb">!String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.Tmdb))</expression>
     <expression name="Kozie.Info.HasId">!String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.Id))</expression>
     <!-- Read once, as the page opens (focus on the buttons): the id the rows and buttons use. -->

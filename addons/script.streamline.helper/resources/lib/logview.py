@@ -4,6 +4,7 @@
 Kodi has no log screen of its own, so when something fails ("TMDb error") this is where to look.
 Every line passes through kodi.redact first: sign-ins, tokens and keys never reach the screen
 (or a photo of it)."""
+import json
 import os
 import re
 
@@ -71,6 +72,54 @@ def text(items):
         tag = "[COLOR FFE50914]%s[/COLOR]" % t("log_error") if level != "warning" else t("log_warning")
         rows.append("[B]%s[/B]  %s\n%s" % (when, tag, msg))
     return "\n\n".join(rows)
+
+
+PASTE = "https://paste.kodi.tv/"   # Kodi's own paste service (its log uploader uses it too)
+_PASTE_KEY = re.compile(r"^[A-Za-z0-9]{4,32}$")
+
+
+def plain(items):
+    """The errors as plain text, for sending: no Kodi formatting."""
+    return "\n\n".join("%s  %s\n%s" % (when, level.upper(), msg) for when, level, msg in items)
+
+
+def report(items):
+    import xbmc
+    head = "Kozie recent errors\nKodi %s\nKozie Helper %s\n\n" % (
+        xbmc.getInfoLabel("System.BuildVersionShort") or xbmc.getInfoLabel("System.BuildVersion"),
+        xbmc.getInfoLabel("System.AddonVersion(script.streamline.helper)"))
+    return head + plain(items)
+
+
+def upload(text, opener=None):
+    """Send text to Kodi's paste service. Returns the short code, or "" when it didn't work."""
+    import urllib.request
+    req = urllib.request.Request(PASTE + "documents", data=text.encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "text/plain; charset=utf-8",
+                                          "User-Agent": "Kozie Helper"})
+    try:
+        with (opener or urllib.request.urlopen)(req, timeout=15) as resp:
+            key = json.loads(resp.read(4096).decode("utf-8")).get("key", "")
+    except (OSError, ValueError, AttributeError):
+        return ""
+    return key if _PASTE_KEY.fullmatch(str(key)) else ""
+
+
+def send():
+    """Kozie Settings > More > Send recent errors: only what Recent errors shows, already hidden
+    of sign-ins and keys, after she says yes. Shows the short code to read out."""
+    d = xbmcgui.Dialog()
+    items = problems(_tail(LOG) or _tail(OLD))
+    if not items:
+        d.ok(t("send_title"), t("log_none"))
+        return
+    if not d.yesno(t("send_title"), t("send_ask")):
+        return
+    key = upload(report(items))
+    if key:
+        d.ok(t("send_title"), t("send_done") % ("paste.kodi.tv/" + key))
+    else:
+        d.ok(t("send_title"), t("send_failed"))
 
 
 def show():

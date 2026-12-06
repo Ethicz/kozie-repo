@@ -91,6 +91,10 @@ WATCHLIST_MOVIES = "info=sync_watchlist&tmdb_type=movie"
 NEW_AT_HOME = ("info=discover&tmdb_type=movie&with_release_type=4+%2F+5"
                "&release_date.gte=t-60&release_date.lte=t&sort_by=popularity.desc")
 COMING_LABEL = "Coming Soon on My List"
+# Home: movies from My List that became ready in the last JUST_READY_DAYS (signed in to Trakt),
+# after Continue Watching (and On now). readynotice.py also says so once per film.
+JUST_READY_DAYS = 14
+JUST_READY_LABEL = "Now Ready to Watch"
 
 
 def ready_on():
@@ -106,6 +110,21 @@ def cutoff(today=None):
     return (today - datetime.timedelta(days=READY_DAYS)).isoformat()
 
 
+def just_ready_query(day):
+    """My List movies that premiered between JUST_READY_DAYS before the cutoff and the cutoff."""
+    early = (datetime.date.fromisoformat(day) - datetime.timedelta(days=JUST_READY_DAYS)).isoformat()
+    return (WATCHLIST_MOVIES + "&filter_key=premiered&filter_value=%s&filter_operator=lt"
+            "&exclude_key=premiered&exclude_value=%s&exclude_operator=lt" % (day, early))
+
+
+def _signed_in():
+    try:
+        from . import trakt
+        return trakt.connected()
+    except (ImportError, RuntimeError, ValueError, TypeError):
+        return False
+
+
 def _query(row):
     base = traktlists._base(str(row.get("path", "")))
     return base.split("?", 1)[1] if base.startswith(traktlists.TMDBH + "?") else ""
@@ -119,7 +138,7 @@ def _with(row, path, label=None):
     return out
 
 
-def ready_only(rows, page, day):
+def ready_only(rows, page, day, signed_in=False):
     """The rows as they reach the skin while "Only movies you can watch now" is on (day: the
     cutoff date, cutoff()). Row files are never changed, so turning it off brings back what was
     there."""
@@ -143,7 +162,15 @@ def ready_only(rows, page, day):
             out.append(row)
     if coming is not None:
         out.append(coming)
+    if page == "Home" and signed_in and out:
+        at = 2 if len(out) > 1 and _base_of(out[1]) == LIVE_PATH else 1
+        out.insert(at, {"label": JUST_READY_LABEL, "widget_style": "Poster",
+                        "path": traktlists.TMDBH + "?" + just_ready_query(day) + traktlists.RELOAD})
     return out
+
+
+def _base_of(row):
+    return traktlists._base(str(row.get("path", "")))
 
 
 LIVE_PATH = "pvr://channels/tv/*"   # pvrlive.LIVE_PATH (kept here so this module stays light)
@@ -277,10 +304,11 @@ def publish_all(force=False):
     ensure_files()
     changed = False
     ready, day = ready_on(), cutoff()
+    signed_in = ready and _signed_in()
     for page, filename in PAGES:
         rows = _load(filename)
         if ready:
-            rows = ready_only(rows, page, day)
+            rows = ready_only(rows, page, day, signed_in)
         for suffix, value in slots(rows):
             changed = kodi.set_skin_string("Kozie.%s.%s" % (page, suffix), value, force) or changed
     if changed:

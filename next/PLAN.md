@@ -615,6 +615,19 @@ stay as they are; homerows.ready_only swaps rows as they are published:
   in its Trakt lists), and the service republishes when the day changes.
 Checked on the test Kodi: every swapped row returns films; ones still in theaters are gone.
 
+## Kozie Helper 2.7.0 and Kozie 2.5.1 (6 Dec 2026)
+
+Jimmy picked the next three ("you decide"):
+- Now Ready to Watch: a Home row (after Continue Watching and On now) of My List movies that
+  became ready in the last 14 days, signed in to Trakt only; readynotice.py says so once per film
+  (never during a video), remembering what it said in ready_seen.json.
+- Plain-English play errors: playcheck.py sets Kozie.NoPlayers when nothing can play (no player
+  file whose add-ons are enabled, no library content; UPnP, trailers and YouTube don't count).
+  The title page checks on open; Play then says "Can't play this yet" instead of TMDb Helper's
+  error. Player files are only read.
+- Send recent errors: Kozie Settings > More. Only what Recent errors shows (redacted), after a
+  yes, to Kodi's own paste service; shows the short code. Checked on the test Kodi end to end.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

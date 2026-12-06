@@ -29,6 +29,8 @@
     <onload>SetProperty(Kozie.Info.Page.Seasons,$INFO[ListItem.Property(TotalSeasons)],movieinformation)</onload>
     <onload>SetProperty(Kozie.Info.Page.Percent,$INFO[ListItem.PercentPlayed],movieinformation)</onload>
     <onload>SetProperty(Kozie.Info.Page.File,$ESCINFO[ListItem.FileNameAndPath],movieinformation)</onload>
+    <!-- Can anything on this box play it? (Kozie Helper playcheck.py) -->
+    <onload>RunScript(script.streamline.helper,action=playcheck)</onload>
     <onload>SetProperty(Kozie.Info.Page.Trailer,$ESCINFO[ListItem.Trailer],movieinformation)</onload>
     <onload>SetProperty(Kozie.Info.Page.Logo,$ESCINFO[ListItem.Art(clearlogo)],movieinformation)</onload>
     <onload>SetProperty(Kozie.Info.Page.Name,$ESCVAR[Kozie.Hero.Name],movieinformation)</onload>
@@ -212,10 +214,12 @@
                 <include>Kozie.Button.Look</include>
                 <include>Kozie.Info.ButtonLift</include>
                 <onclick condition="$EXP[Kozie.Info.HasId]">SetProperty(Kozie.Return,title|$VAR[Kozie.Info.TmdbType]|$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)],home)</onclick>
-                <onclick condition="$EXP[Kozie.Info.FromTmdb] + $EXP[Kozie.Info.IsMovie]">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
-                <onclick condition="$EXP[Kozie.Info.FromTmdb] + $EXP[Kozie.Info.IsEpisode]">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode])</onclick>
-                <onclick condition="$EXP[Kozie.Info.IsShowOrSeason] + $EXP[Kozie.Info.HasId] + Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;season=$INFO[Container(70).ListItemAbsolute(0).Season]&amp;episode=$INFO[Container(70).ListItemAbsolute(0).Episode])</onclick>
-                <onclick condition="$EXP[Kozie.Info.IsShowOrSeason] + $EXP[Kozie.Info.HasId] + !Integer.IsGreater(Container(70).NumItems,0)">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;season=$VAR[Kozie.Info.SeasonNumber]&amp;episode=1)</onclick>
+                <!-- Nothing on this box can play it: say so in plain words instead of TMDb Helper's error. -->
+                <onclick condition="$EXP[Kozie.NoPlayers] + [[$EXP[Kozie.Info.FromTmdb] + [$EXP[Kozie.Info.IsMovie] | $EXP[Kozie.Info.IsEpisode]]] | [$EXP[Kozie.Info.IsShowOrSeason] + $EXP[Kozie.Info.HasId]]]">RunScript(script.streamline.helper,action=noplayers)</onclick>
+                <onclick condition="$EXP[Kozie.Info.FromTmdb] + $EXP[Kozie.Info.IsMovie] + !$EXP[Kozie.NoPlayers]">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
+                <onclick condition="$EXP[Kozie.Info.FromTmdb] + $EXP[Kozie.Info.IsEpisode] + !$EXP[Kozie.NoPlayers]">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode])</onclick>
+                <onclick condition="$EXP[Kozie.Info.IsShowOrSeason] + $EXP[Kozie.Info.HasId] + Integer.IsGreater(Container(70).NumItems,0) + !$EXP[Kozie.NoPlayers]">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;season=$INFO[Container(70).ListItemAbsolute(0).Season]&amp;episode=$INFO[Container(70).ListItemAbsolute(0).Episode])</onclick>
+                <onclick condition="$EXP[Kozie.Info.IsShowOrSeason] + $EXP[Kozie.Info.HasId] + !Integer.IsGreater(Container(70).NumItems,0) + !$EXP[Kozie.NoPlayers]">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;season=$VAR[Kozie.Info.SeasonNumber]&amp;episode=1)</onclick>
                 <!-- Not one of TMDb Helper's: Kodi plays the file itself, from where she stopped. -->
                 <onclick condition="!$EXP[Kozie.Info.IsShowOrSeason] + ![$EXP[Kozie.Info.FromTmdb] + [$EXP[Kozie.Info.IsMovie] | $EXP[Kozie.Info.IsEpisode]]]">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
                 <!-- A library show TMDb doesn't know: open its folder. -->

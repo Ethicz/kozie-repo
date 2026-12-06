@@ -30,7 +30,7 @@ import sys
 ACTIONS = ("menu", "settings", "wizard", "traktlists", "trakt", "bigtext", "contrast", "motion",
            "export", "import", "traktlists_reapply", "rows",
            "subs_size_next", "title", "season", "tracks", "addtolist", "views", "settle",
-           "otherlists", "mylist", "updates")
+           "otherlists", "mylist", "updates", "playcheck", "noplayers")
 MODES = ("toggle", "on", "off")
 
 
@@ -56,6 +56,12 @@ def main(argv=None):
     if action == "rows":
         from resources.lib import rows
         return rows.run()
+    if action == "playcheck":
+        from resources.lib import playcheck
+        return playcheck.publish()
+    if action == "noplayers":
+        from resources.lib import playcheck
+        return playcheck.explain()
     if action in ("menu", "settings"):
         from resources.lib import menu
         return menu.show()
