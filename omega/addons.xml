@@ -41,7 +41,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="2.1.0" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="2.2.0" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -78,12 +78,12 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" version="2.1.1" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.2.0" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
         <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
-        <import addon="script.streamline.helper" version="2.1.0"/>
+        <import addon="script.streamline.helper" version="2.2.0"/>
         <import addon="script.kozie.backup" version="1.0.0"/>
         <import addon="service.upnext" version="1.4.1"/>
     </requires>
@@ -96,7 +96,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.1.1: chapters on streamed videos show their numbers instead of empty boxes, and the chapter strip opens with a chapter selected. Kozie 2.1.0: pop-ups fit what is in them, no more empty buttons, loading and empty messages, Resume and Start over, Stop goes back to the title, Find subtitles, language tags under Audio and Subtitles, clearer player controls, a 5-step setup, Check for updates that says what happened, and the Kodi screens Kozie was missing.</news>
+        <news>Kozie 2.2.0 "Lights down": a cinematic finish on the same layout. Graded full-screen backdrops, a darker theatre palette, cinema type for titles, outlined age badges, cards that lift with a soft shadow, poster-style title pages, round player controls, a letterboxed pause screen, a title card when a video starts, and calmer motion (Reduce motion turns it off). Smoother too: Home and title pages draw far less.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
