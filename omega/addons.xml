@@ -41,7 +41,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="2.7.0" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="2.7.1" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -60,17 +60,18 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.kozie.backup" name="Kozie Backup" version="1.0.3" provider-name="Pixel Slasher">
+<addon id="script.kozie.backup" name="Kozie Backup" version="1.1.0" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
 	<extension point="xbmc.python.script" library="default.py">
 		<provides>executable</provides>
 	</extension>
+	<extension point="xbmc.service" library="service.py"/>
 	<extension point="xbmc.addon.metadata">
 		<platform>all</platform>
 		<summary lang="en_GB">Save and restore your Kozie setup: TMDb Helper, Kozie Helper, subtitles and more</summary>
-		<description lang="en_GB">Saves the settings of Kozie and the add-ons it works with (TMDb Helper and its players, Kozie Helper and your Home rows, Up Next, a4kSubtitles, Skin Variables, and POV or Seren if you use them) plus Kodi's subtitle and language settings and your favorites, into one file you can keep or move to another device. Sign-ins and API keys are left out unless you choose to include them. Restoring checks the file first, saves what you have now so you can undo, and never writes outside these add-ons' settings. Sends nothing anywhere.</description>
+		<description lang="en_GB">Saves the settings of Kozie and the add-ons it works with (TMDb Helper and its players, Kozie Helper and your Home rows, Up Next, a4kSubtitles, Skin Variables, and POV or Seren if you use them) plus Kodi's subtitle and language settings and your favorites, into one file you can keep or move to another device. Sign-ins and API keys are left out unless you choose to include them. Restoring checks the file first, saves what you have now so you can undo, and never writes outside these add-ons' settings. New profiles: the main profile keeps a copy of its setup on this device (sign-ins included, except Trakt, so each person keeps their own) that a new profile is offered once, the first time it opens. Sends nothing anywhere.</description>
 		<license>GPL-2.0-or-later</license>
 		<source>https://github.com/Ethicz/kozie-repo</source>
 		<assets>
