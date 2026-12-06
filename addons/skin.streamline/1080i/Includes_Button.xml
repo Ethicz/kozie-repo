@@ -64,6 +64,70 @@
         <aligny>center</aligny>
     </include>
     <!--
+        2.2: Kozie.Button.Outline: a secondary action on the cinema screens (Trailer, My List,
+        Start over, Manage profiles). Clear at rest with a thin rim (outline.png in Kozie.Ghost) so
+        the picture shows through and only the main action is a solid button; solid white with
+        dark words under focus, like every button. Goes inside a <control type="button">.
+    -->
+    <include name="Kozie.Button.Outline">
+        <texturenofocus border="Kozie.Outline.Slice" colordiffuse="Kozie.Ghost">kozie/outline.png</texturenofocus>
+        <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texturefocus>
+        <font>Kozie.Button</font>
+        <textcolor>Kozie.Text</textcolor>
+        <focusedcolor>Kozie.Ground</focusedcolor>
+        <disabledcolor>Kozie.TextFaint</disabledcolor>
+        <pulseonselect>false</pulseonselect>
+        <align>center</align>
+        <aligny>center</aligny>
+    </include>
+    <!--
+        2.2: Kozie.Button.Round: the player's round buttons (Kozie.Round.Size square). A thin ring
+        at rest, a solid white disc with a dark symbol under focus. The control's label is the
+        symbol (an icon font character).
+    -->
+    <include name="Kozie.Button.Round">
+        <width>Kozie.Round.Size</width>
+        <height>Kozie.Round.Size</height>
+        <texturenofocus colordiffuse="Kozie.Ghost">kozie/round-outline.png</texturenofocus>
+        <texturefocus colordiffuse="Kozie.Text">kozie/round.png</texturefocus>
+        <font>Kozie.Icon</font>
+        <textcolor>Kozie.Text</textcolor>
+        <focusedcolor>Kozie.Ground</focusedcolor>
+        <disabledcolor>Kozie.TextFaint</disabledcolor>
+        <pulseonselect>false</pulseonselect>
+        <align>center</align>
+        <aligny>center</aligny>
+    </include>
+    <!--
+        2.2: Kozie.Badge: a short word in a thin outlined box, as wide as the word (the age rating
+        in the details line: "PG-13", "TV-MA"). A switched-off button, so it sizes itself to its
+        words and can never take focus. Put it in a horizontal grouplist; hide it when empty.
+          label    the words
+          visible  when it shows (pass the label's own !String.IsEmpty(...) condition)
+    -->
+    <include name="Kozie.Badge">
+        <param name="label"/>
+        <param name="visible">true</param>
+        <definition>
+            <control type="button">
+                <include>Kozie.Badge.Size</include>
+                <height>Kozie.Badge.H</height>
+                <enable>false</enable>
+                <label>$PARAM[label]</label>
+                <texturenofocus border="Kozie.Badge.Slice" colordiffuse="Kozie.Ghost">kozie/badge.png</texturenofocus>
+                <texturefocus border="Kozie.Badge.Slice" colordiffuse="Kozie.Ghost">kozie/badge.png</texturefocus>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <disabledcolor>Kozie.TextDim</disabledcolor>
+                <textoffsetx>Kozie.Badge.Pad</textoffsetx>
+                <align>center</align>
+                <aligny>center</aligny>
+                <visible>$PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!--
         Kozie.Row.Look: a button that is one row of a menu (the options menu, the power menu). No
         tile at rest, just its words, dimmed; solid white with dark words under focus, like every
         row in a list (Kozie.Item). Goes inside a <control type="button">; the control sets its size.
@@ -427,26 +491,28 @@
     <!--
         Kozie.Modal.Scrim: the page behind a centred list dims, as under the yes/no pop-up. Goes
         just before Kozie.TapToClose.
-        Kozie.Modal.Motion: the centred list fades in and grows slightly into place.
+        Kozie.Modal.Motion: the centred list fades in and grows slightly into place (from 96%).
     -->
     <include name="Kozie.Modal.Scrim">
         <control type="image">
             <width>Kozie.Screen.W</width>
             <height>Kozie.Screen.H</height>
             <texture colordiffuse="Kozie.ModalScrim">kozie/white.png</texture>
+            <!-- The dim arrives a beat softer than the panel. -->
+            <animation effect="fade" time="Kozie.Time.Move" tween="sine" easing="out">WindowOpen</animation>
         </control>
     </include>
     <include name="Kozie.Modal.Motion">
-        <animation type="WindowOpen" condition="!Skin.HasSetting(Kozie.ReduceMotion)">
+        <animation type="WindowOpen" condition="$EXP[Kozie.Motion]">
             <effect type="fade" start="0" end="100" time="Kozie.Time.Quick"/>
-            <effect type="zoom" start="94" end="100" center="auto" time="Kozie.Time.Move" tween="cubic" easing="out"/>
+            <effect type="zoom" start="Kozie.Motion.ModalFrom" end="100" center="auto" time="Kozie.Time.Move" tween="cubic" easing="out"/>
         </animation>
-        <animation type="WindowClose" condition="!Skin.HasSetting(Kozie.ReduceMotion)">
+        <animation type="WindowClose" condition="$EXP[Kozie.Motion]">
             <effect type="fade" start="100" end="0" time="Kozie.Time.Quick"/>
-            <effect type="zoom" start="100" end="96" center="auto" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
+            <effect type="zoom" start="100" end="Kozie.Motion.ModalTo" center="auto" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
         </animation>
-        <animation effect="fade" time="Kozie.Time.Quick" condition="Skin.HasSetting(Kozie.ReduceMotion)">WindowOpen</animation>
-        <animation effect="fade" time="Kozie.Time.Quick" condition="Skin.HasSetting(Kozie.ReduceMotion)">WindowClose</animation>
+        <animation effect="fade" time="Kozie.Time.Quick" condition="!$EXP[Kozie.Motion]">WindowOpen</animation>
+        <animation effect="fade" time="Kozie.Time.Quick" condition="!$EXP[Kozie.Motion]">WindowClose</animation>
     </include>
 
     <!--
@@ -465,19 +531,21 @@
     </include>
 
     <!--
-        Kozie.Sheet.Motion: a floating panel slides in from the right as it opens and back out as it closes.
+        Kozie.Sheet.Motion: a floating panel rises into place as it opens and sinks a little as it closes.
         Goes at the top of a window, beside its other window-level tags.
     -->
     <include name="Kozie.Sheet.Motion">
-        <animation type="WindowOpen" condition="!Skin.HasSetting(Kozie.ReduceMotion)">
-            <effect type="slide" start="Kozie.Sheet.W,0" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out"/>
+        <animation type="WindowOpen" condition="$EXP[Kozie.Motion]">
+            <effect type="fade" start="0" end="100" time="Kozie.Time.Quick"/>
+            <effect type="slide" start="0,Kozie.Motion.SheetRise" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out"/>
         </animation>
-        <animation type="WindowClose" condition="!Skin.HasSetting(Kozie.ReduceMotion)">
-            <effect type="slide" start="0,0" end="Kozie.Sheet.W,0" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
+        <animation type="WindowClose" condition="$EXP[Kozie.Motion]">
+            <effect type="fade" start="100" end="0" time="Kozie.Time.Quick"/>
+            <effect type="slide" start="0,0" end="0,Kozie.Motion.SheetSink" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
         </animation>
-        <!-- Reduce motion (Kozie Settings > Look): the sheet fades in place instead of sliding. -->
-        <animation effect="fade" time="Kozie.Time.Quick" condition="Skin.HasSetting(Kozie.ReduceMotion)">WindowOpen</animation>
-        <animation effect="fade" time="Kozie.Time.Quick" condition="Skin.HasSetting(Kozie.ReduceMotion)">WindowClose</animation>
+        <!-- Reduce motion (Kozie Settings > Look): the sheet fades in place instead of rising. -->
+        <animation effect="fade" time="Kozie.Time.Quick" condition="!$EXP[Kozie.Motion]">WindowOpen</animation>
+        <animation effect="fade" time="Kozie.Time.Quick" condition="!$EXP[Kozie.Motion]">WindowClose</animation>
     </include>
 
     <!--

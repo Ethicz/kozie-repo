@@ -28,7 +28,8 @@ def _opts(section, a4k=False):
             mock.patch.object(subtitles, "a4k_installed", return_value=a4k), \
             mock.patch("resources.lib.appearance.big_text_on", return_value=False), \
             mock.patch("resources.lib.appearance.high_contrast_on", return_value=False), \
-            mock.patch("resources.lib.appearance.reduce_motion_on", return_value=False):
+            mock.patch("resources.lib.appearance.reduce_motion_on", return_value=False), \
+            mock.patch("resources.lib.appearance.cinematic_motion_on", return_value=False):
         with mock.patch.object(hub, "_version", return_value="2.1.0"):
             return hub.options(section)
 
@@ -57,6 +58,7 @@ class HubTests(unittest.TestCase):
     def test_switches_are_marked_by_a_property_not_words(self):
         look = {o["key"]: o for o in _opts("look")}
         self.assertEqual(look["motion"]["switch"], "off")
+        self.assertEqual(look["cinematic"]["switch"], "off")   # 2.2: Slow picture motion, off by default
         self.assertEqual(look["subsize"]["switch"], "")
         self.assertNotIn("sublines", look)   # removed: Kozie keeps 42 characters
 

@@ -34,7 +34,12 @@
                    name another param (Kodi leaves it unread), hence the name built here.
           last     highest row id on the page. Rows use consecutive ids from 5101; a row fades
                    out while a later row (an id above its own, up to last) has focus, so the
-                   focused row always reads as the top of the page.
+                   focused row always reads as the top of the page. It fades at the column's own
+                   scroll pace (Kozie.Time.Move), so the top of the page never pops.
+          remember, track  Home property that keeps the focused row's id, and true to keep it
+                   (Kozie.Slot: one per page), so rows above it stay hidden while the menu or a
+                   pop-up has focus. Other rows (the title page, Search) keep nothing, so the rule
+                   never hides them.
         The row hides itself once it has loaded with nothing in it.
         Kozie.Rows.Retry changes once, soon after start (see Home.xml), which makes every
         row ask TMDb Helper again.
@@ -56,16 +61,18 @@
         <param name="back">SetFocus(9000)</param>
         <param name="drop">Kozie.Rows.Reach</param>
         <param name="fit">ListH</param>
+        <param name="remember">Kozie.Rows.LastRow.None</param>
+        <param name="track">false</param>
         <definition>
             <control type="label" id="$PARAM[id]0">
                 <top>Kozie.Rows.Reach</top>
                 <width>Kozie.Rows.W</width>
                 <height>Kozie.Row.LabelH</height>
                 <aligny>top</aligny>
-                <font>Kozie.Title</font>
+                <font>Kozie.RowTitle</font>
                 <textcolor>Kozie.Text</textcolor>
                 <label>$PARAM[label]</label>
-                <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="[Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])] | [Control.HasFocus(9000) + Integer.IsGreater(Window.Property(Kozie.Rows.LastRow),$PARAM[id])]">Conditional</animation>
+                <animation effect="fade" start="100" end="0" time="Kozie.Time.Move" tween="sine" easing="out" condition="[Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])] | [[Control.HasFocus(9000) | System.HasActiveModalDialog | System.HasVisibleModalDialog] + Integer.IsGreater(Window(Home).Property($PARAM[remember]),$PARAM[id])]">Conditional</animation>
                 <visible>$PARAM[keep] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
                 <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="$PARAM[keep] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating">Conditional</animation>
             </control>
@@ -74,20 +81,23 @@
                 <width>Kozie.Rows.W</width>
                 <height>Kozie.Card.$PARAM[card].$PARAM[fit]</height>
                 <orientation>horizontal</orientation>
+                <!-- One screen of cards ahead is already loading, so a quick scroll never pops. -->
+                <preloaditems>1</preloaditems>
                 <visible>$PARAM[keep] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
                 <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="$PARAM[keep] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating">Conditional</animation>
                 <onleft>$PARAM[left]</onleft>
                 <onback>$PARAM[back]</onback>
+                <!-- Which row she is on, so rows above it stay hidden while the menu or a pop-up
+                     has focus (then Kodi's current control is the menu's or the pop-up's). -->
+                <onfocus condition="$PARAM[track]">SetProperty($PARAM[remember],$PARAM[id],Home)</onfocus>
                 <!-- Leaving the row (for the menu, say): remember its card, so the page's big
                      picture can keep showing it while the menu is open (Kozie.Hero). -->
-                <!-- and which row it was, so rows above it stay hidden while the menu is open. -->
-                <onunfocus>SetProperty(Kozie.Rows.LastRow,$PARAM[id])</onunfocus>
                 <onunfocus>SetProperty(Kozie.Hero.Last.Fanart,$ESCINFO[Container($PARAM[id]).ListItem.Art(fanart)],Home)</onunfocus>
                 <onunfocus>SetProperty(Kozie.Hero.Last.Logo,$ESCINFO[Container($PARAM[id]).ListItem.Art(clearlogo)],Home)</onunfocus>
                 <onunfocus>SetProperty(Kozie.Hero.Last.Title,$ESCINFO[Container($PARAM[id]).ListItem.Title],Home)</onunfocus>
                 <onunfocus>SetProperty(Kozie.Hero.Last.Plot,$ESCINFO[Container($PARAM[id]).ListItem.Plot],Home)</onunfocus>
                 <include>Kozie.Scroll</include>
-                <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="[Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])] | [Control.HasFocus(9000) + Integer.IsGreater(Window.Property(Kozie.Rows.LastRow),$PARAM[id])]">Conditional</animation>
+                <animation effect="fade" start="100" end="0" time="Kozie.Time.Move" tween="sine" easing="out" condition="[Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])] | [[Control.HasFocus(9000) | System.HasActiveModalDialog | System.HasVisibleModalDialog] + Integer.IsGreater(Window(Home).Property($PARAM[remember]),$PARAM[id])]">Conditional</animation>
                 <itemlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].H">
                     <include content="Kozie.Card">
                         <param name="card" value="$PARAM[card]"/>
@@ -137,6 +147,8 @@
                 <param name="tail" value=""/>
                 <param name="drop" value="Kozie.Rows.PageDrop"/>
                 <param name="fit" value="PageListH"/>
+                <param name="remember" value="Kozie.Rows.LastRow.$PARAM[page]"/>
+                <param name="track" value="true"/>
                 <param name="keep" value="[!String.IsEmpty(Skin.String(Kozie.$PARAM[page].$PARAM[n].Poster)) + !String.IsEmpty(Window(Home).Property(Kozie.Rows.Wake))]"/>
             </include>
             <include content="Kozie.Row">
@@ -146,6 +158,8 @@
                 <param name="tail" value=""/>
                 <param name="drop" value="Kozie.Rows.PageDrop"/>
                 <param name="fit" value="PageListH"/>
+                <param name="remember" value="Kozie.Rows.LastRow.$PARAM[page]"/>
+                <param name="track" value="true"/>
                 <param name="keep" value="[!String.IsEmpty(Skin.String(Kozie.$PARAM[page].$PARAM[n].Wide)) + !String.IsEmpty(Window(Home).Property(Kozie.Rows.Wake))]"/>
                 <param name="card" value="Wide"/>
                 <param name="play" value="String.IsEqual(Skin.String(Kozie.$PARAM[page].$PARAM[n].Plays),true)"/>
@@ -157,6 +171,8 @@
                 <param name="tail" value=""/>
                 <param name="drop" value="Kozie.Rows.PageDrop"/>
                 <param name="fit" value="PageListH"/>
+                <param name="remember" value="Kozie.Rows.LastRow.$PARAM[page]"/>
+                <param name="track" value="true"/>
                 <param name="keep" value="[!String.IsEmpty(Skin.String(Kozie.$PARAM[page].$PARAM[n].Tile)) + !String.IsEmpty(Window(Home).Property(Kozie.Rows.Wake))]"/>
                 <param name="card" value="Tile"/>
                 <param name="caption" value="true"/>

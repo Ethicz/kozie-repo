@@ -8,7 +8,8 @@
                    has focus", since Kodi draws the selected card even in a list without it
           caption  true to print the title over the picture (genre tiles, which have no other)
           names    true to print the name and, under it, the character (cast photos)
-        A watched title carries a tick in the top-right corner. Cards print no titles of their
+        The focused card lifts: it grows to Kozie.Card.Lift (off with Reduce motion) over a soft
+        shadow, and its white ring fades in. A watched title carries a tick in the top-right corner. Cards print no titles of their
         own: the focused card's title is in the hero, under the logo (Kozie.Hero).
     -->
     <include name="Kozie.Card">
@@ -18,6 +19,21 @@
         <param name="caption">false</param>
         <param name="names">false</param>
         <definition>
+            <!-- A soft shadow under the focused card, so it lifts off the page. -->
+            <control type="image">
+                <left>Kozie.Card.ShadowLeft</left>
+                <top>Kozie.Card.ShadowTop</top>
+                <width>Kozie.Card.$PARAM[card].ShadowW</width>
+                <height>Kozie.Card.$PARAM[card].ShadowH</height>
+                <texture border="Kozie.Shadow.Slice" colordiffuse="Kozie.Glow">kozie/shadow.png</texture>
+                <visible>$PARAM[focused]</visible>
+                <animation effect="fade" start="0" end="100" time="Kozie.Time.Quick" tween="sine" easing="out">Visible</animation>
+            </control>
+            <!-- The card itself. The focused one grows a little (off with Reduce motion). -->
+            <control type="group">
+                <width>Kozie.Card.$PARAM[card].W</width>
+                <height>Kozie.Card.$PARAM[card].H</height>
+                <animation effect="zoom" start="100" end="Kozie.Card.Lift" center="auto" time="Kozie.Time.Quick" tween="sine" easing="out" condition="$PARAM[focused] + $EXP[Kozie.Motion]">Conditional</animation>
             <!-- Shown until the picture loads, and for titles that have none. -->
             <control type="image">
                 <width>Kozie.Card.$PARAM[card].W</width>
@@ -147,6 +163,7 @@
                     <label>&#xf00c;</label>
                 </control>
             </control>
+            </control>
             <control type="group">
                 <visible>$PARAM[names]</visible>
                 <control type="label">
@@ -168,11 +185,14 @@
                     <label>$INFO[ListItem.Label2]</label>
                 </control>
             </control>
+            <!-- The white ring, growing with the card. -->
             <control type="image">
                 <width>Kozie.Card.$PARAM[card].W</width>
                 <height>Kozie.Card.$PARAM[card].H</height>
                 <texture border="Kozie.Ring.Slice" colordiffuse="Kozie.Text">kozie/ring.png</texture>
                 <visible>$PARAM[focused]</visible>
+                <animation effect="fade" start="0" end="100" time="Kozie.Time.Quick" tween="sine" easing="out">Visible</animation>
+                <animation effect="zoom" start="100" end="Kozie.Card.Lift" center="auto" time="Kozie.Time.Quick" tween="sine" easing="out" condition="$PARAM[focused] + $EXP[Kozie.Motion]">Conditional</animation>
             </control>
         </definition>
     </include>

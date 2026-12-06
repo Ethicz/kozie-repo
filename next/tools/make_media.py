@@ -18,7 +18,8 @@ ICON_FONT = Path(__file__).resolve().parents[2] / "addons" / "skin.streamline" /
 NOTE_ICONS = {"DefaultIconInfo.png": ("\uf05a", (255, 255, 255)),
               "DefaultIconWarning.png": ("\uf071", (255, 255, 255)),
               "DefaultIconError.png": ("\uf057", (230, 46, 66))}   # Kozie red, the one accent
-RADIUS = 10         # tiles: cards, buttons, rows, px at 1080p
+RADIUS = 10         # tiles: buttons, rows, panels, px at 1080p
+CARD_RADIUS = 6     # pictures: cards, stills, cast, profiles (2.2: tighter, more like film frames)
 SHEET = 24          # floating panels: dialogs, sheets, the keyboard, the open side menu
 EDGE = 2            # a panel's or card's thin border
 RING = 4            # focus ring thickness
@@ -40,7 +41,7 @@ def rounded(size, radius, outline=0):
     d = ImageDraw.Draw(big)
     box = (0, 0, w * SCALE - 1, h * SCALE - 1)
     if outline:
-        d.rounded_rectangle(box, radius * SCALE, outline=255, width=outline * SCALE)
+        d.rounded_rectangle(box, radius * SCALE, outline=255, width=int(round(outline * SCALE)))
     else:
         d.rounded_rectangle(box, radius * SCALE, fill=255)
     alpha = big.resize(size, Image.LANCZOS)
@@ -184,20 +185,161 @@ def glyph(char, colour, size=64):
     return img.resize((size, size), Image.LANCZOS)
 
 
-def gradient(size, horizontal):
-    """White fading from opaque to clear: left-to-right, or bottom-to-top."""
+# ---- 2.2 "Lights down": the grade, framing and depth -------------------------------------------
+# Every soft fade gets a 4x4 ordered (Bayer) dither of +-1 step in its alpha, so dark scenes on a
+# TV show a smooth fall instead of bands. Invisible as texture; no cost when drawn.
+BAYER = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))
+
+
+def dithered(alpha, x, y):
+    """alpha (0-255, float) nudged by the Bayer cell at x, y, by up to one step either way."""
+    nudge = (BAYER[y % 4][x % 4] + 0.5) / 16 - 0.5     # -0.47 .. 0.47
+    return max(0, min(255, int(round(alpha + nudge * 2))))
+
+
+def smoothstep(e0, e1, x):
+    t = max(0.0, min(1.0, (x - e0) / (e1 - e0)))
+    return t * t * (3 - 2 * t)
+
+
+def curve(points, t):
+    """Alpha at t (0-1) along (t, alpha) points: a monotone cubic through them (Fritsch-Carlson),
+    so the fall has no flat steps or kinks a TV would show as bands."""
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    if t <= xs[0]:
+        return ys[0]
+    if t >= xs[-1]:
+        return ys[-1]
+    n = len(xs)
+    d = [(ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) for i in range(n - 1)]
+    m = [d[0]] + [0.0 if d[i - 1] * d[i] <= 0 else (d[i - 1] + d[i]) / 2 for i in range(1, n - 1)] + [d[-1]]
+    for i in range(n - 1):
+        if d[i] == 0:
+            m[i] = m[i + 1] = 0.0
+            continue
+        a, b = m[i] / d[i], m[i + 1] / d[i]
+        if a * a + b * b > 9:
+            k = 3 / math.sqrt(a * a + b * b)
+            m[i], m[i + 1] = k * a * d[i], k * b * d[i]
+    i = next(i for i in range(n - 1) if t <= xs[i + 1])
+    h = xs[i + 1] - xs[i]
+    u = (t - xs[i]) / h
+    h00, h10 = 2 * u ** 3 - 3 * u ** 2 + 1, u ** 3 - 2 * u ** 2 + u
+    h01, h11 = -2 * u ** 3 + 3 * u ** 2, u ** 3 - u ** 2
+    return h00 * ys[i] + h10 * h * m[i] + h01 * ys[i + 1] + h11 * h * m[i + 1]
+
+
+# The hero's left fade (2.2, measured): coverage stays high under the text block and falls away
+# past it, so words read on bright pictures (dim text 5.8:1 at the end of the plot at worst) and
+# the right of the picture is brighter than before. t is the share of Kozie.Hero.FadeW (1440).
+LEFT_FADE = ((0.0, 255), (0.30, 248), (0.50, 224), (0.667, 196), (0.75, 150), (0.85, 72),
+             (0.95, 14), (1.0, 0))
+
+
+def white_alpha(size, alpha_at):
+    """A white picture whose alpha is alpha_at(x, y), dithered."""
     w, h = size
-    steps = w if horizontal else h
     img = Image.new("RGBA", size, (255, 255, 255, 0))
     px = img.load()
-    for i in range(steps):
-        t = i / (steps - 1)
-        a = round(255 * (1 - t) ** 1.6)   # eased, so the fade has no visible edge
-        for j in range(h if horizontal else w):
-            if horizontal:
-                px[i, j] = (255, 255, 255, a)
-            else:
-                px[j, h - 1 - i] = (255, 255, 255, a)
+    for y in range(h):
+        for x in range(w):
+            px[x, y] = (255, 255, 255, dithered(alpha_at(x, y), x, y))
+    return img
+
+
+def fade_left():
+    w, h = 256, 8
+    return white_alpha((w, h), lambda x, y: curve(LEFT_FADE, x / (w - 1)))
+
+
+def fade_bottom():
+    """Bottom-to-top fade, as before (it already reaches solid at the foot), now dithered."""
+    w, h = 8, 256
+    return white_alpha((w, h), lambda x, y: 255 * (1 - (h - 1 - y) / (h - 1)) ** 1.6)
+
+
+def fade_top():
+    """Top edge falloff: solid at the top easing out (cubic) to clear; frames the picture like a
+    letterbox edge and seats logos. Drawn Kozie.TopFall.H tall, tinted Kozie.TopFall."""
+    w, h = 8, 256
+    return white_alpha((w, h), lambda x, y: 255 * (1 - y / (h - 1)) ** 3)
+
+
+def fade_band():
+    """One soft band (Kozie.Rows.Edge in 2.2): solid at the top easing to clear, tinted the
+    ground, instead of drawing the page's art again through a mask."""
+    w, h = 8, 256
+    return white_alpha((w, h), lambda x, y: 255 * (1 - y / (h - 1)) ** 1.4)
+
+
+def vignette_alpha(nx, ny, inner=0.62):
+    """0 inside an ellipse of radius inner (screen corners are 1), smoothstep to 1 at the corners."""
+    r = math.hypot(nx, ny) / math.sqrt(2)
+    return smoothstep(inner, 1.0, r)
+
+
+def vignette():
+    """Corner falloff, 64x36, stretched to the screen (bilinear hides the size), Kozie.Vignette."""
+    w, h = 64, 36
+    return white_alpha((w, h), lambda x, y: 255 * vignette_alpha(2 * x / (w - 1) - 1, 2 * y / (h - 1) - 1))
+
+
+def spotlight():
+    """A soft pool of light for "Who's watching?": clear in the middle, darkening outwards. Drawn
+    over a tile colour in the ground colour, it leaves a lit centre in a dark room."""
+    w, h = 64, 36
+    return white_alpha((w, h), lambda x, y: 255 * vignette_alpha(2 * x / (w - 1) - 1, 2 * y / (h - 1) - 1, 0.2))
+
+
+def argb(name):
+    r, g, b, a = palette(name)[0]
+    return (r, g, b, a / 255)
+
+
+def grade():
+    """The hero's whole grade in one picture (960x540, stretched to the screen): the light dim,
+    the left fade, the bottom fade to the ground, the top falloff and the corner vignette, in
+    that order, baked with their own colours. One full-screen layer instead of five; the skin
+    draws it untinted over the backdrop. Keep in step with Kozie.Hero.FadeW/FadeTop/FadeH and
+    Kozie.TopFall.H (1080p values, halved here)."""
+    W, H, S = 960, 540, 0.5
+    fade_w, fade_top_y, top_h = 1440 * S, 480 * S, 220 * S
+    dim, shade, ground, topfall, vig = (argb(n) for n in ("Dim", "Shade", "Ground", "TopFall", "Vignette"))
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(H):
+        bottom = 0.0 if y < fade_top_y else (min(1.0, (y - fade_top_y) / (H - fade_top_y))) ** 1.6
+        top = (1 - y / top_h) ** 3 if y < top_h else 0.0
+        ny = 2 * y / (H - 1) - 1
+        for x in range(W):
+            left = curve(LEFT_FADE, x / fade_w) / 255 if x < fade_w else 0.0
+            layers = ((dim, 1.0), (shade, left), (ground, bottom), (topfall, top),
+                      (vig, vignette_alpha(2 * x / (W - 1) - 1, ny)))
+            a, r, g, b = 0.0, 0.0, 0.0, 0.0     # premultiplied
+            for (cr, cg, cb, ca), m in layers:
+                la = ca * m
+                if la <= 0:
+                    continue
+                r = cr * la + r * (1 - la)
+                g = cg * la + g * (1 - la)
+                b = cb * la + b * (1 - la)
+                a = la + a * (1 - la)
+            if a > 0:
+                px[x, y] = (round(r / a), round(g / a), round(b / a), dithered(a * 255, x, y))
+    return img
+
+
+def shadow():
+    """A focused card's soft shadow: a rounded block blurred about 18 px, 96x96, 9-slice
+    (Kozie.Shadow.Slice); tinted Kozie.Glow, drawn Kozie.Shadow.Pad larger than the card."""
+    from PIL import ImageFilter
+    size, inset, blur = 96, 24, 9
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((inset, inset, size - 1 - inset, size - 1 - inset),
+                                           CARD_RADIUS, fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(blur))
+    img = Image.new("RGBA", (size, size), (255, 255, 255, 0))
+    img.putalpha(mask)
     return img
 
 
@@ -214,9 +356,9 @@ def edge_mask():
     px = img.load()
     for y in range(ROWS_TOP, ROWS_TOP + ROWS_PAD):
         t = (y - ROWS_TOP) / ROWS_PAD
-        a = round(255 * (1 - t) ** 1.4)
+        a = 255 * (1 - t) ** 1.4
         for x in range(4):
-            px[x, y] = a
+            px[x, y] = dithered(a, x, y)
     out = Image.new("RGBA", img.size, (255, 255, 255, 0))
     out.putalpha(img)
     return out
@@ -226,9 +368,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     Image.new("RGBA", (16, 16), (255, 255, 255, 255)).save(OUT / "white.png")
     for name, size in CARDS.items():
-        rounded(size, RADIUS).save(OUT / f"mask-{name}.png")
-    # 9-slice: the skin stretches the middle and keeps the corners (border=16).
-    rounded((48, 48), RADIUS + RING, outline=RING).save(OUT / "ring.png")
+        rounded(size, CARD_RADIUS).save(OUT / f"mask-{name}.png")
+    # 9-slice: the skin stretches the middle and keeps the corners (border=16). Fits the cards.
+    rounded((48, 48), CARD_RADIUS + RING, outline=RING).save(OUT / "ring.png")
     # browse "Faces" view: a round picture and its focus ring, drawn at the size they show
     rounded((ROUND, ROUND), ROUND // 2).save(OUT / "mask-round.png")
     rounded((ROUND + 2 * RING, ROUND + 2 * RING), ROUND // 2 + RING, outline=RING).save(OUT / "ring-round.png")
@@ -252,8 +394,19 @@ def main():
     chevron("right").save(OUT / "chevron-right.png")
     for name, (char, colour) in NOTE_ICONS.items():
         glyph(char, colour).save(MEDIA / name)
-    gradient((256, 8), horizontal=True).save(OUT / "fade-left.png")
-    gradient((8, 256), horizontal=False).save(OUT / "fade-bottom.png")
+    fade_left().save(OUT / "fade-left.png")                        # the hero's directional grade
+    fade_bottom().save(OUT / "fade-bottom.png")
+    # 2.2 "Lights down"
+    fade_top().save(OUT / "fade-top.png")                          # top falloff (Kozie.TopFall)
+    fade_band().save(OUT / "fade-band.png")                        # the rows' one soft band
+    vignette().save(OUT / "vignette.png")                          # corner falloff (Kozie.Vignette)
+    spotlight().save(OUT / "spotlight.png")                        # Who's watching: a lit centre
+    grade().save(OUT / "grade.png")                                # the hero's whole grade, baked
+    shadow().save(OUT / "shadow.png")                              # a focused card's soft shadow
+    rounded((48, 48), RADIUS, outline=2).save(OUT / "outline.png")   # outline button (Kozie.Ghost)
+    rounded((48, 48), 4, outline=1.5).save(OUT / "badge.png")      # the age rating's box
+    rounded((64, 64), 32).save(OUT / "round.png")                  # a round player button, focused
+    rounded((64, 64), 32, outline=2).save(OUT / "round-outline.png")   # ... and at rest
     edge_mask().save(OUT / "edge-mask.png")                        # the rows' soft top edge
     print("wrote", sorted(p.name for p in OUT.glob("*.png")))
 

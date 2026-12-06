@@ -144,6 +144,19 @@
             </control>
             <control type="label">
                 <left>Kozie.Season.TextLeft</left>
+                <top>Kozie.Season.QuietTop</top>
+                <width>Kozie.Season.TextW</width>
+                <height>Kozie.Season.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Episode,,.  ]$INFO[ListItem.Title]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <!-- Only the episode in focus says more: its name in white, then its length and date,
+                 then its story. The others read as a quiet list of names. -->
+            <control type="label">
+                <left>Kozie.Season.TextLeft</left>
                 <top>Kozie.Season.TitleTop</top>
                 <width>Kozie.Season.TextW</width>
                 <height>Kozie.Season.TitleH</height>
@@ -151,6 +164,7 @@
                 <font>Kozie.Title</font>
                 <textcolor>Kozie.Text</textcolor>
                 <label>$INFO[ListItem.Episode,,.  ]$INFO[ListItem.Title]</label>
+                <visible>$PARAM[focused]</visible>
             </control>
             <control type="label">
                 <left>Kozie.Season.TextLeft</left>
@@ -161,6 +175,7 @@
                 <font>Kozie.Meta</font>
                 <textcolor>Kozie.TextDim</textcolor>
                 <label>$VAR[Kozie.Season.Meta]</label>
+                <visible>$PARAM[focused]</visible>
             </control>
             <control type="textbox">
                 <left>Kozie.Season.TextLeft</left>
@@ -170,6 +185,7 @@
                 <font>Kozie.Small</font>
                 <textcolor>Kozie.TextDim</textcolor>
                 <label>$INFO[ListItem.Plot]</label>
+                <visible>$PARAM[focused]</visible>
             </control>
         </definition>
     </include>
@@ -181,4 +197,10 @@
         <value condition="Integer.IsGreaterOrEqual(ListItem.Duration(mins),60)">$INFO[ListItem.Duration(h),,h]$INFO[ListItem.Duration(m), ,m]$INFO[ListItem.Premiered,  •  ]</value>
         <value>$INFO[ListItem.Duration(mins),,m]$INFO[ListItem.Premiered,  •  ]</value>
     </variable>
+
+    <!-- A title page button grows a little under focus (none with Reduce motion). -->
+    <include name="Kozie.Info.ButtonLift">
+        <animation effect="zoom" start="100" end="Kozie.Motion.ButtonLift" center="auto" time="Kozie.Time.Quick" tween="cubic" easing="out" condition="$EXP[Kozie.Motion]">Focus</animation>
+        <animation effect="zoom" start="Kozie.Motion.ButtonLift" end="100" center="auto" time="Kozie.Time.Quick" tween="cubic" easing="in" condition="$EXP[Kozie.Motion]">Unfocus</animation>
+    </include>
 </includes>

@@ -17,25 +17,21 @@
             <visible>Control.IsVisible(54) | Control.IsVisible(55)</visible>
             <include>Kozie.Hero</include>
         </control>
-        <!-- Showcase: the focused title's picture behind everything, darker on the left. -->
+        <!-- Showcase: the focused title's picture behind everything, graded like the hero. -->
         <control type="group">
             <visible>Control.IsVisible(58)</visible>
             <control type="image">
                 <width>Kozie.Screen.W</width>
                 <height>Kozie.Screen.H</height>
                 <aspectratio>scale</aspectratio>
-                <fadetime>Kozie.Time.Move</fadetime>
+                <fadetime>Kozie.Time.Scene</fadetime>
                 <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
             </control>
+            <!-- The hero's one-layer grade: darker on the left behind the names. -->
             <control type="image">
                 <width>Kozie.Screen.W</width>
                 <height>Kozie.Screen.H</height>
-                <texture colordiffuse="Kozie.Dim">kozie/white.png</texture>
-            </control>
-            <control type="image">
-                <width>Kozie.Hero.FadeW</width>
-                <height>Kozie.Screen.H</height>
-                <texture colordiffuse="Kozie.Shade">kozie/fade-left.png</texture>
+                <texture>kozie/grade.png</texture>
             </control>
             <control type="group">
                 <left>Kozie.Showcase.InfoLeft</left>
@@ -95,7 +91,7 @@
                 <width>Kozie.Grid.W</width>
                 <height>Kozie.Grid.CountH</height>
                 <font>Kozie.Meta</font>
-                <textcolor>Kozie.TextDim</textcolor>
+                <textcolor>Kozie.TextMute</textcolor>
                 <label>$INFO[Container.NumItems,, $LOCALIZE[31030]]</label>
                 <visible>Integer.IsGreater(Container.NumItems,0)</visible>
             </control>

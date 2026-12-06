@@ -7,8 +7,9 @@
           back     what Back does on the rail: Home opens the power menu, other pages go Home
           also     a condition marking one more item as the page you are on (the browse grid marks
                    Movies, TV Shows or My List by what it shows)
-        A strip of icons until it has focus; then the labels show over a soft dark fade, so the
-        page behind dims instead of being cut off (no floating panel: Jimmy, 4 Dec). It stays a
+        A column of icons until it has focus (on the picture, no strip of its own); then the labels
+        slide in over a soft dark fade, so the page behind dims instead of being cut off (no
+        floating panel: Jimmy, 4 Dec). It stays a
         strip while a pop-up is open over the page (Kozie.Rail.Open). Focus is a white tile; the page
         you are on a raised tile with a red bar on its left edge (red's one job here).
         Pages switch in place (ReplaceWindow), so Back never walks a trail of pages.
@@ -19,17 +20,13 @@
         <param name="back">ReplaceWindow(home)</param>
         <param name="also">false</param>
         <definition>
-            <!-- The strip, always there. -->
-            <control type="image">
-                <width>Kozie.Rail.W</width>
-                <height>Kozie.Screen.H</height>
-                <texture colordiffuse="Kozie.Rail">kozie/white.png</texture>
-            </control>
+            <!-- No strip of its own (2.2): the icons sit on the page's picture, where the hero's grade
+                 is darkest, and on the plain ground on pages without one. -->
             <!-- Open: the page dims a little and a dark fade runs from the strip well past the
                  labels, so titles behind it melt away instead of being sliced by an edge. -->
             <control type="group">
                 <visible>$EXP[Kozie.Rail.Open]</visible>
-                <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+                <animation effect="fade" time="Kozie.Time.Move" tween="sine" easing="out">VisibleChange</animation>
                 <control type="image">
                     <width>Kozie.Screen.W</width>
                     <height>Kozie.Screen.H</height>
@@ -133,8 +130,9 @@
         </definition>
     </include>
 
-    <!-- One rail item: a tile behind the icon (wide while the menu is open), the label beside it
-         while open, and the red bar on the page you are on. -->
+    <!-- One rail item: the icon (white on the page you are on, dim elsewhere), the red bar on the
+         page you are on; while the menu is open, a tile behind the page you are on, the white
+         focus tile, and the label beside the icon. -->
     <include name="Kozie.Rail.Item">
         <param name="current"/>
         <param name="also">false</param>
@@ -143,12 +141,6 @@
             <control type="group">
                 <left>Kozie.Rail.TileLeft</left>
                 <top>Kozie.Rail.TileTop</top>
-                <control type="image">
-                    <width>Kozie.Rail.TileW</width>
-                    <height>Kozie.Rail.TileH</height>
-                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
-                    <visible>!$EXP[Kozie.Rail.Open] + [String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
-                </control>
                 <control type="image">
                     <width>Kozie.Rail.OpenTileW</width>
                     <height>Kozie.Rail.TileH</height>
@@ -201,7 +193,9 @@
                 </control>
                 <control type="group">
                     <visible>$EXP[Kozie.Rail.Open]</visible>
-                    <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+                    <animation effect="fade" start="0" end="100" time="Kozie.Time.Move" tween="cubic" easing="out">Visible</animation>
+                    <animation effect="slide" start="Kozie.Motion.MenuIn,0" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out" condition="$EXP[Kozie.Motion]">Visible</animation>
+                    <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" tween="cubic" easing="in">Hidden</animation>
                     <control type="label">
                         <left>Kozie.Rail.LabelLeft</left>
                         <width>Kozie.Rail.LabelW</width>

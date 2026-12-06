@@ -363,6 +363,21 @@ def set_reduce_motion(on):
     return True
 
 
+CINEMATIC_MOTION = "Kozie.CinematicMotion"  # skin bool (2.2): the slow push-in on still pictures
+
+
+def cinematic_motion_on():
+    return kodi.cond("Skin.HasSetting(%s)" % CINEMATIC_MOTION)
+
+
+def set_cinematic_motion(on):
+    """Off by default; a skin bool like Reduce motion, so Kodi needs no reload."""
+    if xbmc.getSkinDir() != SKIN:
+        return False
+    kodi.set_skin_bool(CINEMATIC_MOTION, on)
+    return True
+
+
 def hide_parent_folder_item():
     """Lists opened from a row (a genre, a Trakt list) start on the first title, not on a ".." tile.
     Kodi's "Show parent folder items" is on by default; turn it off once, only if it is still on."""

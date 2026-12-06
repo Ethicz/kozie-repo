@@ -493,6 +493,26 @@ owning its own files. Reports: /home/claude/scratch/audit_{kodi,ui,ux}.md (sessi
 - Known left: first-letter profile tiles (not possible in a skin); red bar on Kodi's own settings
   categories (no hook); title-page rows anchor lower once scrolled.
 
+## Kozie 2.2.0 (5 Dec 2026): "Lights down", the cinematic pass
+
+Four designers (art direction, motion, type and colour, Kodi performance) proposed; the lead
+locked one spec (cine_spec.md in session scratch); three builders (F foundation, G Home and rows,
+H title page, player, dialogs) built it. Jimmy's rule: same structure, far more polish.
+- Theatre palette (Ground 08090C), RedText for red words, TextMute; Barlow Condensed (OFL) for
+  Marquee titles and kickers; dithered fades; one baked grade.png replaces dim and fade layers.
+- Rail without its strip; outlined age badge (Home and title page); cards radius 6 with lift,
+  ring and soft shadow; outline and round button looks; title page as a poster with one solid
+  Play; player round buttons, rising controls, letterboxed pause, start title card; dialogs
+  zoom from 96%, sheets rise; Who's watching on a spotlight.
+- Motion tokens Quick 160 / Move 300 / Scene 400 / Drift 24000; Kozie.Motion (Reduce motion)
+  and Kozie.Cinematic ("Slow picture motion" in Look, off by default).
+- Performance: Home about 7.9 to 3.1 full-screen draws while moving; title page about 15.8 to
+  4.8 (Home's hero hidden under it).
+- Fixed on the way: closing a title no longer jumps Home's focus to the first row; rows above
+  the focused one stay hidden under pop-ups and the side menu.
+- Known: Large font set clips the 2-line plots; Marquee title unseen on the rig (no logo-less
+  title came up); Continue Watching grey tiles (2.1) still waiting on a photo from Jimmy.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

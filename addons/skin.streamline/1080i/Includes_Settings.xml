@@ -162,8 +162,8 @@
                 <align>right</align>
                 <aligny>center</aligny>
                 <font>Kozie.Button</font>
-                <textcolor>Kozie.Red</textcolor>
-                <selectedcolor>Kozie.Red</selectedcolor>
+                <textcolor>Kozie.RedText</textcolor>
+                <selectedcolor>Kozie.RedText</selectedcolor>
                 <label>$INFO[ListItem.Label2,,  ›]</label>
                 <visible>String.IsEmpty(ListItem.Property(switch)) + String.IsEqual(ListItem.Property(state),warn)</visible>
             </control>

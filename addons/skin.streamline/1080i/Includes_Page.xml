@@ -57,6 +57,10 @@
     <include name="Kozie.Page.Open">
         <param name="rail">1</param>
         <definition>
+            <!-- A fresh page: no row remembered from another page's visit. -->
+            <onload>ClearProperty(Kozie.Rows.LastRow.Home,Home)</onload>
+            <onload>ClearProperty(Kozie.Rows.LastRow.Movies,Home)</onload>
+            <onload>ClearProperty(Kozie.Rows.LastRow.TV,Home)</onload>
             <onload>SetFocus(9000,$PARAM[rail],absolute)</onload>
             <onload>SetFocus(5000)</onload>
             <onload>Control.Move(5000,-99)</onload>
@@ -70,6 +74,13 @@
             <onload>AlarmClock(KozieRowsSettle,RunScript(script.streamline.helper,action=settle),00:03,silent)</onload>
             <onload condition="String.IsEmpty(Window(Home).Property(Kozie.Rows.Retry))">AlarmClock(KozieRowsRetry,SetProperty(Kozie.Rows.Retry,1,Home),00:10,silent)</onload>
         </definition>
+    </include>
+
+    <!-- Kozie.Page.Covered: goes in the group holding a rows page's hero and rows. Hidden while a
+         full-screen page sits on top, after that page's own opening fade has covered it. -->
+    <include name="Kozie.Page.Covered">
+        <visible>!Window.IsVisible(movieinformation) + !Window.IsVisible(KozieSeason.xml) + !Window.IsVisible(KozieSettings.xml)</visible>
+        <animation effect="fade" start="100" end="100" time="0" delay="Kozie.Time.Scene">Hidden</animation>
     </include>
 
     <!-- Browse grid (MyVideoNav.xml) title: what was opened, never an add-on's name. -->
@@ -145,17 +156,33 @@
         </definition>
     </include>
 
-    <!-- The rows are loading and none has anything yet. Goes on the page, after the column. -->
+    <!-- The rows are loading and none has anything yet: a title card, the K mark breathing slowly
+         in the middle of the dark screen, the words under it. Goes on the page, after the column. -->
     <include name="Kozie.Rows.Loading">
         <control type="group">
-            <left>Kozie.Page.Left</left>
-            <top>Kozie.Loading.Top</top>
             <visible>$EXP[Kozie.Rows.Loading]</visible>
-            <animation effect="fade" start="0" end="100" time="Kozie.Time.Quick" delay="Kozie.Loading.Delay">Visible</animation>
-            <animation effect="fade" time="Kozie.Time.Quick">Hidden</animation>
-            <include content="Kozie.Rows.Spinner">
-                <param name="label" value="$LOCALIZE[31514]"/>
-            </include>
+            <animation effect="fade" start="0" end="100" time="Kozie.Time.Scene" delay="Kozie.Loading.Delay">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="Kozie.Time.Move">Hidden</animation>
+            <control type="image">
+                <left>Kozie.Loading.MarkLeft</left>
+                <top>Kozie.Loading.MarkTop</top>
+                <width>Kozie.Loading.MarkSize</width>
+                <height>Kozie.Loading.MarkSize</height>
+                <aspectratio>keep</aspectratio>
+                <texture>kozie/mark.png</texture>
+                <animation effect="fade" start="100" end="45" time="Kozie.Loading.Pulse" tween="sine" easing="inout" pulse="true" condition="$EXP[Kozie.Motion]">Conditional</animation>
+            </control>
+            <control type="label">
+                <left>Kozie.Loading.WordsLeft</left>
+                <top>Kozie.Loading.WordsTop</top>
+                <width>Kozie.Loading.WordsW</width>
+                <height>Kozie.Loading.WordsH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextMute</textcolor>
+                <label>$LOCALIZE[31514]</label>
+            </control>
         </control>
     </include>
 

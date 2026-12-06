@@ -33,6 +33,9 @@
     <onload>SetProperty(Kozie.Info.Page.Logo,$ESCINFO[ListItem.Art(clearlogo)],movieinformation)</onload>
     <onload>SetProperty(Kozie.Info.Page.Name,$ESCVAR[Kozie.Hero.Name],movieinformation)</onload>
     <onload>SetProperty(Kozie.Info.Page.Meta,$ESCVAR[Kozie.Meta.Line],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Lead,$ESCVAR[Kozie.Hero.Lead],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Mpaa,$ESCINFO[ListItem.Mpaa],movieinformation)</onload>
+    <onload>SetProperty(Kozie.Info.Page.Rest,$ESCVAR[Kozie.Hero.Rest],movieinformation)</onload>
     <onload condition="String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),season) | String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),episode)">SetProperty(Kozie.Season,$INFO[ListItem.Season],movieinformation)</onload>
     <onload condition="!String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),season) + !String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),episode)">ClearProperty(Kozie.Season,movieinformation)</onload>
     <!-- A video started from here comes back here when she stops it (Kozie Helper returnto.py). -->
@@ -47,24 +50,19 @@
     <onload condition="!Integer.IsGreater(Container(5101).NumItems,0) + !Integer.IsGreater(Container(5102).NumItems,0) + !Integer.IsGreater(Container(5103).NumItems,0) + Integer.IsGreater(Container(5104).NumItems,0)">SetFocus(5104,0,absolute)</onload>
     <onload>SetFocus(9001,0,absolute)</onload>
     <!-- The same on the way out, while the rows still have their cards. -->
-    <onunload condition="Integer.IsGreater(Container(5101).NumItems,0)">SetFocus(5101,0,absolute)</onunload>
-    <onunload condition="!Integer.IsGreater(Container(5101).NumItems,0) + Integer.IsGreater(Container(5102).NumItems,0)">SetFocus(5102,0,absolute)</onunload>
-    <onunload condition="!Integer.IsGreater(Container(5101).NumItems,0) + !Integer.IsGreater(Container(5102).NumItems,0) + Integer.IsGreater(Container(5103).NumItems,0)">SetFocus(5103,0,absolute)</onunload>
-    <onunload condition="!Integer.IsGreater(Container(5101).NumItems,0) + !Integer.IsGreater(Container(5102).NumItems,0) + !Integer.IsGreater(Container(5103).NumItems,0) + Integer.IsGreater(Container(5104).NumItems,0)">SetFocus(5104,0,absolute)</onunload>
     <onload>ClearProperty(Kozie.MenuHeading,home)</onload>
     <onunload>ClearProperty(Kozie.MenuHeading,home)</onunload>
     <onload>ClearProperty(Kozie.Info.Landed,movieinformation)</onload>
     <onload>SetProperty(Kozie.Info.Wake,1,movieinformation)</onload>
     <onload>CancelAlarm(KozieInfoWake,true)</onload>
     <onload>AlarmClock(KozieInfoWake,ClearProperty(Kozie.Info.Wake,movieinformation),00:06,silent)</onload>
-    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <!-- The page arrives like a scene: a slow fade up, the picture settling (Kozie.Hero settle),
+         then the title and buttons rising, then the rows. It leaves quickly. -->
+    <animation effect="fade" time="Kozie.Time.Scene" tween="sine" easing="inout">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-        <control type="image">
-            <width>Kozie.Screen.W</width>
-            <height>Kozie.Screen.H</height>
-            <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
-        </control>
+        <!-- No ground fill of its own: Home's pages stop drawing while this is open
+             (Kozie.Page.Covered), so the picture is the first layer (one draw saved). -->
         <include content="Kozie.Hero">
             <param name="name" value="$VAR[Kozie.Info.Name]"/>
             <param name="meta" value="$VAR[Kozie.Info.Meta]"/>
@@ -72,12 +70,35 @@
             <param name="always" value="true"/>
             <param name="plotscroll" value="false"/>
             <param name="nologo" value="String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.Logo))"/>
+            <!-- Three lines of story here (Home shows two), and the arrival: the picture settles
+                 from a little closer, the words rise into place. -->
+            <param name="ploth" value="Kozie.Info.PlotH"/>
+            <param name="settle" value="true"/>
+            <param name="rise" value="true"/>
+            <!-- The age rating in its badge, as on Home, while the title (not an episode) shows. -->
+            <param name="badge" value="!String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.Mpaa)) + !Control.HasFocus(5101)"/>
+            <param name="lead" value="$INFO[Window(movieinformation).Property(Kozie.Info.Page.Lead)]"/>
+            <param name="mpaa" value="$INFO[Window(movieinformation).Property(Kozie.Info.Page.Mpaa)]"/>
+            <param name="rest" value="$INFO[Window(movieinformation).Property(Kozie.Info.Page.Rest)]"/>
         </include>
 
+        <!-- The rows: every focused row's title sits at one height (Home's geometry, set lower so
+             the first row starts a clear gap under the buttons). They arrive after the title. -->
+        <control type="group">
+        <animation type="WindowOpen" condition="$EXP[Kozie.Motion]">
+            <effect type="fade" start="0" end="100" time="Kozie.Time.Move" delay="Kozie.Time.Move"/>
+            <effect type="slide" start="0,Kozie.Motion.Rise" end="0,0" time="Kozie.Time.Move" delay="Kozie.Time.Move" tween="cubic" easing="out"/>
+        </animation>
         <include content="Kozie.Page.Column">
             <param name="up" value="9001"/>
+            <param name="top" value="Kozie.Info.RowsTop"/>
+            <param name="h" value="Kozie.Rows.PageH"/>
+            <param name="gap" value="Kozie.Rows.PageGap"/>
+            <param name="lead" value="Kozie.Rows.PageLead"/>
             <include content="Kozie.Row">
                 <param name="id" value="5101"/>
+                <param name="drop" value="Kozie.Rows.PageDrop"/>
+                <param name="fit" value="PageListH"/>
                 <param name="label" value="$VAR[Kozie.Info.SeasonLabel]"/>
                 <param name="path" value="$VAR[Kozie.Info.Episodes]"/>
                 <param name="tail" value=""/>
@@ -91,6 +112,8 @@
             </include>
             <include content="Kozie.Row">
                 <param name="id" value="5102"/>
+                <param name="drop" value="Kozie.Rows.PageDrop"/>
+                <param name="fit" value="PageListH"/>
                 <param name="label" value="$LOCALIZE[31094]"/>
                 <param name="path" value="$VAR[Kozie.Info.Seasons]"/>
                 <param name="tail" value=""/>
@@ -103,6 +126,8 @@
             </include>
             <include content="Kozie.Row">
                 <param name="id" value="5103"/>
+                <param name="drop" value="Kozie.Rows.PageDrop"/>
+                <param name="fit" value="PageListH"/>
                 <param name="label" value="$LOCALIZE[31093]"/>
                 <param name="path" value="$VAR[Kozie.Info.More]"/>
                 <param name="tail" value=""/>
@@ -112,6 +137,8 @@
             </include>
             <include content="Kozie.Row">
                 <param name="id" value="5104"/>
+                <param name="drop" value="Kozie.Rows.PageDrop"/>
+                <param name="fit" value="PageListH"/>
                 <param name="label" value="$LOCALIZE[31092]"/>
                 <param name="path" value="$VAR[Kozie.Info.Cast]"/>
                 <param name="tail" value=""/>
@@ -124,8 +151,10 @@
                 <param name="back" value="SetFocus(9001)"/>
             </include>
         </include>
+        </control>
         <include content="Kozie.Rows.Edge">
             <param name="always" value="true"/>
+            <param name="settle" value="true"/>
         </include>
 
         <!-- How far into it she is, under Resume. -->
@@ -159,6 +188,11 @@
             <height>Kozie.Key.H</height>
             <orientation>horizontal</orientation>
             <itemgap>Kozie.Item.Gap</itemgap>
+            <!-- After the picture settles, the buttons rise into place with the title. -->
+            <animation type="WindowOpen" condition="$EXP[Kozie.Motion]">
+                <effect type="fade" start="0" end="100" time="Kozie.Time.Move" delay="Kozie.Time.Quick"/>
+                <effect type="slide" start="0,Kozie.Motion.Rise" end="0,0" time="Kozie.Time.Move" delay="Kozie.Time.Quick" tween="cubic" easing="out"/>
+            </animation>
             <!-- Always the first row, not whichever row Kodi remembers from the last title. A show:
                  the first time, Down lands on the episode Play names. -->
             <ondown condition="$EXP[Kozie.Info.IsShow]">5101</ondown>
@@ -171,10 +205,13 @@
             <control type="button" id="9101">
                 <width>Kozie.Info.PlayW</width>
                 <height>Kozie.Key.H</height>
-                <label>$VAR[Kozie.Info.PlayLabel]</label>
-                <!-- The main action: a lighter tile at rest. -->
-                <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texturenofocus>
+                <!-- The one solid action on the page: a play sign and dark words on white, slightly
+                     softer at rest; full white, a little larger, under focus. -->
+                <label>&#x25B6;  $VAR[Kozie.Info.PlayLabel]</label>
+                <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.TextDim">kozie/panel.png</texturenofocus>
+                <textcolor>Kozie.Ground</textcolor>
                 <include>Kozie.Button.Look</include>
+                <include>Kozie.Info.ButtonLift</include>
                 <onclick condition="$EXP[Kozie.Info.HasId]">SetProperty(Kozie.Return,title|$VAR[Kozie.Info.TmdbType]|$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)],home)</onclick>
                 <onclick condition="$EXP[Kozie.Info.FromTmdb] + $EXP[Kozie.Info.IsMovie]">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=movie&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)])</onclick>
                 <onclick condition="$EXP[Kozie.Info.FromTmdb] + $EXP[Kozie.Info.IsEpisode]">RunPlugin(plugin://plugin.video.themoviedb.helper/?info=play&amp;tmdb_type=tv&amp;tmdb_id=$INFO[ListItem.Property(tmdb_id)]&amp;season=$INFO[ListItem.Season]&amp;episode=$INFO[ListItem.Episode])</onclick>
@@ -190,7 +227,8 @@
                 <width>Kozie.Info.ListW</width>
                 <height>Kozie.Key.H</height>
                 <label>$LOCALIZE[31471]</label>
-                <include>Kozie.Button.Look</include>
+                <include>Kozie.Button.Outline</include>
+                <include>Kozie.Info.ButtonLift</include>
                 <visible>$EXP[Kozie.Info.CanStartOver]</visible>
                 <onclick>PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
             </control>
@@ -198,7 +236,8 @@
                 <width>Kozie.Info.ListW</width>
                 <height>Kozie.Key.H</height>
                 <label>$LOCALIZE[31472]</label>
-                <include>Kozie.Button.Look</include>
+                <include>Kozie.Button.Outline</include>
+                <include>Kozie.Info.ButtonLift</include>
                 <visible>!String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.Trailer))</visible>
                 <onclick condition="$EXP[Kozie.Info.HasId]">SetProperty(Kozie.Return,trailer|$VAR[Kozie.Info.TmdbType]|$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)],home)</onclick>
                 <onclick>PlayMedia($ESCINFO[ListItem.Trailer])</onclick>
@@ -209,7 +248,8 @@
                 <width>Kozie.Info.ListW</width>
                 <height>Kozie.Key.H</height>
                 <label>$LOCALIZE[31005]</label>
-                <include>Kozie.Button.Look</include>
+                <include>Kozie.Button.Outline</include>
+                <include>Kozie.Info.ButtonLift</include>
                 <visible>$EXP[Kozie.Info.HasId]</visible>
                 <onclick>RunScript(script.streamline.helper,action=addtolist,type=$VAR[Kozie.Info.TmdbType],id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)])</onclick>
             </control>

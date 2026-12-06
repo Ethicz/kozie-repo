@@ -22,6 +22,10 @@
         <control type="group">
             <left>Kozie.Player.Edge</left>
             <top>Kozie.Chapters.Top</top>
+            <!-- The strip rises into place, as the player's bar does. -->
+            <animation type="WindowOpen" condition="$EXP[Kozie.Motion]">
+                <effect type="slide" start="0,Kozie.Motion.OsdRise" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out"/>
+            </animation>
             <control type="label">
                 <width>Kozie.Player.W</width>
                 <height>Kozie.Chapters.HeadingH</height>

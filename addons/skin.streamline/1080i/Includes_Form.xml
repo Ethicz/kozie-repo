@@ -511,6 +511,8 @@
         <definition>
             <control type="group">
                 <left>Kozie.Profiles.PicLeft</left>
+                <!-- The person in focus steps forward a little. -->
+                <animation effect="zoom" end="Kozie.Motion.ButtonLift" center="auto" time="Kozie.Time.Quick" tween="cubic" easing="out" condition="$PARAM[focused] + $EXP[Kozie.Motion]">Conditional</animation>
                 <control type="image">
                     <width>Kozie.Card.Profile.W</width>
                     <height>Kozie.Card.Profile.H</height>

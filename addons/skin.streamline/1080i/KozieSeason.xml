@@ -13,24 +13,28 @@
 -->
 <window>
     <defaultcontrol>50</defaultcontrol>
-    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Scene" tween="sine" easing="inout">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-        <control type="image">
-            <width>Kozie.Screen.W</width>
-            <height>Kozie.Screen.H</height>
-            <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
-        </control>
+        <!-- No ground fill of its own: Home's pages stop drawing while this is open
+             (Kozie.Page.Covered), so the picture is the first layer (one draw saved). -->
         <control type="image">
             <width>Kozie.Screen.W</width>
             <height>Kozie.Screen.H</height>
             <aspectratio>scale</aspectratio>
             <texture background="true">$INFO[Window.Property(Kozie.Season.Fanart)]</texture>
         </control>
+        <!-- The picture stays readable: the same grade as the hero (left and bottom fall to dark,
+             a soft vignette), and a lighter even dim under the episodes' words. -->
         <control type="image">
             <width>Kozie.Screen.W</width>
             <height>Kozie.Screen.H</height>
-            <texture colordiffuse="Kozie.Shade">kozie/white.png</texture>
+            <texture>kozie/grade.png</texture>
+        </control>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
         </control>
         <control type="group">
             <left>Kozie.Page.Left</left>

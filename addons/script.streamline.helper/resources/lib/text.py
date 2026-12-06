@@ -230,6 +230,9 @@ STRINGS = {
     "upd_manual": (32511, "%s is ready to install. In the list that opens next, choose it, then Update."),
     "upd_and": (32513, "and"),
     "trakt_connected": (32512, "Trakt is connected. Continue Watching and My List now follow your account."),
+    # 2.2 F: the cinema pass
+    "cine_motion": (32600, "Slow picture motion"),
+    "cine_motion_desc": (32601, "A slow push-in on still pictures. Best on fast boxes."),
 }
 
 

@@ -13,7 +13,9 @@
 -->
 <window>
     <defaultcontrol>9100</defaultcontrol>
-    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <!-- The shades fade in; the header drops in from the top and the bar and buttons rise from
+         the bottom (Reduce motion: fades only). Putting them away is quick. -->
+    <animation effect="fade" time="Kozie.Time.Move" tween="sine" easing="out">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
         <include>Kozie.Player.Shade</include>
@@ -26,10 +28,21 @@
             <texturenofocus/>
             <onclick>Dialog.Close(videoosd)</onclick>
         </control>
-        <include>Kozie.Player.Header</include>
+        <control type="group">
+            <animation type="WindowOpen" condition="$EXP[Kozie.Motion]">
+                <effect type="slide" start="0,Kozie.Motion.HeaderDrop" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out"/>
+            </animation>
+            <include>Kozie.Player.Header</include>
+        </control>
         <!-- The bar and buttons give way to the chapters strip while it is open. -->
         <control type="group">
             <visible>!Window.IsVisible(videobookmarks)</visible>
+            <animation type="WindowOpen" condition="$EXP[Kozie.Motion]">
+                <effect type="slide" start="0,Kozie.Motion.OsdRise" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out"/>
+            </animation>
+            <animation type="WindowClose" condition="$EXP[Kozie.Motion]">
+                <effect type="slide" start="0,0" end="0,Kozie.Motion.OsdSink" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
+            </animation>
             <include content="Kozie.Player.Bar">
                 <param name="top" value="Kozie.Player.BarTop"/>
             </include>

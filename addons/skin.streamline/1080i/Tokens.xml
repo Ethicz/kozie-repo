@@ -69,15 +69,15 @@
     <!-- Cards: W x H is the picture; Step adds the gap beside it; ListH adds the gap below. -->
     <constant name="Kozie.Card.Poster.W">192</constant>
     <constant name="Kozie.Card.Poster.H">288</constant>
-    <constant name="Kozie.Card.Poster.Step">208</constant>
+    <constant name="Kozie.Card.Poster.Step">216</constant>
     <constant name="Kozie.Card.Poster.ListH">320</constant>
     <constant name="Kozie.Card.Wide.W">384</constant>
     <constant name="Kozie.Card.Wide.H">216</constant>
-    <constant name="Kozie.Card.Wide.Step">400</constant>
+    <constant name="Kozie.Card.Wide.Step">408</constant>
     <constant name="Kozie.Card.Wide.ListH">248</constant>
     <constant name="Kozie.Card.Square.W">216</constant>
     <constant name="Kozie.Card.Square.H">216</constant>
-    <constant name="Kozie.Card.Square.Step">232</constant>
+    <constant name="Kozie.Card.Square.Step">240</constant>
     <constant name="Kozie.Card.Square.ListH">248</constant>
     <constant name="Kozie.Card.Square.BarTop">194</constant>
     <constant name="Kozie.Card.Square.BarW">184</constant>
@@ -86,12 +86,12 @@
     <constant name="Kozie.Card.Square.TickLeft">166</constant>
     <constant name="Kozie.Card.Tile.W">288</constant>
     <constant name="Kozie.Card.Tile.H">160</constant>
-    <constant name="Kozie.Card.Tile.Step">304</constant>
+    <constant name="Kozie.Card.Tile.Step">312</constant>
     <constant name="Kozie.Card.Tile.ListH">192</constant>
     <!-- A cast photo: a poster-sized picture with the name and the character under it. -->
     <constant name="Kozie.Card.Person.W">192</constant>
     <constant name="Kozie.Card.Person.H">288</constant>
-    <constant name="Kozie.Card.Person.Step">208</constant>
+    <constant name="Kozie.Card.Person.Step">216</constant>
     <constant name="Kozie.Card.Person.ListH">384</constant>
     <constant name="Kozie.Card.Person.BarTop">266</constant>
     <constant name="Kozie.Card.Person.BarW">160</constant>
@@ -161,7 +161,6 @@
     <constant name="Kozie.Player.TimesH">40</constant>
     <constant name="Kozie.Player.ButtonsTop">968</constant>
     <constant name="Kozie.Player.HintW">480</constant>
-    <constant name="Kozie.Player.StartTextLeft">88</constant>
     <constant name="Kozie.Player.HintLeft">624</constant>
     <!-- The Audio and Subtitles list: a sheet in the bottom-right corner, above the buttons. -->
     <!-- 2.1: its foot stays above the progress bar and times; it grows upward with its rows
@@ -366,7 +365,7 @@
          on the left, the chosen season's episodes in a column on the right, each a still with
          its number, name, length and story beside it. -->
     <constant name="Kozie.Season.HeadTop">80</constant>
-    <constant name="Kozie.Season.LogoH">160</constant>
+    <constant name="Kozie.Season.LogoH">180</constant>
     <constant name="Kozie.Season.MenuTop">296</constant>
     <constant name="Kozie.Season.MenuH">720</constant>
     <constant name="Kozie.Season.ListLeft">720</constant>
@@ -413,7 +412,7 @@
     <constant name="Kozie.Browse.MetaTop">54</constant>
     <constant name="Kozie.Browse.MetaH">34</constant>
     <constant name="Kozie.Browse.PlotTop">92</constant>
-    <constant name="Kozie.Browse.PlotH">68</constant>
+    <constant name="Kozie.Browse.PlotH">60</constant>
     <constant name="Kozie.Browse.AsideLeft">1300</constant>
     <constant name="Kozie.Browse.AsideW">456</constant>
     <constant name="Kozie.Browse.AsideH">684</constant>
@@ -776,9 +775,14 @@
     <!-- Corners that must not stretch in sheet.png and sheet-edge.png (24 px radius) -->
     <constant name="Kozie.Sheet.Slice">32</constant>
 
-    <!-- Motion, in milliseconds. -->
+    <!-- Motion, in milliseconds (2.2: one system). Quick: anything you touch (focus, exits, a
+         text dip). Move: opens, scrolls, rises. Scene: the picture (backdrop crossfade, arrivals,
+         the paused dim, title cards). Drift: the slow push-in, only with Kozie.Cinematic.
+         Easing by convention: cubic out for arrivals, cubic in for exits, sine inout for pictures. -->
     <constant name="Kozie.Time.Quick">160</constant>
-    <constant name="Kozie.Time.Move">280</constant>
+    <constant name="Kozie.Time.Move">300</constant>
+    <constant name="Kozie.Time.Scene">400</constant>
+    <constant name="Kozie.Time.Drift">24000</constant>
     <!-- Long dialog text: wait, scroll, wait again before starting over. -->
     <constant name="Kozie.Time.ReadDelay">3000</constant>
     <constant name="Kozie.Time.ReadScroll">4000</constant>
@@ -786,7 +790,7 @@
 
     <!-- Kodi reads scroll times as plain numbers, not tokens, so the one value lives here. -->
     <include name="Kozie.Scroll">
-        <scrolltime tween="cubic" easing="out">280</scrolltime>
+        <scrolltime tween="cubic" easing="out">300</scrolltime>
     </include>
     <!-- Dialog text sized to what it says: one line at least, four at most (then it scrolls).
          Kodi doesn't resolve constants in an auto height's min/max, so the numbers live here. -->
@@ -1072,4 +1076,125 @@
     <constant name="Kozie.Music.RepeatDot">540</constant>
     <constant name="Kozie.Music.DotTop">976</constant>
     <!-- end 2.1 E -->
+    <!-- 2.2 H: title page, season page, player, pop-up motion, Who's watching -->
+    <!-- Pop-ups: centred ones grow from 96% (shrink to 98% as they go); sheets rise 48 px and
+         sink 24 px as they close. -->
+    <constant name="Kozie.Motion.ModalFrom">96</constant>
+    <constant name="Kozie.Motion.ModalTo">98</constant>
+    <constant name="Kozie.Motion.SheetRise">48</constant>
+    <constant name="Kozie.Motion.SheetSink">24</constant>
+    <!-- The title page arrives: the picture settles from 106%, then title and buttons rise 24 px,
+         then the rows; a focused button grows a little. -->
+    <constant name="Kozie.Motion.Settle">106</constant>
+    <constant name="Kozie.Motion.Rise">24</constant>
+    <constant name="Kozie.Motion.ButtonLift">104</constant>
+    <!-- The player: the bottom rises 32 px, the header drops 24 px, closing sinks 16 px; the
+         paused words rise 16 px. -->
+    <constant name="Kozie.Motion.OsdRise">32</constant>
+    <constant name="Kozie.Motion.OsdSink">16</constant>
+    <constant name="Kozie.Motion.HeaderDrop">-24</constant>
+    <constant name="Kozie.Motion.TextRise">16</constant>
+    <!-- Title page rows: Home's row geometry (Rows.Page*), 40 px lower, so a focused row's title
+         always sits at 640, a clear 64 px under the buttons; three lines of story. -->
+    <constant name="Kozie.Info.RowsTop">476</constant>
+    <constant name="Kozie.Info.PlotH">112</constant>
+    <constant name="Kozie.Card.Person.PageListH">424</constant>
+    <!-- Season page: an episode out of focus shows its name alone, level with its still's middle. -->
+    <constant name="Kozie.Season.QuietTop">100</constant>
+    <!-- Paused: scope bars (1080 - 1920/2.39 = 277, split top and bottom), sliding in from off
+         screen; the words rise a beat after the dim (ReadDelay + Quick). -->
+    <constant name="Kozie.Paused.BarH">138</constant>
+    <constant name="Kozie.Paused.BarOff">-138</constant>
+    <constant name="Kozie.Paused.LowBarTop">942</constant>
+    <constant name="Kozie.Paused.WordsDelay">3160</constant>
+    <!-- The start card, centred: the kicker, the logo box (720x240), the episode line, the line. -->
+    <constant name="Kozie.Start.KickerTop">256</constant>
+    <constant name="Kozie.Start.LogoLeft">600</constant>
+    <constant name="Kozie.Start.LogoTop">316</constant>
+    <constant name="Kozie.Start.LogoW">720</constant>
+    <constant name="Kozie.Start.LogoH">240</constant>
+    <constant name="Kozie.Start.EpisodeTop">580</constant>
+    <constant name="Kozie.Start.LineH">40</constant>
+    <constant name="Kozie.Start.BarLeft">720</constant>
+    <constant name="Kozie.Start.BarTop">660</constant>
+    <constant name="Kozie.Start.BarW">480</constant>
+    <constant name="Kozie.Start.BarH">2</constant>
+    <!-- end 2.2 H -->
+    <!-- 2.2 F: the cinema pass's shared parts (media from next/tools/make_media.py). -->
+    <!-- A focused card grows to this percentage of its size (zoom, Kozie.Time.Quick). -->
+    <constant name="Kozie.Card.Lift">105</constant>
+    <!-- shadow.png under a focused card: Pad larger than the card on every side, dropped Drop
+         px, tinted Kozie.Glow; its blurred corners must not stretch (Slice). -->
+    <constant name="Kozie.Shadow.Slice">32</constant>
+    <constant name="Kozie.Shadow.Pad">12</constant>
+    <constant name="Kozie.Shadow.Drop">10</constant>
+    <!-- outline.png: an outline button's 2 px rim (radius 10, as panel.png), tinted Kozie.Ghost. -->
+    <constant name="Kozie.Outline.Slice">16</constant>
+    <!-- The player's round buttons (round.png filled for focus, round-outline.png at rest). -->
+    <constant name="Kozie.Round.Size">64</constant>
+    <!-- badge.png: the age rating's outlined box (radius 4); Pad each side of the words. -->
+    <constant name="Kozie.Badge.Slice">8</constant>
+    <constant name="Kozie.Badge.H">34</constant>
+    <constant name="Kozie.Badge.Pad">10</constant>
+    <!-- Kodi reads min/max as plain numbers: never narrower than it is tall (Badge.H). -->
+    <include name="Kozie.Badge.Size">
+        <width min="34">auto</width>
+    </include>
+    <!-- fade-top.png's height over the hero (a letterbox-like top edge), tinted Kozie.TopFall. -->
+    <constant name="Kozie.TopFall.H">220</constant>
+    <!-- Motion switches. Kozie.Motion: anything that moves (off with Reduce motion, Kozie Settings
+         > Look). Kozie.Cinematic: the slow extras on top (the push-in on still pictures), only
+         when "Slow picture motion" is on and Reduce motion is off. -->
+    <expression name="Kozie.Motion">!Skin.HasSetting(Kozie.ReduceMotion)</expression>
+    <expression name="Kozie.Cinematic">!Skin.HasSetting(Kozie.ReduceMotion) + Skin.HasSetting(Kozie.CinematicMotion)</expression>
+    <!-- end 2.2 F -->
+    <!-- 2.2 G: Home, rows, cards, menu (the cinema pass). -->
+    <!-- Home's story is two lines (the title page passes its own three, Kozie.Info.PlotH); a title
+         with no logo is set in Kozie.Marquee across this width, two lines at most. -->
+    <constant name="Kozie.Hero.PlotShortH">80</constant>
+    <constant name="Kozie.Hero.MarqueeW">900</constant>
+    <!-- The details line's parts sit this far apart: "★ 7.6 • 2026", the age badge, the rest. -->
+    <constant name="Kozie.Hero.MetaGap">16</constant>
+    <!-- The logo's dark copy sits this far down and right of it (Kozie.LogoShadow). -->
+    <constant name="Kozie.Hero.LogoShadow">3</constant>
+    <!-- The badge sits centred on the line: (Hero.MetaH - Badge.H) / 2. -->
+    <constant name="Kozie.Hero.BadgeTop">3</constant>
+    <include name="Kozie.Hero.MetaPart">
+        <width max="900">auto</width>
+    </include>
+    <include name="Kozie.Hero.BadgeSize">
+        <width min="34" max="160">auto</width>
+        <textoffsetx>10</textoffsetx>
+    </include>
+    <!-- The soft shadow under a focused card: Shadow.Pad bigger than the card on every side and
+         dropped Shadow.Drop (Kozie.Card draws it at Card.ShadowLeft, Card.ShadowTop). -->
+    <constant name="Kozie.Card.ShadowLeft">-12</constant>
+    <constant name="Kozie.Card.ShadowTop">-2</constant>
+    <constant name="Kozie.Card.Poster.ShadowW">216</constant>
+    <constant name="Kozie.Card.Poster.ShadowH">312</constant>
+    <constant name="Kozie.Card.Wide.ShadowW">408</constant>
+    <constant name="Kozie.Card.Wide.ShadowH">240</constant>
+    <constant name="Kozie.Card.Tile.ShadowW">312</constant>
+    <constant name="Kozie.Card.Tile.ShadowH">184</constant>
+    <constant name="Kozie.Card.Square.ShadowW">240</constant>
+    <constant name="Kozie.Card.Square.ShadowH">240</constant>
+    <constant name="Kozie.Card.Person.ShadowW">216</constant>
+    <constant name="Kozie.Card.Person.ShadowH">312</constant>
+    <!-- The menu's words slide in from this far left as it opens. -->
+    <constant name="Kozie.Motion.MenuIn">-24</constant>
+    <!-- Slow picture motion (Kozie.Cinematic): Home's picture pushes in to this percentage after
+         Kozie.Motion.IdleSecs untouched. -->
+    <constant name="Kozie.Motion.Drift">105</constant>
+    <!-- The title card while the rows first load: the K mark in the middle of the screen, the
+         words under it. -->
+    <constant name="Kozie.Loading.MarkSize">120</constant>
+    <constant name="Kozie.Loading.MarkLeft">900</constant>
+    <constant name="Kozie.Loading.MarkTop">420</constant>
+    <constant name="Kozie.Loading.WordsTop">572</constant>
+    <constant name="Kozie.Loading.WordsLeft">620</constant>
+    <constant name="Kozie.Loading.WordsW">680</constant>
+    <constant name="Kozie.Loading.WordsH">44</constant>
+    <!-- One slow breath of the mark while rows load (fades to 45% and back). -->
+    <constant name="Kozie.Loading.Pulse">1400</constant>
+    <!-- end 2.2 G -->
 </includes>

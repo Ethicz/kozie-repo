@@ -10,6 +10,9 @@
     <color name="Kozie.ButtonMain">FF4A4F5A</color>
     <color name="Kozie.Track">99F6F6F7</color>
     <color name="Kozie.Dim">99000000</color>
-    <color name="Kozie.Shade">F70B0D10</color>
-    <color name="Kozie.Scrim">E6000000</color>
+    <color name="Kozie.Shade">F708090C</color>
+    <color name="Kozie.Scrim">E6050608</color>
+    <!-- 2.2: outline buttons and the rating badge, and tertiary words, stand out more. -->
+    <color name="Kozie.Ghost">B3F6F6F7</color>
+    <color name="Kozie.TextMute">E4F6F6F7</color>
 </colors>

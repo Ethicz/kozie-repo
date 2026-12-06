@@ -162,7 +162,8 @@
                 <font>Kozie.Icon</font>
                 <label>$PARAM[glyph]</label>
                 <visible>$PARAM[show]</visible>
-                <include>Kozie.Button.Look</include>
+                <!-- A thin ring at rest, a solid white circle with a dark sign under focus. -->
+                <include>Kozie.Button.Round</include>
                 <nested/>
             </control>
         </definition>
@@ -288,8 +289,8 @@
                         <width>Kozie.UpNext.TextW</width>
                         <height>Kozie.UpNext.KickerH</height>
                         <aligny>center</aligny>
-                        <font>Kozie.Meta</font>
-                        <textcolor>Kozie.Red</textcolor>
+                        <font>Kozie.Kicker</font>
+                        <textcolor>Kozie.TextDim</textcolor>
                         <label>[UPPERCASE]$PARAM[kicker][/UPPERCASE]$PARAM[count]</label>
                     </control>
                     <control type="label">
@@ -375,6 +376,15 @@
         <value>$INFO[Window.Property(tvshowtitle)]</value>
     </variable>
 
+    <!-- The start card's picture and logo: an episode with none of its own borrows its show's. -->
+    <variable name="Kozie.Start.Picture">
+        <value condition="String.IsEmpty(Player.Art(fanart))">$INFO[Player.Art(tvshow.fanart)]</value>
+        <value>$INFO[Player.Art(fanart)]</value>
+    </variable>
+    <variable name="Kozie.Start.Logo">
+        <value condition="String.IsEmpty(Player.Art(clearlogo))">$INFO[Player.Art(tvshow.clearlogo)]</value>
+        <value>$INFO[Player.Art(clearlogo)]</value>
+    </variable>
     <!-- An episode reads as its show; then the episode, or the year for a film; then the chapter. -->
     <variable name="Kozie.Player.Title">
         <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>

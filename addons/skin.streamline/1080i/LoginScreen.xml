@@ -8,10 +8,22 @@
 -->
 <window>
     <defaultcontrol>52</defaultcontrol>
-    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Scene" tween="sine" easing="inout">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
+        <!-- A soft pool of light on the stage where the people stand: a lighter surface, with the
+             room's dark closing in around it. -->
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Surface">kozie/white.png</texture>
+        </control>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Ground">kozie/spotlight.png</texture>
+        </control>
         <control type="image">
             <left>Kozie.Rail.MarkLeft</left>
             <top>Kozie.Rail.MarkTop</top>
@@ -69,14 +81,14 @@
                 <label>$LOCALIZE[31557]</label>
                 <onclick>SetFocus(52)</onclick>
                 <onclick>Action(ContextMenu)</onclick>
-                <include>Kozie.Button.Look</include>
+                <include>Kozie.Button.Outline</include>
             </control>
             <control type="button" id="9002">
                 <include>Kozie.Dialog.ButtonSize</include>
                 <height>Kozie.Key.H</height>
                 <label>$LOCALIZE[31180]</label>
                 <onclick>ActivateWindow(shutdownmenu)</onclick>
-                <include>Kozie.Button.Look</include>
+                <include>Kozie.Button.Outline</include>
             </control>
         </control>
     </controls>

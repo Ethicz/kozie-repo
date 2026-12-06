@@ -10,7 +10,14 @@
     </include>
     <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <include>Kozie.Hero</include>
+        <!-- The big picture, but not under a full-screen page on top (the title page, a season,
+             Kozie Settings): Kodi would draw it again underneath every frame. It hides once that
+             page has finished opening over it and is back at once as it closes. The rows stay,
+             so the card she was on keeps its focus. -->
+        <control type="group">
+            <include>Kozie.Page.Covered</include>
+            <include>Kozie.Hero</include>
+        </control>
         <include content="Kozie.Page.Column">
             <param name="up" value="5096"/>
             <param name="top" value="Kozie.Rows.PageTop"/>
@@ -22,7 +29,6 @@
             <!-- The page's rows, as Kozie Helper keeps them (Kozie Settings > Home rows). -->
             <include>Kozie.Slots.TV</include>
         </include>
-        <include>Kozie.Rows.Edge</include>
         <include>Kozie.Rows.Loading</include>
         <include>Kozie.Now.Playing</include>
         <include content="Kozie.Rail">

@@ -84,7 +84,8 @@ def options(section):
         out = [_opt("subsize", t("hub_39"), appearance.size_label(size), t("hub_40")),
                _toggle("bigtext", t("hub_45"), appearance.big_text_on(), t("hub_46")),
                _toggle("contrast", t("hub_47"), appearance.high_contrast_on(), t("hub_48")),
-               _toggle("motion", t("hub_49"), appearance.reduce_motion_on(), t("hub_50"))]
+               _toggle("motion", t("hub_49"), appearance.reduce_motion_on(), t("hub_50")),
+               _toggle("cinematic", t("cine_motion"), appearance.cinematic_motion_on(), t("cine_motion_desc"))]
         if appearance.all_languages_available():
             out.append(_toggle("alllang", t("hub_51"), appearance.all_languages_on(), t("hub_52")))
         return out
@@ -160,6 +161,8 @@ def run(key):
         appearance.set_all_languages(not appearance.all_languages_on())
     elif key == "motion":
         menu.reduce_motion()
+    elif key == "cinematic":
+        appearance.set_cinematic_motion(not appearance.cinematic_motion_on())
     elif key == "wizard":
         wizard.run()
     elif key == "updates":

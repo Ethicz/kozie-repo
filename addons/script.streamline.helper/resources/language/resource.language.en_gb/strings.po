@@ -772,3 +772,11 @@ msgstr ""
 msgctxt "#32513"
 msgid "and"
 msgstr ""
+
+msgctxt "#32600"
+msgid "Slow picture motion"
+msgstr ""
+
+msgctxt "#32601"
+msgid "A slow push-in on still pictures. Best on fast boxes."
+msgstr ""

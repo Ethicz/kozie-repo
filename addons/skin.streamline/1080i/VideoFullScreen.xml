@@ -1,38 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Under the video. Kozie shows nothing over a playing picture; only a calm cover while a video
-    starts: black, its name, and a small spinner, until the first frame is ready. (The paused
-    screen is in DialogSeekBar.xml: Kodi draws this window's controls under the picture.)
+    Under the video. Kozie shows nothing over a playing picture; only a title card while a video
+    starts, until the first frame is ready: its picture, dimmed, its logo (or name) in the middle,
+    the episode or year under it, and a thin red line slowly drawing across, instead of a spinner
+    on black. (The paused screen is in DialogSeekBar.xml: Kodi draws this window's controls under
+    the picture.) The player add-on hands Kodi the title's art, so Player.Art has it already.
 -->
 <window>
     <controls>
         <control type="group">
             <visible>Player.Caching | !Player.HasVideo</visible>
-            <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+            <animation effect="fade" time="Kozie.Time.Scene" tween="sine" easing="inout">VisibleChange</animation>
             <control type="image">
                 <width>Kozie.Screen.W</width>
                 <height>Kozie.Screen.H</height>
                 <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
             </control>
-            <control type="group">
-                <left>Kozie.Player.Edge</left>
-                <control type="image">
-                    <top>Kozie.Player.ButtonsTop</top>
-                    <width>Kozie.Key.H</width>
-                    <height>Kozie.Key.H</height>
-                    <texture colordiffuse="Kozie.Text">kozie/spinner.png</texture>
-                    <animation effect="rotate" end="-360" center="auto" time="Kozie.Time.Spin" loop="true" condition="true">Conditional</animation>
-                </control>
-                <control type="label">
-                    <left>Kozie.Player.StartTextLeft</left>
-                    <top>Kozie.Player.ButtonsTop</top>
-                    <width>Kozie.Player.W</width>
-                    <height>Kozie.Key.H</height>
-                    <aligny>center</aligny>
-                    <font>Kozie.Title</font>
-                    <textcolor>Kozie.Text</textcolor>
-                    <label>$LOCALIZE[31104]$INFO[VideoPlayer.TVShowTitle,  •  ,]$INFO[VideoPlayer.Title,  •  ,]</label>
-                </control>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Scene</fadetime>
+                <texture background="true">$VAR[Kozie.Start.Picture]</texture>
+            </control>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
+            </control>
+            <control type="label">
+                <top>Kozie.Start.KickerTop</top>
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Start.LineH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Kicker</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>[UPPERCASE]$LOCALIZE[31104][/UPPERCASE]</label>
+            </control>
+            <control type="image">
+                <left>Kozie.Start.LogoLeft</left>
+                <top>Kozie.Start.LogoTop</top>
+                <width>Kozie.Start.LogoW</width>
+                <height>Kozie.Start.LogoH</height>
+                <aspectratio>keep</aspectratio>
+                <fadetime>Kozie.Time.Move</fadetime>
+                <texture background="true">$VAR[Kozie.Start.Logo]</texture>
+            </control>
+            <control type="label">
+                <left>Kozie.Start.LogoLeft</left>
+                <top>Kozie.Start.LogoTop</top>
+                <width>Kozie.Start.LogoW</width>
+                <height>Kozie.Start.LogoH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <wrapmultiline>true</wrapmultiline>
+                <font>Kozie.Marquee</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>[UPPERCASE]$VAR[Kozie.Player.Title][/UPPERCASE]</label>
+                <visible>String.IsEmpty(Player.Art(clearlogo)) + String.IsEmpty(Player.Art(tvshow.clearlogo))</visible>
+            </control>
+            <control type="label">
+                <top>Kozie.Start.EpisodeTop</top>
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Start.LineH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Player.Episode]</label>
+            </control>
+            <!-- A thin red line that draws itself across while she waits; it never quite finishes
+                 before the picture arrives, so it never says "done" too early. -->
+            <control type="image">
+                <left>Kozie.Start.BarLeft</left>
+                <top>Kozie.Start.BarTop</top>
+                <width>Kozie.Start.BarW</width>
+                <height>Kozie.Start.BarH</height>
+                <texture colordiffuse="Kozie.Track">kozie/white.png</texture>
+            </control>
+            <control type="image">
+                <left>Kozie.Start.BarLeft</left>
+                <top>Kozie.Start.BarTop</top>
+                <width>Kozie.Start.BarW</width>
+                <height>Kozie.Start.BarH</height>
+                <texture colordiffuse="Kozie.Red">kozie/white.png</texture>
+                <animation effect="zoom" start="0,100" end="100,100" center="Kozie.Start.BarLeft,Kozie.Start.BarTop" time="Kozie.Time.Drift" tween="sine" easing="out">Visible</animation>
+                <animation effect="zoom" start="0,100" end="100,100" center="Kozie.Start.BarLeft,Kozie.Start.BarTop" time="Kozie.Time.Drift" tween="sine" easing="out">WindowOpen</animation>
             </control>
         </control>
     </controls>
