@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Sorting channels into groups (from the channel list's options menu). Three columns, left to
+    right: the groups, the channels not in the chosen group, the channels in it. OK on a channel
+    moves it across. The buttons below make, rename, hide and delete groups. It opens on Done:
+    Kodi fills the lists only after the pop-up opens, so a list can't take focus.
+    Ids are Kodi's (xbmc/pvr/dialogs/GUIDialogPVRGroupManager.cpp): 13 groups, 11 not in the
+    group, 12 in the group, 20 the group's name, 21 and 22 Kodi's own column words (kept, unseen:
+    the columns have ours), 25 hide, 26 new, 27 rename, 28 delete, 29 done, 34 TV or radio,
+    35 get group pictures again (unseen). 9000 is ours.
+-->
+<window>
+    <defaultcontrol>9000</defaultcontrol>
+    <include>Kozie.Modal.Motion</include>
+    <controls>
+        <include>Kozie.Modal.Scrim</include>
+        <include>Kozie.TapToClose</include>
+        <control type="group">
+            <left>Kozie.LiveMgr.Left</left>
+            <top>Kozie.LiveMgr.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.LiveMgr.W"/>
+                <param name="h" value="Kozie.LiveMgr.H"/>
+            </include>
+            <control type="label">
+                <left>Kozie.LiveMgr.Inset</left>
+                <top>Kozie.LiveMgr.HeadTop</top>
+                <width>Kozie.LiveMgr.ColW</width>
+                <height>Kozie.LiveMgr.HeadH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$LOCALIZE[31792]</label>
+            </control>
+            <control type="label" id="20">
+                <left>Kozie.LiveMgr.Col2Left</left>
+                <top>Kozie.LiveMgr.HeadTop</top>
+                <width>Kozie.LiveMgr.ChanW</width>
+                <height>Kozie.LiveMgr.HeadH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveMgr.Inset</left>
+                <top>Kozie.LiveMgr.ColHeadTop</top>
+                <width>Kozie.LiveMgr.ColW</width>
+                <height>Kozie.LiveMgr.ColHeadH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextFaint</textcolor>
+                <selectedcolor>Kozie.TextFaint</selectedcolor>
+                <label>$LOCALIZE[31795]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveMgr.Col2Left</left>
+                <top>Kozie.LiveMgr.ColHeadTop</top>
+                <width>Kozie.LiveMgr.ColW</width>
+                <height>Kozie.LiveMgr.ColHeadH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextFaint</textcolor>
+                <selectedcolor>Kozie.TextFaint</selectedcolor>
+                <label>$LOCALIZE[31793]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveMgr.Col3Left</left>
+                <top>Kozie.LiveMgr.ColHeadTop</top>
+                <width>Kozie.LiveMgr.ColW</width>
+                <height>Kozie.LiveMgr.ColHeadH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextFaint</textcolor>
+                <selectedcolor>Kozie.TextFaint</selectedcolor>
+                <label>$LOCALIZE[31794]</label>
+            </control>
+            <control type="list" id="13">
+                <left>Kozie.LiveMgr.Inset</left>
+                <top>Kozie.LiveMgr.ListTop</top>
+                <width>Kozie.LiveMgr.ColW</width>
+                <height>Kozie.LiveMgr.ListH</height>
+                <onright>11</onright>
+                <ondown>9000</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.LiveMgr.ColW" height="Kozie.LiveMgr.RowH">
+                    <include content="Kozie.LiveMgr.Row">
+                        <param name="list" value="13"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.LiveMgr.ColW" height="Kozie.LiveMgr.RowH">
+                    <include content="Kozie.LiveMgr.Row">
+                        <param name="focused" value="true"/>
+                        <param name="list" value="13"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <control type="list" id="11">
+                <left>Kozie.LiveMgr.Col2Left</left>
+                <top>Kozie.LiveMgr.ListTop</top>
+                <width>Kozie.LiveMgr.ColW</width>
+                <height>Kozie.LiveMgr.ListH</height>
+                <onleft>13</onleft>
+                <onright>12</onright>
+                <ondown>9000</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.LiveMgr.ColW" height="Kozie.LiveMgr.RowH">
+                    <include content="Kozie.LiveMgr.Row">
+                        <param name="list" value="11"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.LiveMgr.ColW" height="Kozie.LiveMgr.RowH">
+                    <include content="Kozie.LiveMgr.Row">
+                        <param name="focused" value="true"/>
+                        <param name="list" value="11"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <control type="list" id="12">
+                <left>Kozie.LiveMgr.Col3Left</left>
+                <top>Kozie.LiveMgr.ListTop</top>
+                <width>Kozie.LiveMgr.ColW</width>
+                <height>Kozie.LiveMgr.ListH</height>
+                <onleft>11</onleft>
+                <ondown>9000</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.LiveMgr.ColW" height="Kozie.LiveMgr.RowH">
+                    <include content="Kozie.LiveMgr.Row">
+                        <param name="list" value="12"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.LiveMgr.ColW" height="Kozie.LiveMgr.RowH">
+                    <include content="Kozie.LiveMgr.Row">
+                        <param name="focused" value="true"/>
+                        <param name="list" value="12"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <control type="grouplist" id="9000">
+                <left>Kozie.LiveMgr.Inset</left>
+                <top>Kozie.LiveMgr.ButtonsTop</top>
+                <width>Kozie.LiveMgr.InnerW</width>
+                <height>Kozie.Key.H</height>
+                <orientation>horizontal</orientation>
+                <itemgap>Kozie.Item.Gap</itemgap>
+                <onup>13</onup>
+                <control type="button" id="29">
+                    <include>Kozie.Dialog.ButtonSize</include>
+                    <height>Kozie.Key.H</height>
+                    <label>$LOCALIZE[31800]</label>
+                    <include>Kozie.Button.Look</include>
+                </control>
+                <control type="button" id="26">
+                    <include>Kozie.Dialog.ButtonSize</include>
+                    <height>Kozie.Key.H</height>
+                    <label>$LOCALIZE[31796]</label>
+                    <include>Kozie.Button.Outline</include>
+                </control>
+                <control type="button" id="27">
+                    <include>Kozie.Dialog.ButtonSize</include>
+                    <height>Kozie.Key.H</height>
+                    <label>$LOCALIZE[31797]</label>
+                    <include>Kozie.Button.Outline</include>
+                </control>
+                <control type="radiobutton" id="25">
+                    <include>Kozie.Dialog.ButtonSize</include>
+                    <height>Kozie.Key.H</height>
+                    <label>$LOCALIZE[31799]</label>
+                    <include>Kozie.Button.Outline</include>
+                    <radioposx>Kozie.Dot.Inset</radioposx>
+                    <radioposy>Kozie.Dot.Inset</radioposy>
+                    <radiowidth>Kozie.Dot</radiowidth>
+                    <radioheight>Kozie.Dot</radioheight>
+                    <textureradioonfocus colordiffuse="Kozie.Red">kozie/dot.png</textureradioonfocus>
+                    <textureradioonnofocus colordiffuse="Kozie.Red">kozie/dot.png</textureradioonnofocus>
+                    <textureradioofffocus/>
+                    <textureradiooffnofocus/>
+                </control>
+                <control type="button" id="28">
+                    <include>Kozie.Dialog.ButtonSize</include>
+                    <height>Kozie.Key.H</height>
+                    <label>$LOCALIZE[31798]</label>
+                    <include>Kozie.Button.Outline</include>
+                </control>
+                <control type="button" id="34">
+                    <include>Kozie.Dialog.ButtonSize</include>
+                    <height>Kozie.Key.H</height>
+                    <label>$VAR[Kozie.LiveMgr.SwapLabel]</label>
+                    <include>Kozie.Button.Outline</include>
+                </control>
+            </control>
+        </control>
+        <control type="label" id="21">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="label" id="22">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="button" id="35">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+    </controls>
+</window>

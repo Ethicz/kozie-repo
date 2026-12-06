@@ -360,7 +360,12 @@ def set_reduce_motion(on):
     if xbmc.getSkinDir() != SKIN:
         return False
     kodi.set_skin_bool(REDUCE_MOTION, on)
+    # Kodi's own slow pan and zoom in a photo slideshow follows the same choice (2.5).
+    put(SLIDESHOW_MOTION, not on)
     return True
+
+
+SLIDESHOW_MOTION = "slideshow.displayeffects"   # Kodi's pan-and-zoom on photos in a slideshow
 
 
 CINEMATIC_MOTION = "Kozie.CinematicMotion"  # skin bool (2.2): the slow push-in on still pictures

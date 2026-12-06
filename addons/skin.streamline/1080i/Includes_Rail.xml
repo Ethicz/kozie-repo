@@ -96,6 +96,14 @@
                         <property name="page">tv</property>
                         <onclick>ReplaceWindow(1102)</onclick>
                     </item>
+                    <!-- Live TV: only when a TV source (IPTV and the like) has channels. -->
+                    <item>
+                        <label>$LOCALIZE[31760]</label>
+                        <property name="glyph">&#xf519;</property>
+                        <property name="page">livetv</property>
+                        <onclick>ReplaceWindow(TVChannels)</onclick>
+                        <visible>PVR.HasTVChannels</visible>
+                    </item>
                     <item>
                         <label>$LOCALIZE[31005]</label>
                         <property name="glyph">&#xf02e;</property>

@@ -97,3 +97,32 @@ class TidyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AmericanEnglish(unittest.TestCase):
+    """Kodi's own words in American English, once, only from Kodi's default English (UK)."""
+
+    def _run(self, language, has_us=True, put_ok=True):
+        with mock.patch.object(upkeep.appearance, "get", return_value=language), \
+                mock.patch.object(upkeep.appearance, "put", return_value=put_ok) as put, \
+                mock.patch.object(upkeep.kodi, "has_addon", return_value=has_us):
+            return upkeep.american_english(), put
+
+    def test_switches_from_uk(self):
+        done, put = self._run("resource.language.en_gb")
+        self.assertTrue(done)
+        put.assert_called_once_with("locale.language", "resource.language.en_us")
+
+    def test_leaves_other_languages(self):
+        done, put = self._run("resource.language.es_es")
+        self.assertTrue(done)
+        put.assert_not_called()
+
+    def test_waits_for_the_language_pack(self):
+        done, put = self._run("resource.language.en_gb", has_us=False)
+        self.assertIsNone(done)
+        put.assert_not_called()
+
+    def test_kodi_not_answering(self):
+        done, _ = self._run(None)
+        self.assertIsNone(done)

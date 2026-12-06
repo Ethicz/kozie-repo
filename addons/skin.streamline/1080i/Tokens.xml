@@ -14,7 +14,7 @@
     <constant name="Kozie.Rail.W">124</constant>
     <constant name="Kozie.Rail.Top">166</constant>
     <constant name="Kozie.Rail.ItemH">86</constant>
-    <constant name="Kozie.Rail.ListH">602</constant>
+    <constant name="Kozie.Rail.ListH">688</constant>
     <constant name="Kozie.Rail.TileLeft">28</constant>
     <constant name="Kozie.Rail.TileTop">13</constant>
     <constant name="Kozie.Rail.TileW">80</constant>
@@ -389,7 +389,7 @@
          show a small poster; Showcase lists names over the focused title's picture. -->
     <constant name="Kozie.Card.Wide.StepV">248</constant>
     <constant name="Kozie.Card.Square.StepV">264</constant>
-    <constant name="Kozie.Round.Size">200</constant>
+    <constant name="Kozie.Face.RoundSize">200</constant>
     <constant name="Kozie.Round.Ring">208</constant>
     <constant name="Kozie.Round.Inset">4</constant>
     <constant name="Kozie.Round.Step">232</constant>
@@ -1061,20 +1061,6 @@
     <constant name="Kozie.Process.NameW">240</constant>
     <constant name="Kozie.Process.ValueLeft">256</constant>
     <constant name="Kozie.Process.ValueW">576</constant>
-    <!-- Music: the cover and the words beside it; the on-marks over Shuffle (5th button) and
-         Repeat (6th), each Key.H + Item.Gap along. -->
-    <constant name="Kozie.Music.ArtTop">300</constant>
-    <constant name="Kozie.Music.Art">480</constant>
-    <constant name="Kozie.Music.TextLeft">640</constant>
-    <constant name="Kozie.Music.TextW">1184</constant>
-    <constant name="Kozie.Music.TitleTop">420</constant>
-    <constant name="Kozie.Music.TitleH">80</constant>
-    <constant name="Kozie.Music.ArtistTop">508</constant>
-    <constant name="Kozie.Music.AlbumTop">560</constant>
-    <constant name="Kozie.Music.LineH">48</constant>
-    <constant name="Kozie.Music.ShuffleDot">460</constant>
-    <constant name="Kozie.Music.RepeatDot">540</constant>
-    <constant name="Kozie.Music.DotTop">976</constant>
     <!-- end 2.1 E -->
     <!-- 2.2 H: title page, season page, player, pop-up motion, Who's watching -->
     <!-- Pop-ups: centred ones grow from 96% (shrink to 98% as they go); sheets rise 48 px and
@@ -1197,4 +1183,428 @@
     <!-- One slow breath of the mark while rows load (fades to 45% and back). -->
     <constant name="Kozie.Loading.Pulse">1400</constant>
     <!-- end 2.2 G -->
+    <!-- 2.5 X: pictures, the slideshow, programs and favourites -->
+    <!-- Photo grid: seven square tiles a row (Kozie.Card Square), from the page edge. -->
+    <constant name="Kozie.Photos.W">1680</constant>
+    <constant name="Kozie.Photos.H">880</constant>
+    <!-- Each tile sits CardTop into its cell, so an album's stack has room above it inside the
+         grid (Kodi clips a grid to its edges). Rows step StepV. -->
+    <constant name="Kozie.Photos.CardTop">16</constant>
+    <constant name="Kozie.Photos.StepV">256</constant>
+    <!-- An album: two thin tiles behind its cover, peeking out above it, like a stack of prints. -->
+    <constant name="Kozie.Photos.Stack1Left">12</constant>
+    <constant name="Kozie.Photos.Stack1Top">8</constant>
+    <constant name="Kozie.Photos.Stack1W">192</constant>
+    <constant name="Kozie.Photos.Stack2Left">24</constant>
+    <constant name="Kozie.Photos.Stack2Top">0</constant>
+    <constant name="Kozie.Photos.Stack2W">168</constant>
+    <!-- An album's name, over the foot of its cover (a soft fade behind it). -->
+    <constant name="Kozie.Photos.CaptionLeft">14</constant>
+    <constant name="Kozie.Photos.CaptionTop">162</constant>
+    <constant name="Kozie.Photos.CaptionW">188</constant>
+    <constant name="Kozie.Photos.CaptionH">44</constant>
+    <!-- Apps and favorites: the name under the tile, so it never covers the icon. -->
+    <constant name="Kozie.Apps.StepV">296</constant>
+    <constant name="Kozie.Apps.NameTop">244</constant>
+    <constant name="Kozie.Apps.NameH">40</constant>
+    <!-- Nothing in the folder: one quiet line where the grid would be. -->
+    <constant name="Kozie.Photos.EmptyTop">260</constant>
+    <constant name="Kozie.Photos.EmptyH">48</constant>
+    <!-- The slideshow's bar: a fade up from the foot, the photo's name, its date and size, and
+         where it is in the set on the right. Only while paused. -->
+    <constant name="Kozie.Slideshow.FadeTop">700</constant>
+    <constant name="Kozie.Slideshow.FadeH">380</constant>
+    <constant name="Kozie.Slideshow.Left">96</constant>
+    <constant name="Kozie.Slideshow.W">1728</constant>
+    <constant name="Kozie.Slideshow.NameTop">900</constant>
+    <constant name="Kozie.Slideshow.NameH">52</constant>
+    <constant name="Kozie.Slideshow.MetaTop">956</constant>
+    <constant name="Kozie.Slideshow.MetaH">40</constant>
+    <constant name="Kozie.Slideshow.Rise">24</constant>
+    <!-- Photo info: a glass panel on the right, one fact a row (name on the left, value right). -->
+    <constant name="Kozie.PhotoInfo.Left">1080</constant>
+    <constant name="Kozie.PhotoInfo.Top">80</constant>
+    <constant name="Kozie.PhotoInfo.W">760</constant>
+    <constant name="Kozie.PhotoInfo.H">920</constant>
+    <constant name="Kozie.PhotoInfo.Inset">40</constant>
+    <constant name="Kozie.PhotoInfo.InnerW">680</constant>
+    <constant name="Kozie.PhotoInfo.HeadingTop">32</constant>
+    <constant name="Kozie.PhotoInfo.HeadingH">60</constant>
+    <constant name="Kozie.PhotoInfo.ListTop">112</constant>
+    <constant name="Kozie.PhotoInfo.ListH">784</constant>
+    <constant name="Kozie.PhotoInfo.RowH">56</constant>
+    <constant name="Kozie.PhotoInfo.RuleTop">54</constant>
+    <constant name="Kozie.PhotoInfo.ValueLeft">260</constant>
+    <constant name="Kozie.PhotoInfo.ValueW">420</constant>
+    <constant name="Kozie.PhotoInfo.LabelW">240</constant>
+    <!-- end 2.5 X -->
+    <!-- 2.5 M: music. The library (one panel whose items take the shape of what the folder
+         holds), an album or artist as a page, now playing and its controls. -->
+    <constant name="Kozie.Music.GridW">1680</constant>
+    <!-- Albums: a square cover (Kozie.Card Square), the name and the artist under it. -->
+    <constant name="Kozie.Music.CoverStepV">336</constant>
+    <constant name="Kozie.Music.CoverNameTop">228</constant>
+    <constant name="Kozie.Music.CoverNameH">36</constant>
+    <constant name="Kozie.Music.CoverSubTop">264</constant>
+    <constant name="Kozie.Music.CoverSubH">30</constant>
+    <!-- Artists: round photos, the name and the genre under them. -->
+    <constant name="Kozie.Music.Face">200</constant>
+    <constant name="Kozie.Music.FaceRing">208</constant>
+    <constant name="Kozie.Music.FaceInset">4</constant>
+    <constant name="Kozie.Music.FaceStep">232</constant>
+    <constant name="Kozie.Music.FaceStepV">312</constant>
+    <constant name="Kozie.Music.FaceNameTop">216</constant>
+    <constant name="Kozie.Music.FaceSubTop">252</constant>
+    <constant name="Kozie.Music.FaceLineH">36</constant>
+    <!-- Songs: one row each, the number (or a small cover), two lines of words, the length. -->
+    <constant name="Kozie.Music.RowW">1660</constant>
+    <constant name="Kozie.Music.RowH">72</constant>
+    <constant name="Kozie.Music.RowStep">80</constant>
+    <constant name="Kozie.Music.NumW">64</constant>
+    <constant name="Kozie.Music.Thumb">48</constant>
+    <constant name="Kozie.Music.ThumbInset">12</constant>
+    <constant name="Kozie.Music.TitleLeft">80</constant>
+    <constant name="Kozie.Music.RowTitleTop">6</constant>
+    <constant name="Kozie.Music.RowTitleH">34</constant>
+    <constant name="Kozie.Music.RowSubTop">38</constant>
+    <constant name="Kozie.Music.RowSubH">28</constant>
+    <!-- How far a one-line title moves down to sit in the middle of the row. -->
+    <constant name="Kozie.Music.RowCenter">13</constant>
+    <constant name="Kozie.Music.DurW">120</constant>
+    <constant name="Kozie.Music.RowTextW">1430</constant>
+    <constant name="Kozie.Music.RowDurLeft">1524</constant>
+    <!-- An album's page: the cover on the left with Play and Shuffle under it, the tracks to
+         its right (the list slides AlbumShift along and its rows are TrackW wide). -->
+    <constant name="Kozie.Music.AlbumCover">480</constant>
+    <constant name="Kozie.Music.AlbumShift">560</constant>
+    <constant name="Kozie.Music.AlbumButtonsTop">712</constant>
+    <constant name="Kozie.Music.AlbumButtonW">232</constant>
+    <constant name="Kozie.Music.AlbumButtonsW">480</constant>
+    <constant name="Kozie.Music.TrackW">1100</constant>
+    <constant name="Kozie.Music.TrackTextW">870</constant>
+    <constant name="Kozie.Music.TrackDurLeft">964</constant>
+    <!-- Now playing: the cover on the left, the words and the bar beside it; the controls
+         (MusicOSD) sit in the gap under the bar. -->
+    <constant name="Kozie.Music.NowCover">560</constant>
+    <constant name="Kozie.Music.NowCoverLeft">200</constant>
+    <constant name="Kozie.Music.NowCoverTop">220</constant>
+    <constant name="Kozie.Music.NowShadow">-24</constant>
+    <constant name="Kozie.Music.NowShadowTop">-14</constant>
+    <constant name="Kozie.Music.NowShadowW">608</constant>
+    <constant name="Kozie.Music.NowTextLeft">880</constant>
+    <constant name="Kozie.Music.NowTextW">840</constant>
+    <constant name="Kozie.Music.NowKickerTop">250</constant>
+    <constant name="Kozie.Music.NowKickerH">40</constant>
+    <constant name="Kozie.Music.NowTitleTop">292</constant>
+    <constant name="Kozie.Music.NowTitleH">80</constant>
+    <constant name="Kozie.Music.NowArtistTop">380</constant>
+    <constant name="Kozie.Music.NowAlbumTop">432</constant>
+    <constant name="Kozie.Music.NowLineH">48</constant>
+    <constant name="Kozie.Music.NowBarTop">540</constant>
+    <constant name="Kozie.Music.NowRimTop">538</constant>
+    <constant name="Kozie.Music.NowRimW">844</constant>
+    <constant name="Kozie.Music.NowTimeTop">560</constant>
+    <constant name="Kozie.Music.NowTimeH">36</constant>
+    <constant name="Kozie.Music.NowNextTop">780</constant>
+    <!-- The controls: Shuffle, Previous, Play, Next, Repeat, Stop (Key.H + Item.Gap apart);
+         the on-marks under Shuffle (1st) and Repeat (5th), a "1" by Repeat for one song; the
+         focused control's name under the row; the seek bar over now playing's bar. -->
+    <constant name="Kozie.Music.ButtonsTop">640</constant>
+    <constant name="Kozie.Music.ButtonsW">464</constant>
+    <constant name="Kozie.Music.DotTop">716</constant>
+    <constant name="Kozie.Music.ShuffleDot">26</constant>
+    <constant name="Kozie.Music.RepeatDot">346</constant>
+    <constant name="Kozie.Music.OneLeft">364</constant>
+    <constant name="Kozie.Music.OneTop">632</constant>
+    <constant name="Kozie.Music.OneW">24</constant>
+    <constant name="Kozie.Music.NameTop">728</constant>
+    <constant name="Kozie.Music.NameH">36</constant>
+    <constant name="Kozie.Music.SeekTop">530</constant>
+    <constant name="Kozie.Music.SeekH">28</constant>
+    <!-- The queue and the playlist editor: the title, the buttons at the top right (Shuffle has
+         a red dot while on), the editor's two lists side by side. -->
+    <constant name="Kozie.Music.QueueTitleW">1200</constant>
+    <constant name="Kozie.Music.QueueButtonsLeft">836</constant>
+    <constant name="Kozie.Music.QueueButtonsW">1000</constant>
+    <constant name="Kozie.Music.QueueButtonW">200</constant>
+    <constant name="Kozie.Music.QueueDot">176</constant>
+    <constant name="Kozie.Music.EditorListW">780</constant>
+    <constant name="Kozie.Music.EditorRightLeft">1032</constant>
+    <constant name="Kozie.Music.EditorRightW">800</constant>
+    <constant name="Kozie.Music.EditorTextW">570</constant>
+    <constant name="Kozie.Music.EditorDurLeft">664</constant>
+    <constant name="Kozie.Music.EditorHeadH">48</constant>
+    <constant name="Kozie.Music.EditorListTop">256</constant>
+    <constant name="Kozie.Music.EditorListH">792</constant>
+    <!-- An artist's, album's or song's page: the picture left, the words and buttons beside it,
+         the tracks or albums under them (five rows). -->
+    <constant name="Kozie.Music.InfoTop">140</constant>
+    <constant name="Kozie.Music.InfoArt">400</constant>
+    <constant name="Kozie.Music.InfoTextLeft">652</constant>
+    <constant name="Kozie.Music.InfoTextW">1100</constant>
+    <constant name="Kozie.Music.InfoNameTop">40</constant>
+    <constant name="Kozie.Music.InfoMetaTop">124</constant>
+    <constant name="Kozie.Music.InfoPlotTop">180</constant>
+    <constant name="Kozie.Music.InfoPlotH">180</constant>
+    <constant name="Kozie.Music.InfoButtonsTop">520</constant>
+    <constant name="Kozie.Music.InfoListTop">616</constant>
+    <constant name="Kozie.Music.InfoRowsTop">48</constant>
+    <constant name="Kozie.Music.InfoRowsH">400</constant>
+    <constant name="Kozie.Music.InfoRowInset">24</constant>
+    <constant name="Kozie.Music.InfoNoPlotUp">-200</constant>
+    <!-- end 2.5 M -->
+    <!-- 2.5 P: Live TV (Includes_PVR.xml, MyPVR*.xml, DialogPVR*.xml, the live player). -->
+    <!-- The pages' header: title (Grid.TitleTop), the tabs under it, content below. -->
+    <constant name="Kozie.Live.TabsTop">150</constant>
+    <constant name="Kozie.Live.TabsW">1240</constant>
+    <constant name="Kozie.Live.ContentTop">246</constant>
+    <!-- Channels: a list of rows on the left, the focused channel's now and next on the right. -->
+    <constant name="Kozie.Live.ListW">1040</constant>
+    <constant name="Kozie.Live.ListH">732</constant>
+    <constant name="Kozie.Live.RowH">112</constant>
+    <constant name="Kozie.Live.RowStep">124</constant>
+    <constant name="Kozie.Live.LogoLeft">12</constant>
+    <constant name="Kozie.Live.LogoTop">11</constant>
+    <constant name="Kozie.Live.LogoW">160</constant>
+    <constant name="Kozie.Live.LogoH">90</constant>
+    <constant name="Kozie.Live.LogoInset">12</constant>
+    <constant name="Kozie.Live.LogoInW">136</constant>
+    <constant name="Kozie.Live.LogoInH">66</constant>
+    <constant name="Kozie.Live.LogoBarTop">95</constant>
+    <constant name="Kozie.Live.BarH">6</constant>
+    <constant name="Kozie.Live.TextLeft">196</constant>
+    <constant name="Kozie.Live.TextW">560</constant>
+    <constant name="Kozie.Live.NameTop">8</constant>
+    <constant name="Kozie.Live.NameH">42</constant>
+    <constant name="Kozie.Live.NowTop">48</constant>
+    <constant name="Kozie.Live.NowH">34</constant>
+    <constant name="Kozie.Live.NextTop">80</constant>
+    <constant name="Kozie.Live.NextH">28</constant>
+    <constant name="Kozie.Live.TimeLeft">772</constant>
+    <constant name="Kozie.Live.TimeW">244</constant>
+    <constant name="Kozie.Live.NumberW">64</constant>
+    <!-- The aside: the focused channel's show, as big as a title page's words. -->
+    <constant name="Kozie.Live.AsideLeft">1260</constant>
+    <constant name="Kozie.Live.AsideW">576</constant>
+    <constant name="Kozie.Live.AsideLogoW">240</constant>
+    <constant name="Kozie.Live.AsideLogoH">135</constant>
+    <constant name="Kozie.Live.AsideLogoInset">20</constant>
+    <constant name="Kozie.Live.AsideLogoInW">200</constant>
+    <constant name="Kozie.Live.AsideLogoInH">95</constant>
+    <constant name="Kozie.Live.KickerTop">163</constant>
+    <constant name="Kozie.Live.AsideColumnH">400</constant>
+    <constant name="Kozie.Live.AsideGap">8</constant>
+    <constant name="Kozie.Live.AsideBarRowH">28</constant>
+    <constant name="Kozie.Live.AsideBarPad">8</constant>
+    <constant name="Kozie.Live.KickerH">36</constant>
+    <constant name="Kozie.Live.ShowH">104</constant>
+    <constant name="Kozie.Live.MetaH">36</constant>
+    <constant name="Kozie.Live.PlotH">172</constant>
+    <constant name="Kozie.Live.NextKickerTop">577</constant>
+    <constant name="Kozie.Live.NextShowTop">613</constant>
+    <constant name="Kozie.Live.NextShowH">42</constant>
+    <constant name="Kozie.Live.NextTimeTop">655</constant>
+    <constant name="Kozie.Live.NextTimeH">32</constant>
+    <!-- Guide: the focused show above, the grid below (a ruler, then seven channels). -->
+    <constant name="Kozie.Guide.InfoTop">240</constant>
+    <constant name="Kozie.Guide.LogoW">200</constant>
+    <constant name="Kozie.Guide.LogoH">112</constant>
+    <constant name="Kozie.Guide.LogoInset">16</constant>
+    <constant name="Kozie.Guide.LogoInW">168</constant>
+    <constant name="Kozie.Guide.LogoInH">80</constant>
+    <constant name="Kozie.Guide.InfoLeft">232</constant>
+    <constant name="Kozie.Guide.InfoW">1240</constant>
+    <constant name="Kozie.Guide.ShowH">52</constant>
+    <constant name="Kozie.Guide.MetaTop">54</constant>
+    <constant name="Kozie.Guide.MetaH">36</constant>
+    <constant name="Kozie.Guide.PlotTop">94</constant>
+    <constant name="Kozie.Guide.PlotH">84</constant>
+    <constant name="Kozie.Guide.Top">430</constant>
+    <constant name="Kozie.Guide.H">622</constant>
+    <constant name="Kozie.Guide.W">1700</constant>
+    <!-- The Guide's width in five-minute blocks (30: two and a half hours) and a time label
+         every 6 blocks (half an hour). Kodi reads these two as plain numbers, not constants:
+         a constant here reads as 0 and Kodi crashes dividing by it. -->
+    <include name="Kozie.Guide.Blocks">
+        <timeblocks>30</timeblocks>
+        <rulerunit>6</rulerunit>
+    </include>
+    <constant name="Kozie.Guide.RulerH">48</constant>
+    <constant name="Kozie.Guide.RulerW">280</constant>
+    <constant name="Kozie.Guide.ChannelW">300</constant>
+    <constant name="Kozie.Guide.RowH">82</constant>
+    <constant name="Kozie.Guide.CellTop">4</constant>
+    <constant name="Kozie.Guide.CellH">74</constant>
+    <constant name="Kozie.Guide.CellW">40</constant>
+    <constant name="Kozie.Guide.CellInset">16</constant>
+    <constant name="Kozie.Guide.ChLogoW">112</constant>
+    <constant name="Kozie.Guide.ChLogoH">63</constant>
+    <constant name="Kozie.Guide.ChLogoTop">10</constant>
+    <constant name="Kozie.Guide.ChLogoInset">10</constant>
+    <constant name="Kozie.Guide.ChLogoInW">92</constant>
+    <constant name="Kozie.Guide.ChLogoInH">43</constant>
+    <constant name="Kozie.Guide.ChTextLeft">128</constant>
+    <constant name="Kozie.Guide.ChTextW">156</constant>
+    <constant name="Kozie.Guide.TickW">2</constant>
+    <constant name="Kozie.Guide.TickH">16</constant>
+    <constant name="Kozie.Guide.TickTop">32</constant>
+    <constant name="Kozie.Guide.NowSlice">3</constant>
+    <!-- Show info pop-up (DialogPVRInfo.xml). -->
+    <constant name="Kozie.LiveInfo.W">1200</constant>
+    <constant name="Kozie.LiveInfo.H">700</constant>
+    <constant name="Kozie.LiveInfo.Left">360</constant>
+    <constant name="Kozie.LiveInfo.Top">190</constant>
+    <constant name="Kozie.LiveInfo.Inset">48</constant>
+    <constant name="Kozie.LiveInfo.InnerW">1104</constant>
+    <constant name="Kozie.LiveInfo.LogoTop">48</constant>
+    <constant name="Kozie.LiveInfo.TextLeft">228</constant>
+    <constant name="Kozie.LiveInfo.TextW">924</constant>
+    <constant name="Kozie.LiveInfo.ChannelTop">48</constant>
+    <constant name="Kozie.LiveInfo.ChannelH">36</constant>
+    <constant name="Kozie.LiveInfo.ShowTop">84</constant>
+    <constant name="Kozie.LiveInfo.ShowH">56</constant>
+    <constant name="Kozie.LiveInfo.EpisodeTop">140</constant>
+    <constant name="Kozie.LiveInfo.EpisodeH">36</constant>
+    <constant name="Kozie.LiveInfo.MetaTop">204</constant>
+    <constant name="Kozie.LiveInfo.MetaH">36</constant>
+    <constant name="Kozie.LiveInfo.BarTop">250</constant>
+    <constant name="Kozie.LiveInfo.PlotTop">276</constant>
+    <constant name="Kozie.LiveInfo.PlotH">258</constant>
+    <constant name="Kozie.LiveInfo.ButtonsTop">588</constant>
+    <!-- The channel list and a channel's guide from the player (left-hand glass panels). -->
+    <constant name="Kozie.LiveOsd.Left">48</constant>
+    <constant name="Kozie.LiveOsd.Top">48</constant>
+    <constant name="Kozie.LiveOsd.W">680</constant>
+    <constant name="Kozie.LiveOsd.H">984</constant>
+    <constant name="Kozie.LiveOsd.Inset">24</constant>
+    <constant name="Kozie.LiveOsd.InnerW">632</constant>
+    <constant name="Kozie.LiveOsd.HeadTop">28</constant>
+    <constant name="Kozie.LiveOsd.HeadH">56</constant>
+    <constant name="Kozie.LiveOsd.ListTop">100</constant>
+    <constant name="Kozie.LiveOsd.ListH">860</constant>
+    <constant name="Kozie.LiveOsd.RowH">96</constant>
+    <constant name="Kozie.LiveOsd.RowStep">108</constant>
+    <constant name="Kozie.LiveOsd.NumW">60</constant>
+    <constant name="Kozie.LiveOsd.LogoLeft">64</constant>
+    <constant name="Kozie.LiveOsd.LogoTop">12</constant>
+    <constant name="Kozie.LiveOsd.LogoW">128</constant>
+    <constant name="Kozie.LiveOsd.LogoH">72</constant>
+    <constant name="Kozie.LiveOsd.LogoInset">10</constant>
+    <constant name="Kozie.LiveOsd.LogoInW">108</constant>
+    <constant name="Kozie.LiveOsd.LogoInH">52</constant>
+    <constant name="Kozie.LiveOsd.TextLeft">208</constant>
+    <constant name="Kozie.LiveOsd.TextW">400</constant>
+    <constant name="Kozie.LiveOsd.NameTop">10</constant>
+    <constant name="Kozie.LiveOsd.NameH">40</constant>
+    <constant name="Kozie.LiveOsd.NowTop">48</constant>
+    <constant name="Kozie.LiveOsd.NowH">32</constant>
+    <constant name="Kozie.LiveOsd.BarTop">82</constant>
+    <constant name="Kozie.LiveOsd.BarW">400</constant>
+    <constant name="Kozie.LiveOsd.MarkW">6</constant>
+    <constant name="Kozie.LiveOsd.TimeW">150</constant>
+    <constant name="Kozie.LiveOsd.ShowLeft">170</constant>
+    <constant name="Kozie.LiveOsd.ShowW">440</constant>
+    <constant name="Kozie.LiveOsd.RowLeft">72</constant>
+    <constant name="Kozie.LiveOsd.ListAbs">148</constant>
+    <constant name="Kozie.LiveOsd.SubTop">56</constant>
+    <!-- The channel banner over a live picture (DialogSeekBar.xml): logo, number and name, the
+         show and its progress, what's next. -->
+    <constant name="Kozie.Banner.Left">96</constant>
+    <constant name="Kozie.Banner.Top">812</constant>
+    <constant name="Kozie.Banner.W">1728</constant>
+    <constant name="Kozie.Banner.H">208</constant>
+    <constant name="Kozie.Banner.Inset">28</constant>
+    <constant name="Kozie.Banner.LogoW">272</constant>
+    <constant name="Kozie.Banner.LogoH">152</constant>
+    <constant name="Kozie.Banner.LogoInset">20</constant>
+    <constant name="Kozie.Banner.LogoInW">232</constant>
+    <constant name="Kozie.Banner.LogoInH">112</constant>
+    <constant name="Kozie.Banner.TextLeft">332</constant>
+    <constant name="Kozie.Banner.TextW">1360</constant>
+    <constant name="Kozie.Banner.ChTop">28</constant>
+    <constant name="Kozie.Banner.ChH">40</constant>
+    <constant name="Kozie.Banner.ShowTop">68</constant>
+    <constant name="Kozie.Banner.ShowH">52</constant>
+    <constant name="Kozie.Banner.BarTop">132</constant>
+    <constant name="Kozie.Banner.BarW">820</constant>
+    <constant name="Kozie.Banner.TimeLeft">840</constant>
+    <constant name="Kozie.Banner.TimeW">520</constant>
+    <constant name="Kozie.Banner.TimeTop">117</constant>
+    <constant name="Kozie.Banner.NextTop">148</constant>
+    <constant name="Kozie.Banner.NextH">36</constant>
+    <constant name="Kozie.Banner.InputW">320</constant>
+    <constant name="Kozie.Banner.InputH">160</constant>
+    <constant name="Kozie.Banner.InputLeft">1380</constant>
+    <constant name="Kozie.Banner.InputTop">96</constant>
+    <!-- Recordings, the schedule and search: plain rows with a picture. -->
+    <constant name="Kozie.LiveList.RowH">112</constant>
+    <constant name="Kozie.LiveList.RowStep">124</constant>
+    <constant name="Kozie.LiveList.W">1664</constant>
+    <constant name="Kozie.LiveList.TextW">1200</constant>
+    <constant name="Kozie.LiveList.SideW">200</constant>
+    <constant name="Kozie.LiveList.SideLeft">1440</constant>
+    <!-- A show's title in the Live TV aside: one line (Kodi gave an auto height its maximum,
+         leaving a gap under short titles). -->
+    <include name="Kozie.Live.ShowHeight">
+        <height>52</height>
+    </include>
+    <!-- Guide search (centered pop-up). -->
+    <constant name="Kozie.LiveForm.Top">300</constant>
+    <constant name="Kozie.LiveForm.H">460</constant>
+    <constant name="Kozie.LiveForm.FieldTop">124</constant>
+    <constant name="Kozie.LiveForm.SwitchTop">220</constant>
+    <constant name="Kozie.LiveForm.ButtonsTop">340</constant>
+    <constant name="Kozie.LiveForm.SwitchLeft">760</constant>
+    <!-- A channel's card in a Home row (Kozie.Card, wide cards). -->
+    <constant name="Kozie.Card.Live.LogoLeft">72</constant>
+    <constant name="Kozie.Card.Live.LogoTop">24</constant>
+    <constant name="Kozie.Card.Live.LogoW">240</constant>
+    <constant name="Kozie.Card.Live.LogoH">120</constant>
+    <constant name="Kozie.Card.Live.ShowTop">154</constant>
+    <constant name="Kozie.Card.Live.ShowW">352</constant>
+    <constant name="Kozie.Card.Live.ShowH">40</constant>
+    <constant name="Kozie.Card.Live.BarTop">210</constant>
+    <!-- The channel and group managers (one big panel) and the radio text pop-up. -->
+    <constant name="Kozie.LiveMgr.Left">120</constant>
+    <constant name="Kozie.LiveMgr.Top">108</constant>
+    <constant name="Kozie.LiveMgr.W">1680</constant>
+    <constant name="Kozie.LiveMgr.H">864</constant>
+    <constant name="Kozie.LiveMgr.Inset">48</constant>
+    <constant name="Kozie.LiveMgr.InnerW">1584</constant>
+    <constant name="Kozie.LiveMgr.HeadTop">32</constant>
+    <constant name="Kozie.LiveMgr.HeadH">56</constant>
+    <constant name="Kozie.LiveMgr.ColHeadTop">112</constant>
+    <constant name="Kozie.LiveMgr.ColHeadH">40</constant>
+    <constant name="Kozie.LiveMgr.ListTop">160</constant>
+    <constant name="Kozie.LiveMgr.ListH">560</constant>
+    <constant name="Kozie.LiveMgr.RowH">70</constant>
+    <constant name="Kozie.LiveMgr.TextInset">24</constant>
+    <constant name="Kozie.LiveMgr.ColW">480</constant>
+    <constant name="Kozie.LiveMgr.ColTextW">432</constant>
+    <constant name="Kozie.LiveMgr.Col2Left">600</constant>
+    <constant name="Kozie.LiveMgr.Col3Left">1152</constant>
+    <constant name="Kozie.LiveMgr.ButtonsTop">760</constant>
+    <constant name="Kozie.LiveMgr.ChanW">720</constant>
+    <constant name="Kozie.LiveMgr.ChanTextW">520</constant>
+    <constant name="Kozie.LiveMgr.ChanNoteLeft">544</constant>
+    <constant name="Kozie.LiveMgr.ChanNoteW">152</constant>
+    <constant name="Kozie.LiveMgr.FormLeft">840</constant>
+    <constant name="Kozie.LiveMgr.FormW">792</constant>
+    <constant name="Kozie.LiveMgr.Row1">160</constant>
+    <constant name="Kozie.LiveMgr.Row2">252</constant>
+    <constant name="Kozie.LiveMgr.Row3">344</constant>
+    <constant name="Kozie.LiveMgr.Row4">436</constant>
+    <constant name="Kozie.LiveMgr.Row5">528</constant>
+    <constant name="Kozie.LiveMgr.Row6">620</constant>
+    <constant name="Kozie.LiveMgr.SwitchLeft">660</constant>
+    <constant name="Kozie.LiveMgr.LogoLeft">680</constant>
+    <constant name="Kozie.LiveMgr.LogoSize">64</constant>
+    <constant name="Kozie.LiveMgr.LogoInset">8</constant>
+    <constant name="Kozie.LiveRds.Top">200</constant>
+    <constant name="Kozie.LiveRds.H">680</constant>
+    <constant name="Kozie.LiveRds.SpinTop">116</constant>
+    <constant name="Kozie.LiveRds.TextTop">212</constant>
+    <constant name="Kozie.LiveRds.TextH">340</constant>
+    <constant name="Kozie.LiveRds.ButtonTop">580</constant>
+    <!-- end 2.5 P -->
 </includes>

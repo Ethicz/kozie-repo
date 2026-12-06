@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.streamline" name="Kozie" version="2.4.0" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.5.0" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
         <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
-        <import addon="script.streamline.helper" version="2.3.0"/>
+        <import addon="script.streamline.helper" version="2.5.0"/>
         <import addon="script.kozie.backup" version="1.0.0"/>
         <import addon="service.upnext" version="1.4.1"/>
     </requires>
@@ -17,7 +17,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.4.0: Midnight, a cooler blue-teal grade for backdrops and shadows, and smoked glass pop-ups with a soft sheen and a lit rim. The light band behind title page buttons is gone. Kozie 2.3.0: My List is a rows page like Movies and TV Shows: Movies on My List, Shows on My List, and your own Trakt lists, each a row. Choose them in Kozie Settings, My List rows. Also in 2.2: a cinematic finish, scrolling synopses and a shorter side menu fade.</news>
+        <news>Kozie 2.5.0: Live TV done properly: a channel list with what is on now and next, a TV guide, show info with Watch and Remind me, a channel banner and channel list while watching, Live TV in the menu and an On now row on Home. Music gets artist and album views, an album page, a now playing screen and round controls. Photos, the slideshow, Apps and Favorites are rebuilt. American English throughout, Kodi included. Kozie 2.4.0: Midnight grade and smoked glass.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>

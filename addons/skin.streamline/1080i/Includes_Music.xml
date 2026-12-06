@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Music (2.5): the library (MyMusicNav.xml), an album or an artist as a page, the queue
+        (MyPlaylist.xml), now playing (MusicVisualisation.xml) and its controls (MusicOSD.xml).
+        The same look as Kozie's films and shows: the grade over the artist's picture, square
+        covers that lift under focus, round faces for artists, track lists with solid white focus.
+    -->
+
+    <!-- ==== Which page this is ======================================================== -->
+
+    <!-- An album's tracks: songs inside an album folder (the library's albums, an artist's album,
+         recently added or played albums, Top 100 albums). Not "all songs" of an artist (-1). -->
+    <expression name="Kozie.Music.IsAlbumPage">Container.Content(songs) + [String.Contains(Container.FolderPath,albums/) | String.StartsWith(Container.FolderPath,musicdb://artists/)] + !String.Contains(Container.FolderPath,/-1/) + !String.IsEmpty(Container(50).ListItemAbsolute(0).Album)</expression>
+    <!-- An artist's albums. -->
+    <expression name="Kozie.Music.IsArtistPage">Container.Content(albums) + String.StartsWith(Container.FolderPath,musicdb://artists/)</expression>
+
+    <!-- The big picture behind a page: the artist's, on an album, an artist or the artists list. -->
+    <variable name="Kozie.Music.Backdrop">
+        <value condition="$EXP[Kozie.Music.IsArtistPage] + !String.IsEmpty(Container.Art(artist.fanart))">$INFO[Container.Art(artist.fanart)]</value>
+        <value condition="$EXP[Kozie.Music.IsArtistPage]">$INFO[Container(50).ListItemAbsolute(1).Art(artist.fanart)]</value>
+        <value condition="$EXP[Kozie.Music.IsAlbumPage]">$INFO[Container(50).ListItemAbsolute(0).Art(artist.fanart)]</value>
+        <value condition="Container.Content(artists)">$INFO[ListItem.Art(fanart)]</value>
+    </variable>
+
+    <!-- The page's name: the album's on an album page, else the folder's. -->
+    <variable name="Kozie.Music.Title">
+        <value condition="$EXP[Kozie.Music.IsAlbumPage]">$INFO[Container(50).ListItemAbsolute(0).Album]</value>
+        <value condition="String.IsEqual(Container.FolderPath,musicdb://) | String.IsEmpty(Container.FolderName)">$LOCALIZE[31841]</value>
+        <value>$VAR[Kozie.Browse.Title]</value>
+    </variable>
+
+    <!-- The line under it: on an album, its artist, year, songs and running time; elsewhere how
+         many artists, albums, songs or items there are ("1 album", "12 songs"). -->
+    <variable name="Kozie.Music.Count">
+        <value condition="$EXP[Kozie.Music.IsAlbumPage]">$INFO[Container(50).ListItemAbsolute(0).AlbumArtist,,  •  ]$INFO[Container(50).ListItemAbsolute(0).Year,,  •  ]$INFO[Container(50).NumItems,, $LOCALIZE[31835]]$INFO[Container.TotalTime,  •  ,]</value>
+        <value condition="Integer.IsEqual(Container(50).NumItems,1) + Container.Content(artists)">$INFO[Container(50).NumItems,, $LOCALIZE[31840]]</value>
+        <value condition="Container.Content(artists)">$INFO[Container(50).NumItems,, $LOCALIZE[31839]]</value>
+        <value condition="Integer.IsEqual(Container(50).NumItems,1) + Container.Content(albums)">$INFO[Container(50).NumItems,, $LOCALIZE[31838]]</value>
+        <value condition="Container.Content(albums)">$INFO[Container(50).NumItems,, $LOCALIZE[31837]]</value>
+        <value condition="Integer.IsEqual(Container(50).NumItems,1) + Container.Content(songs)">$INFO[Container(50).NumItems,, $LOCALIZE[31836]]</value>
+        <value condition="Container.Content(songs)">$INFO[Container(50).NumItems,, $LOCALIZE[31835]]</value>
+        <value condition="Integer.IsEqual(Container(50).NumItems,1)">$INFO[Container(50).NumItems,, $LOCALIZE[31191]]</value>
+        <value>$INFO[Container(50).NumItems,, $LOCALIZE[31152]]</value>
+    </variable>
+
+    <!-- ==== The library's items ======================================================= -->
+
+    <!-- An album: its square cover (Kozie.Card: lifts with a ring and a soft shadow under
+         focus), the name, and the artist (or the year, on an artist's page). -->
+    <include name="Kozie.Music.Album">
+        <param name="focused">false</param>
+        <definition>
+            <include content="Kozie.Card">
+                <param name="card" value="Square"/>
+                <param name="art" value="$INFO[ListItem.Art(thumb)]"/>
+                <param name="focused" value="$PARAM[focused]"/>
+            </include>
+            <!-- No cover (Kodi's "All albums", an album without art): a record mark instead. -->
+            <control type="label">
+                <width>Kozie.Card.Square.W</width>
+                <height>Kozie.Card.Square.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.IconLarge</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>&#xf51f;</label>
+                <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.CoverNameTop</top>
+                <width>Kozie.Card.Square.W</width>
+                <height>Kozie.Music.CoverNameH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$VAR[Kozie.Browse.Name]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.CoverSubTop</top>
+                <width>Kozie.Card.Square.W</width>
+                <height>Kozie.Music.CoverSubH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$VAR[Kozie.Music.AlbumSub]</label>
+            </control>
+        </definition>
+    </include>
+    <variable name="Kozie.Music.AlbumSub">
+        <value condition="$EXP[Kozie.Music.IsArtistPage]">$INFO[ListItem.Year]</value>
+        <value>$INFO[ListItem.Artist]</value>
+    </variable>
+
+    <!-- An artist: a round photo (a person outline until it loads, or when there is none), a
+         white ring under focus, the name and the genre under it. -->
+    <include name="Kozie.Music.Face">
+        <param name="focused">false</param>
+        <definition>
+            <control type="group">
+                <left>Kozie.Music.FaceInset</left>
+                <control type="image">
+                    <width>Kozie.Music.Face</width>
+                    <height>Kozie.Music.Face</height>
+                    <texture colordiffuse="Kozie.Surface" diffuse="kozie/mask-round.png">kozie/white.png</texture>
+                </control>
+                <control type="label">
+                    <width>Kozie.Music.Face</width>
+                    <height>Kozie.Music.Face</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.IconLarge</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <selectedcolor>Kozie.TextDim</selectedcolor>
+                    <label>&#xf007;</label>
+                </control>
+                <control type="image">
+                    <width>Kozie.Music.Face</width>
+                    <height>Kozie.Music.Face</height>
+                    <aspectratio>scale</aspectratio>
+                    <fadetime>Kozie.Time.Quick</fadetime>
+                    <texture background="true" diffuse="kozie/mask-round.png">$INFO[ListItem.Art(thumb)]</texture>
+                </control>
+                <animation effect="zoom" end="Kozie.Card.Lift" center="auto" time="Kozie.Time.Quick" tween="cubic" easing="out" condition="$PARAM[focused] + $EXP[Kozie.Motion]">Conditional</animation>
+            </control>
+            <control type="image">
+                <width>Kozie.Music.FaceRing</width>
+                <height>Kozie.Music.FaceRing</height>
+                <texture colordiffuse="Kozie.Text">kozie/ring-round.png</texture>
+                <visible>$PARAM[focused]</visible>
+                <animation effect="fade" start="0" end="100" time="Kozie.Time.Quick">Visible</animation>
+                <animation effect="zoom" end="Kozie.Card.Lift" center="auto" time="Kozie.Time.Quick" tween="cubic" easing="out" condition="$EXP[Kozie.Motion]">Visible</animation>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.FaceNameTop</top>
+                <width>Kozie.Music.FaceRing</width>
+                <height>Kozie.Music.FaceLineH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.FaceSubTop</top>
+                <width>Kozie.Music.FaceRing</width>
+                <height>Kozie.Music.FaceLineH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[ListItem.Genre]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!-- A song: the track number on an album (a small cover elsewhere; a red sound mark on the
+         one playing), the title, the artist (and album, outside an album), the length.
+         w, textw, durleft  the row's width, the words' width, where the length starts -->
+    <include name="Kozie.Music.Song">
+        <param name="focused">false</param>
+        <param name="w">Kozie.Music.RowW</param>
+        <param name="textw">Kozie.Music.RowTextW</param>
+        <param name="durleft">Kozie.Music.RowDurLeft</param>
+        <definition>
+            <control type="image">
+                <width>$PARAM[w]</width>
+                <height>Kozie.Music.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <!-- Left: the number, or the cover, or the playing mark. -->
+            <control type="label">
+                <width>Kozie.Music.NumW</width>
+                <height>Kozie.Music.RowH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[ListItem.TrackNumber]</label>
+                <visible>$EXP[Kozie.Music.IsAlbumPage] + !ListItem.IsPlaying + !$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.Music.NumW</width>
+                <height>Kozie.Music.RowH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.TrackNumber]</label>
+                <visible>$EXP[Kozie.Music.IsAlbumPage] + !ListItem.IsPlaying + $PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <left>Kozie.Music.ThumbInset</left>
+                <top>Kozie.Music.ThumbInset</top>
+                <width>Kozie.Music.Thumb</width>
+                <height>Kozie.Music.Thumb</height>
+                <aspectratio>scale</aspectratio>
+                <texture background="true" diffuse="kozie/mask-Square.png">$INFO[ListItem.Art(album.thumb)]</texture>
+                <visible>!$EXP[Kozie.Music.IsAlbumPage] + !ListItem.IsPlaying</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.Music.NumW</width>
+                <height>Kozie.Music.RowH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Red</textcolor>
+                <selectedcolor>Kozie.Red</selectedcolor>
+                <label>&#xf028;</label>
+                <visible>ListItem.IsPlaying</visible>
+            </control>
+            <!-- The title and the line under it, dark on the white focus. On an album the
+                 artist is said once at the top, so each track is one line, centered. -->
+            <control type="group">
+                <animation effect="slide" end="0,Kozie.Music.RowCenter" time="0" condition="$EXP[Kozie.Music.IsAlbumPage]">Conditional</animation>
+                <control type="label">
+                    <left>Kozie.Music.TitleLeft</left>
+                    <top>Kozie.Music.RowTitleTop</top>
+                    <width>$PARAM[textw]</width>
+                    <height>Kozie.Music.RowTitleH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Button</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <selectedcolor>Kozie.Text</selectedcolor>
+                    <label>$VAR[Kozie.Browse.Name]</label>
+                    <visible>!$PARAM[focused]</visible>
+                </control>
+                <control type="label">
+                    <left>Kozie.Music.TitleLeft</left>
+                    <top>Kozie.Music.RowTitleTop</top>
+                    <width>$PARAM[textw]</width>
+                    <height>Kozie.Music.RowTitleH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Button</font>
+                    <textcolor>Kozie.Ground</textcolor>
+                    <selectedcolor>Kozie.Ground</selectedcolor>
+                    <label>$VAR[Kozie.Browse.Name]</label>
+                    <visible>$PARAM[focused]</visible>
+                </control>
+            </control>
+            <control type="label">
+                <left>Kozie.Music.TitleLeft</left>
+                <top>Kozie.Music.RowSubTop</top>
+                <width>$PARAM[textw]</width>
+                <height>Kozie.Music.RowSubH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$VAR[Kozie.Music.SongSub]</label>
+                <visible>!$PARAM[focused] + !$EXP[Kozie.Music.IsAlbumPage]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Music.TitleLeft</left>
+                <top>Kozie.Music.RowSubTop</top>
+                <width>$PARAM[textw]</width>
+                <height>Kozie.Music.RowSubH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$VAR[Kozie.Music.SongSub]</label>
+                <visible>$PARAM[focused] + !$EXP[Kozie.Music.IsAlbumPage]</visible>
+            </control>
+            <control type="label">
+                <left>$PARAM[durleft]</left>
+                <width>Kozie.Music.DurW</width>
+                <height>Kozie.Music.RowH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[ListItem.Duration]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>$PARAM[durleft]</left>
+                <width>Kozie.Music.DurW</width>
+                <height>Kozie.Music.RowH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Duration]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+    <variable name="Kozie.Music.SongSub">
+        <value condition="!String.IsEmpty(ListItem.Album)">$INFO[ListItem.Artist,,  •  ]$INFO[ListItem.Album]</value>
+        <value>$INFO[ListItem.Artist]</value>
+    </variable>
+
+    <!-- Anything else (the library's start, genres, years, folders): a plain row with a mark. -->
+    <include name="Kozie.Music.Row">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Music.RowW</width>
+                <height>Kozie.Item.H</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.Music.NumW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$VAR[Kozie.Music.Mark]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.Music.NumW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$VAR[Kozie.Music.Mark]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Music.TitleLeft</left>
+                <width>Kozie.Music.RowTextW</width>
+                <height>Kozie.Item.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Music.TitleLeft</left>
+                <width>Kozie.Music.RowTextW</width>
+                <height>Kozie.Item.H</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+    <!-- The mark beside a plain row: what kind of place it opens. -->
+    <variable name="Kozie.Music.Mark">
+        <value condition="ListItem.IsParentFolder">&#xf060;</value>
+        <value condition="String.Contains(ListItem.FolderPath,musicdb://artists/)">&#xf007;</value>
+        <value condition="String.Contains(ListItem.FolderPath,musicdb://albums/) | String.Contains(ListItem.FolderPath,musicdb://compilations/)">&#xf51f;</value>
+        <value condition="String.Contains(ListItem.FolderPath,musicdb://songs/)">&#xf001;</value>
+        <value condition="String.Contains(ListItem.FolderPath,musicdb://genres/)">&#xf02c;</value>
+        <value condition="String.Contains(ListItem.FolderPath,musicdb://years/)">&#xf073;</value>
+        <value condition="String.Contains(ListItem.FolderPath,musicdb://top100/)">&#xf091;</value>
+        <value condition="String.Contains(ListItem.FolderPath,musicdb://recentlyadded)">&#xf017;</value>
+        <value condition="String.Contains(ListItem.FolderPath,musicdb://recentlyplayed)">&#xf1da;</value>
+        <value condition="String.Contains(ListItem.FolderPath,playlists)">&#xf0cb;</value>
+        <value condition="ListItem.IsFolder">&#xf07b;</value>
+        <value>&#xf001;</value>
+    </variable>
+
+    <!-- ==== Now playing (MusicVisualisation.xml) ====================================== -->
+
+    <!-- The picture behind now playing: the artist's when there is one, else the cover itself,
+         enlarged and darkened so the room takes the cover's colors. -->
+    <include name="Kozie.Music.Ambient">
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <aspectratio>scale</aspectratio>
+            <fadetime>Kozie.Time.Scene</fadetime>
+            <texture background="true">$INFO[Player.Art(fanart)]</texture>
+            <visible>!String.IsEmpty(Player.Art(fanart))</visible>
+        </control>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <aspectratio>scale</aspectratio>
+            <fadetime>Kozie.Time.Scene</fadetime>
+            <texture background="true">$INFO[Player.Art(thumb)]</texture>
+            <visible>String.IsEmpty(Player.Art(fanart))</visible>
+        </control>
+    </include>
+
+    <!-- The cover, big, with a soft shadow; a music note until it loads or when there is none. -->
+    <include name="Kozie.Music.NowCover">
+        <control type="group">
+            <left>Kozie.Music.NowCoverLeft</left>
+            <top>Kozie.Music.NowCoverTop</top>
+            <control type="image">
+                <left>Kozie.Music.NowShadow</left>
+                <top>Kozie.Music.NowShadowTop</top>
+                <width>Kozie.Music.NowShadowW</width>
+                <height>Kozie.Music.NowShadowW</height>
+                <texture border="Kozie.Shadow.Slice" colordiffuse="Kozie.Glow">kozie/shadow.png</texture>
+            </control>
+            <control type="image">
+                <width>Kozie.Music.NowCover</width>
+                <height>Kozie.Music.NowCover</height>
+                <texture colordiffuse="Kozie.Surface" diffuse="kozie/mask-Square.png">kozie/white.png</texture>
+            </control>
+            <control type="label">
+                <width>Kozie.Music.NowCover</width>
+                <height>Kozie.Music.NowCover</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.IconLarge</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>&#xf001;</label>
+            </control>
+            <control type="image">
+                <width>Kozie.Music.NowCover</width>
+                <height>Kozie.Music.NowCover</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Move</fadetime>
+                <texture background="true" diffuse="kozie/mask-Square.png">$INFO[Player.Art(thumb)]</texture>
+            </control>
+        </control>
+    </include>
+
+    <!-- The words beside the cover: NOW PLAYING, the song, the artist, the album and year, how
+         far in, and what plays next. Lines Kodi has nothing for are left out. -->
+    <include name="Kozie.Music.NowText">
+        <control type="group">
+            <left>Kozie.Music.NowTextLeft</left>
+            <control type="label">
+                <top>Kozie.Music.NowKickerTop</top>
+                <width>Kozie.Music.NowTextW</width>
+                <height>Kozie.Music.NowKickerH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Kicker</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>[UPPERCASE]$LOCALIZE[31517][/UPPERCASE]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.NowTitleTop</top>
+                <width>Kozie.Music.NowTextW</width>
+                <height>Kozie.Music.NowTitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Display</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <scroll>true</scroll>
+                <label>$VAR[Kozie.Music.NowTitle]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.NowArtistTop</top>
+                <width>Kozie.Music.NowTextW</width>
+                <height>Kozie.Music.NowLineH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$INFO[MusicPlayer.Artist]</label>
+                <visible>!String.IsEmpty(MusicPlayer.Artist)</visible>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.NowAlbumTop</top>
+                <width>Kozie.Music.NowTextW</width>
+                <height>Kozie.Music.NowLineH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[MusicPlayer.Album]$INFO[MusicPlayer.Year,  •  ,]</label>
+                <visible>!String.IsEmpty(MusicPlayer.Album)</visible>
+            </control>
+            <!-- How far in: a thin bar with a dark rim, the time so far and the time left. -->
+            <control type="image">
+                <left>Kozie.Player.BarRim</left>
+                <top>Kozie.Music.NowRimTop</top>
+                <width>Kozie.Music.NowRimW</width>
+                <height>Kozie.Player.BarRimH</height>
+                <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
+            </control>
+            <control type="progress">
+                <top>Kozie.Music.NowBarTop</top>
+                <width>Kozie.Music.NowTextW</width>
+                <height>Kozie.Player.BarH</height>
+                <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                <info>Player.Progress</info>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.NowTimeTop</top>
+                <width>Kozie.Music.NowTextW</width>
+                <height>Kozie.Music.NowTimeH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[Player.Time]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Music.NowTimeTop</top>
+                <width>Kozie.Music.NowTextW</width>
+                <height>Kozie.Music.NowTimeH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[Player.TimeRemaining,-,]</label>
+            </control>
+            <!-- Up next: the song after this one in the queue. -->
+            <control type="label">
+                <top>Kozie.Music.NowNextTop</top>
+                <width>Kozie.Music.NowTextW</width>
+                <height>Kozie.Music.NowLineH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextMute</textcolor>
+                <selectedcolor>Kozie.TextMute</selectedcolor>
+                <label>$LOCALIZE[31834]:  [COLOR Kozie.TextDim]$INFO[MusicPlayer.offset(1).Title]$INFO[MusicPlayer.offset(1).Artist,  •  ,][/COLOR]</label>
+                <visible>!String.IsEmpty(MusicPlayer.offset(1).Title)</visible>
+            </control>
+        </control>
+    </include>
+    <!-- The song's name; a file's name without its extension when that is all Kodi has. -->
+    <variable name="Kozie.Music.NowTitle">
+        <value condition="!String.IsEmpty(MusicPlayer.Title)">$INFO[MusicPlayer.Title]</value>
+        <value>$INFO[Player.Title]</value>
+    </variable>
+
+    <!-- ==== The music controls (MusicOSD.xml) ========================================== -->
+
+    <!-- One round control, the shape of Kozie.Player.Button (a thin ring at rest, solid white under focus)
+         with what OK does. id, glyph, show as Kozie.Player.Button; click the action -->
+    <include name="Kozie.Music.Button">
+        <param name="id"/>
+        <param name="glyph"/>
+        <param name="show">true</param>
+        <param name="click"/>
+        <definition>
+            <!-- Same round key as the video player's; built here so the click is its own (a click
+                 passed through a nested include is lost). -->
+            <control type="button" id="$PARAM[id]">
+                <width>Kozie.Key.H</width>
+                <height>Kozie.Key.H</height>
+                <font>Kozie.Icon</font>
+                <label>$PARAM[glyph]</label>
+                <onclick>$PARAM[click]</onclick>
+                <visible>$PARAM[show]</visible>
+                <include>Kozie.Button.Round</include>
+            </control>
+        </definition>
+    </include>
+    <!-- Play or Pause: the sign for what OK will do. -->
+    <variable name="Kozie.Music.PlayGlyph">
+        <value condition="Player.Paused | Player.Forwarding | Player.Rewinding">&#xf04b;</value>
+        <value>&#xf04c;</value>
+    </variable>
+    <!-- The focused control's name, under the row. -->
+    <variable name="Kozie.Music.ButtonName">
+        <value condition="Control.HasFocus(9101) + [Player.Paused | Player.Forwarding | Player.Rewinding]">$LOCALIZE[31090]</value>
+        <value condition="Control.HasFocus(9101)">$LOCALIZE[31550]</value>
+        <value condition="Control.HasFocus(9105)">$LOCALIZE[31832]</value>
+        <value condition="Control.HasFocus(9103)">$LOCALIZE[31833]</value>
+        <value condition="Control.HasFocus(9106)">$LOCALIZE[31830]</value>
+        <value condition="Control.HasFocus(9107)">$LOCALIZE[31831]</value>
+        <value condition="Control.HasFocus(9102)">$LOCALIZE[31110]</value>
+    </variable>
+
+    <!-- ==== The queue (MyPlaylist.xml) ================================================ -->
+    <variable name="Kozie.Music.QueueCount">
+        <value condition="Window.IsActive(musicplaylist) + Integer.IsEqual(Container(50).NumItems,1)">$INFO[Container(50).NumItems,, $LOCALIZE[31836]]$INFO[Container.TotalTime,  •  ,]</value>
+        <value condition="Window.IsActive(musicplaylist)">$INFO[Container(50).NumItems,, $LOCALIZE[31835]]$INFO[Container.TotalTime,  •  ,]</value>
+        <value condition="Integer.IsEqual(Container(50).NumItems,1)">$INFO[Container(50).NumItems,, $LOCALIZE[31191]]</value>
+        <value>$INFO[Container(50).NumItems,, $LOCALIZE[31152]]</value>
+    </variable>
+
+    <!-- ==== An artist's, album's or song's page (DialogMusicInfo.xml) ================= -->
+    <variable name="Kozie.Music.InfoBackdrop">
+        <value condition="String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEqual(ListItem.DBType,artist) + !String.IsEmpty(ListItem.Art(artist.fanart))">$INFO[ListItem.Art(artist.fanart)]</value>
+        <value>$INFO[ListItem.Art(fanart)]</value>
+    </variable>
+    <variable name="Kozie.Music.InfoArt">
+        <value condition="String.IsEqual(ListItem.DBType,song) + !String.IsEmpty(ListItem.Art(album.thumb))">$INFO[ListItem.Art(album.thumb)]</value>
+        <value>$INFO[ListItem.Art(thumb)]</value>
+    </variable>
+    <variable name="Kozie.Music.InfoGlyph">
+        <value condition="String.IsEqual(ListItem.DBType,artist)">&#xf007;</value>
+        <value condition="String.IsEqual(ListItem.DBType,album)">&#xf51f;</value>
+        <value>&#xf001;</value>
+    </variable>
+    <variable name="Kozie.Music.InfoKind">
+        <value condition="String.IsEqual(ListItem.DBType,artist)">$LOCALIZE[31840]</value>
+        <value condition="String.IsEqual(ListItem.DBType,album)">$LOCALIZE[31838]</value>
+        <value>$LOCALIZE[31836]</value>
+    </variable>
+    <variable name="Kozie.Music.InfoName">
+        <value condition="String.IsEqual(ListItem.DBType,artist) + !String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value>
+        <value condition="String.IsEqual(ListItem.DBType,album) + !String.IsEmpty(ListItem.Album)">$INFO[ListItem.Album]</value>
+        <value condition="String.IsEqual(ListItem.DBType,song) + !String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+        <value>$INFO[ListItem.Label]</value>
+    </variable>
+    <variable name="Kozie.Music.InfoMeta">
+        <value condition="String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.Genre]</value>
+        <value condition="String.IsEqual(ListItem.DBType,album)">$INFO[ListItem.Artist]$INFO[ListItem.Year,  •  ,]$INFO[ListItem.Genre,  •  ,]</value>
+        <value>$INFO[ListItem.Artist]$INFO[ListItem.Album,  •  ,]$INFO[ListItem.Year,  •  ,]</value>
+    </variable>
+    <variable name="Kozie.Music.InfoPlot">
+        <value condition="String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.Property(Artist_Description)]</value>
+        <value condition="String.IsEqual(ListItem.DBType,album)">$INFO[ListItem.Property(Album_Description)]</value>
+        <value>$INFO[ListItem.Comment]</value>
+    </variable>
+    <!-- No story to show: the buttons and the list move up into its place. -->
+    <expression name="Kozie.Music.InfoNoPlot">[String.IsEqual(ListItem.DBType,artist) + String.IsEmpty(ListItem.Property(Artist_Description))] | [String.IsEqual(ListItem.DBType,album) + String.IsEmpty(ListItem.Property(Album_Description))] | [String.IsEqual(ListItem.DBType,song) + String.IsEmpty(ListItem.Comment)]</expression>
+    <variable name="Kozie.Music.InfoListName">
+        <value condition="String.IsEqual(ListItem.DBType,artist)">$LOCALIZE[31837]</value>
+        <value>$LOCALIZE[31835]</value>
+    </variable>
+    <!-- One row of the page's list: the track number and title (or the album), and on the right
+         its length (or year), dark on the white focus. -->
+    <include name="Kozie.Music.InfoRow">
+        <param name="focused"/>
+        <definition>
+            <control type="image">
+                <width>Kozie.Music.TrackW</width>
+                <height>Kozie.Music.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Music.InfoRowInset</left>
+                <width>Kozie.Music.TrackTextW</width>
+                <height>Kozie.Music.RowH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$INFO[ListItem.TrackNumber,,.  ]$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Music.InfoRowInset</left>
+                <width>Kozie.Music.TrackTextW</width>
+                <height>Kozie.Music.RowH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.TrackNumber,,.  ]$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Music.TrackDurLeft</left>
+                <width>Kozie.Music.DurW</width>
+                <height>Kozie.Music.RowH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Music.TrackDurLeft</left>
+                <width>Kozie.Music.DurW</width>
+                <height>Kozie.Music.RowH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+</includes>

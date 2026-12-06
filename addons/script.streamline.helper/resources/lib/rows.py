@@ -141,10 +141,15 @@ def _pick_new_row():
     sources = [("trakt_mine", t("add_trakt_mine")), ("trakt_liked", t("add_trakt_liked")),
                ("trakt_picks", t("add_trakt_picks")), ("genre_movie", t("add_genre_movie")),
                ("genre_tv", t("add_genre_tv")), ("tiles", t("add_genre_tiles")), ("popular", t("add_popular"))]
+    if kodi.cond("PVR.HasTVChannels"):
+        sources.append(("live", t("add_live")))
     pick = d.select(t("add_row"), [label for _, label in sources])
     if pick < 0:
         return None
     src = sources[pick][0]
+    if src == "live":
+        from . import pvrlive
+        return pvrlive.live_row()
     options = []
     if src == "trakt_mine":
         options = traktlists._folder("info=trakt_mylists")

@@ -538,6 +538,27 @@ Jimmy picked from options rendered on the rig (4 grades, 4 glass finishes): "3 M
 - Removed Kozie.Rows.Edge and edge-mask.png: on the title page it drew a lighter band where
   its mask was half clear (the second picture plus grade double-composited).
 
+## Kozie 2.5.0 (6 Dec 2026): Live TV, music, pictures; American English
+
+Jimmy: "Do this, especially pvr"; "No need for games"; "Use American spellings for every thing."
+Three builders (P Live TV, M music, X pictures) with real test content on the rig (IPTV Simple
+with 12 channels and a two-day XMLTV guide, a tagged music library, 36 photos).
+- Live TV: every Kodi 21 PVR window; channels with now/next and progress, guide grid with a now
+  line, show info (Watch, from the start, Record, Remind: hidden when the client can't), guide
+  search, channel and group managers; in the player a channel banner, live progress, Channels and
+  Guide buttons, channel list and mini guide. Rail "Live TV" (only with channels). "On now" row
+  added once to Home when channels first exist (pvrlive.setup_once). Guide settings timeblocks
+  and rulerunit must be literal numbers (Kodi crashed dividing by 0 with tokens).
+- Music: artists, albums, songs, album page with Play/Shuffle, now playing (MusicVisualisation),
+  MusicOSD round controls, queue, playlist editor, DialogMusicInfo, music Now playing pill.
+- Pictures: photo grid, albums with covers, slideshow info bar, Photo info; Apps and Favorites
+  grids. Reduce motion also turns off slideshow pan and zoom.
+- American English: Kozie's strings; Kozie Helper depends on resource.language.en_us and
+  switches Kodi from its default English (UK) once (upkeep.american_english); other languages left.
+- Integration: Kozie.Round.Size was defined twice (faces now Kozie.Face.RoundSize); the hero
+  name label moved from id 5096 (clashed with the Now playing pill) to 5089; Live TV info length
+  as "30m"; Kozie.Glass D9 (less see-through).
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

@@ -27,9 +27,13 @@ TAIL = ("&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widg
 
 def variable(page, n, shape):
     key = "Kozie.%s.%d.%s" % (page, n, shape)
-    return ('    <variable name="Kozie.Slot.%s.%d.%s">\n'
+    # Live TV's "On now" row (2.5) is a Kodi address, not TMDb Helper's: it takes no widget/reload
+    # tail (Kodi reads the tail as part of the channel group's name). Only wide rows carry it.
+    live = ('        <value condition="String.StartsWith(Skin.String(%s),pvr://)">$INFO[Skin.String(%s)]</value>\n'
+            % (key, key)) if shape == "Wide" else ""
+    return ('    <variable name="Kozie.Slot.%s.%d.%s">\n%s'
             '        <value condition="!String.IsEmpty(Skin.String(%s))">$INFO[Skin.String(%s)]%s</value>\n'
-            '    </variable>\n' % (page, n, shape, key, key, TAIL))
+            '    </variable>\n' % (page, n, shape, live, key, key, TAIL))
 
 
 def slots(page):

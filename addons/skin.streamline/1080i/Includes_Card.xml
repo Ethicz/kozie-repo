@@ -54,6 +54,38 @@
                      photos, which print the name under the picture already. -->
                 <visible>!$PARAM[caption] + !$PARAM[names] + !$EXP[Kozie.Card.IsNextPage] + !$EXP[Kozie.Art.Has.$PARAM[card]]</visible>
             </control>
+            <!-- A Live TV channel (2.5): its logo whole, the show on now under it, how far in along
+                 the foot. -->
+            <control type="group">
+                <visible>$EXP[Kozie.Live.IsChannel]</visible>
+                <control type="image">
+                    <left>Kozie.Card.Live.LogoLeft</left>
+                    <top>Kozie.Card.Live.LogoTop</top>
+                    <width>Kozie.Card.Live.LogoW</width>
+                    <height>Kozie.Card.Live.LogoH</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$VAR[Kozie.Card.Live.Logo]</texture>
+                </control>
+                <control type="label">
+                    <left>Kozie.Card.Inset</left>
+                    <top>Kozie.Card.Live.ShowTop</top>
+                    <width>Kozie.Card.Live.ShowW</width>
+                    <height>Kozie.Card.Live.ShowH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.CardTitle</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$VAR[Kozie.Card.Live.Show]</label>
+                </control>
+                <control type="progress">
+                    <top>Kozie.Card.Live.BarTop</top>
+                    <width>Kozie.Card.Wide.W</width>
+                    <height>Kozie.Live.BarH</height>
+                    <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                    <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                    <info>ListItem.Progress</info>
+                    <visible>$EXP[Kozie.Live.HasShow]</visible>
+                </control>
+            </control>
             <!-- A person with no photo: a quiet outline of a person instead of an empty tile. -->
             <control type="label">
                 <width>Kozie.Card.$PARAM[card].W</width>
@@ -239,7 +271,16 @@
     </variable>
     <!-- Wide: an episode's still; else the title's landscape or fan art (an episode without a
          still: the show's, dimmed under a play sign by Kozie.Card). -->
+    <variable name="Kozie.Card.Live.Logo">
+        <value condition="$EXP[Kozie.Live.IsChannel]">$INFO[ListItem.Icon]</value>
+    </variable>
+    <variable name="Kozie.Card.Live.Show">
+        <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.Title]</value>
+        <value>$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.ChannelName]</value>
+    </variable>
     <variable name="Kozie.Art.Wide">
+        <!-- A Live TV channel (Home's "On now" row) draws its own card: no picture stretched. -->
+        <value condition="$EXP[Kozie.Live.IsChannel]"></value>
         <value condition="$EXP[Kozie.Art.HasStill]">$INFO[ListItem.Art(thumb)]</value>
         <value condition="$EXP[Kozie.Art.HasLandscape]">$INFO[ListItem.Art(landscape)]</value>
         <value condition="$EXP[Kozie.Art.HasFanart]">$INFO[ListItem.Art(fanart)]</value>

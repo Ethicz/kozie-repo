@@ -85,6 +85,7 @@ def first_run_steps():
     _once("ok_info_done", appearance.ok_opens_title_page)
     _once("contrast_lower_done", appearance.lowercase_contrast_file)
     _once("english_done", upkeep.english_first)
+    _once("american_done", upkeep.american_english)
     _once("pictures_done", upkeep.lighter_pictures)
     try:
         rowcopy.remember_once()
@@ -180,6 +181,7 @@ class Player(xbmc.Player):
         if xbmc.getCondVisibility("Player.HasVideo"):
             self._close_pages()
         self._publish_player_info()
+        self._live_banner()
         subtitles.on_playback_started(self.monitor)
         threading.Thread(target=self._cover_fallback, name="kozie-cover", daemon=True).start()
         # Subtitles picked in Kodi's own list get the same tidying as Kozie's (subtitles.py).
@@ -191,6 +193,16 @@ class Player(xbmc.Player):
 
     def onAVChange(self):
         self._publish_player_info()
+        self._live_banner()
+
+    # Live TV: the channel banner for a few seconds after a channel starts (pvrlive.py).
+    @staticmethod
+    def _live_banner():
+        try:
+            from . import pvrlive
+            pvrlive.banner()
+        except Exception as exc:  # never let it stop the service
+            xbmc.log("[Kozie] live banner skipped: %s" % exc, xbmc.LOGDEBUG)
 
     # The player's Audio button and title read these (tracks.py, VideoOSD.xml).
     @staticmethod
@@ -345,6 +357,17 @@ def run():
                 suite.check_quietly_if_due()
             except Exception as exc:
                 xbmc.log("[Kozie] update check skipped: %s" % exc, xbmc.LOGDEBUG)
+        # Live TV: which tabs its pages show (once a minute while a TV source has channels), and
+        # the first time it has channels, its one-time setup (pvrlive.py).
+        if tick % 60 == 30 and kodi.cond("PVR.HasTVChannels"):
+            try:
+                from . import pvrlive
+                pvrlive.publish()
+                if not addon().getSettingBool("live_setup_done") and xbmc.getSkinDir() == SKIN:
+                    if pvrlive.setup_once():
+                        addon().setSettingBool("live_setup_done", True)
+            except Exception as exc:
+                xbmc.log("[Kozie] live TV step skipped: %s" % exc, xbmc.LOGDEBUG)
         # My List's fill: once she is signed in to Trakt, her own lists join the page. Tried
         # every two minutes, at most six times a session (TMDb Helper's Trakt module can be slow
         # to answer after Kodi starts); opening My List tries again too.

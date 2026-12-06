@@ -62,14 +62,14 @@
         <definition>
             <control type="image">
                 <left>Kozie.Round.Inset</left>
-                <width>Kozie.Round.Size</width>
-                <height>Kozie.Round.Size</height>
+                <width>Kozie.Face.RoundSize</width>
+                <height>Kozie.Face.RoundSize</height>
                 <texture colordiffuse="Kozie.Surface" diffuse="kozie/mask-round.png">kozie/white.png</texture>
             </control>
             <control type="label">
                 <left>Kozie.Round.Inset</left>
-                <width>Kozie.Round.Size</width>
-                <height>Kozie.Round.Size</height>
+                <width>Kozie.Face.RoundSize</width>
+                <height>Kozie.Face.RoundSize</height>
                 <align>center</align>
                 <aligny>center</aligny>
                 <font>Kozie.IconLarge</font>
@@ -78,8 +78,8 @@
             </control>
             <control type="image">
                 <left>Kozie.Round.Inset</left>
-                <width>Kozie.Round.Size</width>
-                <height>Kozie.Round.Size</height>
+                <width>Kozie.Face.RoundSize</width>
+                <height>Kozie.Face.RoundSize</height>
                 <aspectratio>scale</aspectratio>
                 <fadetime>Kozie.Time.Quick</fadetime>
                 <texture background="true" diffuse="kozie/mask-round.png">$VAR[Kozie.Art.Person]</texture>

@@ -63,7 +63,7 @@
                 <aligny>center</aligny>
                 <font>Kozie.Body</font>
                 <textcolor>Kozie.TextDim</textcolor>
-                <label>$INFO[Player.FinishTime,$LOCALIZE[31100] ,]</label>
+                <label>$VAR[Kozie.Player.EndsAt]</label>
             </control>
         </control>
     </include>
@@ -87,19 +87,31 @@
                     <height>Kozie.Player.BarRimH</height>
                     <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
                 </control>
+                <control type="group">
+                    <visible>!PVR.IsPlayingTV</visible>
+                    <control type="progress">
+                        <width>Kozie.Player.W</width>
+                        <height>Kozie.Player.BarH</height>
+                        <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                        <midtexture colordiffuse="Kozie.Cache">kozie/white.png</midtexture>
+                        <info>Player.ProgressCache</info>
+                    </control>
+                    <control type="progress">
+                        <width>Kozie.Player.W</width>
+                        <height>Kozie.Player.BarH</height>
+                        <texturebg colordiffuse="Kozie.Clear">kozie/white.png</texturebg>
+                        <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                        <info>Player.Progress</info>
+                    </control>
+                </control>
+                <!-- Live TV: how far into the show on now (a live stream has no timeline of its own). -->
                 <control type="progress">
                     <width>Kozie.Player.W</width>
                     <height>Kozie.Player.BarH</height>
                     <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
-                    <midtexture colordiffuse="Kozie.Cache">kozie/white.png</midtexture>
-                    <info>Player.ProgressCache</info>
-                </control>
-                <control type="progress">
-                    <width>Kozie.Player.W</width>
-                    <height>Kozie.Player.BarH</height>
-                    <texturebg colordiffuse="Kozie.Clear">kozie/white.png</texturebg>
                     <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
-                    <info>Player.Progress</info>
+                    <info>PVR.EpgEventProgress</info>
+                    <visible>PVR.IsPlayingTV</visible>
                 </control>
                 <control type="ranges">
                     <top>Kozie.Player.MarkTop</top>
@@ -116,7 +128,7 @@
                     <aligny>center</aligny>
                     <font>Kozie.Meta</font>
                     <textcolor>Kozie.Text</textcolor>
-                    <label>$INFO[Player.Time]</label>
+                    <label>$VAR[Kozie.Player.TimeLeft]</label>
                 </control>
                 <control type="label">
                     <top>Kozie.Player.TimesTop</top>
@@ -136,7 +148,7 @@
                     <aligny>center</aligny>
                     <font>Kozie.Meta</font>
                     <textcolor>Kozie.Text</textcolor>
-                    <label>$INFO[Player.TimeRemaining,-,]</label>
+                    <label>$VAR[Kozie.Player.TimeRight]</label>
                 </control>
             </control>
         </definition>
@@ -387,12 +399,14 @@
     </variable>
     <!-- An episode reads as its show; then the episode, or the year for a film; then the chapter. -->
     <variable name="Kozie.Player.Title">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.ChannelNumberLabel,,  ]$INFO[VideoPlayer.ChannelName]</value>
         <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
         <value condition="!String.IsEmpty(Window(Home).Property(Kozie.Player.Name))">$INFO[Window(Home).Property(Kozie.Player.Name)]</value>
         <value>$INFO[VideoPlayer.Title]</value>
     </variable>
     <!-- The paused screen's second line: the episode, or the film's year. -->
     <variable name="Kozie.Player.Episode">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.Title]$INFO[VideoPlayer.EpisodeName,  •  ]</value>
         <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, E,]$INFO[VideoPlayer.Title,  •  ,]</value>
         <value>$INFO[VideoPlayer.Year]</value>
     </variable>
@@ -407,6 +421,8 @@
         <value condition="Control.HasFocus(9201)">$LOCALIZE[31553]</value>
         <value condition="Control.HasFocus(9202)">$LOCALIZE[31554]</value>
         <value condition="Control.HasFocus(9203)">$LOCALIZE[31105]</value>
+        <value condition="Control.HasFocus(9105)">$LOCALIZE[31778]</value>
+        <value condition="Control.HasFocus(9106)">$LOCALIZE[31779]</value>
     </variable>
 
     <!-- The language tags under Audio and Subtitles ("ENG", "OFF"). Nothing when Kodi doesn't
@@ -419,6 +435,7 @@
         <value condition="!String.IsEmpty(VideoPlayer.SubtitlesLanguage) + !String.IsEqual(VideoPlayer.SubtitlesLanguage,und)">[UPPERCASE]$INFO[VideoPlayer.SubtitlesLanguage][/UPPERCASE]</value>
     </variable>
     <variable name="Kozie.Player.Sub">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.Title]$INFO[VideoPlayer.EpisodeName,  •  ]</value>
         <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, E,]$INFO[VideoPlayer.Title,  •  ,]$VAR[Kozie.Player.Chapter]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Year)">$INFO[VideoPlayer.Year]$VAR[Kozie.Player.Chapter]</value>
         <value condition="Integer.IsGreater(Player.ChapterCount,1)">$INFO[Player.ChapterName]</value>
@@ -428,6 +445,16 @@
     </variable>
     <variable name="Kozie.Player.State">
         <value condition="Player.Paused">$LOCALIZE[31101]</value>
+        <value condition="PVR.IsPlayingTV + !String.IsEmpty(VideoPlayer.NextTitle)">$LOCALIZE[31776]  $INFO[VideoPlayer.NextStartTime]  $INFO[VideoPlayer.NextTitle]</value>
+    </variable>
+    <!-- The bar's ends: elapsed and time left, or for live TV when the show started and ends. -->
+    <variable name="Kozie.Player.TimeLeft">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.StartTime]</value>
+        <value>$INFO[Player.Time]</value>
+    </variable>
+    <variable name="Kozie.Player.TimeRight">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.EndTime]</value>
+        <value>$INFO[Player.TimeRemaining,-,]</value>
     </variable>
     <variable name="Kozie.Player.PlayGlyph">
         <value condition="Player.Paused | Player.Forwarding | Player.Rewinding">&#xf04b;</value>

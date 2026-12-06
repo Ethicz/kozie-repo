@@ -3,10 +3,12 @@
     The bar alone: shown while paused, seeking or skipping, when the full controls are closed.
     Lower than in the full controls, under where Kozie Helper lifts subtitles while it shows.
     Paused for a moment, the picture dims and says what you're watching (title, episode, story),
-    as on Netflix. Layout: next/screens/player.md.
+    as on Netflix. Live TV: changing channel (or typing a number) shows the channel banner for a
+    few seconds: logo, number and name, the show on now and how far in, what's next. Layout:
+    next/screens/player.md, next/screens/live-tv.md.
 -->
 <window>
-    <visible>Window.IsVisible(fullscreenvideo) + ![Window.IsVisible(videoosd) | Window.IsVisible(videobookmarks) | Window.IsVisible(subtitlesearch) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdvideosettings)] + [Player.Paused | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding] + !Player.Caching</visible>
+    <visible>Window.IsVisible(fullscreenvideo) + ![Window.IsVisible(videoosd) | Window.IsVisible(videobookmarks) | Window.IsVisible(subtitlesearch) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdvideosettings)] + [Player.Paused | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding | $EXP[Kozie.Live.BannerUp]] + !Player.Caching</visible>
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
@@ -92,11 +94,16 @@
                 </control>
             </control>
         </control>
-        <include content="Kozie.Player.Shade">
-            <param name="top" value="false"/>
-        </include>
-        <include content="Kozie.Player.Bar">
-            <param name="top" value="Kozie.Player.SeekBarTop"/>
-        </include>
+        <!-- The bar, for a pause, a seek or a skip (not for the channel banner alone). -->
+        <control type="group">
+            <visible>Player.Paused | Player.Seeking | Player.HasPerformedSeek(3) | Player.Forwarding | Player.Rewinding</visible>
+            <include content="Kozie.Player.Shade">
+                <param name="top" value="false"/>
+            </include>
+            <include content="Kozie.Player.Bar">
+                <param name="top" value="Kozie.Player.SeekBarTop"/>
+            </include>
+        </control>
+        <include>Kozie.Live.Banner</include>
     </controls>
 </window>

@@ -7,7 +7,7 @@
     out: seeking on a live stream, pausing what can't pause, Audio with one track, Next episode
     after a film. Down opens the chapters. Layout and behaviour: next/screens/player.md.
 
-    Ids are ours: 9100 left buttons (9101 play, 9104 stop, 9102-9103 seek), 9200 right buttons (9201-9203); for touch, 9900
+    Ids are ours: 9100 left buttons (9101 play, 9104 stop, 9105-9106 Live TV's channels and guide, 9102-9103 seek), 9200 right buttons (9201-9203); for touch, 9900
     (tap the picture to put the controls away) and 9901 (tap or drag the bar to jump). Audio and
     Subtitles open Kozie Helper's track list (tracks.py), drawn by script-kozie-tracks.xml.
 -->
@@ -68,7 +68,7 @@
                 <orientation>horizontal</orientation>
                 <itemgap>Kozie.Item.Gap</itemgap>
                 <onright>9200</onright>
-                <ondown condition="Integer.IsGreater(Player.ChapterCount,1)">ActivateWindow(videobookmarks)</ondown>
+                <ondown condition="$EXP[Kozie.Player.HasChapters]">ActivateWindow(videobookmarks)</ondown>
                 <include content="Kozie.Player.Button">
                     <param name="id" value="9101"/>
                     <param name="glyph" value="$VAR[Kozie.Player.PlayGlyph]"/>
@@ -80,6 +80,19 @@
                     <param name="id" value="9104"/>
                     <param name="glyph" value="&#xf04d;"/>
                     <onclick>PlayerControl(Stop)</onclick>
+                </include>
+                <!-- Live TV: the channel list and this channel's guide, on a panel beside the picture. -->
+                <include content="Kozie.Player.Button">
+                    <param name="id" value="9105"/>
+                    <param name="glyph" value="&#xf03a;"/>
+                    <param name="show" value="PVR.IsPlayingTV"/>
+                    <onclick>ActivateWindow(PVROSDChannels)</onclick>
+                </include>
+                <include content="Kozie.Player.Button">
+                    <param name="id" value="9106"/>
+                    <param name="glyph" value="&#xf073;"/>
+                    <param name="show" value="PVR.IsPlayingTV"/>
+                    <onclick>ActivateWindow(PVRChannelGuide)</onclick>
                 </include>
                 <include content="Kozie.Player.Button">
                     <param name="id" value="9102"/>
@@ -107,11 +120,11 @@
                 <font>Kozie.Body</font>
                 <textcolor>Kozie.Text</textcolor>
                 <label>$VAR[Kozie.Player.FocusName]</label>
-                <visible>!Integer.IsGreater(Player.ChapterCount,1)</visible>
+                <visible>!$EXP[Kozie.Player.HasChapters]</visible>
             </control>
             <control type="group">
                 <left>Kozie.Player.NameLeft</left>
-                <visible>Integer.IsGreater(Player.ChapterCount,1)</visible>
+                <visible>$EXP[Kozie.Player.HasChapters]</visible>
                 <control type="label">
                     <top>Kozie.Player.ButtonsTop</top>
                     <width>Kozie.Player.HintW</width>
@@ -143,7 +156,7 @@
                 <align>right</align>
                 <itemgap>Kozie.Item.Gap</itemgap>
                 <onleft>9100</onleft>
-                <ondown condition="Integer.IsGreater(Player.ChapterCount,1)">ActivateWindow(videobookmarks)</ondown>
+                <ondown condition="$EXP[Kozie.Player.HasChapters]">ActivateWindow(videobookmarks)</ondown>
                 <!-- Audio: only with more than one track to choose (Kozie Helper counts them
                      when the video starts; until it has, the button shows). -->
                 <include content="Kozie.Player.Button">

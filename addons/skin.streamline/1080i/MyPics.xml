@@ -1,16 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Kodi's Pictures: Kozie doesn't feature it, so it gets the plain shared layout (one column of
-    rows under the folder's name). Layout and ids: Kozie.Plain.Browse (Includes_Form.xml).
+    Pictures: a photo grid. Photos are square tiles with no words; albums (folders) show their
+    cover with the name over it and a stack of prints behind. Slideshow (top right, Kodi's own
+    button 6) plays the folder. Layout: Kozie.Tile.Grid and Kozie.Photo.Tile (Includes_Pictures.xml).
 -->
 <window>
     <defaultcontrol>50</defaultcontrol>
     <views>50</views>
     <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <include content="Kozie.Plain.Browse">
-            <param name="count" value="$LOCALIZE[31152]"/>
-            <param name="one" value="$LOCALIZE[31191]"/>
+        <include content="Kozie.Tile.Grid">
+            <param name="title" value="$VAR[Kozie.Photos.Title]"/>
+            <param name="tile" value="Kozie.Photo.Tile"/>
+            <param name="empty" value="$LOCALIZE[31872]"/>
+            <param name="button" value="6"/>
         </include>
+        <control type="button" id="6">
+            <left>Kozie.Browse.ViewLeft</left>
+            <top>Kozie.Browse.ViewTop</top>
+            <width>Kozie.Browse.ViewW</width>
+            <height>Kozie.Key.H</height>
+            <label>$LOCALIZE[31871]</label>
+            <include>Kozie.Button.Outline</include>
+            <ondown>50</ondown>
+            <!-- Only inside a folder with something to show (not the list of picture sources). -->
+            <visible>Integer.IsGreater(Container(50).NumItems,0) + !String.IsEmpty(Container.FolderPath) + !String.StartsWith(Container.FolderPath,sources://)</visible>
+        </control>
     </controls>
 </window>

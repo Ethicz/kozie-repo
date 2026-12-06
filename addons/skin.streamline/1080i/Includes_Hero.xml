@@ -85,7 +85,7 @@
                     <control type="group">
                         <left>Kozie.Page.Left</left>
                         <top>Kozie.Hero.TextTop</top>
-                        <visible>String.IsEmpty(Control.GetLabel(5096))</visible>
+                        <visible>String.IsEmpty(Control.GetLabel(5089))</visible>
                         <!-- The logo again, dark and a little down-right, so a white logo lifts off a
                              bright picture. -->
                         <control type="image">
@@ -118,7 +118,7 @@
                     <control type="group">
                         <left>Kozie.Page.Left</left>
                         <top>Kozie.Hero.TextTop</top>
-                        <visible>!String.IsEmpty(Control.GetLabel(5096))</visible>
+                        <visible>!String.IsEmpty(Control.GetLabel(5089))</visible>
                         <!-- The logo again, dark and a little down-right, so a white logo lifts off a
                              bright picture. -->
                         <control type="image">
@@ -148,7 +148,7 @@
                             <visible>$PARAM[nologo]</visible>
                         </control>
                     </control>
-                    <control type="label" id="5096">
+                    <control type="label" id="5089">
                         <left>Kozie.Page.Left</left>
                         <top>Kozie.Hero.NameTop</top>
                         <width>Kozie.Hero.TextW</width>
@@ -338,12 +338,13 @@
     <!-- The focused card's name under the logo: an episode's number and name, a season's name,
          a film's or show's title (only under a logo: without one the title is already there). -->
     <variable name="Kozie.Hero.Name">
+        <value condition="!String.IsEmpty(ListItem.ChannelNumberLabel)">$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.ChannelName]$INFO[ListItem.StartTime,  •  ]$INFO[ListItem.EndTime, – ]</value>
         <value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Season,S]$INFO[ListItem.Episode, E]$INFO[ListItem.Title,  •  ]</value>
         <value condition="String.IsEqual(ListItem.DBType,season)">$INFO[ListItem.Label]</value>
         <value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Title]</value>
     </variable>
 
-    <expression name="Kozie.Hero.HasTitle">String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)</expression>
+    <expression name="Kozie.Hero.HasTitle">String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode) | !String.IsEmpty(ListItem.ChannelNumberLabel)</expression>
 
     <!--
         The details line: "★ 7.8  •  2024  •  PG-13  •  Drama  •  2h 18m". Each part shows only
@@ -390,6 +391,10 @@
         <value condition="$EXP[Kozie.Meta.HasLength]">$VAR[Kozie.Hero.Length]</value>
     </variable>
     <!-- "2h 18m", "2h" on the hour, "52m" under an hour; for a show, how many seasons. -->
+    <!-- Live TV show info's length with its bullet ("  •  30m"), nothing when unknown. -->
+    <variable name="Kozie.PVR.Length">
+        <value condition="Integer.IsGreater(ListItem.Duration(mins),0)">  •  $VAR[Kozie.Hero.Length]</value>
+    </variable>
     <variable name="Kozie.Hero.Length">
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(ListItem.Property(TotalSeasons),1)">1 $LOCALIZE[31096]</value>
         <value condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.Property(TotalSeasons))">$INFO[ListItem.Property(TotalSeasons),, ]$LOCALIZE[31097]</value>

@@ -136,7 +136,7 @@ STRINGS = {
     "hub_45": (32344, "Bigger text"),
     "hub_46": (32345, "Makes every word on screen larger. Kodi reloads the screen."),
     "hub_47": (32346, "High contrast"),
-    "hub_48": (32347, "Stronger colours for easier reading. Kodi reloads the screen."),
+    "hub_48": (32347, "Stronger colors for easier reading. Kodi reloads the screen."),
     "hub_49": (32348, "Reduce motion"),
     "hub_50": (32349, "Stops sliding and drifting backgrounds."),
     "hub_51": (32350, "Korean, Japanese and Chinese text"),
@@ -245,6 +245,10 @@ STRINGS = {
     "page_mylist": (32648, "My List"),
     "ml_none": (32649, "No rows"),
     "ml_lists_late": (32650, "Your Trakt lists didn't load yet. Try again in a minute."),
+    # 2.5 P: Live TV
+    "live_row": (32680, "On now"),
+    "add_live": (32681, "Live TV: what's on now"),
+    "live_none": (32682, "Live TV isn't set up on this box yet."),
 }
 
 

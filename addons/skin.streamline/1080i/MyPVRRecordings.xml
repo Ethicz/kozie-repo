@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Live TV: Recordings (and recordings a TV source keeps for catch-up). Each a row: picture,
+    title, channel and date, length. OK plays; Info opens the details; a folder groups a series.
+    Ids: Kodi's 28-30 (header), 50 the list; ours 9300 (tabs), 9000 (rail).
+-->
+<window>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <onload>SetProperty(Kozie.Live.Tab,recordings)</onload>
+    <animation effect="fade" time="Kozie.Time.Move">WindowOpen</animation>
+    <controls>
+        <include content="Kozie.Live.Page">
+            <param name="tab" value="recordings"/>
+        </include>
+        <control type="list" id="50">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Live.ContentTop</top>
+            <width>Kozie.LiveList.W</width>
+            <height>Kozie.Live.ListH</height>
+            <onup>9300</onup>
+            <onleft>9000</onleft>
+            <viewtype label="31763">list</viewtype>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.LiveList.W" height="Kozie.LiveList.RowStep">
+                <include content="Kozie.Live.ListRow">
+                    <param name="line" value="$INFO[ListItem.ChannelName]$INFO[ListItem.Date,  •  ]"/>
+                    <param name="note" value="$INFO[ListItem.Duration]"/>
+                </include>
+            </itemlayout>
+            <focusedlayout width="Kozie.LiveList.W" height="Kozie.LiveList.RowStep">
+                <include content="Kozie.Live.ListRow">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                    <param name="text" value="$VAR[Kozie.Live.RowText]"/>
+                    <param name="dim" value="$VAR[Kozie.Live.RowDim]"/>
+                    <param name="line" value="$INFO[ListItem.ChannelName]$INFO[ListItem.Date,  •  ]"/>
+                    <param name="note" value="$INFO[ListItem.Duration]"/>
+                </include>
+            </focusedlayout>
+        </control>
+        <include content="Kozie.Live.Empty">
+            <param name="label" value="31782"/>
+        </include>
+    </controls>
+</window>

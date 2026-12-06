@@ -73,6 +73,6 @@
          panels are smoked glass, a little see-through over the lighter modal dim. Glass is only
          for floating panels; tiles and cards stay on the solid Surface. GlassSolid is the same
          look without see-through, for panels drawn from overlapping pieces (DialogConfirm). -->
-    <color name="Kozie.Glass">CC1E2530</color>
+    <color name="Kozie.Glass">D91E2530</color>
     <color name="Kozie.GlassSolid">FF141B25</color>
 </colors>

@@ -534,7 +534,7 @@ msgid "High contrast"
 msgstr ""
 
 msgctxt "#32347"
-msgid "Stronger colours for easier reading. Kodi reloads the screen."
+msgid "Stronger colors for easier reading. Kodi reloads the screen."
 msgstr ""
 
 msgctxt "#32348"
@@ -823,4 +823,16 @@ msgstr ""
 
 msgctxt "#32650"
 msgid "Your Trakt lists didn't load yet. Try again in a minute."
+msgstr ""
+
+msgctxt "#32680"
+msgid "On now"
+msgstr ""
+
+msgctxt "#32681"
+msgid "Live TV: what's on now"
+msgstr ""
+
+msgctxt "#32682"
+msgid "Live TV isn't set up on this box yet."
 msgstr ""

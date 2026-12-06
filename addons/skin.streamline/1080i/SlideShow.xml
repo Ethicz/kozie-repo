@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The photo slideshow. Kodi draws the photos; Kozie adds only the quiet bar while it is paused
+    (Kozie.Slide.Bar: name, date, size, camera, "12/36"). Kodi's own slow pan and zoom follows
+    Kozie's Reduce motion (Kozie Helper sets slideshow.displayeffects with it).
+-->
+<window>
+    <controls>
+        <include>Kozie.Slide.Bar</include>
+    </controls>
+</window>

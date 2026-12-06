@@ -443,7 +443,7 @@ msgid "This video already has subtitles"
 msgstr ""
 
 msgctxt "#31188"
-msgid "Favourites"
+msgid "Favorites"
 msgstr ""
 
 msgctxt "#31189"
@@ -718,4 +718,348 @@ msgstr ""
 
 msgctxt "#31722"
 msgid "Sign in to Trakt in Kozie Settings to see your lists."
+msgstr ""
+
+# 2.5 X: pictures, programs, favorites
+msgctxt "#31870"
+msgid "Pictures"
+msgstr ""
+
+msgctxt "#31871"
+msgid "Slideshow"
+msgstr ""
+
+msgctxt "#31872"
+msgid "No photos here yet."
+msgstr ""
+
+msgctxt "#31873"
+msgid "Photo info"
+msgstr ""
+
+msgctxt "#31874"
+msgid "Paused"
+msgstr ""
+
+msgctxt "#31901"
+msgid "Apps"
+msgstr ""
+
+msgctxt "#31902"
+msgid "Nothing here yet."
+msgstr ""
+
+# 2.5 P: Live TV
+
+msgctxt "#31760"
+msgid "Live TV"
+msgstr ""
+
+msgctxt "#31761"
+msgid "Channels"
+msgstr ""
+
+msgctxt "#31762"
+msgid "Guide"
+msgstr ""
+
+msgctxt "#31763"
+msgid "Recordings"
+msgstr ""
+
+msgctxt "#31764"
+msgid "Scheduled"
+msgstr ""
+
+msgctxt "#31765"
+msgid "On now"
+msgstr ""
+
+msgctxt "#31766"
+msgid "Up next"
+msgstr ""
+
+msgctxt "#31767"
+msgid "channels"
+msgstr ""
+
+msgctxt "#31768"
+msgid "No channels in this group."
+msgstr ""
+
+msgctxt "#31769"
+msgid "Watch"
+msgstr ""
+
+msgctxt "#31770"
+msgid "Watch from the start"
+msgstr ""
+
+msgctxt "#31771"
+msgid "Remind me"
+msgstr ""
+
+msgctxt "#31772"
+msgid "Record"
+msgstr ""
+
+msgctxt "#31773"
+msgid "Set up a recording"
+msgstr ""
+
+msgctxt "#31774"
+msgid "Play recording"
+msgstr ""
+
+msgctxt "#31775"
+msgid "Close"
+msgstr ""
+
+msgctxt "#31776"
+msgid "Next"
+msgstr ""
+
+msgctxt "#31777"
+msgid "Live"
+msgstr ""
+
+msgctxt "#31778"
+msgid "Channel list"
+msgstr ""
+
+msgctxt "#31779"
+msgid "Channel guide"
+msgstr ""
+
+msgctxt "#31780"
+msgid "No show information for this channel."
+msgstr ""
+
+msgctxt "#31781"
+msgid "All channels"
+msgstr ""
+
+msgctxt "#31782"
+msgid "Nothing recorded yet."
+msgstr ""
+
+msgctxt "#31783"
+msgid "Nothing scheduled to record."
+msgstr ""
+
+msgctxt "#31784"
+msgid "Now"
+msgstr ""
+
+msgctxt "#31785"
+msgid "Search the guide"
+msgstr ""
+
+msgctxt "#31786"
+msgid "Search"
+msgstr ""
+
+msgctxt "#31787"
+msgid "Include descriptions"
+msgstr ""
+
+msgctxt "#31788"
+msgid "Nothing found."
+msgstr ""
+
+msgctxt "#31789"
+msgid "Recording"
+msgstr ""
+
+msgctxt "#31790"
+msgid "Group"
+msgstr ""
+
+msgctxt "#31791"
+msgid "Channel manager"
+msgstr ""
+
+msgctxt "#31792"
+msgid "Group manager"
+msgstr ""
+
+msgctxt "#31793"
+msgid "Not in this group"
+msgstr ""
+
+msgctxt "#31794"
+msgid "In this group"
+msgstr ""
+
+msgctxt "#31795"
+msgid "Groups"
+msgstr ""
+
+msgctxt "#31796"
+msgid "New group"
+msgstr ""
+
+msgctxt "#31797"
+msgid "Rename"
+msgstr ""
+
+msgctxt "#31798"
+msgid "Delete"
+msgstr ""
+
+msgctxt "#31799"
+msgid "Hide this group"
+msgstr ""
+
+msgctxt "#31800"
+msgid "Done"
+msgstr ""
+
+msgctxt "#31801"
+msgid "On"
+msgstr ""
+
+msgctxt "#31802"
+msgid "Use the guide"
+msgstr ""
+
+msgctxt "#31803"
+msgid "Lock"
+msgstr ""
+
+msgctxt "#31804"
+msgid "Name"
+msgstr ""
+
+msgctxt "#31805"
+msgid "Logo"
+msgstr ""
+
+msgctxt "#31806"
+msgid "New channel"
+msgstr ""
+
+msgctxt "#31807"
+msgid "Radio"
+msgstr ""
+
+msgctxt "#31808"
+msgid "TV"
+msgstr ""
+
+msgctxt "#31809"
+msgid "Apply"
+msgstr ""
+
+msgctxt "#31810"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#31811"
+msgid "Get logos again"
+msgstr ""
+
+msgctxt "#31812"
+msgid "Now playing on the radio"
+msgstr ""
+
+msgctxt "#31813"
+msgid "Defaults"
+msgstr ""
+
+msgctxt "#31814"
+msgid "Back to live"
+msgstr ""
+
+msgctxt "#31815"
+msgid "Live TV channels: a row of what's on now."
+msgstr ""
+
+# 2.5 M: music
+msgctxt "#31830"
+msgid "Shuffle"
+msgstr ""
+
+msgctxt "#31831"
+msgid "Repeat"
+msgstr ""
+
+msgctxt "#31832"
+msgid "Previous"
+msgstr ""
+
+msgctxt "#31833"
+msgid "Next"
+msgstr ""
+
+msgctxt "#31834"
+msgid "Up next"
+msgstr ""
+
+msgctxt "#31835"
+msgid "songs"
+msgstr ""
+
+msgctxt "#31836"
+msgid "song"
+msgstr ""
+
+msgctxt "#31837"
+msgid "albums"
+msgstr ""
+
+msgctxt "#31838"
+msgid "album"
+msgstr ""
+
+msgctxt "#31839"
+msgid "artists"
+msgstr ""
+
+msgctxt "#31840"
+msgid "artist"
+msgstr ""
+
+msgctxt "#31841"
+msgid "Music"
+msgstr ""
+
+msgctxt "#31903"
+msgid "Favorites"
+msgstr ""
+
+msgctxt "#31842"
+msgid "Queue"
+msgstr ""
+
+msgctxt "#31843"
+msgid "Nothing in the queue yet."
+msgstr ""
+
+msgctxt "#31844"
+msgid "Save"
+msgstr ""
+
+msgctxt "#31845"
+msgid "New playlist"
+msgstr ""
+
+msgctxt "#31846"
+msgid "Load"
+msgstr ""
+
+msgctxt "#31847"
+msgid "Playlist"
+msgstr ""
+
+msgctxt "#31848"
+msgid "Choose songs on the left to add them."
+msgstr ""
+
+msgctxt "#31849"
+msgid "Refresh info"
+msgstr ""
+
+msgctxt "#31850"
+msgid "Choose picture"
 msgstr ""

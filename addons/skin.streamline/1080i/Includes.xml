@@ -13,6 +13,9 @@
     <include file="Includes_Settings.xml"/>
     <include file="Includes_Info.xml"/>
     <include file="Includes_Player.xml"/>
+    <include file="Includes_PVR.xml"/>
     <include file="Includes_Form.xml"/>
+    <include file="Includes_Music.xml"/>
     <include file="Includes_Sources.xml"/>
+    <include file="Includes_Pictures.xml"/>
 </includes>

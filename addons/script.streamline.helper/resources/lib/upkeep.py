@@ -21,6 +21,8 @@ import xbmcvfs
 from . import appearance, kodi
 
 ENGLISH = "English"
+UK_ENGLISH = "resource.language.en_gb"   # Kodi's default
+US_ENGLISH = "resource.language.en_us"   # a Kozie Helper dependency, so Kodi installs it
 # Pictures: posters, stills and logos never show taller than about 540 px in Kozie;
 # backgrounds sit under a shade, where 720 px looks as good as 1080 and decodes much faster.
 PICTURE_SIZES = (("imageres", "540"), ("fanartres", "720"))
@@ -43,6 +45,20 @@ def english_first():
     if ENGLISH not in wanted:
         ok = appearance.put("subtitles.languages", [ENGLISH] + list(wanted)) and ok
     return ok
+
+
+def american_english():
+    """Kodi's own words in American English: switch Kodi's language from its default English (UK)
+    to English (US), once. Leaves any other language she chose alone. None (try again later) while
+    Kodi can't be asked or the English (US) pack isn't installed yet."""
+    language = appearance.get("locale.language")
+    if language is None:
+        return None
+    if language != UK_ENGLISH:
+        return True
+    if not kodi.has_addon(US_ENGLISH):
+        return None
+    return appearance.put("locale.language", US_ENGLISH) or None
 
 
 def merged_settings(text, sizes=PICTURE_SIZES):

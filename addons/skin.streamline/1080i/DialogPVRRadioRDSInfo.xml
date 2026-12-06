@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The text some radio stations send along with the sound (news, weather, sport). Left and
+    right pick the kind; the words scroll on their own. OK closes.
+    Ids are Kodi's (xbmc/pvr/dialogs/GUIDialogPVRRadioRDSInfo.cpp): 21 the kind, 22 the words,
+    10 close, 60 next page and 70 an item list (both unseen: Kodi only uses them for the kinds).
+-->
+<window>
+    <defaultcontrol>21</defaultcontrol>
+    <include>Kozie.Modal.Motion</include>
+    <controls>
+        <include>Kozie.Modal.Scrim</include>
+        <include>Kozie.TapToClose</include>
+        <control type="group">
+            <left>Kozie.Dialog.Left</left>
+            <top>Kozie.LiveRds.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Dialog.W"/>
+                <param name="h" value="Kozie.LiveRds.H"/>
+            </include>
+            <control type="label">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.Modal.HeadingTop</top>
+                <width>Kozie.Dialog.InnerW</width>
+                <height>Kozie.Modal.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$LOCALIZE[31812]</label>
+            </control>
+            <control type="spincontrol" id="21">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.LiveRds.SpinTop</top>
+                <width>Kozie.Dialog.InnerW</width>
+                <height>Kozie.Form.RowH</height>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Text</textcolor>
+                <focusedcolor>Kozie.Text</focusedcolor>
+                <aligny>center</aligny>
+                <subtype>text</subtype>
+                <textureup/>
+                <textureupfocus/>
+                <texturedown/>
+                <texturedownfocus/>
+                <textureupdisabled/>
+                <texturedowndisabled/>
+                <onup>10</onup>
+                <ondown>10</ondown>
+            </control>
+            <control type="textbox" id="22">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.LiveRds.TextTop</top>
+                <width>Kozie.Dialog.InnerW</width>
+                <height>Kozie.LiveRds.TextH</height>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">true</autoscroll>
+            </control>
+            <control type="button" id="10">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.LiveRds.ButtonTop</top>
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31775]</label>
+                <include>Kozie.Button.Look</include>
+                <onup>21</onup>
+                <ondown>21</ondown>
+            </control>
+        </control>
+        <control type="button" id="60">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="list" id="70">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+    </controls>
+</window>

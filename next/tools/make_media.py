@@ -356,6 +356,19 @@ def smoked_sheet(size=96, top=0.92, bottom=0.78, rim=(1.0, 0.80), rim_w=1.5):
     return img
 
 
+def now_line():
+    """The guide's "now" marker (2.5): clear, with a 3 px line down its right edge. Kodi stretches
+    the guide's progress picture from the left of the grid to the present minute, so only that
+    edge shows: a thin line at now. 9-slice, right border Kozie.Guide.NowSlice; tinted red."""
+    w, h = 16, 16
+    img = Image.new("RGBA", (w, h), (255, 255, 255, 0))
+    px = img.load()
+    for y in range(h):
+        for x in range(w - 3, w):
+            px[x, y] = (255, 255, 255, 255)
+    return img
+
+
 def shadow():
     """A focused card's soft shadow: a rounded block blurred about 18 px, 96x96, 9-slice
     (Kozie.Shadow.Slice); tinted Kozie.Glow, drawn Kozie.Shadow.Pad larger than the card."""
@@ -404,6 +417,7 @@ def main():
     rounded((48, 48), RADIUS).save(OUT / "panel.png")              # flat: focus, red markers
     glass((48, 48), RADIUS).save(OUT / "glass.png")                # resting tiles, rows, buttons
     tag_left((48, 48), RADIUS).save(OUT / "tag.png")               # a row's left-end tag (border 16,16,0,16)
+    now_line().save(OUT / "now-line.png")                          # the guide's line at the present minute
     smoked_sheet().save(OUT / "glass-sheet.png")                   # floating panels (2.3 smoked glass)
     rounded((4, 16), 2).save(OUT / "tick.png")                     # a chapter mark on the seek bar
     rounded((48, 48), RADIUS, outline=EDGE).save(OUT / "tile-edge.png")

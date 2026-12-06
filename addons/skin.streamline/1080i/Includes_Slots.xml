@@ -349,6 +349,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.1.Poster))">$INFO[Skin.String(Kozie.Home.1.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.1.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.1.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.1.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.1.Wide))">$INFO[Skin.String(Kozie.Home.1.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.1.Tile">
@@ -358,6 +359,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.2.Poster))">$INFO[Skin.String(Kozie.Home.2.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.2.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.2.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.2.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.2.Wide))">$INFO[Skin.String(Kozie.Home.2.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.2.Tile">
@@ -367,6 +369,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.3.Poster))">$INFO[Skin.String(Kozie.Home.3.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.3.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.3.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.3.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.3.Wide))">$INFO[Skin.String(Kozie.Home.3.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.3.Tile">
@@ -376,6 +379,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.4.Poster))">$INFO[Skin.String(Kozie.Home.4.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.4.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.4.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.4.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.4.Wide))">$INFO[Skin.String(Kozie.Home.4.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.4.Tile">
@@ -385,6 +389,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.5.Poster))">$INFO[Skin.String(Kozie.Home.5.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.5.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.5.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.5.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.5.Wide))">$INFO[Skin.String(Kozie.Home.5.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.5.Tile">
@@ -394,6 +399,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.6.Poster))">$INFO[Skin.String(Kozie.Home.6.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.6.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.6.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.6.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.6.Wide))">$INFO[Skin.String(Kozie.Home.6.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.6.Tile">
@@ -403,6 +409,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.7.Poster))">$INFO[Skin.String(Kozie.Home.7.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.7.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.7.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.7.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.7.Wide))">$INFO[Skin.String(Kozie.Home.7.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.7.Tile">
@@ -412,6 +419,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.8.Poster))">$INFO[Skin.String(Kozie.Home.8.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.8.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.8.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.8.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.8.Wide))">$INFO[Skin.String(Kozie.Home.8.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.8.Tile">
@@ -421,6 +429,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.9.Poster))">$INFO[Skin.String(Kozie.Home.9.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.9.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.9.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.9.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.9.Wide))">$INFO[Skin.String(Kozie.Home.9.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.9.Tile">
@@ -430,6 +439,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.10.Poster))">$INFO[Skin.String(Kozie.Home.10.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.10.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.10.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.10.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.10.Wide))">$INFO[Skin.String(Kozie.Home.10.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.10.Tile">
@@ -439,6 +449,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.11.Poster))">$INFO[Skin.String(Kozie.Home.11.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.11.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.11.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.11.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.11.Wide))">$INFO[Skin.String(Kozie.Home.11.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.11.Tile">
@@ -448,6 +459,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.12.Poster))">$INFO[Skin.String(Kozie.Home.12.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.12.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Home.12.Wide),pvr://)">$INFO[Skin.String(Kozie.Home.12.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Home.12.Wide))">$INFO[Skin.String(Kozie.Home.12.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Home.12.Tile">
@@ -457,6 +469,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.1.Poster))">$INFO[Skin.String(Kozie.Movies.1.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.1.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.1.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.1.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.1.Wide))">$INFO[Skin.String(Kozie.Movies.1.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.1.Tile">
@@ -466,6 +479,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.2.Poster))">$INFO[Skin.String(Kozie.Movies.2.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.2.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.2.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.2.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.2.Wide))">$INFO[Skin.String(Kozie.Movies.2.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.2.Tile">
@@ -475,6 +489,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.3.Poster))">$INFO[Skin.String(Kozie.Movies.3.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.3.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.3.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.3.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.3.Wide))">$INFO[Skin.String(Kozie.Movies.3.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.3.Tile">
@@ -484,6 +499,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.4.Poster))">$INFO[Skin.String(Kozie.Movies.4.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.4.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.4.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.4.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.4.Wide))">$INFO[Skin.String(Kozie.Movies.4.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.4.Tile">
@@ -493,6 +509,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.5.Poster))">$INFO[Skin.String(Kozie.Movies.5.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.5.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.5.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.5.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.5.Wide))">$INFO[Skin.String(Kozie.Movies.5.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.5.Tile">
@@ -502,6 +519,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.6.Poster))">$INFO[Skin.String(Kozie.Movies.6.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.6.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.6.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.6.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.6.Wide))">$INFO[Skin.String(Kozie.Movies.6.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.6.Tile">
@@ -511,6 +529,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.7.Poster))">$INFO[Skin.String(Kozie.Movies.7.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.7.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.7.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.7.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.7.Wide))">$INFO[Skin.String(Kozie.Movies.7.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.7.Tile">
@@ -520,6 +539,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.8.Poster))">$INFO[Skin.String(Kozie.Movies.8.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.8.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.8.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.8.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.8.Wide))">$INFO[Skin.String(Kozie.Movies.8.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.8.Tile">
@@ -529,6 +549,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.9.Poster))">$INFO[Skin.String(Kozie.Movies.9.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.9.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.9.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.9.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.9.Wide))">$INFO[Skin.String(Kozie.Movies.9.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.9.Tile">
@@ -538,6 +559,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.10.Poster))">$INFO[Skin.String(Kozie.Movies.10.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.10.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.10.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.10.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.10.Wide))">$INFO[Skin.String(Kozie.Movies.10.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.10.Tile">
@@ -547,6 +569,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.11.Poster))">$INFO[Skin.String(Kozie.Movies.11.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.11.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.11.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.11.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.11.Wide))">$INFO[Skin.String(Kozie.Movies.11.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.11.Tile">
@@ -556,6 +579,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.12.Poster))">$INFO[Skin.String(Kozie.Movies.12.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.12.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.Movies.12.Wide),pvr://)">$INFO[Skin.String(Kozie.Movies.12.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.Movies.12.Wide))">$INFO[Skin.String(Kozie.Movies.12.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.Movies.12.Tile">
@@ -565,6 +589,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.1.Poster))">$INFO[Skin.String(Kozie.TV.1.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.1.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.1.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.1.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.1.Wide))">$INFO[Skin.String(Kozie.TV.1.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.1.Tile">
@@ -574,6 +599,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.2.Poster))">$INFO[Skin.String(Kozie.TV.2.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.2.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.2.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.2.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.2.Wide))">$INFO[Skin.String(Kozie.TV.2.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.2.Tile">
@@ -583,6 +609,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.3.Poster))">$INFO[Skin.String(Kozie.TV.3.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.3.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.3.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.3.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.3.Wide))">$INFO[Skin.String(Kozie.TV.3.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.3.Tile">
@@ -592,6 +619,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.4.Poster))">$INFO[Skin.String(Kozie.TV.4.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.4.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.4.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.4.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.4.Wide))">$INFO[Skin.String(Kozie.TV.4.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.4.Tile">
@@ -601,6 +629,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.5.Poster))">$INFO[Skin.String(Kozie.TV.5.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.5.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.5.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.5.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.5.Wide))">$INFO[Skin.String(Kozie.TV.5.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.5.Tile">
@@ -610,6 +639,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.6.Poster))">$INFO[Skin.String(Kozie.TV.6.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.6.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.6.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.6.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.6.Wide))">$INFO[Skin.String(Kozie.TV.6.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.6.Tile">
@@ -619,6 +649,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.7.Poster))">$INFO[Skin.String(Kozie.TV.7.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.7.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.7.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.7.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.7.Wide))">$INFO[Skin.String(Kozie.TV.7.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.7.Tile">
@@ -628,6 +659,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.8.Poster))">$INFO[Skin.String(Kozie.TV.8.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.8.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.8.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.8.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.8.Wide))">$INFO[Skin.String(Kozie.TV.8.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.8.Tile">
@@ -637,6 +669,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.9.Poster))">$INFO[Skin.String(Kozie.TV.9.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.9.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.9.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.9.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.9.Wide))">$INFO[Skin.String(Kozie.TV.9.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.9.Tile">
@@ -646,6 +679,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.10.Poster))">$INFO[Skin.String(Kozie.TV.10.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.10.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.10.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.10.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.10.Wide))">$INFO[Skin.String(Kozie.TV.10.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.10.Tile">
@@ -655,6 +689,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.11.Poster))">$INFO[Skin.String(Kozie.TV.11.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.11.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.11.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.11.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.11.Wide))">$INFO[Skin.String(Kozie.TV.11.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.11.Tile">
@@ -664,6 +699,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.12.Poster))">$INFO[Skin.String(Kozie.TV.12.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.12.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.TV.12.Wide),pvr://)">$INFO[Skin.String(Kozie.TV.12.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.TV.12.Wide))">$INFO[Skin.String(Kozie.TV.12.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.TV.12.Tile">
@@ -673,6 +709,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.1.Poster))">$INFO[Skin.String(Kozie.MyList.1.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.1.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.1.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.1.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.1.Wide))">$INFO[Skin.String(Kozie.MyList.1.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.1.Tile">
@@ -682,6 +719,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.2.Poster))">$INFO[Skin.String(Kozie.MyList.2.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.2.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.2.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.2.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.2.Wide))">$INFO[Skin.String(Kozie.MyList.2.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.2.Tile">
@@ -691,6 +729,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.3.Poster))">$INFO[Skin.String(Kozie.MyList.3.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.3.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.3.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.3.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.3.Wide))">$INFO[Skin.String(Kozie.MyList.3.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.3.Tile">
@@ -700,6 +739,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.4.Poster))">$INFO[Skin.String(Kozie.MyList.4.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.4.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.4.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.4.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.4.Wide))">$INFO[Skin.String(Kozie.MyList.4.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.4.Tile">
@@ -709,6 +749,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.5.Poster))">$INFO[Skin.String(Kozie.MyList.5.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.5.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.5.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.5.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.5.Wide))">$INFO[Skin.String(Kozie.MyList.5.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.5.Tile">
@@ -718,6 +759,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.6.Poster))">$INFO[Skin.String(Kozie.MyList.6.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.6.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.6.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.6.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.6.Wide))">$INFO[Skin.String(Kozie.MyList.6.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.6.Tile">
@@ -727,6 +769,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.7.Poster))">$INFO[Skin.String(Kozie.MyList.7.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.7.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.7.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.7.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.7.Wide))">$INFO[Skin.String(Kozie.MyList.7.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.7.Tile">
@@ -736,6 +779,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.8.Poster))">$INFO[Skin.String(Kozie.MyList.8.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.8.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.8.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.8.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.8.Wide))">$INFO[Skin.String(Kozie.MyList.8.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.8.Tile">
@@ -745,6 +789,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.9.Poster))">$INFO[Skin.String(Kozie.MyList.9.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.9.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.9.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.9.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.9.Wide))">$INFO[Skin.String(Kozie.MyList.9.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.9.Tile">
@@ -754,6 +799,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.10.Poster))">$INFO[Skin.String(Kozie.MyList.10.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.10.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.10.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.10.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.10.Wide))">$INFO[Skin.String(Kozie.MyList.10.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.10.Tile">
@@ -763,6 +809,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.11.Poster))">$INFO[Skin.String(Kozie.MyList.11.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.11.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.11.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.11.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.11.Wide))">$INFO[Skin.String(Kozie.MyList.11.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.11.Tile">
@@ -772,6 +819,7 @@
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.12.Poster))">$INFO[Skin.String(Kozie.MyList.12.Poster)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.12.Wide">
+        <value condition="String.StartsWith(Skin.String(Kozie.MyList.12.Wide),pvr://)">$INFO[Skin.String(Kozie.MyList.12.Wide)]</value>
         <value condition="!String.IsEmpty(Skin.String(Kozie.MyList.12.Wide))">$INFO[Skin.String(Kozie.MyList.12.Wide)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
     </variable>
     <variable name="Kozie.Slot.MyList.12.Tile">

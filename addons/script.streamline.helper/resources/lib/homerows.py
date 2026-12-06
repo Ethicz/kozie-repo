@@ -68,6 +68,9 @@ DEFAULTS = {
 }
 
 
+LIVE_PATH = "pvr://channels/tv/*"   # pvrlive.LIVE_PATH (kept here so this module stays light)
+
+
 def shape_of(row):
     """Which card a row uses: genre tiles, wide pictures (Landscape rows), or posters."""
     path = str(row.get("path", ""))
@@ -88,14 +91,15 @@ def slots(rows):
     for row in rows or []:
         base = traktlists._base(str(row.get("path", "")))
         label = traktlists._clean_label(str(row.get("label", "")))
-        if n >= SLOTS or not label or not traktlists.safe_path(base):
+        live = base == LIVE_PATH   # Live TV's "On now" row: Kodi's own address (pvrlive.py)
+        if n >= SLOTS or not label or not (live or traktlists.safe_path(base)):
             continue
         n += 1
         shape = shape_of(row)
         out.append(("%d.Label" % n, label))
         for s in SHAPES:
             out.append(("%d.%s" % (n, s), base if s == shape else ""))
-        out.append(("%d.Plays" % n, "true" if plays(row) and shape == "Wide" else ""))
+        out.append(("%d.Plays" % n, "true" if (plays(row) or live) and shape == "Wide" else ""))
     for m in range(n + 1, SLOTS + 1):
         out.append(("%d.Label" % m, ""))
         out.extend(("%d.%s" % (m, s), "") for s in SHAPES)
