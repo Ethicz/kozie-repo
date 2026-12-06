@@ -134,6 +134,8 @@ STRINGS = {
     "log_none": (32689, "No errors since Kodi last started."),
     "log_error": (32690, "Error"),
     "log_warning": (32691, "Warning"),
+    "ready_label": (32692, "Only movies you can watch now"),
+    "ready_desc": (32693, "Hides movies still in theaters or not out yet. Ones you saved wait in Coming Soon."),
     "hub_33": (32332, "Trakt lists on Home"),
     "hub_34": (32333, "Pick which of your Trakt lists show up."),
     "hub_35": (32334, "Save my rows to a file"),

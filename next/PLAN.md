@@ -600,6 +600,21 @@ trakt_likedlists with &tmdb_type=both (traktlists.MY_LISTS / LIKED_LISTS), so he
 up in the choosers and My List fills them in again. The reconfigured_players GetDirectory error in
 the same photo is harmless: that folder only exists after customizing a player.
 
+## Kozie Helper 2.6.0 (6 Dec 2026)
+
+Jimmy: she adds movies that are still in theaters or not out yet, then forgets they aren't
+available. Kozie Settings > Home rows > Only movies you can watch now (on by default). Row files
+stay as they are; homerows.ready_only swaps rows as they are published:
+- Trending, Top 10 and Popular movie rows ask TMDb Helper's discover for films whose US digital,
+  disc or TV release has happened (with_release_type 4/5/6, release_date.lte=t). TMDb Helper adds
+  the region itself; sending region=US too returned nothing. Films made for streaming stay.
+- In Cinemas becomes New to Watch at Home (digital or disc in the last 60 days); Coming Soon is
+  left out. New installs get those rows directly.
+- My List's movies row keeps films that premiered more than 45 days ago; the rest wait in a
+  Coming Soon on My List row. Real dates are written in (TMDb Helper's $DAYS[] is compared as text
+  in its Trakt lists), and the service republishes when the day changes.
+Checked on the test Kodi: every swapped row returns films; ones still in theaters are gone.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

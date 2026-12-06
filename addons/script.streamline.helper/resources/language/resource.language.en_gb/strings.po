@@ -872,3 +872,11 @@ msgstr ""
 msgctxt "#32691"
 msgid "Warning"
 msgstr ""
+
+msgctxt "#32692"
+msgid "Only movies you can watch now"
+msgstr ""
+
+msgctxt "#32693"
+msgid "Hides movies still in theaters or not out yet. Ones you saved wait in Coming Soon."
+msgstr ""

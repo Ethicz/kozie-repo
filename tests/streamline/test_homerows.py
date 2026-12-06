@@ -114,3 +114,47 @@ class LoadDefaults(unittest.TestCase):
                     self.assertEqual([r["label"] for r in saved], [page + " row"])
                     self.assertTrue(os.path.exists(os.path.join(tmp, filename + ".before")))
             publish.assert_called_once_with(force=True)
+
+
+import datetime  # noqa: E402
+
+
+class ReadyOnly(unittest.TestCase):
+    """Only movies you can watch now (2.6.0)."""
+    DAY = "2026-10-22"
+
+    def test_cutoff_is_45_days_back(self):
+        self.assertEqual(homerows.cutoff(datetime.date(2026, 12, 6)), "2026-10-22")
+
+    def test_browse_rows_filtered_cinemas_swapped_coming_soon_dropped(self):
+        rows = [row("Trending Now", "info=trending_week&tmdb_type=movie", "Poster"),
+                row("In Cinemas", "info=now_playing&tmdb_type=movie", "Poster"),
+                row("Coming Soon", "info=upcoming&tmdb_type=movie", "Poster"),
+                row("Trending TV", "info=trending_week&tmdb_type=tv", "Poster")]
+        out = homerows.ready_only(rows, "Movies", self.DAY)
+        self.assertEqual([r["label"] for r in out], ["Trending Now", "New to Watch at Home", "Trending TV"])
+        self.assertIn("with_release_type=4+%2F+5+%2F+6&release_date.lte=t", out[0]["path"])
+        self.assertNotIn("region=", out[0]["path"])               # TMDb Helper adds it itself
+        self.assertIn("with_release_type=4+%2F+5", out[1]["path"])
+        self.assertNotIn("filter_key", out[2]["path"])          # TV untouched
+        for r in out:
+            self.assertTrue(traktlists.safe_path(traktlists._base(r["path"])))
+
+    def test_my_list_keeps_unreleased_in_coming_soon(self):
+        rows = [row("Movies on My List", "info=sync_watchlist&tmdb_type=movie", "Poster"),
+                row("Shows on My List", "info=sync_watchlist&tmdb_type=tv", "Poster")]
+        out = homerows.ready_only(rows, "MyList", self.DAY)
+        self.assertEqual([r["label"] for r in out],
+                         ["Movies on My List", "Shows on My List", "Coming Soon on My List"])
+        self.assertIn("filter_key=premiered&filter_value=2026-10-22&filter_operator=lt", out[0]["path"])
+        self.assertIn("exclude_key=premiered&exclude_value=2026-10-22&exclude_operator=lt", out[2]["path"])
+
+    def test_files_untouched_and_off_publishes_as_is(self):
+        rows = [row("In Cinemas", "info=now_playing&tmdb_type=movie", "Poster")]
+        homerows.ready_only(rows, "Movies", self.DAY)
+        self.assertIn("now_playing", rows[0]["path"])
+
+    def test_defaults_have_no_cinema_rows(self):
+        queries = [q for _, q, _ in homerows.DEFAULTS["Movies"]]
+        self.assertFalse(any("now_playing" in q or "upcoming" in q for q in queries))
+        self.assertTrue(traktlists.safe_path(traktlists.TMDBH + "?" + homerows.NEW_AT_HOME))

@@ -36,6 +36,11 @@ def _opt(key, label, value="", desc="", state="", switch=""):
     return {"key": key, "label": label, "value": value, "desc": desc, "state": state, "switch": switch}
 
 
+def homerows_ready():
+    from . import homerows
+    return homerows.ready_on()
+
+
 def _toggle(key, label, on, desc):
     return _opt(key, label, t("hub_13") if on else t("hub_14"), desc, switch="on" if on else "off")
 
@@ -81,6 +86,7 @@ def options(section):
         return [_opt("rows", t("hub_31"), "", t("hub_32")),
                 lists,
                 mine,
+                _toggle("ready", t("ready_label"), homerows_ready(), t("ready_desc")),
                 _opt("defaults", t("rows_defaults"), "", t("rows_defaults_desc")),
                 _opt("export", t("hub_35"), "", t("hub_36")),
                 _opt("import", t("hub_37"), "", t("hub_38"))]
@@ -146,6 +152,10 @@ def run(key):
         tmdbh.choose_default_player("tv")
     elif key == "rows":
         rows.run()
+    elif key == "ready":
+        from . import homerows
+        xbmcaddon.Addon("script.streamline.helper").setSettingBool(homerows.READY_SETTING, not homerows.ready_on())
+        homerows.publish_all()
     elif key == "defaults":
         from . import homerows
         if d.yesno(t("rows_defaults"), t("rows_defaults_ask")) and homerows.load_defaults():

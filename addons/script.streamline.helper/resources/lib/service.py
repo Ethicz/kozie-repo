@@ -348,11 +348,19 @@ def run():
         pass
     settled = 0
     tick = 0
+    published_day = homerows.cutoff()
     seed_tries = 0   # My List fill attempts this session
     while not monitor.abortRequested():
         if monitor.waitForAbort(1):
             break
         tick += 1
+        if tick % 600 == 300 and homerows.cutoff() != published_day:
+            # a new day: "Only movies you can watch now" moves its date along
+            published_day = homerows.cutoff()
+            try:
+                homerows.publish_all()
+            except (OSError, RuntimeError, ValueError) as exc:
+                xbmc.log("[Kozie] rows not published: %s" % kodi.redact(str(exc)), xbmc.LOGDEBUG)
         if tick % 3600 == 60:   # a minute after start, then hourly: tidy pictures if it's time
             _tidy_pictures_if_due(monitor)
             try:   # and look for a newer Kozie once a day, without a word unless there is one

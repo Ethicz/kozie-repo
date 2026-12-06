@@ -15,6 +15,7 @@ The skin (Includes_Slots.xml, next/tools/make_slots.py) has SLOTS rows per page.
 addresses that traktlists.safe_path accepts are published; labels go through its cleaner.
 A fresh install has no row files yet: ensure_files() writes Kozie's default rows first.
 """
+import datetime
 import json
 import os
 
@@ -46,8 +47,7 @@ DEFAULTS = {
     "Movies": [
         ("Trending Now", "info=trending_week&tmdb_type=movie", "Poster"),
         ("Popular Movies", "info=popular&tmdb_type=movie", "Poster"),
-        ("In Cinemas", "info=now_playing&tmdb_type=movie", "Poster"),
-        ("Coming Soon", "info=upcoming&tmdb_type=movie", "Poster"),
+        ("New to Watch at Home", "NEW_AT_HOME", "Poster"),
         ("Critically Acclaimed", "info=top_rated&tmdb_type=movie", "Poster"),
         ("Genres", "info=genres&tmdb_type=movie", "Landscape"),
     ],
@@ -66,6 +66,84 @@ DEFAULTS = {
         ("Shows on My List", "info=sync_watchlist&tmdb_type=tv", "Poster"),
     ],
 }
+
+
+# Movies she can watch now (Jimmy, 6 Dec 2026: she adds films that are still in theaters or not
+# out yet, then forgets they aren't available). Kozie Settings > Home rows > Only movies you can
+# watch now, on by default. Row files are never changed; the rows are swapped as they're published.
+#   - Browse rows ask TMDb for films whose US digital, disc or TV release has happened (TMDb
+#     Helper's discover adds her region itself; sending region=US as well empties the list).
+#     This also keeps films made for streaming, which a premiere date rule would hide.
+#   - "In Cinemas" becomes "New to Watch at Home"; "Coming Soon" is left out.
+#   - A Trakt list can't be asked that, so the My List movies row keeps films that premiered more
+#     than READY_DAYS ago (most reach rental and streaming 17 to 45 days after theaters), and the
+#     rest wait in "Coming Soon on My List". The date is written in, not TMDb Helper's $DAYS[]
+#     (its Trakt lists compare that as text), so the service publishes again when the day changes.
+READY_SETTING = "movies_ready_only"
+READY_DAYS = 45
+_AT_HOME = "info=discover&tmdb_type=movie&with_release_type=4+%2F+5+%2F+6&release_date.lte=t"
+READY_SWAPS = {  # TMDb Helper query -> the same idea, limited to films out at home
+    "info=trending_week&tmdb_type=movie": _AT_HOME + "&release_date.gte=t-365&sort_by=popularity.desc",
+    "info=trending_day&tmdb_type=movie": _AT_HOME + "&release_date.gte=t-90&sort_by=popularity.desc",
+    "info=popular&tmdb_type=movie": _AT_HOME + "&sort_by=popularity.desc&vote_count.gte=200",
+}
+WATCHLIST_MOVIES = "info=sync_watchlist&tmdb_type=movie"
+NEW_AT_HOME = ("info=discover&tmdb_type=movie&with_release_type=4+%2F+5"
+               "&release_date.gte=t-60&release_date.lte=t&sort_by=popularity.desc")
+COMING_LABEL = "Coming Soon on My List"
+
+
+def ready_on():
+    try:
+        import xbmcaddon
+        return xbmcaddon.Addon("script.streamline.helper").getSettingBool(READY_SETTING)
+    except (RuntimeError, TypeError):
+        return True
+
+
+def cutoff(today=None):
+    today = today or datetime.date.today()
+    return (today - datetime.timedelta(days=READY_DAYS)).isoformat()
+
+
+def _query(row):
+    base = traktlists._base(str(row.get("path", "")))
+    return base.split("?", 1)[1] if base.startswith(traktlists.TMDBH + "?") else ""
+
+
+def _with(row, path, label=None):
+    out = dict(row)
+    out["path"] = path + traktlists.RELOAD
+    if label:
+        out["label"] = label
+    return out
+
+
+def ready_only(rows, page, day):
+    """The rows as they reach the skin while "Only movies you can watch now" is on (day: the
+    cutoff date, cutoff()). Row files are never changed, so turning it off brings back what was
+    there."""
+    out, coming = [], None
+    for row in rows or []:
+        q = _query(row)
+        if q == "info=now_playing&tmdb_type=movie":
+            out.append(_with(row, traktlists.TMDBH + "?" + NEW_AT_HOME, "New to Watch at Home"))
+        elif q == "info=upcoming&tmdb_type=movie":
+            continue
+        elif q in READY_SWAPS:
+            out.append(_with(row, traktlists.TMDBH + "?" + READY_SWAPS[q]))
+        elif q == WATCHLIST_MOVIES:
+            out.append(_with(row, traktlists.TMDBH + "?" + q +
+                             "&filter_key=premiered&filter_value=%s&filter_operator=lt" % day))
+            if page == "MyList" and coming is None:
+                coming = _with(row, traktlists.TMDBH + "?" + q +
+                               "&exclude_key=premiered&exclude_value=%s&exclude_operator=lt" % day,
+                               COMING_LABEL)
+        else:
+            out.append(row)
+    if coming is not None:
+        out.append(coming)
+    return out
 
 
 LIVE_PATH = "pvr://channels/tv/*"   # pvrlive.LIVE_PATH (kept here so this module stays light)
@@ -109,7 +187,8 @@ def slots(rows):
 
 def default_rows(page):
     from . import rows as rowtools  # rows.py imports traktlists; keep this module light
-    made = [rowtools.make_row(label, query, style) for label, query, style in DEFAULTS[page]]
+    made = [rowtools.make_row(label, NEW_AT_HOME if query == "NEW_AT_HOME" else query, style)
+            for label, query, style in DEFAULTS[page]]
     return [r for r in made if r]
 
 
@@ -197,8 +276,12 @@ def publish_all(force=False):
     if it came back empty; it clears itself after WAKE_FOR."""
     ensure_files()
     changed = False
+    ready, day = ready_on(), cutoff()
     for page, filename in PAGES:
-        for suffix, value in slots(_load(filename)):
+        rows = _load(filename)
+        if ready:
+            rows = ready_only(rows, page, day)
+        for suffix, value in slots(rows):
             changed = kodi.set_skin_string("Kozie.%s.%s" % (page, suffix), value, force) or changed
     if changed:
         kodi.builtin("SetProperty(%s,1,home)" % WAKE)
