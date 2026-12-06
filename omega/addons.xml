@@ -41,7 +41,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="2.6.0" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="2.7.0" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -78,12 +78,12 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" version="2.5.0" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.5.1" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
         <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
-        <import addon="script.streamline.helper" version="2.5.0"/>
+        <import addon="script.streamline.helper" version="2.7.0"/>
         <import addon="script.kozie.backup" version="1.0.0"/>
         <import addon="service.upnext" version="1.4.1"/>
     </requires>
