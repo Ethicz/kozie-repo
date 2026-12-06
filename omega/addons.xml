@@ -78,7 +78,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" version="2.1.0" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.1.1" provider-name="Pixel Slasher">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
@@ -96,7 +96,7 @@
         <platform>all</platform>
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.1.0: pop-ups fit what is in them, no more empty buttons, loading and empty messages, Resume and Start over, Stop goes back to the title, Find subtitles, language tags under Audio and Subtitles, clearer player controls, a 5-step setup, Check for updates that says what happened, and the Kodi screens Kozie was missing.</news>
+        <news>Kozie 2.1.1: chapters on streamed videos show their numbers instead of empty boxes, and the chapter strip opens with a chapter selected. Kozie 2.1.0: pop-ups fit what is in them, no more empty buttons, loading and empty messages, Resume and Start over, Stop goes back to the title, Find subtitles, language tags under Audio and Subtitles, clearer player controls, a 5-step setup, Check for updates that says what happened, and the Kodi screens Kozie was missing.</news>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
