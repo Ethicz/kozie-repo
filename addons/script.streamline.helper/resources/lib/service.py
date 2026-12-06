@@ -344,6 +344,14 @@ def run():
                 suite.check_quietly_if_due()
             except Exception as exc:
                 xbmc.log("[Kozie] update check skipped: %s" % exc, xbmc.LOGDEBUG)
+        # My List's first fill: once she is signed in to Trakt (checked every half minute until
+        # it has run), her own lists join the page, so My List is full when she first opens it.
+        if tick % 30 == 20 and not addon().getSettingBool("mylist_seeded"):
+            try:
+                from . import mylists
+                mylists.seed_once()
+            except Exception as exc:
+                xbmc.log("[Kozie] My List lists skipped: %s" % exc, xbmc.LOGDEBUG)
         if addon().getSettingBool("wizard2_done") or xbmc.getSkinDir() != SKIN:
             continue
         # Kozie 2's setup wizard, once (also after the update from Kozie 1), when Home has

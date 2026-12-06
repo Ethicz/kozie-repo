@@ -233,6 +233,17 @@ STRINGS = {
     # 2.2 F: the cinema pass
     "cine_motion": (32600, "Slow picture motion"),
     "cine_motion_desc": (32601, "A slow push-in on still pictures. Best on fast boxes."),
+    # 2.3 I: My List as rows
+    "ml_movies": (32640, "Movies on My List"),
+    "ml_shows": (32641, "Shows on My List"),
+    "ml_label": (32642, "My List rows"),
+    "ml_desc": (32643, "Choose which of your Trakt lists show on My List."),
+    "ml_rows": (32644, "%d rows"),
+    "ml_one_row": (32645, "1 row"),
+    "ml_title": (32646, "Rows on My List"),
+    "ml_saved": (32647, "My List is updated."),
+    "page_mylist": (32648, "My List"),
+    "ml_none": (32649, "No rows"),
 }
 
 

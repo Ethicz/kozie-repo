@@ -513,6 +513,19 @@ H title page, player, dialogs) built it. Jimmy's rule: same structure, far more 
 - Known: Large font set clips the 2-line plots; Marquee title unseen on the rig (no logo-less
   title came up); Continue Watching grey tiles (2.1) still waiting on a photo from Jimmy.
 
+## Kozie 2.3.0 (5 Dec 2026): My List as a rows page
+
+Jimmy: "Movies and shows split, my own Trakt lists too, I should be able to choose what lists."
+- New window Custom_1104_MyList.xml (page "MyList" in homerows/rows/make_slots), rail My List
+  opens it (signed out: sign in, first fill, open).
+- Defaults: Movies on My List (sync_watchlist movie), Shows on My List (sync_watchlist tv), then
+  every personal Trakt list (info=trakt_mylists via traktlists._folder; liked lists left out),
+  filled once after sign-in (mylists.seed_once, hidden setting mylist_seeded).
+- Kozie Settings > Home rows > My List rows: multi-select, keeps names and order of kept rows;
+  order and rename through Edit rows (My List is a page there).
+- Not checked with real Trakt lists on the rig (no Trakt sync module there).
+- 2.2.1 side menu fade 720 px, one layer; 2.2.2 synopses autoscroll in every short plot box.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

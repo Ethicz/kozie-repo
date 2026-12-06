@@ -71,12 +71,16 @@ def options(section):
                            xbmcaddon.Addon(HELPER).getSettingBool("auto_subtitles"), t("hub_30")))
         return out
     if section == "rows":
+        from . import mylists
         if trakt.connected():
             lists = _opt("lists", t("hub_33"), "", t("hub_34"))
+            mine = _opt("mylist", t("ml_label"), mylists.count_label(), t("ml_desc"))
         else:
             lists = _opt("lists", t("hub_33"), t("lists_signin_first"), t("hub_34"))
+            mine = _opt("mylist", t("ml_label"), t("lists_signin_first"), t("ml_desc"))
         return [_opt("rows", t("hub_31"), "", t("hub_32")),
                 lists,
+                mine,
                 _opt("export", t("hub_35"), "", t("hub_36")),
                 _opt("import", t("hub_37"), "", t("hub_38"))]
     if section == "look":
@@ -143,6 +147,11 @@ def run(key):
     elif key == "lists":
         if trakt.connected() or menu.connect_trakt():
             wizard.choose_lists()
+    elif key == "mylist":
+        if trakt.connected() or menu.connect_trakt():
+            from . import mylists
+            mylists.seed_once()
+            mylists.choose()
     elif key == "export":
         menu.export_rows()
     elif key == "import":

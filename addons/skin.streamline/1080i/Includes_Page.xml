@@ -61,6 +61,7 @@
             <onload>ClearProperty(Kozie.Rows.LastRow.Home,Home)</onload>
             <onload>ClearProperty(Kozie.Rows.LastRow.Movies,Home)</onload>
             <onload>ClearProperty(Kozie.Rows.LastRow.TV,Home)</onload>
+            <onload>ClearProperty(Kozie.Rows.LastRow.MyList,Home)</onload>
             <onload>SetFocus(9000,$PARAM[rail],absolute)</onload>
             <onload>SetFocus(5000)</onload>
             <onload>Control.Move(5000,-99)</onload>
@@ -206,7 +207,7 @@
                 <aligny>center</aligny>
                 <font>Kozie.Title</font>
                 <textcolor>Kozie.Text</textcolor>
-                <label>$LOCALIZE[31510]</label>
+                <label>$VAR[Kozie.Rows.EmptyTitle]</label>
             </control>
             <control type="label">
                 <top>Kozie.Empty.LineTop</top>
@@ -248,8 +249,15 @@
             </control>
         </control>
     </include>
+    <!-- My List says what an empty list means instead of "nothing to show". -->
+    <variable name="Kozie.Rows.EmptyTitle">
+        <value condition="Window.IsActive(1104) + System.AddonIsEnabled(plugin.video.themoviedb.helper)">$LOCALIZE[31720]</value>
+        <value>$LOCALIZE[31510]</value>
+    </variable>
     <variable name="Kozie.Rows.EmptyWhy">
         <value condition="!System.AddonIsEnabled(plugin.video.themoviedb.helper)">$LOCALIZE[31512]</value>
+        <value condition="Window.IsActive(1104) + String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">$LOCALIZE[31722]</value>
+        <value condition="Window.IsActive(1104)">$LOCALIZE[31721]</value>
         <value>$LOCALIZE[31511]</value>
     </variable>
 

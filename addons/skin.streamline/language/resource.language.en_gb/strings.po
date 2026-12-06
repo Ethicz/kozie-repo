@@ -706,3 +706,16 @@ msgstr ""
 msgctxt "#31607"
 msgid "Remove"
 msgstr ""
+
+# 2.3 I: My List page
+msgctxt "#31720"
+msgid "Your list is empty."
+msgstr ""
+
+msgctxt "#31721"
+msgid "Choose My List on any title to add it here."
+msgstr ""
+
+msgctxt "#31722"
+msgid "Sign in to Trakt in Kozie Settings to see your lists."
+msgstr ""

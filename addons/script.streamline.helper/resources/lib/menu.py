@@ -7,7 +7,7 @@ from . import appearance, kodi, rowcopy, trakt
 from .text import t, addon
 
 HELPER = "script.streamline.helper"
-MY_LIST = "plugin://plugin.video.themoviedb.helper/?info=sync_watchlist&tmdb_type=both"
+MY_LIST_WINDOW = "1104"  # Custom_1104_MyList.xml
 
 
 def big_text(mode="toggle"):
@@ -48,9 +48,11 @@ def connect_trakt():
 
 def open_my_list():
     """The side menu's My List: signed in, it opens; not yet, sign in first and then open it,
-    so she gets what she asked for."""
+    so she gets what she asked for. The first time, her own Trakt lists join the page."""
     if connect_trakt():
-        xbmc.executebuiltin("ActivateWindow(Videos,%s,return)" % MY_LIST)
+        from . import mylists
+        mylists.seed_once()
+        xbmc.executebuiltin("ReplaceWindow(%s)" % MY_LIST_WINDOW)
         return True
     return False
 

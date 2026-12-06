@@ -188,6 +188,12 @@
 					<visible>false</visible>
 					<control type="toggle"/>
 				</setting>
+				<setting id="mylist_seeded" type="boolean" label="32000" help="">
+					<level>4</level>
+					<default>false</default>
+					<visible>false</visible>
+					<control type="toggle"/>
+				</setting>
 				<setting id="pictures_done" type="boolean" label="32000" help="">
 					<level>4</level>
 					<default>false</default>

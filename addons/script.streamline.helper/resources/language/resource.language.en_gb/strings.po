@@ -780,3 +780,43 @@ msgstr ""
 msgctxt "#32601"
 msgid "A slow push-in on still pictures. Best on fast boxes."
 msgstr ""
+
+msgctxt "#32640"
+msgid "Movies on My List"
+msgstr ""
+
+msgctxt "#32641"
+msgid "Shows on My List"
+msgstr ""
+
+msgctxt "#32642"
+msgid "My List rows"
+msgstr ""
+
+msgctxt "#32643"
+msgid "Choose which of your Trakt lists show on My List."
+msgstr ""
+
+msgctxt "#32644"
+msgid "%d rows"
+msgstr ""
+
+msgctxt "#32645"
+msgid "1 row"
+msgstr ""
+
+msgctxt "#32646"
+msgid "Rows on My List"
+msgstr ""
+
+msgctxt "#32647"
+msgid "My List is updated."
+msgstr ""
+
+msgctxt "#32648"
+msgid "My List"
+msgstr ""
+
+msgctxt "#32649"
+msgid "No rows"
+msgstr ""

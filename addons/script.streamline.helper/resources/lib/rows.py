@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Edit rows: add, move, rename, restyle and remove the rows on Home, Movies and TV Shows.
+"""Edit rows: add, move, rename, restyle and remove the rows on Home, Movies, TV Shows and My List.
 
 Everything here is built from fixed TMDb Helper queries or from list addresses TMDb Helper itself
 returns (checked with traktlists.safe_path), so nothing typed in can reach the skin's XML other
@@ -19,6 +19,7 @@ PAGES = [  # (string key, row file)
     ("page_home", "skinvariables-shortcut-homewidgets.json"),
     ("page_movies", "skinvariables-shortcut-1101widgets.json"),
     ("page_tv", "skinvariables-shortcut-1102widgets.json"),
+    ("page_mylist", "skinvariables-shortcut-1104widgets.json"),
 ]
 STYLES = [  # (string key, widget_style)
     ("style_poster", "Poster"),

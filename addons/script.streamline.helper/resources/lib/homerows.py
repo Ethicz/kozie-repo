@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kozie's rows on Home, Movies and TV Shows, handed to the skin.
+"""Kozie's rows on Home, Movies, TV Shows and My List, handed to the skin.
 
 The rows live in the row files Kozie has always kept (traktlists.NODES: one JSON list per page).
 On the update to Kozie 2 every page starts from Kozie 2's own rows once (start_fresh); rows and
@@ -27,6 +27,7 @@ PAGES = (  # (skin name, row file)
     ("Home", "skinvariables-shortcut-homewidgets.json"),
     ("Movies", "skinvariables-shortcut-1101widgets.json"),
     ("TV", "skinvariables-shortcut-1102widgets.json"),
+    ("MyList", "skinvariables-shortcut-1104widgets.json"),
 )
 SHAPES = ("Poster", "Wide", "Tile")
 PLAYS = ("sync_currentlywatching", "sync_nextepisodes", "sync_upnext", "trakt_upnext")
@@ -57,6 +58,12 @@ DEFAULTS = {
         ("New Episodes", "info=on_the_air&tmdb_type=tv", "Poster"),
         ("Critically Acclaimed TV", "info=top_rated&tmdb_type=tv", "Poster"),
         ("Genres", "info=genres&tmdb_type=tv", "Landscape"),
+    ],
+    # My List: the Trakt watchlist split in two; her own Trakt lists join on first sign-in
+    # (mylists.seed_once).
+    "MyList": [
+        ("Movies on My List", "info=sync_watchlist&tmdb_type=movie", "Poster"),
+        ("Shows on My List", "info=sync_watchlist&tmdb_type=tv", "Poster"),
     ],
 }
 
@@ -168,7 +175,7 @@ def publish_all():
     return changed
 
 
-ROW_PAGES = "Window.IsActive(home) | Window.IsActive(1101) | Window.IsActive(1102)"
+ROW_PAGES = "Window.IsActive(home) | Window.IsActive(1101) | Window.IsActive(1102) | Window.IsActive(1104)"
 
 
 def settle():

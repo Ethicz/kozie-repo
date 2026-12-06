@@ -100,9 +100,9 @@
                         <label>$LOCALIZE[31005]</label>
                         <property name="glyph">&#xf02e;</property>
                         <property name="page">mylist</property>
-                        <!-- My List is the Trakt watchlist; not signed in yet, Kozie Helper signs her in
-                             and then opens it (action=mylist). -->
-                        <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">ActivateWindow(Videos,plugin://plugin.video.themoviedb.helper/?info=sync_watchlist&amp;tmdb_type=both,return)</onclick>
+                        <!-- My List is its own rows page (Custom_1104_MyList.xml); not signed in yet,
+                             Kozie Helper signs her in and then opens it (action=mylist). -->
+                        <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">ReplaceWindow(1104)</onclick>
                         <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">RunScript(script.streamline.helper,action=mylist)</onclick>
                     </item>
                     <!-- Who's watching: the profile in use; OK goes back to the "Who's watching?"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write 1080i/Includes_Slots.xml: the rows of Home, Movies and TV Shows as Kozie Helper sets them.
+"""Write 1080i/Includes_Slots.xml: the rows of Home, Movies, TV Shows and My List as Kozie Helper sets them.
 
 Kozie Helper (homerows.py) keeps each page's rows in its row files and publishes them as skin
 strings, per page and row number n (1 to SLOTS):
@@ -17,7 +17,7 @@ hence one per page, row and shape, written out here rather than by hand.
 from pathlib import Path
 
 SLOTS = 12
-PAGES = ("Home", "Movies", "TV")
+PAGES = ("Home", "Movies", "TV", "MyList")
 SHAPES = ("Poster", "Wide", "Tile")
 FIRST_ID = 5101
 OUT = Path(__file__).resolve().parents[2] / "addons" / "skin.streamline" / "1080i" / "Includes_Slots.xml"

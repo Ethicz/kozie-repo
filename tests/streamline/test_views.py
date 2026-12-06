@@ -75,6 +75,11 @@ if __name__ == "__main__":
     unittest.main()
 
 
+def homerows_pages():
+    from resources.lib import homerows
+    return homerows.ROW_PAGES
+
+
 class SettleTests(unittest.TestCase):
     """homerows.settle: focus back on the rows once they arrive, never taking the menu away."""
 
@@ -86,25 +91,25 @@ class SettleTests(unittest.TestCase):
         return moved, run
 
     def test_rows_with_focus_are_scrolled_back_into_view(self):
-        moved, run = self.settle({"Window.IsActive(home) | Window.IsActive(1101) | Window.IsActive(1102)",
+        moved, run = self.settle({homerows_pages(),
                                   "ControlGroup(5000).HasFocus"})
         self.assertTrue(moved)
         run.assert_called_once_with("SetFocus(5000)")
 
     def test_menu_left_alone_once_someone_pressed_a_key(self):
-        moved, run = self.settle({"Window.IsActive(home) | Window.IsActive(1101) | Window.IsActive(1102)",
+        moved, run = self.settle({homerows_pages(),
                                   "Control.HasFocus(9000)"})
         self.assertFalse(moved)
         run.assert_not_called()
 
     def test_menu_from_page_opening_moves_to_rows(self):
-        moved, run = self.settle({"Window.IsActive(home) | Window.IsActive(1101) | Window.IsActive(1102)",
+        moved, run = self.settle({homerows_pages(),
                                   "Control.HasFocus(9000)", "System.IdleTime(2)"})
         self.assertTrue(moved)
 
     def test_nothing_under_a_popup_or_on_other_pages(self):
         for true in ({"ControlGroup(5000).HasFocus"},
-                     {"Window.IsActive(home) | Window.IsActive(1101) | Window.IsActive(1102)",
+                     {homerows_pages(),
                       "System.HasActiveModalDialog | System.HasVisibleModalDialog", "ControlGroup(5000).HasFocus"}):
             moved, run = self.settle(true)
             self.assertFalse(moved)

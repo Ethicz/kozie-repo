@@ -104,10 +104,13 @@ class MyList(unittest.TestCase):
         signin.assert_not_called()
 
     def test_rail_my_list_opens_after_sign_in(self):
+        from resources.lib import mylists
         with mock.patch.object(menu, "connect_trakt", return_value=True), \
+                mock.patch.object(mylists, "seed_once", return_value=False) as seed, \
                 mock.patch.object(menu.xbmc, "executebuiltin") as run:
             self.assertTrue(menu.open_my_list())
-        self.assertIn("sync_watchlist", run.call_args[0][0])
+        seed.assert_called_once()
+        self.assertEqual(run.call_args[0][0], "ReplaceWindow(1104)")
 
     def test_new_actions_are_routed(self):
         for name in ("otherlists", "mylist", "updates"):
