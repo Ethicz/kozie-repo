@@ -841,7 +841,7 @@
     <constant name="Kozie.Card.Wide.PageListH">424</constant>
     <constant name="Kozie.Card.Tile.PageListH">424</constant>
     <constant name="Kozie.Empty.ButtonsReach">236</constant>
-    <constant name="Kozie.Rail.FadeW">1180</constant>
+    <constant name="Kozie.Rail.FadeW">720</constant>
     <constant name="Kozie.Loading.Top">720</constant>
     <constant name="Kozie.Loading.TextLeft">88</constant>
     <constant name="Kozie.Loading.TextW">900</constant>

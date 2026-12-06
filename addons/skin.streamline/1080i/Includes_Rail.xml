@@ -22,8 +22,8 @@
         <definition>
             <!-- No strip of its own (2.2): the icons sit on the page's picture, where the hero's grade
                  is darkest, and on the plain ground on pages without one. -->
-            <!-- Open: the page dims a little and a dark fade runs from the strip well past the
-                 labels, so titles behind it melt away instead of being sliced by an edge. -->
+            <!-- Open: the page dims a little and one dark fade runs from the strip just past the
+                 labels, so titles behind them melt away and the picture stays lit beyond. -->
             <control type="group">
                 <visible>$EXP[Kozie.Rail.Open]</visible>
                 <animation effect="fade" time="Kozie.Time.Move" tween="sine" easing="out">VisibleChange</animation>
@@ -31,11 +31,6 @@
                     <width>Kozie.Screen.W</width>
                     <height>Kozie.Screen.H</height>
                     <texture colordiffuse="Kozie.Dim">kozie/white.png</texture>
-                </control>
-                <control type="image">
-                    <width>Kozie.Rail.FadeW</width>
-                    <height>Kozie.Screen.H</height>
-                    <texture colordiffuse="Kozie.Rail">kozie/fade-left.png</texture>
                 </control>
                 <control type="image">
                     <width>Kozie.Rail.FadeW</width>
