@@ -333,6 +333,7 @@ def run():
         pass
     settled = 0
     tick = 0
+    seed_tries = 0   # My List fill attempts this session
     while not monitor.abortRequested():
         if monitor.waitForAbort(1):
             break
@@ -344,12 +345,18 @@ def run():
                 suite.check_quietly_if_due()
             except Exception as exc:
                 xbmc.log("[Kozie] update check skipped: %s" % exc, xbmc.LOGDEBUG)
-        # My List's first fill: once she is signed in to Trakt (checked every half minute until
-        # it has run), her own lists join the page, so My List is full when she first opens it.
-        if tick % 30 == 20 and not addon().getSettingBool("mylist_seeded"):
+        # My List's fill: once she is signed in to Trakt, her own lists join the page. Tried
+        # every two minutes, at most six times a session (TMDb Helper's Trakt module can be slow
+        # to answer after Kodi starts); opening My List tries again too.
+        if tick % 120 == 90 and seed_tries < 6 and not addon().getSettingBool("mylist_chosen"):
             try:
                 from . import mylists
-                mylists.seed_once()
+                if mylists.needs_seed():
+                    seed_tries += 1
+                    if mylists.seed_once():
+                        seed_tries = 6
+                else:
+                    seed_tries = 6
             except Exception as exc:
                 xbmc.log("[Kozie] My List lists skipped: %s" % exc, xbmc.LOGDEBUG)
         if addon().getSettingBool("wizard2_done") or xbmc.getSkinDir() != SKIN:

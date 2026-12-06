@@ -244,6 +244,7 @@ STRINGS = {
     "ml_saved": (32647, "My List is updated."),
     "page_mylist": (32648, "My List"),
     "ml_none": (32649, "No rows"),
+    "ml_lists_late": (32650, "Your Trakt lists didn't load yet. Try again in a minute."),
 }
 
 

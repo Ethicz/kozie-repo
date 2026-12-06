@@ -83,6 +83,7 @@ class Page(unittest.TestCase):
             traktlists.save_rows(path, [row("Movies on My List", MOVIES)])
             with mock.patch.object(traktlists, "page_path", return_value=path), \
                     mock.patch.object(mylists, "options", return_value=OFFERED), \
+                    mock.patch.object(mylists, "own_lists", return_value=OFFERED[2:]), \
                     mock.patch.object(mylists, "xbmcgui") as gui, \
                     mock.patch.object(traktlists, "rebuild") as rebuild, \
                     mock.patch.object(mylists.kodi, "notify"):
@@ -95,6 +96,7 @@ class Page(unittest.TestCase):
 
     def test_choose_cancelled_changes_nothing(self):
         with mock.patch.object(mylists, "options", return_value=OFFERED), \
+                mock.patch.object(mylists, "own_lists", return_value=OFFERED[2:]), \
                 mock.patch.object(mylists, "load", return_value=[]), \
                 mock.patch.object(mylists, "xbmcgui") as gui, \
                 mock.patch.object(mylists, "save") as save:
@@ -110,3 +112,63 @@ class Page(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Seed(unittest.TestCase):
+    """The first fill only counts as done when TMDb Helper answered with her lists."""
+
+    def _run(self, folder_answer, settings, saved=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, mylists.MYLIST_FILE)
+            if saved is not None:
+                traktlists.save_rows(path, saved)
+            a = mock.Mock()
+            a.getSettingBool.side_effect = lambda k: settings.get(k, False)
+            a.setSettingBool.side_effect = lambda k, v: settings.__setitem__(k, v)
+            trakt = mock.Mock(); trakt.connected.return_value = True
+            with mock.patch.object(traktlists, "page_path", return_value=path), \
+                    mock.patch.object(traktlists, "_folder", return_value=folder_answer), \
+                    mock.patch.object(traktlists, "rebuild"), \
+                    mock.patch.object(mylists, "addon", return_value=a), \
+                    mock.patch.dict("sys.modules", {"resources.lib.trakt": trakt}), \
+                    mock.patch("resources.lib.mylists.trakt", trakt, create=True):
+                import resources.lib as pkg
+                with mock.patch.object(pkg, "trakt", trakt, create=True):
+                    ran = mylists.seed_once()
+                return ran, settings, mylists.bases(mylists.load())
+
+    def test_no_answer_keeps_watchlist_and_tries_again(self):
+        ran, settings, saved = self._run([], {})
+        self.assertFalse(ran)
+        self.assertFalse(settings.get(mylists.SEEDED, False))
+        self.assertEqual(saved, [MOVIES, SHOWS])
+
+    def test_lists_arrive_then_done(self):
+        ran, settings, saved = self._run(OFFERED[2:], {})
+        self.assertTrue(ran)
+        self.assertTrue(settings[mylists.SEEDED])
+        self.assertEqual(saved, [MOVIES, SHOWS, LIST_A, LIST_B])
+
+    def test_marked_done_by_mistake_is_redone(self):
+        # 2.3.0 set the flag even when nothing came back: the page has no own list, so fill again.
+        ran, settings, saved = self._run(OFFERED[2:], {mylists.SEEDED: True},
+                                         saved=[row("Movies on My List", MOVIES), row("Shows on My List", SHOWS)])
+        self.assertTrue(ran)
+        self.assertEqual(saved, [MOVIES, SHOWS, LIST_A, LIST_B])
+
+    def test_her_choice_stands(self):
+        ran, _, _ = self._run(OFFERED[2:], {mylists.CHOSEN: True})
+        self.assertFalse(ran)
+
+
+class LateLists(unittest.TestCase):
+    def test_chooser_says_when_lists_did_not_load(self):
+        with mock.patch.object(mylists, "own_lists", return_value=[]), \
+                mock.patch.object(mylists, "load", return_value=[]), \
+                mock.patch.object(mylists, "xbmcgui") as gui, \
+                mock.patch.object(mylists.kodi, "notify") as notify, \
+                mock.patch.object(mylists, "save"):
+            gui.Dialog.return_value.multiselect.return_value = None
+            mylists.choose()
+        notify.assert_called_once()
+

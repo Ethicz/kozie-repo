@@ -820,3 +820,7 @@ msgstr ""
 msgctxt "#32649"
 msgid "No rows"
 msgstr ""
+
+msgctxt "#32650"
+msgid "Your Trakt lists didn't load yet. Try again in a minute."
+msgstr ""
