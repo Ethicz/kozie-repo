@@ -566,6 +566,11 @@ could block a Kozie Helper update on a box that can't reach Kodi's repository. R
 import; the one-time switch still runs where the pack is already installed; Kozie Settings >
 Look > "American English" installs it (Kodi asks) and switches, or goes back to English (UK).
 
+## Kozie Helper 2.5.2 (6 Dec 2026)
+
+Jimmy: remove the American English switch for now. Look has no language row; the silent one-time
+switch stays for boxes that already have the English (US) pack.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

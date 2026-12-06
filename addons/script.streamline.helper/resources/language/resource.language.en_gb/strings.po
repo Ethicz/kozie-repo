@@ -781,14 +781,6 @@ msgctxt "#32601"
 msgid "A slow push-in on still pictures. Best on fast boxes."
 msgstr ""
 
-msgctxt "#32602"
-msgid "American English"
-msgstr ""
-
-msgctxt "#32603"
-msgid "Kodi's own menus in American English too, like Colors."
-msgstr ""
-
 msgctxt "#32640"
 msgid "Movies on My List"
 msgstr ""
