@@ -3,6 +3,7 @@
 What a backup holds and how it is checked lives in archive.py."""
 import json
 import os
+import time
 import xml.etree.ElementTree as ET
 
 import xbmc
@@ -10,7 +11,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from . import archive
+from . import archive, profiles
 from .words import t
 
 ME = "script.kozie.backup"
@@ -92,11 +93,12 @@ def _prune(folder, keep):
             pass
 
 
-def _make(addons, include_secrets):
+def _make(addons, include_secrets, keep_out=None):
     return archive.build(
         [(a, v) for a, _, v in addons], _path(DATA), _kodi_settings(),
         favourites_path=os.path.join(_path(USERDATA), "favourites.xml"),
-        include_secrets=include_secrets, kodi_version=xbmc.getInfoLabel("System.BuildVersion"))
+        include_secrets=include_secrets, kodi_version=xbmc.getInfoLabel("System.BuildVersion"),
+        keep_out=keep_out)
 
 
 # ------------------------------------------------------------------ back up
@@ -201,6 +203,33 @@ def _restore_kodi(manifest, files):
 KOZIE = "skin.streamline"
 
 
+def _apply(manifest, files):
+    """Restore a checked backup. Saves what's here first (sign-ins included, kept only on this
+    box) so it can be undone. Returns the names of add-ons that couldn't be restored."""
+    names = dict((a, n) for a, n in archive.KNOWN_ADDONS)
+    now_addons = [(a, n, v) for a, n, v in _installed() if a in manifest["addons"]]
+    undo, _ = _make(now_addons, True)
+    _write(UNDO, "Before restore.zip", undo)
+    failed = []
+    for addon_id, entry in manifest["addons"].items():
+        try:
+            _restore_addon(addon_id, entry, files)
+        except (OSError, RuntimeError, ET.ParseError, UnicodeDecodeError, archive.BadBackup) as exc:
+            xbmc.log("[Kozie Backup] %s not restored: %s" % (addon_id, exc), xbmc.LOGDEBUG)
+            failed.append(names.get(addon_id, addon_id))
+    _restore_kodi(manifest, files)
+    return failed
+
+
+def _use_kozie():
+    try:
+        _rpc("Settings.SetSettingValue", {"setting": "lookandfeel.skin", "value": KOZIE})
+    except (RuntimeError, ValueError) as exc:
+        xbmc.log("[Kozie Backup] couldn't switch to Kozie: %s" % exc, xbmc.LOGDEBUG)
+        return False
+    return True
+
+
 def _offer_kozie(d, manifest):
     """A new Kodi profile starts in Estuary even when it copies the main one's settings. After
     restoring a Kozie backup there, offer to switch this profile to Kozie (Kodi then asks to keep
@@ -211,12 +240,7 @@ def _offer_kozie(d, manifest):
         return False
     if not d.yesno(t("title"), t("restored") + "[CR]" + t("use_kozie"), nolabel=t("later"), yeslabel=t("switch")):
         return False
-    try:
-        _rpc("Settings.SetSettingValue", {"setting": "lookandfeel.skin", "value": KOZIE})
-    except (RuntimeError, ValueError) as exc:
-        xbmc.log("[Kozie Backup] couldn't switch to Kozie: %s" % exc, xbmc.LOGDEBUG)
-        return False
-    return True
+    return _use_kozie()
 
 
 def restore():
@@ -236,18 +260,7 @@ def restore():
                                       len(manifest["kodi_settings"]))
     if not d.yesno(t("title"), summary, nolabel=t("cancel"), yeslabel=t("restore")):
         return False
-    # Undo first: what this box has now, sign-ins included, kept only on this box.
-    now_addons = [(a, n, v) for a, n, v in _installed() if a in manifest["addons"]]
-    undo, _ = _make(now_addons, True)
-    _write(UNDO, "Before restore.zip", undo)
-    failed = []
-    for addon_id, entry in manifest["addons"].items():
-        try:
-            _restore_addon(addon_id, entry, files)
-        except (OSError, RuntimeError, ET.ParseError, UnicodeDecodeError, archive.BadBackup) as exc:
-            xbmc.log("[Kozie Backup] %s not restored: %s" % (addon_id, exc), xbmc.LOGDEBUG)
-            failed.append(names.get(addon_id, addon_id))
-    _restore_kodi(manifest, files)
+    failed = _apply(manifest, files)
     message = t("restored") + ("[CR]" + t("restore_partly") % ", ".join(failed) if failed else "")
     if _offer_kozie(d, manifest):
         return not failed
@@ -276,9 +289,157 @@ def undo():
     return True
 
 
+# ------------------------------------------------------------------ new profiles
+# Kodi's own "Copy default settings" leaves a new profile in Estuary with nothing set up. The main
+# profile keeps a setup file (sign-ins except Trakt's) where every profile on this device can read it; the first time
+# another profile logs in, it's offered once. Yes restores it, switches to Kozie and asks Kozie
+# Helper to drop the main profile's own Trakt lists, so this person's lists load instead.
+
+TEMPLATE_DIR = "special://masterprofile/addon_data/%s/" % ME
+TEMPLATE = "profile-setup.zip"
+ASKED = "special://profile/addon_data/%s/" % ME
+ASKED_FILE = "profile-setup-asked"
+
+
+def is_main_profile():
+    return os.path.normcase(os.path.normpath(_path("special://profile"))) == \
+        os.path.normcase(os.path.normpath(_path("special://masterprofile")))
+
+
+def refresh_template():
+    """Main profile: save the setup file. Sign-ins come along (Jimmy: "this is just for us"),
+    except Trakt's, so each person keeps their own lists and history. It never leaves this
+    device: it's in the main profile's own data folder. Only when Kozie is the look here."""
+    if not is_main_profile() or xbmc.getSkinDir() != KOZIE:
+        return False
+    installed = _installed()
+    if not installed:
+        return False
+    data, _ = _make(installed, True, keep_out=archive.trakt_signin)
+    return _write(TEMPLATE_DIR, TEMPLATE, data)
+
+
+def _asked():
+    return xbmcvfs.exists(ASKED + ASKED_FILE)
+
+
+def _mark_asked():
+    _write(ASKED, ASKED_FILE, b"1")
+
+
+def offer_setup(force=False):
+    """Another profile: offer the main profile's setup once (or again with force, from the menu)."""
+    d = xbmcgui.Dialog()
+    if is_main_profile():
+        if force:
+            d.ok(t("title"), t("setup_main"))
+        return False
+    if not force and (_asked() or xbmc.getSkinDir() == KOZIE):
+        return False
+    path = TEMPLATE_DIR + TEMPLATE
+    if not xbmcvfs.exists(path):
+        if force:
+            d.ok(t("title"), t("setup_none"))
+        return False
+    _mark_asked()
+    if not d.yesno(t("title"), t("setup_ask"), nolabel=t("setup_no"), yeslabel=t("setup_yes")):
+        return False
+    try:
+        manifest, files = archive.open_backup(_read(path))
+    except archive.BadBackup as exc:
+        xbmc.log("[Kozie Backup] setup file refused: %s" % exc, xbmc.LOGDEBUG)
+        d.ok(t("title"), t("bad_backup"))
+        return False
+    failed = _apply(manifest, files)
+    if failed:
+        d.ok(t("title"), t("restore_partly") % ", ".join(failed))
+    # This person's own Trakt lists, not the main profile's (Kozie Helper 2.7.1).
+    if xbmc.getCondVisibility("System.HasAddon(script.streamline.helper)"):
+        xbmc.executebuiltin("RunScript(script.streamline.helper,action=newperson)", True)
+    if xbmc.getSkinDir() != KOZIE:
+        _use_kozie()
+    return True
+
+
+REFRESH = 6 * 3600   # the main profile's setup file follows its changes this often
+WATCH = 10           # how often the main profile looks for new profiles (only reads a file's time)
+
+
+def prepare_profiles():
+    """Main profile: set up every other profile that isn't yet (profiles.py). Returns names."""
+    if not is_main_profile() or xbmc.getSkinDir() != KOZIE:
+        return []
+    master = _path("special://masterprofile")
+    try:
+        with open(os.path.join(master, "profiles.xml"), encoding="utf-8") as f:
+            others = profiles.read_profiles(f.read(), master)
+    except (OSError, ET.ParseError):
+        return []
+    todo = [(n, d) for n, d in others if not os.path.exists(os.path.join(d, profiles.DONE))]
+    if not todo:
+        return []
+    master_db = profiles.addons_db(os.path.join(master, "Database"))
+    installed = _installed()
+    if not master_db or not installed:
+        return []
+    data, _ = _make(installed, True, keep_out=archive.trakt_signin)
+    manifest, files = archive.open_backup(data)
+    done = []
+    for name, folder in todo:
+        try:
+            if profiles.prepare(folder, master_db, manifest, files, KOZIE):
+                done.append(name)
+        except (OSError, ET.ParseError, archive.BadBackup, ValueError) as exc:
+            xbmc.log("[Kozie Backup] profile %s not set up: %s" % (name, exc), xbmc.LOGWARNING)
+        except Exception as exc:  # sqlite3.Error and friends: never take the service down
+            xbmc.log("[Kozie Backup] profile %s not set up: %s" % (name, exc), xbmc.LOGWARNING)
+    if done:
+        xbmcgui.Dialog().notification(t("title"), t("profiles_ready") % ", ".join(done),
+                                      xbmcaddon.Addon(ME).getAddonInfo("icon"), 6000)
+    return done
+
+
+def _profiles_time():
+    try:
+        return os.path.getmtime(os.path.join(_path("special://masterprofile"), "profiles.xml"))
+    except OSError:
+        return 0
+
+
+def on_login(monitor):
+    """Kozie Backup's service, at every profile login (it stops when the profile logs out).
+    Main profile: keeps the setup file fresh and sets up new profiles as soon as they're made.
+    Another profile: offers the setup once, for a profile the main one couldn't prepare."""
+    if monitor.waitForAbort(8):
+        return
+    if not is_main_profile():
+        try:
+            offer_setup()
+        except (OSError, RuntimeError, ValueError) as exc:
+            xbmc.log("[Kozie Backup] profile setup: %s" % exc, xbmc.LOGDEBUG)
+        return
+    seen, last_refresh = None, 0
+    while True:
+        try:
+            now = time.time()
+            if now - last_refresh >= REFRESH:
+                refresh_template()
+                last_refresh = now
+            stamp = _profiles_time()
+            if stamp != seen:
+                seen = stamp
+                prepare_profiles()
+        except (OSError, RuntimeError, ValueError) as exc:
+            xbmc.log("[Kozie Backup] profile setup: %s" % exc, xbmc.LOGDEBUG)
+        if monitor.waitForAbort(WATCH):
+            return
+
+
 def menu():
     d = xbmcgui.Dialog()
     choices = [t("menu_backup"), t("menu_restore"), t("menu_undo")]
+    if not is_main_profile():
+        choices.append(t("menu_setup"))
     i = d.select(t("title"), choices)
     if i == 0:
         return back_up()
@@ -286,4 +447,6 @@ def menu():
         return restore()
     if i == 2:
         return undo()
+    if i == 3:
+        return offer_setup(force=True)
     return False

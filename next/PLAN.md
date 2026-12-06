@@ -635,6 +635,24 @@ backup that has Kozie in it, on a profile not using Kozie, Kozie Backup asks "Sw
 now?" and sets lookandfeel.skin; Kodi then asks to keep it (the answer must be Yes, or Kodi puts
 the old skin back). No restart question after a switch.
 
+## Kozie Backup 1.1.0 and Kozie Helper 2.7.1 (6 Dec 2026)
+
+Jimmy: a new profile should be the same as the main one except Trakt; sign-ins can come along
+("this is just for us"). Found on the test Kodi: a new Kodi profile gets its own Addons database
+with every add-on that didn't ship with Kodi turned off, so Kozie's skin is off and Kodi falls
+back to Estuary; nothing of Kozie's can run in there. So the main profile does it:
+- Kozie Backup gets a service. In the main profile it watches profiles.xml (its time, every 10 s)
+  and sets up each other profile once (profiles.py): add-ons on as in the main profile (or a copy
+  of its Addons database), Kozie as the skin plus the main profile's subtitle and language
+  settings in guisettings.xml, each add-on's settings it doesn't have yet (sign-ins included except
+  Trakt's: archive.trakt_signin), favorites, a note for Kozie Helper, and kozie-profile-ready.
+- Kozie Helper, on finding the note: drops trakt_userlist rows (the main profile's own lists),
+  resets the My List flags so this person's lists seed after they sign in, republishes.
+- Fallback inside another profile: a one-time "Set up this profile like the main one?" and a menu
+  entry, from the setup file the main profile keeps (every 6 h).
+Normal backups still leave sign-ins out. Checked end to end on the test Kodi: a profile stuck in
+Estuary was fixed from the main profile and opened straight into Kozie, set up.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

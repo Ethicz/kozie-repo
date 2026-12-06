@@ -153,3 +153,33 @@ class SafeRestore(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewProfileSetup(unittest.TestCase):
+    """Kozie Backup 1.1.0: a new profile's setup keeps sign-ins except Trakt's."""
+
+    def test_keeps_sign_ins_but_not_trakts(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as root:
+            def put(addon, rel, text):
+                p = os.path.join(root, addon, rel)
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write(text)
+            put("plugin.video.themoviedb.helper", "settings.xml",
+                '<settings version="2"><setting id="trakt_token">T1</setting>'
+                '<setting id="fanarttv_clientkey">F1</setting><setting id="widgets_nextpage">true</setting></settings>')
+            put("script.module.tmdbhelper.sync.trakt", "settings.xml",
+                '<settings version="2"><setting id="token">T2</setting></settings>')
+            put("script.module.tmdbhelper.sync.trakt", "token.json", "{}")
+            data, manifest = archive.build(
+                [("plugin.video.themoviedb.helper", "6"), ("script.module.tmdbhelper.sync.trakt", "1")],
+                root, {}, include_secrets=True, keep_out=archive.trakt_signin)
+            z = zipfile.ZipFile(io.BytesIO(data))
+            tm = z.read("addon_data/plugin.video.themoviedb.helper/settings.xml").decode()
+            self.assertIn("F1", tm)                     # other sign-ins come along
+            self.assertNotIn("T1", tm)                  # Trakt's doesn't
+            tr = z.read("addon_data/script.module.tmdbhelper.sync.trakt/settings.xml").decode()
+            self.assertNotIn("T2", tr)
+            self.assertNotIn("addon_data/script.module.tmdbhelper.sync.trakt/token.json", z.namelist())
+            self.assertIn("trakt_token", manifest["addons"]["plugin.video.themoviedb.helper"]["blanked"])

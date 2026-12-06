@@ -264,6 +264,49 @@ def load_defaults():
     return True
 
 
+def without_own_lists(rows):
+    """Rows minus anyone's own Trakt lists (they belong to whoever made them)."""
+    return [r for r in rows or [] if "info=trakt_userlist" not in str(r.get("path", ""))]
+
+
+def new_person():
+    """A new profile set up from the main one (Kozie Backup): the main profile's own Trakt lists
+    leave every page, and My List fills in this person's own lists after they sign in."""
+    folder = xbmcvfs.translatePath(traktlists.NODES)
+    for _, filename in PAGES:
+        path = os.path.join(folder, filename)
+        rows = traktlists._load_rows(path)
+        kept = without_own_lists(rows)
+        if len(kept) != len(rows):
+            try:
+                traktlists.save_rows(path, kept)
+            except OSError:
+                pass
+    try:
+        import xbmcaddon
+        me = xbmcaddon.Addon("script.streamline.helper")
+        me.setSettingBool("mylist_seeded", False)
+        me.setSettingBool("mylist_chosen", False)
+    except RuntimeError:
+        pass
+    publish_all(force=True)
+    return True
+
+
+NEW_PERSON_NOTE = "special://profile/addon_data/script.streamline.helper/kozie-new-person"
+
+
+def new_person_once():
+    note = xbmcvfs.translatePath(NEW_PERSON_NOTE)
+    if not os.path.exists(note):
+        return False
+    try:
+        os.remove(note)
+    except OSError:
+        return False
+    return new_person()
+
+
 def start_fresh():
     """Once, on the update to Kozie 2: every page gets Kozie 2's rows (Jimmy, 4 Dec 2026: custom
     rows are few and get added again by hand). The old files are kept beside them (.kozie1)."""

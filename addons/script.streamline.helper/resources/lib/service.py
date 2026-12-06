@@ -97,6 +97,9 @@ def first_run_steps():
         # address in a row (two rows under one title).
         _once("rows_repair_253", lambda: homerows.publish_all(force=True) or True)
         try:
+            # A profile Kozie Backup just set up from the main one: drop the main profile's own
+            # Trakt lists so this person's load (homerows.new_person), once.
+            homerows.new_person_once()
             homerows.publish_all()  # every start: the rows files are the source, the skin follows
         except (OSError, RuntimeError, ValueError) as exc:
             xbmc.log("[Kozie] rows not published: %s" % kodi.redact(str(exc)), xbmc.LOGDEBUG)

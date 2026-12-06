@@ -103,3 +103,12 @@ class Send(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewPerson(unittest.TestCase):
+    def test_own_lists_leave_generic_rows_stay(self):
+        rows = [row("Movies on My List", "info=sync_watchlist&tmdb_type=movie"),
+                row("Aurora Movies", "info=trakt_userlist&list_slug=aurora&user_slug=ethicz"),
+                row("Trending", "info=trending_week&tmdb_type=movie")]
+        self.assertEqual([r["label"] for r in homerows.without_own_lists(rows)],
+                         ["Movies on My List", "Trending"])

@@ -98,13 +98,19 @@ def read_settings(xml_text):
     return out
 
 
-def strip_secrets(xml_text):
-    """settings.xml with every sign-in value blanked -> (new text, ids blanked)."""
+def trakt_signin(addon_id, name):
+    """Trakt's sign-in: left out of a new profile's setup so each person signs in to their own."""
+    return is_secret(name) and (addon_id == "script.module.tmdbhelper.sync.trakt" or "trakt" in name.lower())
+
+
+def strip_secrets(xml_text, which=None):
+    """settings.xml with every sign-in value blanked (or only those which(id) picks)
+    -> (new text, ids blanked)."""
     root = ET.fromstring(xml_text)
     blanked = []
     for s in root.iter("setting"):
         sid = s.get("id") or ""
-        if not is_secret(sid):
+        if not (which(sid) if which else is_secret(sid)):
             continue
         has_value = (s.get("value") not in (None, "")) or bool((s.text or "").strip())
         if not has_value:
@@ -153,11 +159,13 @@ def addon_files(folder):
 # ------------------------------------------------------------------ writing
 
 def build(addons, data_root, kodi_settings, favourites_path=None, include_secrets=False,
-          kodi_version="", now=None):
+          kodi_version="", now=None, keep_out=None):
     """The backup as zip bytes, and its manifest.
         addons          [(id, version)] to save
         data_root       Kodi's addon_data folder
         kodi_settings   {setting: value} from Kodi
+        keep_out        with include_secrets: keep_out(addon_id, name) picks sign-ins to leave
+                        out all the same (a new profile's setup leaves out Trakt's)
     """
     manifest = {"format": FORMAT, "kind": "kozie-backup",
                 "created": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(now)),
@@ -168,18 +176,22 @@ def build(addons, data_root, kodi_settings, favourites_path=None, include_secret
         for addon_id, version in addons:
             folder = os.path.join(data_root, addon_id)
             entry = {"version": version, "files": [], "blanked": []}
+            if include_secrets:
+                which = (lambda name, a=addon_id: keep_out(a, name)) if keep_out else (lambda name: False)
+            else:
+                which = is_secret
             if os.path.isdir(folder):
                 for rel, full in addon_files(folder):
                     with open(full, "rb") as f:
                         data = f.read()
-                    if not include_secrets and rel.lower().endswith("settings.xml"):
+                    if rel.lower().endswith("settings.xml") and (not include_secrets or keep_out):
                         try:
-                            text, blanked = strip_secrets(data.decode("utf-8"))
+                            text, blanked = strip_secrets(data.decode("utf-8"), which)
                             data = text.encode("utf-8")
                             entry["blanked"].extend(blanked)
                         except (ET.ParseError, UnicodeDecodeError):
                             continue  # unreadable settings: safer left out than saved raw
-                    elif not include_secrets and is_secret(os.path.basename(rel).rsplit(".", 1)[0]):
+                    elif which(os.path.basename(rel).rsplit(".", 1)[0]):
                         continue  # a token file (e.g. trakt_token.json)
                     z.writestr("addon_data/%s/%s" % (addon_id, rel), data)
                     entry["files"].append(rel)

@@ -33,6 +33,13 @@ WORDS = {
     "undone": (32027, "Done. Restart Kodi so every add-on picks it up."),
     "use_kozie": (32028, "This profile isn't using Kozie yet. Switch to Kozie now?"),
     "switch": (32029, "Switch"),
+    "setup_ask": (32030, "Set up this profile like the main one? Kozie, Home rows, TMDb Helper and its players, subtitles, favorites and sign-ins come over. Trakt doesn't, so this person signs in to their own."),
+    "setup_yes": (32031, "Set it up"),
+    "setup_no": (32032, "Not now"),
+    "menu_setup": (32033, "Set up this profile like the main one"),
+    "setup_none": (32034, "The main profile hasn't saved its setup yet. Open the main profile with Kozie once, then try again."),
+    "setup_main": (32035, "This is the main profile. Other profiles copy their setup from here."),
+    "profiles_ready": (32036, "Set up like this profile: %s"),
 }
 
 

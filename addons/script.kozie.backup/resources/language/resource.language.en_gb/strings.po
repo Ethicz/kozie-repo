@@ -128,3 +128,31 @@ msgstr ""
 msgctxt "#32029"
 msgid "Switch"
 msgstr ""
+
+msgctxt "#32030"
+msgid "Set up this profile like the main one? Kozie, Home rows, TMDb Helper and its players, subtitles, favorites and sign-ins come over. Trakt doesn't, so this person signs in to their own."
+msgstr ""
+
+msgctxt "#32031"
+msgid "Set it up"
+msgstr ""
+
+msgctxt "#32032"
+msgid "Not now"
+msgstr ""
+
+msgctxt "#32033"
+msgid "Set up this profile like the main one"
+msgstr ""
+
+msgctxt "#32034"
+msgid "The main profile hasn't saved its setup yet. Open the main profile with Kozie once, then try again."
+msgstr ""
+
+msgctxt "#32035"
+msgid "This is the main profile. Other profiles copy their setup from here."
+msgstr ""
+
+msgctxt "#32036"
+msgid "Set up like this profile: %s"
+msgstr ""
