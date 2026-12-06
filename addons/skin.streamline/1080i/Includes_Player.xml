@@ -184,6 +184,8 @@
         </definition>
     </include>
 
+    <expression name="Kozie.Chapters.NoStills">String.StartsWith(Player.FilenameAndPath,http) | String.StartsWith(Player.FilenameAndPath,plugin) | String.StartsWith(Player.FilenameAndPath,rtmp) | String.StartsWith(Player.FilenameAndPath,rtsp)</expression>
+
     <!-- One chapter: the still, then its start time and name under it. -->
     <include name="Kozie.Chapter">
         <param name="focused">false</param>
@@ -193,6 +195,18 @@
                 <param name="art" value="$INFO[ListItem.Art(thumb)]"/>
                 <param name="focused" value="$PARAM[focused]"/>
             </include>
+            <!-- Kodi only makes stills for a file on the box. A stream (everything an add-on
+                 plays) gets the chapter's number on the tile instead of an empty picture. -->
+            <control type="label">
+                <width>Kozie.Card.Wide.W</width>
+                <height>Kozie.Card.Wide.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Display</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.CurrentItem]</label>
+                <visible>$EXP[Kozie.Chapters.NoStills]</visible>
+            </control>
             <control type="label">
                 <top>Kozie.Chapters.TimeTop</top>
                 <width>Kozie.Card.Wide.W</width>

@@ -9,6 +9,9 @@
     <defaultcontrol>11</defaultcontrol>
     <!-- Kodi gives the list no focus of its own here (its own buttons are left out). -->
     <onload>SetFocus(11)</onload>
+    <!-- Kodi moves focus to its own add-bookmark button as the window opens, which Kozie leaves
+         out; a beat later the strip takes it back. -->
+    <onload>AlarmClock(KozieChapters,SetFocus(11),00:01,silent)</onload>
     <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
