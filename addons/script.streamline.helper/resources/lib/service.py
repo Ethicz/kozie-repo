@@ -80,6 +80,10 @@ def first_run_steps():
     _once("subs_size17_done", appearance.smaller_default_subtitles)
     _once("subs_size2_done", appearance.smaller_subtitles_2)
     _once("subs_a4k_done", subtitles.use_a4k_by_default)
+    try:
+        subtitles.one_searcher()   # every start: Kozie alone searches, only when needed
+    except (RuntimeError, ValueError, TypeError):
+        pass
     _once("subs_font_done", appearance.apply_subtitle_font)
     _once("parent_item_done", appearance.hide_parent_folder_item)
     _once("ok_info_done", appearance.ok_opens_title_page)

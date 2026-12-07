@@ -241,6 +241,49 @@ class Watcher(unittest.TestCase):
                                                {"en", "eng", "english"}), "/v/Film.English.srt")
 
 
+
+class OnlyWhenNeeded(unittest.TestCase):
+    """2.9.1: Kozie searches only when the video has no subtitles of its own to use."""
+
+    def test_local_subtitles(self):
+        from resources.lib import subtitles
+        en = {"en", "eng", "english"}
+        self.assertTrue(subtitles.local_subtitles([{"language": "eng", "name": "English"}], en))
+        self.assertTrue(subtitles.local_subtitles([{"language": "", "name": "(External)"}], en))
+        self.assertTrue(subtitles.local_subtitles([{"language": "und", "name": "Track 1"}], en))
+        self.assertFalse(subtitles.local_subtitles([{"language": "kor", "name": "Korean"}], en))
+        self.assertFalse(subtitles.local_subtitles([{"language": "eng", "name": "English", "isforced": True}], en))
+        self.assertFalse(subtitles.local_subtitles([{"language": "eng", "name": "English (Forced)"}], en))
+        self.assertFalse(subtitles.local_subtitles([], en))
+
+    def test_a4k_stops_searching_on_its_own(self):
+        from unittest import mock
+        from resources.lib import subtitles
+        store = {"general.auto_search": True}
+
+        class A4k:
+            def getSettingBool(self, k):
+                return store[k]
+
+            def setSettingBool(self, k, v):
+                store[k] = v
+        me = mock.Mock()
+        me.getSettingBool.return_value = True
+        with mock.patch.object(subtitles, "addon", return_value=me), \
+                mock.patch.object(subtitles, "a4k_installed", return_value=True), \
+                mock.patch("xbmcaddon.Addon", return_value=A4k()):
+            self.assertTrue(subtitles.one_searcher())
+            self.assertFalse(store["general.auto_search"])
+            self.assertFalse(subtitles.one_searcher())      # already off
+        me.getSettingBool.return_value = False               # Kozie's own off: hands off
+        store["general.auto_search"] = True
+        with mock.patch.object(subtitles, "addon", return_value=me), \
+                mock.patch.object(subtitles, "a4k_installed", return_value=True), \
+                mock.patch("xbmcaddon.Addon", return_value=A4k()):
+            self.assertFalse(subtitles.one_searcher())
+            self.assertTrue(store["general.auto_search"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

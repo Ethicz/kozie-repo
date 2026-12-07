@@ -122,7 +122,7 @@ STRINGS = {
     "hub_27": (32326, "Not set up"),
     "hub_28": (32327, "Add a4kSubtitles, Kozie's recommended subtitle service."),
     "hub_29": (32328, "Find subtitles by themselves"),
-    "hub_30": (32329, "When a video has none in your language, Kozie loads them for you."),
+    "hub_30": (32329, "Only when a video has none of its own in your language."),
     "hub_31": (32330, "Edit Home rows"),
     "hub_32": (32331, "Add, remove, rename and reorder rows."),
     "rows_defaults": (32683, "Load default rows"),

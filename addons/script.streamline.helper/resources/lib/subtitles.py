@@ -54,16 +54,30 @@ def _codes(names):
     return codes
 
 
+UNKNOWN = ("", "und", "unk", "unknown", "mis", "zxx")
+
+
+def local_subtitles(subs, codes):
+    """True when the video already has subtitles to use: a track (in the file, beside it or
+    already loaded) in one of the wanted languages, or one with no language given (a plain
+    Movie.srt is usually in the viewer's language). Forced tracks, which only cover the odd
+    foreign line, don't count."""
+    for sub in subs or []:
+        name = (sub.get("name") or "").lower()
+        if sub.get("isforced") or "forced" in name:
+            continue
+        lang = (sub.get("language") or "").lower()
+        if lang in codes or lang in UNKNOWN:
+            return True
+    return False
+
+
 def has_wanted_subtitles(wanted):
     try:
         props = kodi.jsonrpc("Player.GetProperties", {"playerid": 1, "properties": ["subtitles"]})
     except RuntimeError:
         return True  # can't tell: do nothing rather than guess
-    codes = _codes(wanted)
-    for sub in props.get("subtitles", []):
-        if (sub.get("language") or "").lower() in codes:
-            return True
-    return False
+    return local_subtitles(props.get("subtitles", []), _codes(wanted))
 
 
 def service(is_episode):
@@ -318,6 +332,24 @@ def install_a4k():
     # Kodi asks to confirm, then downloads in the background: wait for it to finish (or for
     # her to say no) before the next screen.
     return kodi.run_and_wait("InstallAddon(%s)" % A4K, settle=3, total=180, done=a4k_installed)
+
+
+def one_searcher():
+    """While Kozie's automatic subtitles are on, Kozie is the only one searching on its own: it
+    looks for subtitles only when the video has none to use (local_subtitles). a4kSubtitles' own
+    automatic search can search (or open its search window) even when the video has subtitles,
+    so it's turned off. Turning Kozie's off leaves a4kSubtitles' setting as it is."""
+    if not addon().getSettingBool("auto_subtitles") or not a4k_installed():
+        return False
+    try:
+        import xbmcaddon
+        a4k = xbmcaddon.Addon(A4K)
+        if a4k.getSettingBool("general.auto_search"):
+            a4k.setSettingBool("general.auto_search", False)
+            return True
+    except (RuntimeError, TypeError):
+        pass
+    return False
 
 
 def use_a4k_by_default():

@@ -478,7 +478,7 @@ msgid "Find subtitles by themselves"
 msgstr ""
 
 msgctxt "#32329"
-msgid "When a video has none in your language, Kozie loads them for you."
+msgid "Only when a video has none of its own in your language."
 msgstr ""
 
 msgctxt "#32330"

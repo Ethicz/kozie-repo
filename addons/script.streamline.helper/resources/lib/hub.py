@@ -145,9 +145,11 @@ def run(key):
             d.ok(t("hub_25"), t("subs_service_note"))
         elif subtitles.install_a4k():
             subtitles.use_a4k_by_default()
+            subtitles.one_searcher()
     elif key == "auto_subs":
         a = xbmcaddon.Addon(HELPER)
         a.setSettingBool("auto_subtitles", not a.getSettingBool("auto_subtitles"))
+        subtitles.one_searcher()
     elif key == "player_movie":
         tmdbh.choose_default_player("movie")
     elif key == "player_tv":

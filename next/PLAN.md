@@ -703,6 +703,16 @@ Checked on the test Kodi: a two-speaker file beside the video and one dropped in
 folder mid-video both showed in speaking order (Kodi's own track showed them reversed).
 Limit: subtitle tracks inside the video itself (MKV, streams) are drawn by Kodi directly.
 
+## Kozie Helper 2.9.1 (6 Dec 2026)
+
+Jimmy: only search for subtitles when the video has none of its own. Kozie's fetch already checked
+first; a4kSubtitles' own automatic search can search anyway (with its auto select off it never
+checks the video's tracks, and with auto download off it opens its search window every time). So
+while Kozie's "Find subtitles by themselves" is on, a4kSubtitles' general.auto_search is turned off
+at every start (subtitles.one_searcher); Kozie is the only one searching. The local check
+(local_subtitles) now also counts a track with no language (a plain Movie.srt) and ignores forced
+tracks.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The
