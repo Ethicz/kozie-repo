@@ -158,7 +158,7 @@
                             <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
                         <include>FuseDefaults_button</include></control>
                         <include content="OSD_Button_Icon_Overlay">
-                            <param name="icon">special://skin/extras/icons/quote.png</param>
+                            <param name="icon">special://skin/extras/icons/kozie-cc.png</param>
                             <param name="id">6007</param>
                             <param name="groupid">6107</param>
                             <param name="itemgap">osd_itemgap</param>

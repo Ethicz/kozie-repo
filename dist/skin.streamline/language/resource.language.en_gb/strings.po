@@ -4849,3 +4849,11 @@ msgstr ""
 msgctxt "#31944"
 msgid "Runtime"
 msgstr ""
+
+msgctxt "#32990"
+msgid "Down for"
+msgstr ""
+
+msgctxt "#32991"
+msgid "Right for"
+msgstr ""

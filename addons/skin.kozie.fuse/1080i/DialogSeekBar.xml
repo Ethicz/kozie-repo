@@ -23,6 +23,7 @@
 
                 <control type="group">
                     <include>Animation_OSD_HideForInfoDialog</include>
+                    <include>KozieFuse.Player.Header</include>
                     <control type="group">
                         <include>Animation_OSD_Seekbar_Slide</include>
                         <include>OSD_Progress_Labels</include>
@@ -30,12 +31,7 @@
 
                         <control type="group">
                             <include>OSD_HideControls</include>
-                            <include content="Furniture_Header">
-                                <param name="label">$VAR[Label_OSD_Header]</param>
-                                <param name="include_right">false</param>
-                                <param name="textcolor">main_fg_90</param>
-                                <param name="top">770</param>
-                            </include>
+                            <include>KozieFuse.Player.State</include>
                         </control>
                     </control>
 
@@ -50,10 +46,7 @@
                     </include>
                 </control>
 
-                <include content="Furniture_Header">
-                    <param name="include_left">false</param>
-                    <param name="textcolor">main_fg_90</param>
-                </include>
+
 
 
             </control>

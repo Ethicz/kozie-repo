@@ -774,3 +774,17 @@ finishable. If a milestone runs long, we cut scope inside it rather than add scr
   Textures.xbt isn't shipped (it duplicates the loose pictures and would win over them).
 - Dependencies trimmed: no texturemaker or Inter Unicode font pack; only SkinVariables and the
   studio logos are new.
+
+## Kozie 2.7.1: the player in Kozie's style (look only)
+
+- `make_fuse.py` `kozie_player_look()` (patches on Fuse's files) and `kozie_player_look_files()`
+  (`1080i/Kozie_FusePlayerLook.xml`, strings 32990-32991, `extras/icons/kozie-cc.png`):
+  1. Kozie header: title and episode top left, clock and "Ends at" top right ("Ends at" hides
+     while a panel is open). Fuse's clock and "Paused/Playing" heading replaced; "Playing" gone.
+  2. Bar fill Kozie red; times as 0:18 and -0:42 (time left).
+  3. OSD buttons: Kozie rounded squares (kozie/panel.png), dim at rest; CC icon for subtitles.
+  4. Inter Display for Fuse's regular and bold player text.
+  5. Audio/subtitle/video settings panels: list on Kozie glass, heading Kozie.Heading size.
+  6. Hints: one quiet centered line ("Down for bookmarks and chapters").
+  7. Chapter/bookmark captions: time dim on top, name bold below.
+  8. "Seeking +00:10", "Paused" etc. in Kozie's body type without Fuse's rule line.

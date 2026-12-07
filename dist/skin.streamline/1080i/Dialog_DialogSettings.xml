@@ -79,6 +79,13 @@
             <width>840</width>
             <top>180</top>
             <height>400</height>
+            <control type="image">
+                <left>-24</left>
+                <right>16</right>
+                <top>-24</top>
+                <bottom>-24</bottom>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+            </control>
             <control type="grouplist" id="5">
                 <right>40</right>
                 <pagecontrol>61</pagecontrol>
@@ -126,7 +133,7 @@
                     <top>20</top>
                     <height>120</height>
                     <align>right</align>
-                    <font>font_title_midi</font>
+                    <font>Kozie.Heading</font>
                     <textcolor>main_fg_100</textcolor>
                     <label>$PARAM[label]</label>
                 <include>FuseDefaults_label</include></control>

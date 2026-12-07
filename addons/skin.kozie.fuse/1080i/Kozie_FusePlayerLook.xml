@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kozie's style for Arctic Fuse 3's player (built by tools/fuse/make_fuse.py). Labels only. -->
+<includes>
+    <!-- 1. Title and episode top left, clock and "Ends at" top right, as in Kozie's own player. -->
+    <include name="KozieFuse.Player.Header">
+        <control type="group">
+            <left>view_pad</left>
+            <right>view_pad</right>
+            <height>180</height>
+            <control type="label">
+                <left>0</left>
+                <width>1200</width>
+                <top>Kozie.Player.TitleTop</top>
+                <height>Kozie.Player.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$VAR[Kozie.Player.Title]</label>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <width>1200</width>
+                <top>Kozie.Player.SubTop</top>
+                <height>Kozie.Player.SubH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Player.Sub]</label>
+            </control>
+            <control type="label">
+                <right>0</right>
+                <width>500</width>
+                <top>Kozie.Player.TitleTop</top>
+                <height>Kozie.Player.TitleH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[System.Time]</label>
+            </control>
+            <control type="label">
+                <right>0</right>
+                <width>500</width>
+                <top>Kozie.Player.SubTop</top>
+                <height>Kozie.Player.SubH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Player.EndsAt]</label>
+                <visible>![Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogSlider.xml) | Window.IsVisible(DialogSubtitles.xml) | Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148) | Window.IsVisible(1149)]</visible>
+            </control>
+        </control>
+    </include>
+    <!-- 8. Above the bar: "Paused", "Seeking +00:10", chapter or cache, in Kozie's type. -->
+    <include name="KozieFuse.Player.State">
+        <control type="label">
+            <left>view_pad</left>
+            <right>view_pad</right>
+            <top>770</top>
+            <height>80</height>
+            <aligny>center</aligny>
+            <font>Kozie.Body</font>
+            <textcolor>Kozie.Text</textcolor>
+            <label>$VAR[Label_OSD_Header]</label>
+        </control>
+    </include>
+</includes>

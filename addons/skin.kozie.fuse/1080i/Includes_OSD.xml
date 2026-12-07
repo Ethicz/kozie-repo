@@ -101,20 +101,20 @@
         <control type="label">
             <textcolor>main_fg_30</textcolor>
             <width>auto</width>
-            <font>font_tiny_bold</font>
-            <label>$PARAM[label]:  </label>
+            <font>font_tiny</font>
+            <label>$PARAM[label] </label>
         <include>FuseDefaults_label</include></control>
     </include>
 
     <include name="OSD_CastInfo_HintText_DirectionLabel_down">
         <include content="OSD_CastInfo_HintText_DirectionLabel">
-            <param name="label">$LOCALIZE[31594]</param>
+            <param name="label">$LOCALIZE[32990]</param>
         </include>
     </include>
 
     <include name="OSD_CastInfo_HintText_DirectionLabel_right">
         <include content="OSD_CastInfo_HintText_DirectionLabel">
-            <param name="label">$LOCALIZE[31595]</param>
+            <param name="label">$LOCALIZE[32991]</param>
         </include>
     </include>
 
@@ -137,22 +137,16 @@
                     <param name="reversible">true</param>
                 </include>
                 <control type="grouplist">
-                    <left>68</left>
+                    <left>0</left>
                     <orientation>horizontal</orientation>
-                    <align>left</align>
-                    <control type="image">
-                        <height>40</height>
-                        <width>40</width>
-                        <aspectratio>keep</aspectratio>
-                        <texture colordiffuse="main_fg_30">special://skin/extras/icons/arrow-$PARAM[arrow_direction].png</texture>
-                    </control>
+                    <align>center</align>
                     <include>OSD_CastInfo_HintText_DirectionLabel_$PARAM[arrow_direction]</include>
                     <control type="label">
                         <top>-2</top>
                         <textcolor>main_fg_30</textcolor>
                         <width>auto</width>
                         <font>font_tiny</font>
-                        <label>$PARAM[label]</label>
+                        <label>[LOWERCASE]$PARAM[label][/LOWERCASE]</label>
                     <include>FuseDefaults_label</include></control>
                 <include>FuseDefaults_grouplist</include></control>
             </control>
@@ -746,6 +740,9 @@
             <info>Player.Progress</info>
             <visible>Player.HasMedia + !Pvr.IsPlayingTv</visible>
             <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
+            <include content="Texture_Progress_Mid">
+                <param name="colordiffuse">ffe62e42</param>
+            </include>
         <include>FuseDefaults_progress</include></control>
 
         <!-- Progress Bar LiveTV -->
@@ -755,6 +752,9 @@
             <info>PVR.EpgEventProgress</info>
             <visible>Pvr.IsPlayingTv</visible>
             <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
+            <include content="Texture_Progress_Mid">
+                <param name="colordiffuse">ffe62e42</param>
+            </include>
         <include>FuseDefaults_progress</include></control>
 
         <include content="OSD_Progress_Markers">

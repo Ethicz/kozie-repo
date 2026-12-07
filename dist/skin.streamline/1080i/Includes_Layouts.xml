@@ -2750,7 +2750,7 @@
                         <aligny>$PARAM[aligny]</aligny>
                         <font>font_mini</font>
                         <include content="Object_Label" condition="$PARAM[use_label2]">
-                            <param name="label">$PARAM[label]$INFO[ListItem.Label2, - ,]</param>
+                            <param name="label">$INFO[ListItem.Label2,[COLOR main_fg_50],[/COLOR][CR]][B]$PARAM[label][/B]</param>
                         </include>
                         <label>$PARAM[label]</label>
                         <align>left</align>

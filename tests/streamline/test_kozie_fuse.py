@@ -70,6 +70,16 @@ class BuiltSkin(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(rel, "1080i", "Kozie_FusePlayer.xml")))
         self.assertFalse(os.path.exists(os.path.join(rel, "media", "Textures.xbt")))
 
+    def test_player_in_kozie_style(self):
+        """Kozie 2.7.1: Kozie's header, red bar, rounded buttons and Inter Display in the player."""
+        d = os.path.join(ROOT, "dist", "skin.streamline", "1080i")
+        self.assertIn("KozieFuse.Player.Header", read(d, "DialogSeekBar.xml"))
+        self.assertIn("ffe62e42", read(d, "Includes_OSD.xml"))
+        self.assertIn("kozie/panel.png", read(d, "Includes_Defaults.xml"))
+        self.assertIn("InterDisplay-Regular.ttf", read(d, "Includes_Font.xml"))
+        self.assertIn("Kozie_FusePlayerLook.xml", read(d, "Includes.xml"))
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, "dist", "skin.streamline", "extras", "icons", "kozie-cc.png")))
+
     def test_original_kozie_untouched(self):
         """The build copies Kozie; it never changes addons/skin.streamline."""
         self.assertFalse(os.path.exists(os.path.join(KOZIE, "1080i", "Kozie_Includes_Rail.xml")))

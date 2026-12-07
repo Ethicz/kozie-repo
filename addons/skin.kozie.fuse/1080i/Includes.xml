@@ -68,4 +68,5 @@
     <include file="Kozie_Includes_Music.xml"/>
     <include file="Kozie_Includes_Sources.xml"/>
     <include file="Kozie_Includes_Pictures.xml"/>
+    <include file="Kozie_FusePlayerLook.xml"/>
 </includes>

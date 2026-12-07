@@ -157,6 +157,249 @@ def kozie_player_colors(fuse):
           '<value condition="!Skin.HasSetting(Header.DisableWeather) + Weather.IsFetched">$INFO[Weather.Temperature]</value>')
 
 
+# ----- The player in Kozie's style (Kozie 2.7.1) -------------------------------------------
+# Looks only: every change below is a picture, color, font, text or label position. No button,
+# list, action, window or remote navigation changes.
+
+KOZIE_LOOK_STRINGS = {32990: "Down for", 32991: "Right for"}
+
+PANELS_OPEN = ("Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogSlider.xml) | "
+               "Window.IsVisible(DialogSubtitles.xml) | Window.IsVisible(1146) | Window.IsVisible(1147) | "
+               "Window.IsVisible(1148) | Window.IsVisible(1149)")
+
+KOZIE_LOOK_INCLUDES = """<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kozie's style for Arctic Fuse 3's player (built by tools/fuse/make_fuse.py). Labels only. -->
+<includes>
+    <!-- 1. Title and episode top left, clock and "Ends at" top right, as in Kozie's own player. -->
+    <include name="KozieFuse.Player.Header">
+        <control type="group">
+            <left>view_pad</left>
+            <right>view_pad</right>
+            <height>180</height>
+            <control type="label">
+                <left>0</left>
+                <width>1200</width>
+                <top>Kozie.Player.TitleTop</top>
+                <height>Kozie.Player.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$VAR[Kozie.Player.Title]</label>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <width>1200</width>
+                <top>Kozie.Player.SubTop</top>
+                <height>Kozie.Player.SubH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Player.Sub]</label>
+            </control>
+            <control type="label">
+                <right>0</right>
+                <width>500</width>
+                <top>Kozie.Player.TitleTop</top>
+                <height>Kozie.Player.TitleH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[System.Time]</label>
+            </control>
+            <control type="label">
+                <right>0</right>
+                <width>500</width>
+                <top>Kozie.Player.SubTop</top>
+                <height>Kozie.Player.SubH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Player.EndsAt]</label>
+                <visible>![%(panels)s]</visible>
+            </control>
+        </control>
+    </include>
+    <!-- 8. Above the bar: "Paused", "Seeking +00:10", chapter or cache, in Kozie's type. -->
+    <include name="KozieFuse.Player.State">
+        <control type="label">
+            <left>view_pad</left>
+            <right>view_pad</right>
+            <top>770</top>
+            <height>80</height>
+            <aligny>center</aligny>
+            <font>Kozie.Body</font>
+            <textcolor>Kozie.Text</textcolor>
+            <label>$VAR[Label_OSD_Header]</label>
+        </control>
+    </include>
+</includes>
+""" % {"panels": PANELS_OPEN}
+
+
+def kozie_player_look(fuse):
+    d = fuse / "1080i"
+    # 1 and 8: Kozie's header (with the clock) and Kozie-style state text, in place of Fuse's
+    # "Paused / Playing" heading with its rule and Fuse's clock. "Playing" alone isn't shown.
+    _swap(d / "DialogSeekBar.xml",
+          """                        <control type="group">
+                            <include>OSD_HideControls</include>
+                            <include content="Furniture_Header">
+                                <param name="label">$VAR[Label_OSD_Header]</param>
+                                <param name="include_right">false</param>
+                                <param name="textcolor">main_fg_90</param>
+                                <param name="top">770</param>
+                            </include>
+                        </control>""",
+          """                        <control type="group">
+                            <include>OSD_HideControls</include>
+                            <include>KozieFuse.Player.State</include>
+                        </control>""")
+    _swap(d / "DialogSeekBar.xml",
+          """                <control type="group">
+                    <include>Animation_OSD_HideForInfoDialog</include>
+                    <control type="group">
+                        <include>Animation_OSD_Seekbar_Slide</include>""",
+          """                <control type="group">
+                    <include>Animation_OSD_HideForInfoDialog</include>
+                    <include>KozieFuse.Player.Header</include>
+                    <control type="group">
+                        <include>Animation_OSD_Seekbar_Slide</include>""")
+    _swap(d / "DialogSeekBar.xml",
+          """                <include content="Furniture_Header">
+                    <param name="include_left">false</param>
+                    <param name="textcolor">main_fg_90</param>
+                </include>""",
+          "")
+    _swap(d / "Includes_Labels.xml", "        <value>$LOCALIZE[31134]</value>\n", "")
+    # 2. The bar fills in Kozie red; times read 52:10 and -1:08:00 (time left), like Kozie.
+    for info in ("Player.HasMedia + !Pvr.IsPlayingTv", "Pvr.IsPlayingTv"):
+        _swap(d / "Includes_OSD.xml",
+              """            <visible>%s</visible>
+            <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
+        </control>""" % info,
+              """            <visible>%s</visible>
+            <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
+            <include content="Texture_Progress_Mid">
+                <param name="colordiffuse">ffe62e42</param>
+            </include>
+        </control>""" % info)
+    _swap(d / "Includes_Labels.xml",
+          "        <value>$INFO[Player.Time(hh:mm:ss)]</value>\n    </variable>",
+          "        <value>$INFO[Player.Time]</value>\n    </variable>")
+    _swap(d / "Includes_Labels.xml",
+          "        <value>$INFO[Player.Duration(hh:mm:ss)]</value>\n    </variable>",
+          "        <value>$INFO[Player.TimeRemaining,-,]</value>\n    </variable>")
+    # 3. Buttons: Kozie's rounded squares (dim when resting, white when chosen) and its CC icon.
+    _swap(d / "Includes_Defaults.xml",
+          """        <param name="back_colordiffuse">00ffffff</param>
+        <definition>
+            <height>80</height>
+            <width>80</width>
+            <include>Texture_Circle_Highlight_Focus_V</include>
+            <texturenofocus colordiffuse="$PARAM[back_colordiffuse]">common/circle.png</texturenofocus>""",
+          """        <param name="back_colordiffuse">99212a36</param>
+        <definition>
+            <height>80</height>
+            <width>80</width>
+            <texturefocus border="16" colordiffuse="$VAR[ColorHighlight]">kozie/panel.png</texturefocus>
+            <texturenofocus border="16" colordiffuse="$PARAM[back_colordiffuse]">kozie/panel.png</texturenofocus>""")
+    _swap(d / "VideoOSD.xml", "special://skin/extras/icons/quote.png", "special://skin/extras/icons/kozie-cc.png")
+    _swap(d / "Custom_1147_OSD_SubtitleStreams.xml", "special://skin/extras/icons/quote.png",
+          "special://skin/extras/icons/kozie-cc.png")   # the same button while its list shows
+    _swap(d / "Includes_Labels.xml",
+          '<value condition="Player.Seeking + !String.IsEmpty(Player.SeekTime)">$INFO[Player.SeekTime(hh:mm:ss)]</value>',
+          '<value condition="Player.Seeking + !String.IsEmpty(Player.SeekTime)">$INFO[Player.SeekTime]</value>')
+    # 4. Kozie's typeface (Inter Display) for the player's regular and bold text.
+    for weight in ("Regular", "Bold"):
+        font = d / "Includes_Font.xml"
+        text = font.read_text(encoding="utf-8")
+        if "Inter-%s.ttf" % weight not in text:
+            die("Fuse no longer uses Inter-%s.ttf; review kozie_player_look" % weight)
+        font.write_text(text.replace("Inter-%s.ttf" % weight, "InterDisplay-%s.ttf" % weight), encoding="utf-8")
+    # 5. Audio, subtitle and video panels: the list sits on Kozie's smoked glass, and the heading
+    #    under it is a normal size instead of a poster title.
+    _swap(d / "Dialog_DialogSettings.xml",
+          """            <top>180</top>
+            <height>400</height>
+            <control type="grouplist" id="5">""",
+          """            <top>180</top>
+            <height>400</height>
+            <control type="image">
+                <left>-24</left>
+                <right>16</right>
+                <top>-24</top>
+                <bottom>-24</bottom>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+            </control>
+            <control type="grouplist" id="5">""")
+    _swap(d / "Dialog_DialogSettings.xml", "<font>font_title_midi</font>", "<font>Kozie.Heading</font>")
+    # 6. Hints: one quiet line, "Down for bookmarks and chapters", centered.
+    _swap(d / "Includes_OSD.xml",
+          """            <font>font_tiny_bold</font>
+            <label>$PARAM[label]:  </label>""",
+          """            <font>font_tiny</font>
+            <label>$PARAM[label] </label>""")
+    _swap(d / "Includes_OSD.xml", '<param name="label">$LOCALIZE[31594]</param>', '<param name="label">$LOCALIZE[32990]</param>')
+    _swap(d / "Includes_OSD.xml", '<param name="label">$LOCALIZE[31595]</param>', '<param name="label">$LOCALIZE[32991]</param>')
+    _swap(d / "Includes_OSD.xml",
+          """                <control type="grouplist">
+                    <left>68</left>
+                    <orientation>horizontal</orientation>
+                    <align>left</align>
+                    <control type="image">
+                        <height>40</height>
+                        <width>40</width>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="main_fg_30">special://skin/extras/icons/arrow-$PARAM[arrow_direction].png</texture>
+                    </control>""",
+          """                <control type="grouplist">
+                    <left>0</left>
+                    <orientation>horizontal</orientation>
+                    <align>center</align>""")
+    _swap(d / "Includes_OSD.xml",
+          """                        <font>font_tiny</font>
+                        <label>$PARAM[label]</label>""",
+          """                        <font>font_tiny</font>
+                        <label>[LOWERCASE]$PARAM[label][/LOWERCASE]</label>""")
+    # 7. Chapter and bookmark captions: the time small and dim, the name in bold under it.
+    lay = d / "Includes_Layouts.xml"
+    text = lay.read_text(encoding="utf-8")
+    old = '<param name="label">$PARAM[label]$INFO[ListItem.Label2, - ,]</param>'
+    if text.count(old) != 2:
+        die("Fuse's row captions changed; review kozie_player_look")
+    text = text.replace(old, '<param name="label">$INFO[ListItem.Label2,[COLOR main_fg_50],[/COLOR][CR]][B]$PARAM[label][/B]</param>', 1)
+    lay.write_text(text, encoding="utf-8")
+
+
+def kozie_player_look_files():
+    """After joining: the header and state includes, their words, and Kozie's CC icon."""
+    d = OUT / "1080i"
+    (d / "Kozie_FusePlayerLook.xml").write_text(KOZIE_LOOK_INCLUDES, encoding="utf-8")
+    inc = d / "Includes.xml"
+    s = inc.read_text(encoding="utf-8")
+    inc.write_text(s.replace("</includes>", '    <include file="Kozie_FusePlayerLook.xml"/>\n</includes>'), encoding="utf-8")
+    po = OUT / "language" / "resource.language.en_gb" / "strings.po"
+    text = po.read_text(encoding="utf-8")
+    for num, words in KOZIE_LOOK_STRINGS.items():
+        if 'msgctxt "#%d"' % num in text:
+            die("text number %d is taken" % num)
+        text += '\nmsgctxt "#%d"\nmsgid "%s"\nmsgstr ""\n' % (num, words)
+    po.write_text(text, encoding="utf-8")
+    # Kozie's closed-captions glyph (Font Awesome, as Kozie's own player used), drawn the way
+    # Fuse's icons are: white on clear, 128 px, the glyph about 64 px wide.
+    from PIL import ImageFont
+    k = 4
+    big = Image.new("LA", (128 * k, 128 * k), (255, 0))
+    fa_big = ImageFont.truetype(str(OUT / "fonts" / "fa-solid-900.ttf"), 52 * k)   # about 64 px wide
+    dr = ImageDraw.Draw(big)
+    box = dr.textbbox((0, 0), "", font=fa_big)
+    w, h = box[2] - box[0], box[3] - box[1]
+    dr.text(((128 * k - w) / 2 - box[0], (128 * k - h) / 2 - box[1]), "", font=fa_big, fill=(255, 255))
+    big.resize((128, 128), Image.LANCZOS).save(OUT / "extras" / "icons" / "kozie-cc.png")
+
+
 def _parse(path):
     parser = etree.XMLParser(remove_blank_text=False, strip_cdata=False, resolve_entities=False)
     return etree.parse(str(path), parser)
@@ -561,9 +804,11 @@ def main():
         unpack(data, fuse)
         rename_upstream(fuse)
         kozie_player_colors(fuse)
+        kozie_player_look(fuse)
         defaults_to_includes(fuse)
         join(fuse)
         kozie_corners()
+        kozie_player_look_files()
         marker()
         addon_xml(fuse)
         overlay()
