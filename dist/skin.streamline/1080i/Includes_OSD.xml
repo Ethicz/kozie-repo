@@ -781,7 +781,7 @@
             <visible>Player.HasMedia + !Pvr.IsPlayingTv</visible>
             <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
             <include content="Texture_Progress_Mid">
-                <param name="colordiffuse">ffe62e42</param>
+                <param name="colordiffuse">$VAR[ColorWatchedProgress]</param>
             </include>
         <include>FuseDefaults_progress</include></control>
 
@@ -793,7 +793,7 @@
             <visible>Pvr.IsPlayingTv</visible>
             <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
             <include content="Texture_Progress_Mid">
-                <param name="colordiffuse">ffe62e42</param>
+                <param name="colordiffuse">$VAR[ColorWatchedProgress]</param>
             </include>
         <include>FuseDefaults_progress</include></control>
 

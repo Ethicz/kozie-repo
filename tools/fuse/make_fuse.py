@@ -66,7 +66,7 @@ MARKER = "Kozie_FusePlayer.xml"   # Kozie Helper looks for this: the player here
 ID = "skin.kozie.fuse"
 NAME = "Kozie Fuse"
 VERSION = (HERE / "VERSION").read_text(encoding="utf-8").strip()
-HELPER = ("script.streamline.helper", "2.12.0")   # knows to leave the player to Fuse here
+HELPER = ("script.streamline.helper", "2.13.0")   # knows to leave the player to Fuse here
 
 # Arctic Fuse 3's screens Kozie Fuse uses: everything shown while a video plays, and the
 # settings panels and slider the player opens (audio, subtitle and video settings sit beside the
@@ -273,7 +273,9 @@ def kozie_player_look(fuse):
                 </include>""",
           "")
     _swap(d / "Includes_Labels.xml", "        <value>$LOCALIZE[31134]</value>\n", "")
-    # 2. The bar fills in Kozie red; times read 52:10 and -1:08:00 (time left), like Kozie.
+    # 2. The bar fills in Kozie red (or the color chosen in Kozie Settings, Kozie 2.7.3: Fuse's
+    #    watched/progress color, whose default is Kozie red here); times read 52:10 and
+    #    -1:08:00 (time left), like Kozie.
     for info in ("Player.HasMedia + !Pvr.IsPlayingTv", "Pvr.IsPlayingTv"):
         _swap(d / "Includes_OSD.xml",
               """            <visible>%s</visible>
@@ -282,7 +284,7 @@ def kozie_player_look(fuse):
               """            <visible>%s</visible>
             <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
             <include content="Texture_Progress_Mid">
-                <param name="colordiffuse">ffe62e42</param>
+                <param name="colordiffuse">$VAR[ColorWatchedProgress]</param>
             </include>
         </control>""" % info)
     _swap(d / "Includes_Labels.xml",

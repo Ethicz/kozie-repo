@@ -956,3 +956,51 @@ msgstr ""
 msgctxt "#32712"
 msgid "a4kSubtitles looks for them as each video starts."
 msgstr ""
+
+msgctxt "#32713"
+msgid "Player highlight"
+msgstr ""
+
+msgctxt "#32714"
+msgid "The color of what is selected while a video plays."
+msgstr ""
+
+msgctxt "#32715"
+msgid "Player progress bar"
+msgstr ""
+
+msgctxt "#32716"
+msgid "The bar that fills as a video plays."
+msgstr ""
+
+msgctxt "#32717"
+msgid "White"
+msgstr ""
+
+msgctxt "#32718"
+msgid "Red"
+msgstr ""
+
+msgctxt "#32719"
+msgid "Blue"
+msgstr ""
+
+msgctxt "#32720"
+msgid "Green"
+msgstr ""
+
+msgctxt "#32721"
+msgid "Purple"
+msgstr ""
+
+msgctxt "#32722"
+msgid "Pink"
+msgstr ""
+
+msgctxt "#32723"
+msgid "Gold"
+msgstr ""
+
+msgctxt "#32724"
+msgid "Teal"
+msgstr ""

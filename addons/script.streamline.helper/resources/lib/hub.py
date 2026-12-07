@@ -94,7 +94,14 @@ def options(section):
                 _opt("import", t("hub_37"), "", t("hub_38"))]
     if section == "look":
         size, _ = appearance.subtitle_size()
-        out = [_opt("subsize", t("hub_39"), appearance.size_label(size), t("hub_40")),
+        out = []
+        if kodi.fuse_player():
+            from . import playercolors
+            out += [_opt("player_highlight", t("player_highlight"), playercolors.highlight_label(),
+                         t("player_highlight_desc")),
+                    _opt("player_progress", t("player_progress"), playercolors.progress_label(),
+                         t("player_progress_desc"))]
+        out += [_opt("subsize", t("hub_39"), appearance.size_label(size), t("hub_40")),
                _toggle("bigtext", t("hub_45"), appearance.big_text_on(), t("hub_46")),
                _toggle("contrast", t("hub_47"), appearance.high_contrast_on(), t("hub_48")),
                _toggle("motion", t("hub_49"), appearance.reduce_motion_on(), t("hub_50")),
@@ -186,6 +193,12 @@ def run(key):
         i = d.select(t("hub_39"), appearance.size_labels(), preselect=names.index(current) if current in names else 1)
         if i >= 0:
             appearance.set_subtitle_size(appearance.SUBTITLE_SIZES[i][1])
+    elif key == "player_highlight":
+        from . import playercolors
+        playercolors.choose_highlight()
+    elif key == "player_progress":
+        from . import playercolors
+        playercolors.choose_progress()
     elif key == "bigtext":
         menu.big_text()
     elif key == "contrast":

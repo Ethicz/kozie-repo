@@ -794,3 +794,12 @@ finishable. If a milestone runs long, we cut scope inside it rather than add scr
 - Glass behind the short track lists shown while the audio or subtitle button is highlighted
   (Fuse's OSD_Stream_Row): five image controls, one per row count 1-4 and 5+, sized to Fuse's
   bottom-aligned five-row box with the settings panel's 24 px edge. Nothing else changed.
+
+## Kozie 2.7.3, Kozie Helper 2.13.0: player colors
+
+- Kozie Settings → Look (only with Fuse's player): "Player highlight" and "Player progress bar",
+  eight colors each (`playercolors.py`). They set Fuse's own skin strings `focuscolor.name` and
+  `watchedprogresscolor.name`; the highlight also sets `RevertSelectedText` so text on it reads
+  (white on red/blue/green/purple/pink, dark on white/gold/teal). Choosing the default clears the
+  string. The progress bar now uses `$VAR[ColorWatchedProgress]` (default Kozie red).
+  Kozie's own screens keep Kozie's white focus.

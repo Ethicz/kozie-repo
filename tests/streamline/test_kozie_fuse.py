@@ -74,7 +74,8 @@ class BuiltSkin(unittest.TestCase):
         """Kozie 2.7.1: Kozie's header, red bar, rounded buttons and Inter Display in the player."""
         d = os.path.join(ROOT, "dist", "skin.streamline", "1080i")
         self.assertIn("KozieFuse.Player.Header", read(d, "DialogSeekBar.xml"))
-        self.assertIn("ffe62e42", read(d, "Includes_OSD.xml"))
+        self.assertIn("$VAR[ColorWatchedProgress]", read(d, "Includes_OSD.xml"))
+        self.assertIn("<value>ffe62e42</value>", read(d, "Includes_Colors.xml"))   # its default: Kozie red
         self.assertIn("kozie/panel.png", read(d, "Includes_Defaults.xml"))
         self.assertIn("InterDisplay-Regular.ttf", read(d, "Includes_Font.xml"))
         self.assertIn("Kozie_FusePlayerLook.xml", read(d, "Includes.xml"))
@@ -139,3 +140,57 @@ class HelperSkinChecks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PlayerColors(unittest.TestCase):
+    """Kozie Settings' player colors (Kozie 2.7.3)."""
+
+    def setUp(self):
+        import kodistubs
+        if "xbmcaddon" not in sys.modules or not hasattr(sys.modules["xbmcaddon"], "Addon"):
+            kodistubs.install()
+        sys.path.insert(0, os.path.join(ROOT, "addons", "script.streamline.helper"))
+        from resources.lib import playercolors, kodi
+        self.pc, self.kodi = playercolors, kodi
+        self.strings, self.bools = {}, {}
+        self._saved = (kodi.set_skin_string, kodi.set_skin_bool)
+        kodi.set_skin_string = lambda n, v, force=False: self.strings.__setitem__(n, v)
+        kodi.set_skin_bool = lambda n, v: self.bools.__setitem__(n, v)
+
+    def tearDown(self):
+        self.kodi.set_skin_string, self.kodi.set_skin_bool = self._saved
+
+    @staticmethod
+    def contrast(a, b):
+        def lum(h):
+            c = [int(h[i:i + 2], 16) / 255 for i in (2, 4, 6)]
+            c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+        hi, lo = sorted([lum(a), lum(b)], reverse=True)
+        return (hi + 0.05) / (lo + 0.05)
+
+    def test_text_reads_on_every_highlight(self):
+        for key, color, white in self.pc.HIGHLIGHTS:
+            text = "ffffffff" if white else "ff272727"   # Fuse's two selected-text colors
+            self.assertGreaterEqual(self.contrast(color, text), 4.3, key)
+
+    def test_default_clears_the_string(self):
+        self.pc.set_highlight(0)
+        self.assertEqual(self.strings[self.pc.HIGHLIGHT], "")
+        self.assertFalse(self.bools[self.pc.WHITE_TEXT])
+        self.pc.set_progress(0)
+        self.assertEqual(self.strings[self.pc.PROGRESS], "")
+
+    def test_choice_sets_color_and_text(self):
+        red = [k for k, *_ in self.pc.HIGHLIGHTS].index("color_red")
+        self.pc.set_highlight(red)
+        self.assertEqual(self.strings[self.pc.HIGHLIGHT], "ffe62e42")
+        self.assertTrue(self.bools[self.pc.WHITE_TEXT])
+        blue = [k for k, _ in self.pc.PROGRESS_COLORS].index("color_blue")
+        self.pc.set_progress(blue)
+        self.assertEqual(self.strings[self.pc.PROGRESS], "ff2563eb")
+
+    def test_progress_default_matches_skin(self):
+        """The first progress choice is the skin's own default, so clearing it gives that color."""
+        self.assertEqual(self.pc.PROGRESS_COLORS[0][1], "ffe62e42")
+        self.assertEqual(self.pc.HIGHLIGHTS[0][1], "ffffffff")
