@@ -48,7 +48,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="2.11.0" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="2.12.0" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -86,50 +86,24 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" version="2.6.1" provider-name="Pixel Slasher">
+<addon id="skin.streamline" name="Kozie" version="2.7.0" provider-name="Pixel Slasher, with Arctic Fuse 3 by jurialmunkey">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
         <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
-        <import addon="script.streamline.helper" version="2.8.0"/>
-        <import addon="script.kozie.backup" version="1.0.0"/>
-        <import addon="service.upnext" version="1.4.1"/>
-    </requires>
-    <extension point="xbmc.gui.skin" debugging="false">
-        <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>
-    </extension>
-    <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">Kozie: streaming-style home, ready to go with TMDb Helper</summary>
-        <description lang="en_GB">Kozie 2 is a streaming-style Kodi skin, written from scratch: the title you are on fills the screen behind rows of films and shows from TMDb Helper, title pages with episodes, cast and More like this, a clean player with language lists and chapters, and every pop-up in the same calm style. A setup wizard puts Kozie's settings on in one go, Kozie Backup saves them to a file, and it works with a remote and with touch.</description>
-        <platform>all</platform>
-        <license>GPL-2.0-or-later</license>
-        <source>https://github.com/Ethicz/kozie-repo</source>
-        <news>Kozie 2.5.0: Live TV done properly: a channel list with what is on now and next, a TV guide, show info with Watch and Remind me, a channel banner and channel list while watching, Live TV in the menu and an On now row on Home. Music gets artist and album views, an album page, a now playing screen and round controls. Photos, the slideshow, Apps and Favorites are rebuilt. American English throughout, Kodi included. Kozie 2.4.0: Midnight grade and smoked glass.</news>
-        <assets>
-            <icon>icon.png</icon>
-            <fanart>fanart.jpg</fanart>
-        </assets>
-    </extension>
-</addon>
-<addon id="skin.kozie.fuse" name="Kozie Fuse" version="1.0.0" provider-name="Ethicz, with Arctic Fuse 3 by jurialmunkey">
-    <requires>
-        <import addon="xbmc.gui" version="5.17.0"/>
-        <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
-        <import addon="script.module.tmdbhelper.sync.kodi" version="1.1.7"/>
-        <import addon="script.streamline.helper" version="2.11.0"/>
+        <import addon="script.streamline.helper" version="2.12.0"/>
         <import addon="script.kozie.backup" version="1.0.0"/>
         <import addon="service.upnext" version="1.4.1"/>
         <import addon="script.skinvariables" version="2.3.15" />
-        <import addon="script.texturemaker" version="0.2.9" />
         <import addon="resource.images.studios.coloured" version="0.0.1" />
-        <import addon="resource.font.inter.unicode" version="0.0.2" />
     </requires>
     <extension point="xbmc.gui.skin" debugging="false">
         <res width="1920" height="1080" aspect="16:9" default="true" folder="1080i"/>
     </extension>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">Kozie with Arctic Fuse 3's player</summary>
-        <description lang="en_GB">Kozie Fuse looks and works like Kozie, with the player, subtitle and audio menus from Arctic Fuse 3 by jurialmunkey. Licensed CC BY-NC-SA 4.0 like Arctic Fuse 3; see LICENSE.txt for credits and changes.</description>
+        <summary lang="en_GB">Kozie: streaming-style home, with Arctic Fuse 3's player</summary>
+        <description lang="en_GB">Kozie is a streaming-style Kodi skin: rows of films and shows from TMDb Helper, title pages, My List and profiles. Since Kozie 2.7 the player, its subtitle and audio menus and subtitle search come from Arctic Fuse 3 by jurialmunkey. Licensed CC BY-NC-SA 4.0 like Arctic Fuse 3; see LICENSE.txt for credits and changes.</description>
+        <news>Kozie 2.7.0: the player, subtitles and subtitle search now come from Arctic Fuse 3. Everything else looks and works as before.</news>
         <platform>all</platform>
         <license>CC BY-NC-SA 4.0</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
