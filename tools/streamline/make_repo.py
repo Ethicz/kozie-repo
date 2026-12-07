@@ -23,7 +23,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ADDONS = os.path.normpath(os.path.join(HERE, "..", "..", "addons"))
-SHIP = ["repository.kozie", "script.streamline.helper", "script.kozie.backup", "skin.streamline"]
+SHIP = ["repository.kozie", "script.streamline.helper", "script.kozie.backup", "skin.streamline", "skin.kozie.fuse"]
 TARGETS = {  # folder: (label, xbmc.gui version the skin requires there)
     "omega": ("Kodi 21 (Omega) and newer", "5.17.0"),
 }

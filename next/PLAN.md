@@ -727,3 +727,17 @@ notices still show. Checked on the test Kodi.
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The
 difference this time: a written design system, a fixed screen list, and milestone gates, so it stays
 finishable. If a milestone runs long, we cut scope inside it rather than add screens.
+
+## Kozie Fuse 0.1.0 and Kozie Helper 2.10.0 (stage 1 of Kozie Fuse)
+
+- New separate skin `skin.kozie.fuse`, built by `tools/fuse/make_fuse.py` from the published
+  Arctic Fuse 3 3.6.3 (pinned by SHA-256). CC BY-NC-SA 4.0, jurialmunkey credited in LICENSE.txt.
+- Build fix: upstream's first-load reload cancelled Kodi's "Keep this skin?" question and its
+  splash hid that question, so the first switch always went back. Home's builds now wait for the
+  question (timer `kozie_home_build`) and the splash steps aside while it is up.
+- Kozie Helper 2.10.0: under Kozie Fuse none of Kozie's subtitle handling, player work, Home rows,
+  play check or look settings run (`kodi.on_kozie()`); Fuse 3 and Kodi handle those. Update checks
+  and picture tidying still run.
+- Kozie Repository 1.5.0 adds jurialmunkey's resource folder (splash scenes, Inter font).
+- Next: stage 2 (Kozie colors and branding in Fuse), stage 3 (Kozie Settings, setup, help tools,
+  profiles, rows and My List under Fuse).

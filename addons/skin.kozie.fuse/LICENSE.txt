@@ -1,0 +1,17 @@
+Kozie Fuse
+Based on Arctic Fuse 3 (version 3.6.3) by jurialmunkey:
+https://github.com/jurialmunkey/skin.arctic.fuse.3
+
+Changes by Ethicz: the add-on id and name, Kozie's colors and artwork, and Kozie Helper
+features (Kozie Settings, setup, Home rows from Trakt lists, profiles, help tools).
+The full list of changes is tools/fuse/make_fuse.py and tools/fuse/overlay/ in
+https://github.com/Ethicz/kozie-repo (branch source).
+
+Like Arctic Fuse 3, Kozie Fuse is licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License:
+http://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Arctic Fuse 3's own licence notice:
+This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 Unported License.
+To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/
+or send a letter to Creative Commons, 171 Second Street, Suite 300, San Francisco, California, 94105, USA.

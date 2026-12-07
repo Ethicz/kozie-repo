@@ -75,6 +75,10 @@ def _once(flag, step):
 def first_run_steps():
     if kodi.has_addon(tmdbh.TMDB_HELPER):
         _once("threads_done", tmdbh.set_thread_limit)
+    if not kodi.on_kozie():
+        # Kozie Fuse keeps Arctic Fuse 3's own subtitles and screens: none of Kozie's subtitle
+        # handling or look settings. Steps not done yet wait for the Kozie skin.
+        return
     _once("subs_style_done", appearance.apply_subtitle_style)
     _once("subs_plain_done", appearance.apply_plain_subtitles)
     _once("subs_size17_done", appearance.smaller_default_subtitles)
@@ -182,6 +186,8 @@ class Player(xbmc.Player):
 
     def onPlayBackStarted(self):
         self._asked_at = time.time()   # subtitles saved from here on belong to this video
+        if not kodi.on_kozie():
+            return   # Kozie Fuse: Arctic Fuse 3's own player handles all of this
         # Before the pages close: a video started from the title page or the season page will
         # bring her back there when she stops it. Anything else (Home, Up Next) won't.
         # (Kodi can report one start more than once; only a fresh Kozie.Return changes it.)
@@ -194,6 +200,8 @@ class Player(xbmc.Player):
             self._close_pages()
 
     def onAVStarted(self):
+        if not kodi.on_kozie():
+            return
         if xbmc.getCondVisibility("Player.HasVideo"):
             self._close_pages()
         self._publish_player_info()
@@ -209,6 +217,8 @@ class Player(xbmc.Player):
             threading.Thread(target=self._follow_for_lift, name="kozie-subtitle-lift", daemon=True).start()
 
     def onAVChange(self):
+        if not kodi.on_kozie():
+            return
         self._publish_player_info()
         self._live_banner()
 
@@ -271,6 +281,8 @@ class Player(xbmc.Player):
 
     def _go_back(self, stopped):
         target, self.back_to = self.back_to, None
+        if not kodi.on_kozie():
+            return
         command = returnto.command(target, stopped)
         if command:
             threading.Thread(target=returnto.reopen, args=(command, self.monitor),
@@ -348,7 +360,8 @@ def run():
     except (RuntimeError, ValueError, TypeError):
         pass
     try:
-        appearance.publish_subtitle_size()
+        if kodi.on_kozie():
+            appearance.publish_subtitle_size()
     except (RuntimeError, ValueError, TypeError):
         pass
     try:
@@ -366,14 +379,27 @@ def run():
     ready_told = False
     seed_tries = 0
     try:
-        from . import playcheck
-        playcheck.publish()
+        if kodi.on_kozie():
+            from . import playcheck
+            playcheck.publish()
     except (OSError, RuntimeError, ValueError, TypeError):
         pass   # My List fill attempts this session
     reload_seen = None
     while not monitor.abortRequested():
         if monitor.waitForAbort(1):
             break
+        tick += 1
+        if not kodi.on_kozie():
+            # Kozie Fuse: Arctic Fuse 3 runs its own Home rows, player and subtitles; only what
+            # every skin shares (update checks, picture tidying) runs here.
+            if tick % 3600 == 60:
+                _tidy_pictures_if_due(monitor)
+                try:
+                    from . import suite
+                    suite.check_quietly_if_due()
+                except Exception as exc:
+                    xbmc.log("[Kozie] update check skipped: %s" % exc, xbmc.LOGDEBUG)
+            continue
         # TMDb Helper's reload signal (after a video) goes to the personal rows only.
         reload_now = xbmcgui.Window(10000).getProperty("TMDbHelper.Widgets.Reload")
         if reload_now != reload_seen:
@@ -382,7 +408,6 @@ def run():
                 homerows.pass_reload(reload_now)
             except (RuntimeError, ValueError, TypeError):
                 pass
-        tick += 1
         if tick % 600 == 300 and homerows.cutoff() != published_day:
             # a new day: "Only movies you can watch now" moves its date along
             published_day = homerows.cutoff()

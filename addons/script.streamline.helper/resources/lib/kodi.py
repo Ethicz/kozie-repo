@@ -136,3 +136,19 @@ def is_android_tv():
 def is_touch_device():
     """Phones and tablets (Android that isn't a TV box, or iOS)."""
     return cond("System.Platform.IOS") or (cond("System.Platform.Android") and not is_android_tv())
+
+
+KOZIE_SKIN = "skin.streamline"
+FUSE_SKIN = "skin.kozie.fuse"
+
+
+def on_kozie():
+    """True while the Kozie skin is the one in use. Kozie Fuse (Arctic Fuse 3 with Kozie's look)
+    keeps Arctic Fuse 3's own subtitles, player and Home rows, so Kozie's versions of those only
+    run under Kozie (Kozie Helper 2.10)."""
+    return xbmc.getSkinDir() == KOZIE_SKIN
+
+
+def on_fuse():
+    return xbmc.getSkinDir() == FUSE_SKIN
+
