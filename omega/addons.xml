@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="repository.kozie" name="Kozie Repository" version="1.4.1" provider-name="Pixel Slasher">
+<addon id="repository.kozie" name="Kozie Repository" version="1.5.0" provider-name="Pixel Slasher">
 	<extension point="xbmc.addon.repository" name="Kozie Repository">
 		<!-- Kodi 21 (Omega) and newer -->
 		<dir minversion="21.0.0">
@@ -9,13 +9,20 @@
 			<datadir zip="true">https://ethicz.github.io/kozie-repo/omega/zips/</datadir>
 			<hashes>sha256</hashes>
 		</dir>
-		<!-- Kozie is built on Arctic Fuse 3: its helper add-ons (SkinVariables, TMDb Helper and
+		<!-- Kozie and Kozie Fuse use jurialmunkey's helper add-ons (SkinVariables, TMDb Helper and
 		     TMDb Helper's sync modules) come straight from their author, jurialmunkey, so they
 		     update from the source. Same folders his own repository uses. -->
 		<dir minversion="21.0.0" maxversion="21.90.900">
 			<info compressed="false">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips/addons.xml</info>
 			<checksum>https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips/addons.xml.md5</checksum>
 			<datadir zip="true">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/omega/zips/</datadir>
+		</dir>
+		<!-- Kozie Fuse's picture and font packs (splash scenes, the Inter font), from jurialmunkey's
+		     resource folder: the same one his own repository uses. -->
+		<dir minversion="21.0.0">
+			<info compressed="false">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/repo/zips/addons.xml</info>
+			<checksum>https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/repo/zips/addons.xml.md5</checksum>
+			<datadir zip="true">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/repo/zips/</datadir>
 		</dir>
 		<!-- a4kSubtitles, Kozie's recommended subtitle service, from its authors' own feed -->
 		<dir minversion="21.0.0">
@@ -30,8 +37,8 @@
 		</dir>
 	</extension>
 	<extension point="xbmc.addon.metadata">
-		<summary lang="en_GB">Kozie: the skin, its helper and updates</summary>
-		<description lang="en_GB">Installs and updates Kozie (a streaming-style skin built on Arctic Fuse 3) and Kozie Helper, plus the Arctic Fuse helper add-ons from jurialmunkey and a4kSubtitles from its authors. Served over HTTPS.</description>
+		<summary lang="en_GB">Kozie and Kozie Fuse: the skins, their helper and updates</summary>
+		<description lang="en_GB">Installs and updates Kozie (a streaming-style skin), Kozie Fuse (Arctic Fuse 3 by jurialmunkey with Kozie's look and features) and Kozie Helper, plus the helper add-ons from jurialmunkey and a4kSubtitles from its authors. Served over HTTPS.</description>
 		<platform>all</platform>
 		<license>GPL-2.0-or-later</license>
 		<source>https://github.com/Ethicz/kozie-repo</source>
@@ -41,7 +48,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="script.streamline.helper" name="Kozie Helper" version="2.9.1" provider-name="Pixel Slasher">
+<addon id="script.streamline.helper" name="Kozie Helper" version="2.10.0" provider-name="Pixel Slasher">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>
@@ -98,6 +105,42 @@
         <license>GPL-2.0-or-later</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
         <news>Kozie 2.5.0: Live TV done properly: a channel list with what is on now and next, a TV guide, show info with Watch and Remind me, a channel banner and channel list while watching, Live TV in the menu and an On now row on Home. Music gets artist and album views, an album page, a now playing screen and round controls. Photos, the slideshow, Apps and Favorites are rebuilt. American English throughout, Kodi included. Kozie 2.4.0: Midnight grade and smoked glass.</news>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>
+<addon id="skin.kozie.fuse" name="Kozie Fuse" provider-name="Ethicz, based on Arctic Fuse 3 by jurialmunkey" version="0.1.0">
+    <requires>
+        <import addon="xbmc.gui" version="5.17.0" />
+
+        <import addon="script.skinvariables" version="2.3.15" />
+        <import addon="script.texturemaker" version="0.2.9" />
+        <import addon="plugin.video.themoviedb.helper" version="6.22.2" />
+        <import addon="resource.images.weathericons.white" version="0.0.1" />
+        <import addon="resource.images.arctic.splash" version="1.1.1" />
+        <import addon="resource.images.studios.coloured" version="0.0.1" />
+        <import addon="resource.font.inter.unicode" version="0.0.2" />
+        <import addon="script.streamline.helper" version="2.10.0" />
+    </requires>
+    <extension debugging="false" defaultthemename="Textures.xbt" effectslowdown="1" point="xbmc.gui.skin">
+        <res aspect="16:9" default="true" folder="1080i" width="1920" height="1080" />
+        <res aspect="3:2" default="false" folder="1080i" width="1620" height="1080" />
+        <res aspect="4:3" default="false" folder="1080i" width="1440" height="1080" />
+        <res aspect="16:10" default="false" folder="1080i" width="1728" height="1080" />
+        <res aspect="17:9" default="false" folder="1080i" width="2040" height="1080" />
+        <res aspect="21:9" default="false" folder="1080i" width="2520" height="1080" />
+        <res aspect="19.5:9" default="false" folder="1080i" width="2340" height="1080" />
+        <res aspect="18:9" default="false" folder="1080i" width="2160" height="1080" />
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en">Kozie's look and features on Arctic Fuse 3</summary>
+        <description lang="en">Kozie Fuse is Arctic Fuse 3 by jurialmunkey (https://github.com/jurialmunkey/skin.arctic.fuse.3) with Kozie's colors, name and features added by Ethicz. Licensed CC BY-NC-SA 4.0, like Arctic Fuse 3. Based on Arctic Fuse 3 3.6.3.</description>
+        <platform>all</platform>
+        <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
+        <forum>https://github.com/Ethicz/kozie-repo</forum>
+        <source>https://github.com/Ethicz/kozie-repo</source>
         <assets>
             <icon>icon.png</icon>
             <fanart>fanart.jpg</fanart>
