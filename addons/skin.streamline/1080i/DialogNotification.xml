@@ -13,7 +13,9 @@
     <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
         <control type="group">
-            <animation effect="slide" end="0,Kozie.Note.Below" time="Kozie.Time.Move" tween="cubic" easing="out" condition="Window.IsVisible(extendedprogressdialog)">Conditional</animation>
+            <!-- During a video TMDb Helper's own notices (library updates) stay quiet (2.6.1). -->
+            <visible>![Player.HasVideo + String.IsEqual(Control.GetLabel(401),TMDbHelper)]</visible>
+            <animation effect="slide" end="0,Kozie.Note.Below" time="Kozie.Time.Move" tween="cubic" easing="out" condition="Window.IsVisible(extendedprogressdialog) + !Player.HasVideo">Conditional</animation>
             <include content="Kozie.Panel">
                 <param name="w" value="Kozie.Toast.W"/>
                 <param name="h" value="Kozie.Note.H"/>

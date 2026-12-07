@@ -713,6 +713,15 @@ at every start (subtitles.one_searcher); Kozie is the only one searching. The lo
 (local_subtitles) now also counts a track with no language (a plain Movie.srt) and ignores forced
 tracks.
 
+## Kozie 2.6.1 (6 Dec 2026)
+
+Jimmy: the watched sync pops up at the end of an episode. It's TMDb Helper's "Sync progress"
+(DialogProgressBG, its sync_notifications setting) drawn in DialogExtendedProgressBar.xml. The
+window has to exist (add-ons fail without it), so its contents hide while Player.HasVideo; the
+sync still runs. DialogNotification hides toasts headed "TMDbHelper" (library "Updating...")
+during video, and only slides down for the progress panel when that panel is drawn. Kozie's own
+notices still show. Checked on the test Kodi.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The
