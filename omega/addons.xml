@@ -86,7 +86,7 @@
 		</assets>
 	</extension>
 </addon>
-<addon id="skin.streamline" name="Kozie" version="2.7.3" provider-name="Pixel Slasher, with Arctic Fuse 3 by jurialmunkey">
+<addon id="skin.streamline" name="Kozie" version="2.7.4" provider-name="Pixel Slasher, with Arctic Fuse 3 by jurialmunkey">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>
@@ -103,7 +103,7 @@
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Kozie: streaming-style home, with Arctic Fuse 3's player</summary>
         <description lang="en_GB">Kozie is a streaming-style Kodi skin: rows of films and shows from TMDb Helper, title pages, My List and profiles. Since Kozie 2.7 the player, its subtitle and audio menus and subtitle search come from Arctic Fuse 3 by jurialmunkey. Licensed CC BY-NC-SA 4.0 like Arctic Fuse 3; see LICENSE.txt for credits and changes.</description>
-        <news>Kozie 2.7.3: the player, subtitles and subtitle search now come from Arctic Fuse 3. Everything else looks and works as before.</news>
+        <news>Kozie 2.7.4: the player, subtitles and subtitle search now come from Arctic Fuse 3. Everything else looks and works as before.</news>
         <platform>all</platform>
         <license>CC BY-NC-SA 4.0</license>
         <source>https://github.com/Ethicz/kozie-repo</source>
