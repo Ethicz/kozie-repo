@@ -679,6 +679,30 @@ Audio on the player controls. Jimmy: "the osd audio button is missing". It was l
 single audio track (most streams). Now always there, with the language under it; its list ends
 with Audio settings (Kodi's osdaudiosettings: delay, volume boost), so it's never a dead button.
 
+## Kozie Helper 2.9.0 (6 Dec 2026): subtitles rebuilt
+
+Jimmy: two people talking still showed the second line on top. Cause, confirmed in Kodi 21's
+source (DVDSubtitlesLibass.cpp AddEvent): every cue is its own libass event, and libass stacks
+events on screen together with the later one above. Files that put an exchange in two cues read
+bottom to top. No Kodi setting changes it and a skin can't reach the renderer, so the file must
+be fixed before Kodi loads it. The old fix (sublines.py) only joined cues with the same start AND
+end, only for .srt files Kozie loaded or found directly in temp, and never saw a4kSubtitles'
+automatic downloads (it keeps them in its own addon_data/.../temp/<download>/).
+
+subfix.py replaces sublines.py:
+- Overlapping cues (per screen position) become one cue per stretch of time with the lines in
+  the order they started; cues starting within 300 ms stay up together until the last ends;
+  overlaps under 200 ms are cut instead; separate turns get "-", one sentence split in two
+  doesn't; each speaker wrapped to the line limit on their own; {\an8} signs kept apart.
+- WebVTT becomes SubRip. Fast: 2000 overlapping cues well under a second.
+subtitles.py: the watcher looks in Kodi's temp and subtitle folders, beside the video, and every
+service.subtitles.* add-on's data folder (3 levels down, refreshed every 10 s), for .srt and .vtt
+saved since playback was asked for (onPlayBackStarted, less 5 s); the video's own subtitle file
+that's showing (matched by language) is fixed at start. Each file is fixed and loaded once.
+Checked on the test Kodi: a two-speaker file beside the video and one dropped into a4kSubtitles'
+folder mid-video both showed in speaking order (Kodi's own track showed them reversed).
+Limit: subtitle tracks inside the video itself (MKV, streams) are drawn by Kodi directly.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

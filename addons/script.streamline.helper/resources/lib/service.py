@@ -177,6 +177,7 @@ class Player(xbmc.Player):
         xbmc.executebuiltin("Dialog.Close(movieinformation,true)")
 
     def onPlayBackStarted(self):
+        self._asked_at = time.time()   # subtitles saved from here on belong to this video
         # Before the pages close: a video started from the title page or the season page will
         # bring her back there when she stops it. Anything else (Home, Up Next) won't.
         # (Kodi can report one start more than once; only a fresh Kozie.Return changes it.)
@@ -196,7 +197,8 @@ class Player(xbmc.Player):
         subtitles.on_playback_started(self.monitor)
         threading.Thread(target=self._cover_fallback, name="kozie-cover", daemon=True).start()
         # Subtitles picked in Kodi's own list get the same tidying as Kozie's (subtitles.py).
-        threading.Thread(target=subtitles.watch_downloads, args=(self, self.monitor),
+        threading.Thread(target=subtitles.watch_downloads,
+                         args=(self, self.monitor, getattr(self, "_asked_at", None)),
                          name="kozie-subtitle-tidy", daemon=True).start()
         if not self._lift_running:
             self._lift_running = True
