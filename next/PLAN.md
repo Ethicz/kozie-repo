@@ -788,3 +788,9 @@ finishable. If a milestone runs long, we cut scope inside it rather than add scr
   6. Hints: one quiet centered line ("Down for bookmarks and chapters").
   7. Chapter/bookmark captions: time dim on top, name bold below.
   8. "Seeking +00:10", "Paused" etc. in Kozie's body type without Fuse's rule line.
+
+## Kozie 2.7.2
+
+- Glass behind the short track lists shown while the audio or subtitle button is highlighted
+  (Fuse's OSD_Stream_Row): five image controls, one per row count 1-4 and 5+, sized to Fuse's
+  bottom-aligned five-row box with the settings panel's 24 px edge. Nothing else changed.

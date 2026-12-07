@@ -335,6 +335,31 @@ def kozie_player_look(fuse):
             </control>
             <control type="grouplist" id="5">""")
     _swap(d / "Dialog_DialogSettings.xml", "<font>font_title_midi</font>", "<font>Kozie.Heading</font>")
+    # The short track lists shown while the audio or subtitle button is highlighted get the same
+    # glass. Fuse lines their rows up at the bottom of a five-row box, so the glass is sized to
+    # the number of rows (1 to 5 or more), with the same 24 px edge as the settings panel.
+    glass = ""
+    for rows in (1, 2, 3, 4, 5):
+        shown = ("Integer.IsGreater(Container($PARAM[id]).NumItems,4)" if rows == 5
+                 else "Integer.IsEqual(Container($PARAM[id]).NumItems,%d)" % rows)
+        glass += """            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>%d</top>
+                <height>%d</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+                <visible>%s</visible>
+            </control>
+""" % (156 + (5 - rows) * 80, 48 + rows * 80, shown)
+    _swap(d / "Includes_OSD.xml",
+          """            <include content="List_Core">
+                <param name="orientation">vertical</param>
+                <param name="id">$PARAM[id]</param>
+                <param name="item_w">osd_streamrow_w</param>""",
+          glass + """            <include content="List_Core">
+                <param name="orientation">vertical</param>
+                <param name="id">$PARAM[id]</param>
+                <param name="item_w">osd_streamrow_w</param>""")
     # 6. Hints: one quiet line, "Down for bookmarks and chapters", centered.
     _swap(d / "Includes_OSD.xml",
           """            <font>font_tiny_bold</font>

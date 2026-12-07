@@ -386,6 +386,46 @@
                 </include>
             </control>
 
+            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>476</top>
+                <height>128</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,1)</visible>
+            </control>
+            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>396</top>
+                <height>208</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,2)</visible>
+            </control>
+            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>316</top>
+                <height>288</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,3)</visible>
+            </control>
+            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>236</top>
+                <height>368</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,4)</visible>
+            </control>
+            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>156</top>
+                <height>448</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,4)</visible>
+            </control>
             <include content="List_Core">
                 <param name="orientation">vertical</param>
                 <param name="id">$PARAM[id]</param>
