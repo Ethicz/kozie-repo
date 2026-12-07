@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="skinvariables-powertray-onload"><description>Kozie: not used</description></include>
+    <include name="skinvariables-ratingsepisodes"><description>Kozie: not used</description></include>
+    <include name="skinvariables-ratingsepisodes-counts"><description>Kozie: not used</description></include>
+    <include name="skinvariables-ratingsmovies"><description>Kozie: not used</description></include>
+    <include name="skinvariables-ratingsmovies-counts"><description>Kozie: not used</description></include>
+    <include name="skinvariables-ratingstvshows"><description>Kozie: not used</description></include>
+    <include name="skinvariables-ratingstvshows-counts"><description>Kozie: not used</description></include>
+</includes>

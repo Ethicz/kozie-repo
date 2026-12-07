@@ -1,0 +1,995 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Live TV's shared parts (2.5). The pages (MyPVR*.xml) share one header: "Live TV", tabs
+        under it (Channels, Guide, and Recordings or Scheduled only when the TV source has them;
+        Kozie Helper pvrlive.py says which), and the channel group at the top right. Layout and
+        behaviour: next/screens/live-tv.md.
+        Kodi's ids on these windows: 28 the channel group button, 29 and 30 the header labels it
+        fills (page and group name), 50 the view. Ours: 9300 the tabs (9301-9304).
+    -->
+    <include name="Kozie.Live.Page">
+        <param name="tab"/>
+        <param name="groups">false</param>
+        <definition>
+            <!-- A lit middle in a dark room: the page has no picture of its own. -->
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Surface">kozie/white.png</texture>
+            </control>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Ground">kozie/spotlight.png</texture>
+            </control>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.TitleTop</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.TitleH</height>
+                <font>Kozie.Display</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$LOCALIZE[32760]</label>
+            </control>
+            <!-- Kodi writes the page's and the group's names here; read, never shown as is. -->
+            <control type="label" id="29">
+                <left>Kozie.Hidden</left>
+                <width>Kozie.Hidden.Size</width>
+                <height>Kozie.Hidden.Size</height>
+            </control>
+            <control type="label" id="30">
+                <left>Kozie.Hidden</left>
+                <width>Kozie.Hidden.Size</width>
+                <height>Kozie.Hidden.Size</height>
+            </control>
+            <control type="grouplist" id="9300">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Live.TabsTop</top>
+                <width>Kozie.Live.TabsW</width>
+                <height>Kozie.Key.H</height>
+                <orientation>horizontal</orientation>
+                <itemgap>Kozie.Item.Gap</itemgap>
+                <onleft>9000</onleft>
+                <onright>28</onright>
+                <ondown>50</ondown>
+                <include content="Kozie.Live.Tab">
+                    <param name="id" value="9301"/>
+                    <param name="label" value="32761"/>
+                    <param name="window" value="TVChannels"/>
+                    <param name="current" value="$PARAM[tab]"/>
+                    <param name="key" value="channels"/>
+                </include>
+                <include content="Kozie.Live.Tab">
+                    <param name="id" value="9302"/>
+                    <param name="label" value="32762"/>
+                    <param name="window" value="TVGuide"/>
+                    <param name="current" value="$PARAM[tab]"/>
+                    <param name="key" value="guide"/>
+                </include>
+                <!-- Only when there is something to play back or a source that can record. -->
+                <include content="Kozie.Live.Tab">
+                    <param name="id" value="9303"/>
+                    <param name="label" value="32763"/>
+                    <param name="window" value="TVRecordings"/>
+                    <param name="current" value="$PARAM[tab]"/>
+                    <param name="key" value="recordings"/>
+                    <param name="show" value="!String.IsEmpty(Window(Home).Property(Kozie.Live.HasRecordings)) | String.IsEqual(Window.Property(Kozie.Live.Tab),recordings)"/>
+                </include>
+                <include content="Kozie.Live.Tab">
+                    <param name="id" value="9304"/>
+                    <param name="label" value="32764"/>
+                    <param name="window" value="TVTimers"/>
+                    <param name="current" value="$PARAM[tab]"/>
+                    <param name="key" value="timers"/>
+                    <param name="show" value="!String.IsEmpty(Window(Home).Property(Kozie.Live.CanTimer)) | String.IsEqual(Window.Property(Kozie.Live.Tab),timers)"/>
+                </include>
+            </control>
+            <!-- The channel group ("All channels", "News"...): OK lists the groups (Kodi's). -->
+            <control type="button" id="28">
+                <left>Kozie.Browse.ViewLeft</left>
+                <top>Kozie.Browse.ViewTop</top>
+                <width>Kozie.Browse.ViewW</width>
+                <height>Kozie.Key.H</height>
+                <label>$VAR[Kozie.Live.GroupLabel]</label>
+                <include>Kozie.Button.Look</include>
+                <onleft>9300</onleft>
+                <ondown>50</ondown>
+                <visible>$PARAM[groups]</visible>
+            </control>
+            <include content="Kozie.Rail">
+                <param name="current" value="livetv"/>
+                <param name="content" value="50"/>
+            </include>
+        </definition>
+    </include>
+
+    <!-- One tab: solid on the page you are on, an outline on the others; focus white on both. -->
+    <include name="Kozie.Live.Tab">
+        <param name="id"/>
+        <param name="label"/>
+        <param name="window"/>
+        <param name="current"/>
+        <param name="key"/>
+        <param name="show">true</param>
+        <definition>
+            <control type="button" id="$PARAM[id]">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[$PARAM[label]]</label>
+                <include>Kozie.Button.Look</include>
+                <onclick>ReplaceWindow($PARAM[window])</onclick>
+                <visible>String.IsEqual(Window.Property(Kozie.Live.Tab),$PARAM[key]) + [$PARAM[show]]</visible>
+            </control>
+            <control type="button" id="$PARAM[id]1">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[$PARAM[label]]</label>
+                <include>Kozie.Button.Outline</include>
+                <onclick>ReplaceWindow($PARAM[window])</onclick>
+                <visible>!String.IsEqual(Window.Property(Kozie.Live.Tab),$PARAM[key]) + [$PARAM[show]]</visible>
+            </control>
+        </definition>
+    </include>
+    <variable name="Kozie.Live.GroupLabel">
+        <value condition="!String.IsEmpty(Control.GetLabel(30))">$INFO[Control.GetLabel(30)]</value>
+        <value>$LOCALIZE[32781]</value>
+    </variable>
+
+    <!--
+        Kozie.Live.Logo: a channel's logo on a quiet tile, kept whole; a TV sign when it has none.
+          w, h          the tile;  inset, inw, inh  the logo's box inside it
+          icon          the info label holding the logo (default the list item's icon)
+    -->
+    <include name="Kozie.Live.Logo">
+        <param name="w">Kozie.Live.LogoW</param>
+        <param name="h">Kozie.Live.LogoH</param>
+        <param name="inset">Kozie.Live.LogoInset</param>
+        <param name="inw">Kozie.Live.LogoInW</param>
+        <param name="inh">Kozie.Live.LogoInH</param>
+        <param name="icon">ListItem.Icon</param>
+        <param name="glyphfont">Kozie.Icon</param>
+        <definition>
+            <control type="image">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
+            </control>
+            <control type="label">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>$PARAM[glyphfont]</font>
+                <textcolor>Kozie.TextFaint</textcolor>
+                <selectedcolor>Kozie.TextFaint</selectedcolor>
+                <label>&#xf26c;</label>
+                <visible>String.IsEmpty($PARAM[icon]) | String.IsEqual($PARAM[icon],DefaultTVShows.png)</visible>
+            </control>
+            <control type="image">
+                <left>$PARAM[inset]</left>
+                <top>$PARAM[inset]</top>
+                <width>$PARAM[inw]</width>
+                <height>$PARAM[inh]</height>
+                <aspectratio>keep</aspectratio>
+                <fadetime>Kozie.Time.Quick</fadetime>
+                <texture background="true">$INFO[$PARAM[icon]]</texture>
+            </control>
+        </definition>
+    </include>
+
+    <!-- A thin progress bar: red over a faint track. -->
+    <include name="Kozie.Live.Bar">
+        <param name="w">Kozie.Live.LogoW</param>
+        <param name="info">ListItem.Progress</param>
+        <definition>
+            <control type="progress">
+                <width>$PARAM[w]</width>
+                <height>Kozie.Live.BarH</height>
+                <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                <info>$PARAM[info]</info>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Live.ChannelRow: logo (with what's on now's progress along its foot), number and
+        name, the show on now, what's next; the time on the right. Focus: the row turns white.
+    -->
+    <include name="Kozie.Live.ChannelRow">
+        <param name="focused">false</param>
+        <param name="text">Kozie.Text</param>
+        <param name="dim">Kozie.TextDim</param>
+        <param name="mute">Kozie.TextMute</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Live.ListW</width>
+                <height>Kozie.Live.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="group">
+                <left>Kozie.Live.LogoLeft</left>
+                <top>Kozie.Live.LogoTop</top>
+                <include content="Kozie.Live.Logo">
+                    <param name="w" value="Kozie.Live.LogoW"/>
+                    <param name="h" value="Kozie.Live.LogoH"/>
+                    <param name="inset" value="Kozie.Live.LogoInset"/>
+                    <param name="inw" value="Kozie.Live.LogoInW"/>
+                    <param name="inh" value="Kozie.Live.LogoInH"/>
+                </include>
+            </control>
+            <control type="group">
+                <left>Kozie.Live.LogoLeft</left>
+                <top>Kozie.Live.LogoBarTop</top>
+                <visible>$EXP[Kozie.Live.HasShow]</visible>
+                <include content="Kozie.Live.Bar">
+                    <param name="w" value="Kozie.Live.LogoW"/>
+                </include>
+            </control>
+            <control type="label">
+                <left>Kozie.Live.TextLeft</left>
+                <top>Kozie.Live.NameTop</top>
+                <width>Kozie.Live.TextW</width>
+                <height>Kozie.Live.NameH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>$PARAM[text]</textcolor>
+                <selectedcolor>$PARAM[text]</selectedcolor>
+                <label>$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.ChannelName]$VAR[Kozie.Live.RecMark]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Live.TextLeft</left>
+                <top>Kozie.Live.NowTop</top>
+                <width>Kozie.Live.TextW</width>
+                <height>Kozie.Live.NowH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <selectedcolor>$PARAM[dim]</selectedcolor>
+                <label>$VAR[Kozie.Live.NowTitle]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Live.TextLeft</left>
+                <top>Kozie.Live.NextTop</top>
+                <width>Kozie.Live.TextW</width>
+                <height>Kozie.Live.NextH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>$PARAM[mute]</textcolor>
+                <selectedcolor>$PARAM[mute]</selectedcolor>
+                <label>$LOCALIZE[32776]  $INFO[ListItem.NextStartTime]  $INFO[ListItem.NextTitle]</label>
+                <visible>!String.IsEmpty(ListItem.NextTitle)</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Live.TimeLeft</left>
+                <top>Kozie.Live.NameTop</top>
+                <width>Kozie.Live.TimeW</width>
+                <height>Kozie.Live.NameH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <selectedcolor>$PARAM[dim]</selectedcolor>
+                <label>$INFO[ListItem.StartTime]$INFO[ListItem.EndTime, – ]</label>
+                <visible>$EXP[Kozie.Live.HasShow]</visible>
+            </control>
+        </definition>
+    </include>
+    <!-- Words on the focused row: dark on its white panel while the list has focus. -->
+    <variable name="Kozie.Live.RowText">
+        <value condition="Control.HasFocus(50)">Kozie.Ground</value>
+        <value>Kozie.Text</value>
+    </variable>
+    <variable name="Kozie.Live.RowDim">
+        <value condition="Control.HasFocus(50)">Kozie.Ground</value>
+        <value>Kozie.TextDim</value>
+    </variable>
+    <variable name="Kozie.Live.NowTitle">
+        <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]$INFO[ListItem.EpisodeName,  •  ]</value>
+        <value>$LOCALIZE[32780]</value>
+    </variable>
+    <!-- A red dot after the name while the channel records (red's job: a live state). -->
+    <variable name="Kozie.Live.RecMark">
+        <value condition="ListItem.IsRecording">  [COLOR Kozie.Red]●[/COLOR]</value>
+    </variable>
+
+    <!--
+        Kozie.Live.Aside: the focused channel's show at the right of the channel list: logo,
+        ON NOW, the show, its time and genre, how far in, the story, then UP NEXT.
+          id  the list
+    -->
+    <include name="Kozie.Live.Aside">
+        <param name="id">50</param>
+        <definition>
+            <control type="group">
+                <left>Kozie.Live.AsideLeft</left>
+                <top>Kozie.Live.ContentTop</top>
+                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0)</visible>
+                <include content="Kozie.Live.Logo">
+                    <param name="w" value="Kozie.Live.AsideLogoW"/>
+                    <param name="h" value="Kozie.Live.AsideLogoH"/>
+                    <param name="inset" value="Kozie.Live.AsideLogoInset"/>
+                    <param name="inw" value="Kozie.Live.AsideLogoInW"/>
+                    <param name="inh" value="Kozie.Live.AsideLogoInH"/>
+                    <param name="icon" value="Container($PARAM[id]).ListItem.Icon"/>
+                    <param name="glyphfont" value="Kozie.IconLarge"/>
+                </include>
+                <!-- A column, so the time sits right under a one-line title and the story under that. -->
+                <control type="grouplist">
+                    <top>Kozie.Live.KickerTop</top>
+                    <width>Kozie.Live.AsideW</width>
+                    <height>Kozie.Live.AsideColumnH</height>
+                    <itemgap>Kozie.Live.AsideGap</itemgap>
+                    <usecontrolcoords>true</usecontrolcoords>
+                    <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.Title)</visible>
+                    <control type="label">
+                        <width>Kozie.Live.AsideW</width>
+                        <height>Kozie.Live.KickerH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Kicker</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <selectedcolor>Kozie.TextDim</selectedcolor>
+                        <label>[UPPERCASE]$LOCALIZE[32765][/UPPERCASE]</label>
+                    </control>
+                    <control type="label">
+                        <width>Kozie.Live.AsideW</width>
+                        <include>Kozie.Live.ShowHeight</include>
+                        <font>Kozie.Heading</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <selectedcolor>Kozie.Text</selectedcolor>
+                        <label>$INFO[Container($PARAM[id]).ListItem.Title]</label>
+                    </control>
+                    <control type="label">
+                        <width>Kozie.Live.AsideW</width>
+                        <height>Kozie.Live.MetaH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Meta</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <selectedcolor>Kozie.TextDim</selectedcolor>
+                        <label>$INFO[Container($PARAM[id]).ListItem.StartTime]$INFO[Container($PARAM[id]).ListItem.EndTime, – ]$INFO[Container($PARAM[id]).ListItem.Genre,  •  ]$INFO[Container($PARAM[id]).ListItem.EpisodeName,  •  ]</label>
+                    </control>
+                    <control type="group">
+                        <width>Kozie.Live.AsideW</width>
+                        <height>Kozie.Live.AsideBarRowH</height>
+                        <control type="group">
+                            <top>Kozie.Live.AsideBarPad</top>
+                            <include content="Kozie.Live.Bar">
+                                <param name="w" value="Kozie.Live.AsideW"/>
+                                <param name="info" value="Container($PARAM[id]).ListItem.Progress"/>
+                            </include>
+                        </control>
+                    </control>
+                    <control type="textbox">
+                        <width>Kozie.Live.AsideW</width>
+                        <height>Kozie.Live.PlotH</height>
+                        <font>Kozie.Body</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <selectedcolor>Kozie.TextDim</selectedcolor>
+                        <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">true</autoscroll>
+                        <label>$INFO[Container($PARAM[id]).ListItem.Plot]</label>
+                    </control>
+                </control>
+                <control type="label">
+                    <top>Kozie.Live.KickerTop</top>
+                    <width>Kozie.Live.AsideW</width>
+                    <height>Kozie.Live.ShowH</height>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <selectedcolor>Kozie.TextDim</selectedcolor>
+                    <wrapmultiline>true</wrapmultiline>
+                    <label>$LOCALIZE[32780]</label>
+                    <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Title)</visible>
+                </control>
+                <control type="group">
+                    <visible>!String.IsEmpty(Container($PARAM[id]).ListItem.NextTitle)</visible>
+                    <control type="label">
+                        <top>Kozie.Live.NextKickerTop</top>
+                        <width>Kozie.Live.AsideW</width>
+                        <height>Kozie.Live.KickerH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Kicker</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <selectedcolor>Kozie.TextDim</selectedcolor>
+                        <label>[UPPERCASE]$LOCALIZE[32766][/UPPERCASE]</label>
+                    </control>
+                    <control type="label">
+                        <top>Kozie.Live.NextShowTop</top>
+                        <width>Kozie.Live.AsideW</width>
+                        <height>Kozie.Live.NextShowH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Title</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <selectedcolor>Kozie.Text</selectedcolor>
+                        <label>$INFO[Container($PARAM[id]).ListItem.NextTitle]</label>
+                    </control>
+                    <control type="label">
+                        <top>Kozie.Live.NextTimeTop</top>
+                        <width>Kozie.Live.AsideW</width>
+                        <height>Kozie.Live.NextTimeH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Meta</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <selectedcolor>Kozie.TextDim</selectedcolor>
+                        <label>$INFO[Container($PARAM[id]).ListItem.NextStartTime]$INFO[Container($PARAM[id]).ListItem.NextEndTime, – ]</label>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Live.ListRow: a row on Recordings, Scheduled and the guide search: a picture (the
+        show's, else the channel's logo), the title, a line under it, and a note on the right.
+    -->
+    <include name="Kozie.Live.ListRow">
+        <param name="focused">false</param>
+        <param name="line"/>
+        <param name="note"/>
+        <param name="text">Kozie.Text</param>
+        <param name="dim">Kozie.TextDim</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.LiveList.W</width>
+                <height>Kozie.LiveList.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="group">
+                <left>Kozie.Live.LogoLeft</left>
+                <top>Kozie.Live.LogoTop</top>
+                <include content="Kozie.Live.Logo">
+                    <param name="w" value="Kozie.Live.LogoW"/>
+                    <param name="h" value="Kozie.Live.LogoH"/>
+                    <param name="inset" value="Kozie.Live.LogoInset"/>
+                    <param name="inw" value="Kozie.Live.LogoInW"/>
+                    <param name="inh" value="Kozie.Live.LogoInH"/>
+                    <param name="icon" value="ListItem.Art(thumb)"/>
+                </include>
+            </control>
+            <control type="label">
+                <left>Kozie.Live.TextLeft</left>
+                <top>Kozie.Live.NameTop</top>
+                <width>Kozie.LiveList.TextW</width>
+                <height>Kozie.Live.NameH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>$PARAM[text]</textcolor>
+                <selectedcolor>$PARAM[text]</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Live.TextLeft</left>
+                <top>Kozie.Live.NowTop</top>
+                <width>Kozie.LiveList.TextW</width>
+                <height>Kozie.Live.NowH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <selectedcolor>$PARAM[dim]</selectedcolor>
+                <label>$PARAM[line]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveList.SideLeft</left>
+                <top>Kozie.Live.NameTop</top>
+                <width>Kozie.LiveList.SideW</width>
+                <height>Kozie.Live.NameH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <selectedcolor>$PARAM[dim]</selectedcolor>
+                <label>$PARAM[note]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        The Guide's parts. Kozie.Guide.Channel: a channel down the grid's left side, logo then
+        number and name. Cells: on now a touch brighter than later shows, shows already over
+        quieter still; the focused show white (the channel column's focused row too).
+    -->
+    <include name="Kozie.Guide.Channel">
+        <param name="text">Kozie.TextDim</param>
+        <definition>
+            <control type="group">
+                <top>Kozie.Guide.ChLogoTop</top>
+                <include content="Kozie.Live.Logo">
+                    <param name="w" value="Kozie.Guide.ChLogoW"/>
+                    <param name="h" value="Kozie.Guide.ChLogoH"/>
+                    <param name="inset" value="Kozie.Guide.ChLogoInset"/>
+                    <param name="inw" value="Kozie.Guide.ChLogoInW"/>
+                    <param name="inh" value="Kozie.Guide.ChLogoInH"/>
+                </include>
+            </control>
+            <control type="label">
+                <left>Kozie.Guide.ChTextLeft</left>
+                <width>Kozie.Guide.ChTextW</width>
+                <height>Kozie.Guide.RowH</height>
+                <aligny>center</aligny>
+                <wrapmultiline>true</wrapmultiline>
+                <font>Kozie.Small</font>
+                <textcolor>$PARAM[text]</textcolor>
+                <selectedcolor>$PARAM[text]</selectedcolor>
+                <label>$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.ChannelName]</label>
+            </control>
+        </definition>
+    </include>
+    <!-- One show in the grid. Kodi sizes id 2 (the tile) and id 1 (the title) to its length. -->
+    <include name="Kozie.Guide.Cell">
+        <param name="texture">kozie/glass.png</param>
+        <param name="fill">$VAR[Kozie.Guide.CellColour]</param>
+        <param name="text">$VAR[Kozie.Guide.CellText]</param>
+        <definition>
+            <control type="image" id="2">
+                <top>Kozie.Guide.CellTop</top>
+                <height>Kozie.Guide.CellH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="$PARAM[fill]">$PARAM[texture]</texture>
+            </control>
+            <control type="label" id="1">
+                <top>Kozie.Guide.CellTop</top>
+                <height>Kozie.Guide.CellH</height>
+                <aligny>center</aligny>
+                <textoffsetx>Kozie.Guide.CellInset</textoffsetx>
+                <font>Kozie.Meta</font>
+                <textcolor>$PARAM[text]</textcolor>
+                <selectedcolor>$PARAM[text]</selectedcolor>
+                <label>$VAR[Kozie.Guide.CellLabel]</label>
+            </control>
+        </definition>
+    </include>
+    <variable name="Kozie.Guide.CellColour">
+        <value condition="Integer.IsGreater(ListItem.Progress,0) + Integer.IsLess(ListItem.Progress,100)">Kozie.ButtonMain</value>
+        <value condition="Integer.IsGreater(ListItem.Progress,99)">Kozie.Surface</value>
+        <value>Kozie.Button</value>
+    </variable>
+    <variable name="Kozie.Guide.CellText">
+        <value condition="Integer.IsGreater(ListItem.Progress,99)">Kozie.TextMute</value>
+        <value>Kozie.Text</value>
+    </variable>
+    <!-- The focused cell is white only while the grid has focus (up in the tabs, it rests). -->
+    <variable name="Kozie.Guide.FocusColour">
+        <value condition="Control.HasFocus(50)">Kozie.Text</value>
+        <value>Kozie.ButtonMain</value>
+    </variable>
+    <variable name="Kozie.Guide.FocusText">
+        <value condition="Control.HasFocus(50)">Kozie.Ground</value>
+        <value>Kozie.Text</value>
+    </variable>
+    <variable name="Kozie.Guide.CellLabel">
+        <value condition="String.IsEmpty(ListItem.Label)">$LOCALIZE[32780]</value>
+        <value>$INFO[ListItem.Label]</value>
+    </variable>
+    <variable name="Kozie.Guide.Show">
+        <value condition="!String.IsEmpty(Container(50).ListItem.Title)">$INFO[Container(50).ListItem.Title]</value>
+        <value>$INFO[Container(50).ListItem.Label]</value>
+    </variable>
+
+    <!--
+        The player's Live TV panels (DialogPVRChannelsOSD.xml, DialogPVRChannelGuide.xml): a glass
+        panel down the left with a heading; the rows below it.
+    -->
+    <include name="Kozie.LiveOsd.Panel">
+        <param name="heading"/>
+        <param name="sub"/>
+        <definition>
+            <control type="group">
+                <left>Kozie.LiveOsd.Left</left>
+                <top>Kozie.LiveOsd.Top</top>
+                <include content="Kozie.Panel">
+                    <param name="w" value="Kozie.LiveOsd.W"/>
+                    <param name="h" value="Kozie.LiveOsd.H"/>
+                </include>
+                <control type="label">
+                    <left>Kozie.LiveOsd.Inset</left>
+                    <top>Kozie.LiveOsd.HeadTop</top>
+                    <width>Kozie.LiveOsd.InnerW</width>
+                    <height>Kozie.LiveOsd.HeadH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Heading</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <selectedcolor>Kozie.Text</selectedcolor>
+                    <label>$LOCALIZE[$PARAM[heading]]</label>
+                </control>
+                <control type="label">
+                    <left>Kozie.LiveOsd.Inset</left>
+                    <top>Kozie.LiveOsd.HeadTop</top>
+                    <width>Kozie.LiveOsd.InnerW</width>
+                    <height>Kozie.LiveOsd.HeadH</height>
+                    <align>right</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <selectedcolor>Kozie.TextDim</selectedcolor>
+                    <label>$PARAM[sub]</label>
+                </control>
+            </control>
+        </definition>
+    </include>
+    <include name="Kozie.LiveOsd.ChannelRow">
+        <param name="focused">false</param>
+        <param name="text">Kozie.Text</param>
+        <param name="dim">Kozie.TextDim</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.LiveOsd.InnerW</width>
+                <height>Kozie.LiveOsd.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <!-- The channel playing now. -->
+            <control type="image">
+                <width>Kozie.LiveOsd.MarkW</width>
+                <height>Kozie.LiveOsd.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Red">kozie/panel.png</texture>
+                <visible>ListItem.IsPlaying</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.LiveOsd.NumW</width>
+                <height>Kozie.LiveOsd.RowH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <selectedcolor>$PARAM[dim]</selectedcolor>
+                <label>$INFO[ListItem.ChannelNumberLabel]</label>
+            </control>
+            <control type="group">
+                <left>Kozie.LiveOsd.LogoLeft</left>
+                <top>Kozie.LiveOsd.LogoTop</top>
+                <include content="Kozie.Live.Logo">
+                    <param name="w" value="Kozie.LiveOsd.LogoW"/>
+                    <param name="h" value="Kozie.LiveOsd.LogoH"/>
+                    <param name="inset" value="Kozie.LiveOsd.LogoInset"/>
+                    <param name="inw" value="Kozie.LiveOsd.LogoInW"/>
+                    <param name="inh" value="Kozie.LiveOsd.LogoInH"/>
+                </include>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveOsd.TextLeft</left>
+                <top>Kozie.LiveOsd.NameTop</top>
+                <width>Kozie.LiveOsd.TextW</width>
+                <height>Kozie.LiveOsd.NameH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>$PARAM[text]</textcolor>
+                <selectedcolor>$PARAM[text]</selectedcolor>
+                <label>$INFO[ListItem.ChannelName]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveOsd.TextLeft</left>
+                <top>Kozie.LiveOsd.NowTop</top>
+                <width>Kozie.LiveOsd.TextW</width>
+                <height>Kozie.LiveOsd.NowH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <selectedcolor>$PARAM[dim]</selectedcolor>
+                <label>$VAR[Kozie.Live.NowTitle]</label>
+            </control>
+            <control type="group">
+                <left>Kozie.LiveOsd.TextLeft</left>
+                <top>Kozie.LiveOsd.BarTop</top>
+                <visible>$EXP[Kozie.Live.HasShow]</visible>
+                <include content="Kozie.Live.Bar">
+                    <param name="w" value="Kozie.LiveOsd.BarW"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="Kozie.LiveOsd.ShowRow">
+        <param name="focused">false</param>
+        <param name="text">$VAR[Kozie.LiveOsd.ShowText]</param>
+        <param name="dim">Kozie.TextDim</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.LiveOsd.InnerW</width>
+                <height>Kozie.LiveOsd.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>Kozie.LiveOsd.MarkW</width>
+                <height>Kozie.LiveOsd.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Red">kozie/panel.png</texture>
+                <visible>$EXP[Kozie.Live.OnNow]</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.LiveOsd.TimeW</width>
+                <height>Kozie.LiveOsd.NameH</height>
+                <top>Kozie.LiveOsd.NameTop</top>
+                <textoffsetx>Kozie.LiveOsd.Inset</textoffsetx>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <selectedcolor>$PARAM[dim]</selectedcolor>
+                <label>$VAR[Kozie.LiveOsd.When]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveOsd.ShowLeft</left>
+                <top>Kozie.LiveOsd.NameTop</top>
+                <width>Kozie.LiveOsd.ShowW</width>
+                <height>Kozie.LiveOsd.NameH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>$PARAM[text]</textcolor>
+                <selectedcolor>$PARAM[text]</selectedcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveOsd.ShowLeft</left>
+                <top>Kozie.LiveOsd.NowTop</top>
+                <width>Kozie.LiveOsd.ShowW</width>
+                <height>Kozie.LiveOsd.NowH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Small</font>
+                <textcolor>$PARAM[dim]</textcolor>
+                <selectedcolor>$PARAM[dim]</selectedcolor>
+                <label>$INFO[ListItem.Genre]$INFO[ListItem.EpisodeName,  •  ]</label>
+            </control>
+            <control type="group">
+                <left>Kozie.LiveOsd.ShowLeft</left>
+                <top>Kozie.LiveOsd.BarTop</top>
+                <visible>$EXP[Kozie.Live.OnNow]</visible>
+                <include content="Kozie.Live.Bar">
+                    <param name="w" value="Kozie.LiveOsd.ShowW"/>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <!-- A channel item has a show on now; the player's channel has one. -->
+    <expression name="Kozie.Live.HasShow">!String.IsEmpty(ListItem.Title)</expression>
+    <expression name="Kozie.Live.PlayingShow">!String.IsEmpty(VideoPlayer.Title)</expression>
+    <expression name="Kozie.Live.IsChannel">!String.IsEmpty(ListItem.ChannelNumberLabel)</expression>
+    <expression name="Kozie.Live.OnNow">Integer.IsGreater(ListItem.Progress,0) + Integer.IsLess(ListItem.Progress,100)</expression>
+    <!-- The focused row's words: dark on its white panel while the list has focus. -->
+    <variable name="Kozie.LiveOsd.FocusText">
+        <value condition="Control.HasFocus(11)">Kozie.Ground</value>
+        <value>Kozie.Text</value>
+    </variable>
+    <variable name="Kozie.LiveOsd.FocusDim">
+        <value condition="Control.HasFocus(11)">Kozie.Ground</value>
+        <value>Kozie.TextDim</value>
+    </variable>
+    <!-- A show that has finished reads quieter. -->
+    <variable name="Kozie.LiveOsd.ShowText">
+        <value condition="Integer.IsGreater(ListItem.Progress,99)">Kozie.TextMute</value>
+        <value>Kozie.Text</value>
+    </variable>
+    <!-- "Now" for the show on now, else its start time. -->
+    <variable name="Kozie.LiveOsd.When">
+        <value condition="$EXP[Kozie.Live.OnNow]">[UPPERCASE]$LOCALIZE[32784][/UPPERCASE]</value>
+        <value>$INFO[ListItem.StartTime]</value>
+    </variable>
+
+    <!--
+        Kozie.Live.Banner: over a live picture after a channel change (Kozie Helper sets
+        Kozie.Live.Banner for a few seconds), while Kodi previews a channel, or while she types a
+        channel number (shown big on the right). A glass strip along the bottom. Not while the
+        player's controls or the channel and guide pop-ups are open: they say the same.
+    -->
+    <expression name="Kozie.Live.BannerUp">PVR.IsPlayingTV + [Player.ChannelPreviewActive | !String.IsEmpty(PVR.ChannelNumberInput) | !String.IsEmpty(Window(Home).Property(Kozie.Live.Banner))] + !Window.IsVisible(PVROSDChannels) + !Window.IsVisible(PVRChannelGuide) + !Window.IsVisible(VideoOSD)</expression>
+    <include name="Kozie.Live.Banner">
+        <control type="group">
+            <visible>$EXP[Kozie.Live.BannerUp] + !Player.Paused</visible>
+            <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+            <animation effect="slide" start="0,Kozie.Motion.TextRise" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out" condition="$EXP[Kozie.Motion]">Visible</animation>
+            <include content="Kozie.Player.Shade">
+                <param name="top" value="false"/>
+            </include>
+            <control type="group">
+                <left>Kozie.Banner.Left</left>
+                <top>Kozie.Banner.Top</top>
+                <include content="Kozie.Panel">
+                    <param name="w" value="Kozie.Banner.W"/>
+                    <param name="h" value="Kozie.Banner.H"/>
+                </include>
+                <control type="group">
+                    <left>Kozie.Banner.Inset</left>
+                    <top>Kozie.Banner.Inset</top>
+                    <include content="Kozie.Live.Logo">
+                        <param name="w" value="Kozie.Banner.LogoW"/>
+                        <param name="h" value="Kozie.Banner.LogoH"/>
+                        <param name="inset" value="Kozie.Banner.LogoInset"/>
+                        <param name="inw" value="Kozie.Banner.LogoInW"/>
+                        <param name="inh" value="Kozie.Banner.LogoInH"/>
+                        <param name="icon" value="Player.Icon"/>
+                        <param name="glyphfont" value="Kozie.IconLarge"/>
+                    </include>
+                </control>
+                <control type="group">
+                    <left>Kozie.Banner.TextLeft</left>
+                    <control type="label">
+                        <top>Kozie.Banner.ChTop</top>
+                        <width>Kozie.Banner.TextW</width>
+                        <height>Kozie.Banner.ChH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Meta</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <selectedcolor>Kozie.TextDim</selectedcolor>
+                        <label>$INFO[VideoPlayer.ChannelNumberLabel,,  ]$INFO[VideoPlayer.ChannelName]</label>
+                    </control>
+                    <control type="label">
+                        <top>Kozie.Banner.ShowTop</top>
+                        <width>Kozie.Banner.TextW</width>
+                        <height>Kozie.Banner.ShowH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Heading</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <selectedcolor>Kozie.Text</selectedcolor>
+                        <label>$VAR[Kozie.Live.BannerShow]</label>
+                    </control>
+                    <control type="group">
+                        <visible>$EXP[Kozie.Live.PlayingShow]</visible>
+                        <control type="group">
+                            <top>Kozie.Banner.BarTop</top>
+                            <include content="Kozie.Live.Bar">
+                                <param name="w" value="Kozie.Banner.BarW"/>
+                                <param name="info" value="PVR.EpgEventProgress"/>
+                            </include>
+                        </control>
+                        <control type="label">
+                            <left>Kozie.Banner.TimeLeft</left>
+                            <top>Kozie.Banner.TimeTop</top>
+                            <width>Kozie.Banner.TimeW</width>
+                            <height>Kozie.Banner.ChH</height>
+                            <aligny>center</aligny>
+                            <font>Kozie.Meta</font>
+                            <textcolor>Kozie.TextDim</textcolor>
+                            <selectedcolor>Kozie.TextDim</selectedcolor>
+                            <label>$INFO[VideoPlayer.StartTime]$INFO[VideoPlayer.EndTime, – ]</label>
+                        </control>
+                        <control type="label">
+                            <top>Kozie.Banner.NextTop</top>
+                            <width>Kozie.Banner.TextW</width>
+                            <height>Kozie.Banner.NextH</height>
+                            <aligny>center</aligny>
+                            <font>Kozie.Small</font>
+                            <textcolor>Kozie.TextMute</textcolor>
+                            <selectedcolor>Kozie.TextMute</selectedcolor>
+                            <label>$LOCALIZE[32776]  $INFO[VideoPlayer.NextStartTime]  $INFO[VideoPlayer.NextTitle]</label>
+                            <visible>!String.IsEmpty(VideoPlayer.NextTitle)</visible>
+                        </control>
+                    </control>
+                </control>
+                <!-- The number being typed, big, on the right. -->
+                <control type="group">
+                    <left>Kozie.Banner.InputLeft</left>
+                    <top>Kozie.Banner.Inset</top>
+                    <visible>!String.IsEmpty(PVR.ChannelNumberInput)</visible>
+                    <control type="image">
+                        <width>Kozie.Banner.InputW</width>
+                        <height>Kozie.Banner.LogoH</height>
+                        <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                    </control>
+                    <control type="label">
+                        <width>Kozie.Banner.InputW</width>
+                        <height>Kozie.Banner.LogoH</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>Kozie.Display</font>
+                        <textcolor>Kozie.Ground</textcolor>
+                        <selectedcolor>Kozie.Ground</selectedcolor>
+                        <label>$INFO[PVR.ChannelNumberInput]</label>
+                    </control>
+                </control>
+            </control>
+        </control>
+    </include>
+    <variable name="Kozie.Live.BannerShow">
+        <value condition="!String.IsEmpty(VideoPlayer.Title)">$INFO[VideoPlayer.Title]$INFO[VideoPlayer.EpisodeName,  •  ]</value>
+        <value>$LOCALIZE[32780]</value>
+    </variable>
+
+    <!--
+        Kozie.Live.Empty: a quiet message where a list has nothing ("Nothing recorded yet.").
+    -->
+    <include name="Kozie.Live.Empty">
+        <param name="label"/>
+        <param name="id">50</param>
+        <definition>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Live.ContentTop</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.TitleH</height>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$LOCALIZE[$PARAM[label]]</label>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating</visible>
+            </control>
+        </definition>
+    </include>
+    <!--
+        A row in the channel and group managers: a name and, on the right, a short note (the
+        channel number). White panel under focus, only while that list has focus.
+          list  the list's id   w, textw  row and text widths   words, note  what it says
+    -->
+    <include name="Kozie.LiveMgr.Row">
+        <param name="focused">false</param>
+        <param name="list"/>
+        <param name="w">Kozie.LiveMgr.ColW</param>
+        <param name="textw">Kozie.LiveMgr.ColTextW</param>
+        <param name="words">$INFO[ListItem.Label]</param>
+        <param name="note"/>
+        <definition>
+            <control type="image">
+                <width>$PARAM[w]</width>
+                <height>Kozie.LiveMgr.RowH</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveMgr.TextInset</left>
+                <width>$PARAM[textw]</width>
+                <height>Kozie.LiveMgr.RowH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$PARAM[words]</label>
+                <visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveMgr.TextInset</left>
+                <width>$PARAM[textw]</width>
+                <height>Kozie.LiveMgr.RowH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$PARAM[words]</label>
+                <visible>!$PARAM[focused] | !Control.HasFocus($PARAM[list])</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveMgr.ChanNoteLeft</left>
+                <width>Kozie.LiveMgr.ChanNoteW</width>
+                <height>Kozie.LiveMgr.RowH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextFaint</textcolor>
+                <selectedcolor>Kozie.TextFaint</selectedcolor>
+                <label>$PARAM[note]</label>
+                <visible>!$PARAM[focused] | !Control.HasFocus($PARAM[list])</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.LiveMgr.ChanNoteLeft</left>
+                <width>Kozie.LiveMgr.ChanNoteW</width>
+                <height>Kozie.LiveMgr.RowH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>$PARAM[note]</label>
+                <visible>$PARAM[focused] + Control.HasFocus($PARAM[list])</visible>
+            </control>
+        </definition>
+    </include>
+    <!-- The managers' TV/radio key: names the other kind. -->
+    <variable name="Kozie.LiveMgr.SwapLabel">
+        <value condition="String.IsEmpty(Window.Property(IsRadio))">$LOCALIZE[32807]</value>
+        <value>$LOCALIZE[32808]</value>
+    </variable>
+    <!-- The managers' on/off switch, at the row's right. Goes inside a radiobutton. -->
+    <include name="Kozie.LiveMgr.Switch">
+        <radioposx>Kozie.LiveMgr.SwitchLeft</radioposx>
+        <radiowidth>Kozie.Form.SwitchW</radiowidth>
+        <radioheight>Kozie.Form.SwitchH</radioheight>
+        <textureradioonfocus>kozie/switch-on.png</textureradioonfocus>
+        <textureradioonnofocus>kozie/switch-on.png</textureradioonnofocus>
+        <textureradioofffocus>kozie/switch-off.png</textureradioofffocus>
+        <textureradiooffnofocus>kozie/switch-off.png</textureradiooffnofocus>
+    </include>
+    <!-- The player's controls on live TV: chapters mean nothing there (a channel's stream can
+         carry them), and the end time is the show's, not the stream's. -->
+    <expression name="Kozie.Player.HasChapters">Integer.IsGreater(Player.ChapterCount,1) + !PVR.IsPlayingTV</expression>
+    <variable name="Kozie.Player.EndsAt">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.EndTime,$LOCALIZE[32100] ,]</value>
+        <value>$INFO[Player.FinishTime,$LOCALIZE[32100] ,]</value>
+    </variable>
+</includes>

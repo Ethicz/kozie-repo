@@ -1,0 +1,1614 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Every size and position Kozie uses, on an 8 px grid at 1080p.
+    Screens use these names, never raw numbers (0 is the one exception).
+    Card sizes must match tools/make_media.py, which draws their corner masks.
+-->
+<includes>
+    <!-- Page: the rail sits on the left, content starts just right of it. -->
+    <constant name="Kozie.Screen.W">1920</constant>
+    <constant name="Kozie.Screen.H">1080</constant>
+    <constant name="Kozie.Page.Left">172</constant>
+    <!-- Side menu: a 124 strip of icons; open, a floating panel with labels and the wordmark.
+         Items 86 apart; the page you are on is a raised tile with a red bar on its left edge. -->
+    <constant name="Kozie.Rail.W">124</constant>
+    <constant name="Kozie.Rail.Top">166</constant>
+    <constant name="Kozie.Rail.ItemH">86</constant>
+    <constant name="Kozie.Rail.ListH">688</constant>
+    <constant name="Kozie.Rail.TileLeft">28</constant>
+    <constant name="Kozie.Rail.TileTop">13</constant>
+    <constant name="Kozie.Rail.TileW">80</constant>
+    <constant name="Kozie.Rail.TileH">60</constant>
+    <!-- The profile's picture in the side menu, centered in the 80 x 60 tile. -->
+    <constant name="Kozie.Rail.Picture">36</constant>
+    <constant name="Kozie.Rail.PictureLeft">22</constant>
+    <constant name="Kozie.Rail.PictureTop">12</constant>
+    <constant name="Kozie.Rail.OpenTileW">326</constant>
+    <constant name="Kozie.Rail.Marker">6</constant>
+    <constant name="Kozie.Rail.MarkerTop">6</constant>
+    <constant name="Kozie.Rail.MarkerH">48</constant>
+    <constant name="Kozie.Rail.LabelLeft">110</constant>
+    <constant name="Kozie.Rail.LabelW">230</constant>
+    <constant name="Kozie.Rail.OpenW">374</constant>
+    <constant name="Kozie.Rail.Mark">56</constant>
+    <constant name="Kozie.Rail.MarkLeft">42</constant>
+    <constant name="Kozie.Rail.MarkTop">40</constant>
+    <constant name="Kozie.Rail.WordLeft">116</constant>
+    <constant name="Kozie.Rail.WordW">240</constant>
+
+    <!-- Hero: the focused title, large, over its fan art filling the screen. -->
+    <constant name="Kozie.Hero.FadeW">1440</constant>
+    <constant name="Kozie.Hero.FadeH">600</constant>
+    <constant name="Kozie.Hero.FadeTop">480</constant>
+    <constant name="Kozie.Hero.TextTop">112</constant>
+    <constant name="Kozie.Hero.TextW">760</constant>
+    <constant name="Kozie.Hero.LogoH">196</constant>
+    <constant name="Kozie.Hero.LogoShortH">144</constant>
+    <constant name="Kozie.Hero.NameTop">266</constant>
+    <constant name="Kozie.Hero.NameH">44</constant>
+    <!-- The details line runs wider than the plot: genres and seasons make it long. -->
+    <constant name="Kozie.Hero.MetaW">1200</constant>
+    <constant name="Kozie.Hero.MetaTop">324</constant>
+    <constant name="Kozie.Hero.MetaH">40</constant>
+    <constant name="Kozie.Hero.PlotTop">376</constant>
+    <constant name="Kozie.Hero.PlotH">112</constant>
+
+    <!-- Rows: scroll up under the hero. Width runs to the screen edge so cards bleed off it. -->
+    <!-- The rows column starts Kozie.Rows.Pad above where a focused row's title sits (600):
+         each row begins with that much empty space; rows above the focused one fade out as
+         they scroll away. -->
+    <constant name="Kozie.Rows.Top">540</constant>
+    <constant name="Kozie.Rows.Pad">60</constant>
+    <!-- How a row sits in the column (which places controls by their own top, usecontrolcoords):
+         the heading is pushed down by Rows.Reach and the cards back up by Rows.Gap, so Kodi
+         counts each list as reaching Rows.Reach above itself: its heading and the soft edge.
+         When the column scrolls to a list it brings its heading too. Reach = Pad + Row.LabelH. -->
+    <constant name="Kozie.Rows.Reach">116</constant>
+    <constant name="Kozie.Rows.Gap">-116</constant>
+    <constant name="Kozie.Rows.Lead">60</constant>
+    <constant name="Kozie.Rows.W">1744</constant>
+    <constant name="Kozie.Rows.H">540</constant>
+    <constant name="Kozie.Row.LabelH">56</constant>
+
+    <!-- Cards: W x H is the picture; Step adds the gap beside it; ListH adds the gap below. -->
+    <constant name="Kozie.Card.Poster.W">192</constant>
+    <constant name="Kozie.Card.Poster.H">288</constant>
+    <constant name="Kozie.Card.Poster.Step">216</constant>
+    <constant name="Kozie.Card.Poster.ListH">320</constant>
+    <constant name="Kozie.Card.Wide.W">384</constant>
+    <constant name="Kozie.Card.Wide.H">216</constant>
+    <constant name="Kozie.Card.Wide.Step">408</constant>
+    <constant name="Kozie.Card.Wide.ListH">248</constant>
+    <constant name="Kozie.Card.Square.W">216</constant>
+    <constant name="Kozie.Card.Square.H">216</constant>
+    <constant name="Kozie.Card.Square.Step">240</constant>
+    <constant name="Kozie.Card.Square.ListH">248</constant>
+    <constant name="Kozie.Card.Square.BarTop">194</constant>
+    <constant name="Kozie.Card.Square.BarW">184</constant>
+    <constant name="Kozie.Card.Square.NextTop">54</constant>
+    <constant name="Kozie.Card.Square.NextTextTop">122</constant>
+    <constant name="Kozie.Card.Square.TickLeft">166</constant>
+    <constant name="Kozie.Card.Tile.W">288</constant>
+    <constant name="Kozie.Card.Tile.H">160</constant>
+    <constant name="Kozie.Card.Tile.Step">312</constant>
+    <constant name="Kozie.Card.Tile.ListH">192</constant>
+    <!-- A cast photo: a poster-sized picture with the name and the character under it. -->
+    <constant name="Kozie.Card.Person.W">192</constant>
+    <constant name="Kozie.Card.Person.H">288</constant>
+    <constant name="Kozie.Card.Person.Step">216</constant>
+    <constant name="Kozie.Card.Person.ListH">384</constant>
+    <constant name="Kozie.Card.Person.BarTop">266</constant>
+    <constant name="Kozie.Card.Person.BarW">160</constant>
+    <constant name="Kozie.Card.NameTop">296</constant>
+    <constant name="Kozie.Card.NameH">36</constant>
+    <constant name="Kozie.Card.RoleTop">332</constant>
+    <constant name="Kozie.Card.RoleH">32</constant>
+    <constant name="Kozie.Card.Inset">16</constant>
+    <constant name="Kozie.Card.Progress">6</constant>
+    <constant name="Kozie.Card.Poster.BarTop">266</constant>
+    <constant name="Kozie.Card.Poster.BarW">160</constant>
+    <constant name="Kozie.Card.Wide.BarTop">194</constant>
+    <constant name="Kozie.Card.Wide.BarW">352</constant>
+    <constant name="Kozie.Card.Tile.BarTop">138</constant>
+    <constant name="Kozie.Card.Tile.BarW">256</constant>
+    <!-- The "Next page" card at the end of a grid: an arrow, the words under it, centred. -->
+    <constant name="Kozie.Card.NextArrowH">64</constant>
+    <constant name="Kozie.Card.NextTextH">44</constant>
+    <constant name="Kozie.Card.Poster.NextTop">90</constant>
+    <constant name="Kozie.Card.Person.NextTop">90</constant>
+    <constant name="Kozie.Card.Wide.NextTop">54</constant>
+    <constant name="Kozie.Card.Tile.NextTop">26</constant>
+    <constant name="Kozie.Card.Poster.NextTextTop">158</constant>
+    <constant name="Kozie.Card.Person.NextTextTop">158</constant>
+    <constant name="Kozie.Card.Wide.NextTextTop">122</constant>
+    <constant name="Kozie.Card.Tile.NextTextTop">94</constant>
+    <!-- Watched: a tick on a dark disc in the top-right corner. -->
+    <constant name="Kozie.Card.Tick">40</constant>
+    <constant name="Kozie.Card.TickTop">10</constant>
+    <constant name="Kozie.Card.Poster.TickLeft">142</constant>
+    <constant name="Kozie.Card.Person.TickLeft">142</constant>
+    <constant name="Kozie.Card.Wide.TickLeft">334</constant>
+    <constant name="Kozie.Card.Tile.TickLeft">238</constant>
+    <!-- ring.png corners that must not stretch -->
+    <constant name="Kozie.Ring.Slice">16</constant>
+
+    <!-- Title page (DialogVideoInfo.xml): Home's hero, a row of buttons, Home's rows. -->
+    <constant name="Kozie.Info.ButtonsTop">512</constant>
+    <constant name="Kozie.Info.ButtonsW">1200</constant>
+    <constant name="Kozie.Info.PlayW">280</constant>
+    <constant name="Kozie.Info.ListW">248</constant>
+    <!-- A list that only feeds other controls: off the screen, one pixel. -->
+    <constant name="Kozie.Hidden">-10</constant>
+    <constant name="Kozie.Hidden.Size">1</constant>
+
+    <!-- Player (VideoOSD.xml, DialogSeekBar.xml): edge to edge with a wide margin. The full
+         controls stay below 19% of the screen and the bar alone below 13.5%, where Kozie Helper
+         lifts subtitles to (subtitlelift.py). -->
+    <constant name="Kozie.Player.Edge">96</constant>
+    <constant name="Kozie.Player.W">1728</constant>
+    <constant name="Kozie.Player.TopShadeH">320</constant>
+    <constant name="Kozie.Player.ShadeTop">600</constant>
+    <constant name="Kozie.Player.ShadeH">480</constant>
+    <constant name="Kozie.Player.TitleTop">56</constant>
+    <constant name="Kozie.Player.TitleH">60</constant>
+    <constant name="Kozie.Player.SubTop">120</constant>
+    <constant name="Kozie.Player.SubH">40</constant>
+    <constant name="Kozie.Player.BarTop">896</constant>
+    <constant name="Kozie.Player.SeekBarTop">964</constant>
+    <constant name="Kozie.Player.BarH">8</constant>
+    <!-- The bar's touch strip (VideoOSD 9901): taller than the bar so a finger finds it. -->
+    <constant name="Kozie.Player.SeekTop">876</constant>
+    <constant name="Kozie.Player.SeekH">48</constant>
+    <constant name="Kozie.Player.MarkTop">-4</constant>
+    <constant name="Kozie.Player.MarkH">16</constant>
+    <constant name="Kozie.Player.TimesTop">20</constant>
+    <constant name="Kozie.Player.TimesH">40</constant>
+    <constant name="Kozie.Player.ButtonsTop">968</constant>
+    <constant name="Kozie.Player.HintW">480</constant>
+    <constant name="Kozie.Player.HintLeft">624</constant>
+    <!-- The Audio and Subtitles list: a sheet in the bottom-right corner, above the buttons. -->
+    <!-- 2.1: its foot stays above the progress bar and times; it grows upward with its rows
+         (Kozie.Fit.T*). Top is the seven-row size. -->
+    <constant name="Kozie.Tracks.Top">108</constant>
+    <constant name="Kozie.Tracks.ListH">600</constant>
+    <!-- Its rows: short names, longer notes ("Commentary  •  5.1"). -->
+    <constant name="Kozie.Tracks.LabelW">276</constant>
+    <constant name="Kozie.Tracks.Label2Left">356</constant>
+    <constant name="Kozie.Tracks.Label2W">256</constant>
+    <!-- Wider than other sheets by a flag and its gap, so names keep their room. -->
+    <constant name="Kozie.Tracks.Left">1130</constant>
+    <constant name="Kozie.Tracks.W">772</constant>
+    <constant name="Kozie.Tracks.InnerW">684</constant>
+    <constant name="Kozie.Tracks.TickLeft">620</constant>
+    <!-- Chapters (VideoOSDBookmarks.xml): a strip of stills along the bottom. -->
+    <constant name="Kozie.Chapters.Top">648</constant>
+    <constant name="Kozie.Chapters.HeadingH">56</constant>
+    <constant name="Kozie.Chapters.ListTop">72</constant>
+    <constant name="Kozie.Chapters.TimeTop">224</constant>
+    <constant name="Kozie.Chapters.TimeH">36</constant>
+    <constant name="Kozie.Chapters.NameTop">256</constant>
+    <constant name="Kozie.Chapters.NameH">40</constant>
+    <constant name="Kozie.Chapters.ListH">320</constant>
+
+    <!-- Up Next (the Up Next add-on's windows): a panel in the bottom-right corner. -->
+    <constant name="Kozie.UpNext.Left">1104</constant>
+    <constant name="Kozie.UpNext.Top">684</constant>
+    <constant name="Kozie.UpNext.W">720</constant>
+    <constant name="Kozie.UpNext.H">300</constant>
+    <constant name="Kozie.UpNext.Inset">28</constant>
+    <constant name="Kozie.UpNext.InnerW">664</constant>
+    <constant name="Kozie.UpNext.StillW">256</constant>
+    <constant name="Kozie.UpNext.StillH">144</constant>
+    <constant name="Kozie.UpNext.TextLeft">308</constant>
+    <constant name="Kozie.UpNext.TextW">384</constant>
+    <constant name="Kozie.UpNext.KickerH">32</constant>
+    <constant name="Kozie.UpNext.TitleTop">64</constant>
+    <constant name="Kozie.UpNext.TitleH">44</constant>
+    <constant name="Kozie.UpNext.MetaTop">110</constant>
+    <constant name="Kozie.UpNext.MetaH">32</constant>
+    <constant name="Kozie.UpNext.BarTop">196</constant>
+    <constant name="Kozie.UpNext.BarH">6</constant>
+    <constant name="Kozie.UpNext.ButtonsTop">220</constant>
+    <constant name="Kozie.UpNext.ButtonW">324</constant>
+    <constant name="Kozie.UpNext.SkipLeft">1544</constant>
+    <constant name="Kozie.UpNext.SkipTop">920</constant>
+    <constant name="Kozie.UpNext.SkipW">280</constant>
+
+    <!-- Kodi's own settings pages (Includes_Form.xml): Kozie Settings' layout, rows one line high. -->
+    <constant name="Kozie.Form.MenuH">704</constant>
+    <constant name="Kozie.Form.RowH">80</constant>
+    <constant name="Kozie.Form.Gap">12</constant>
+    <constant name="Kozie.Form.ListTop">274</constant>
+    <constant name="Kozie.Form.ListH">632</constant>
+    <constant name="Kozie.Form.GroupH">80</constant>
+    <constant name="Kozie.Form.SepH">2</constant>
+    <constant name="Kozie.Form.DescTop">936</constant>
+    <constant name="Kozie.Form.DescH">104</constant>
+    <constant name="Kozie.Form.ButtonsTop">128</constant>
+    <constant name="Kozie.Form.ButtonsW">1018</constant>
+    <constant name="Kozie.Form.ButtonsLeft">832</constant>
+    <constant name="Kozie.Form.ButtonW">220</constant>
+    <constant name="Kozie.Form.SwitchW">64</constant>
+    <constant name="Kozie.Form.SwitchH">36</constant>
+    <constant name="Kozie.Form.SwitchLeft">1094</constant>
+    <constant name="Kozie.Form.Arrow">32</constant>
+    <constant name="Kozie.Form.SliderW">360</constant>
+    <constant name="Kozie.Form.Nib">28</constant>
+    <constant name="Kozie.Form.SliderEnd">14</constant>
+    <constant name="Kozie.Form.Colour">40</constant>
+
+    <!-- Kodi's settings menu (Settings.xml): tiles three across, each an icon, a name, a line. -->
+    <constant name="Kozie.Hub.Top">274</constant>
+    <constant name="Kozie.Hub.W">1704</constant>
+    <constant name="Kozie.Hub.H">780</constant>
+    <constant name="Kozie.Hub.TileW">544</constant>
+    <constant name="Kozie.Hub.TileH">172</constant>
+    <constant name="Kozie.Hub.StepW">568</constant>
+    <constant name="Kozie.Hub.StepH">196</constant>
+    <constant name="Kozie.Hub.IconInset">28</constant>
+    <constant name="Kozie.Hub.Icon">64</constant>
+    <constant name="Kozie.Hub.TextLeft">116</constant>
+    <constant name="Kozie.Hub.TextW">400</constant>
+    <constant name="Kozie.Hub.NameTop">30</constant>
+    <constant name="Kozie.Hub.NameH">48</constant>
+    <constant name="Kozie.Hub.AboutTop">80</constant>
+    <constant name="Kozie.Hub.AboutH">68</constant>
+
+    <!-- Add-on browser (AddonBrowser.xml): one column of rows, icon, name, a line about it. -->
+    <constant name="Kozie.Addons.W">1400</constant>
+    <constant name="Kozie.Addons.H">800</constant>
+    <constant name="Kozie.Addons.RowH">104</constant>
+    <constant name="Kozie.Addons.Step">116</constant>
+    <constant name="Kozie.Addons.IconInset">12</constant>
+    <constant name="Kozie.Addons.Icon">80</constant>
+    <constant name="Kozie.Addons.TextLeft">116</constant>
+    <constant name="Kozie.Addons.TextW">1000</constant>
+    <constant name="Kozie.Addons.NameTop">12</constant>
+    <constant name="Kozie.Addons.NameH">44</constant>
+    <constant name="Kozie.Addons.AboutTop">56</constant>
+    <constant name="Kozie.Addons.AboutH">36</constant>
+    <constant name="Kozie.Addons.SideLeft">1120</constant>
+    <constant name="Kozie.Addons.SideW">250</constant>
+    <!-- Add-on details (DialogAddonInfo.xml). -->
+    <constant name="Kozie.AddonInfo.Top">150</constant>
+    <constant name="Kozie.AddonInfo.Icon">240</constant>
+    <constant name="Kozie.AddonInfo.TextLeft">444</constant>
+    <constant name="Kozie.AddonInfo.TextW">1300</constant>
+    <constant name="Kozie.AddonInfo.NameH">72</constant>
+    <constant name="Kozie.AddonInfo.ByTop">226</constant>
+    <constant name="Kozie.AddonInfo.ByH">44</constant>
+    <constant name="Kozie.AddonInfo.SummaryTop">288</constant>
+    <constant name="Kozie.AddonInfo.SummaryH">48</constant>
+    <constant name="Kozie.AddonInfo.TextTop">456</constant>
+    <constant name="Kozie.AddonInfo.TextH">380</constant>
+    <constant name="Kozie.AddonInfo.ButtonsTop">904</constant>
+    <constant name="Kozie.AddonInfo.ButtonsW">1704</constant>
+    <constant name="Kozie.AddonInfo.AutoW">300</constant>
+
+    <!-- Who's watching? (LoginScreen.xml): pictures in a centred row, names under them. -->
+    <constant name="Kozie.Card.Profile.W">260</constant>
+    <constant name="Kozie.Card.Profile.H">260</constant>
+    <constant name="Kozie.Profiles.HeadTop">220</constant>
+    <constant name="Kozie.Profiles.HeadH">80</constant>
+    <constant name="Kozie.Profiles.Top">360</constant>
+    <constant name="Kozie.Profiles.Left">160</constant>
+    <constant name="Kozie.Profiles.W">1600</constant>
+    <constant name="Kozie.Profiles.H">340</constant>
+    <constant name="Kozie.Profiles.Step">320</constant>
+    <constant name="Kozie.Profiles.PicLeft">30</constant>
+    <constant name="Kozie.Profiles.NameTop">276</constant>
+    <constant name="Kozie.Profiles.NameH">48</constant>
+    <!-- How far the row slides right for fewer than five people, so it stays centred. -->
+    <constant name="Kozie.Profiles.Shift1">640</constant>
+    <constant name="Kozie.Profiles.Shift2">480</constant>
+    <constant name="Kozie.Profiles.Shift3">320</constant>
+    <constant name="Kozie.Profiles.Shift4">160</constant>
+    <!-- File manager (FileManager.xml): two columns. -->
+    <constant name="Kozie.Files.W">800</constant>
+    <constant name="Kozie.Files.RightLeft">1000</constant>
+    <constant name="Kozie.Files.PathTop">200</constant>
+    <constant name="Kozie.Files.PathH">40</constant>
+    <constant name="Kozie.Files.Top">256</constant>
+    <constant name="Kozie.Files.H">776</constant>
+    <constant name="Kozie.Files.LabelW">580</constant>
+    <constant name="Kozie.Files.Label2Left">600</constant>
+    <constant name="Kozie.Files.Label2W">176</constant>
+
+    <!-- System information (SettingsSystemInfo.xml): the section's lines, version at the foot. -->
+    <constant name="Kozie.SysInfo.LinesTop">350</constant>
+    <constant name="Kozie.SysInfo.LineH">52</constant>
+    <constant name="Kozie.SysInfo.LinesH">624</constant>
+    <constant name="Kozie.SysInfo.VersionTop">980</constant>
+    <constant name="Kozie.SysInfo.VersionH">40</constant>
+    <!-- Profiles (SettingsProfile.xml): people left, the two choices right. -->
+    <constant name="Kozie.People.W">980</constant>
+    <constant name="Kozie.People.LabelW">420</constant>
+    <constant name="Kozie.People.Label2Left">436</constant>
+    <constant name="Kozie.People.Label2W">520</constant>
+    <constant name="Kozie.People.OptionsLeft">1200</constant>
+    <constant name="Kozie.People.OptionsW">650</constant>
+    <constant name="Kozie.People.SwitchLeft">556</constant>
+    <!-- Event log (EventLog.xml): the list is wide, Kodi's buttons top right. -->
+    <constant name="Kozie.Events.LevelW">300</constant>
+    <constant name="Kozie.Events.HigherW">440</constant>
+    <constant name="Kozie.Events.SwitchLeft">352</constant>
+    <!-- Subtitle search (DialogSubtitles.xml): a sheet with the results and Search by name. -->
+    <constant name="Kozie.Subs.StatusTop">110</constant>
+    <constant name="Kozie.Subs.ServicesTop">160</constant>
+    <constant name="Kozie.Subs.ServicesH">48</constant>
+    <constant name="Kozie.Subs.ServiceW">200</constant>
+    <constant name="Kozie.Subs.ListTop">228</constant>
+    <constant name="Kozie.Subs.ListH">624</constant>
+    <constant name="Kozie.Subs.ExistTop">864</constant>
+    <constant name="Kozie.Subs.ExistH">40</constant>
+    <constant name="Kozie.Subs.ButtonW">300</constant>
+    <constant name="Kozie.Subs.NameTop">8</constant>
+    <constant name="Kozie.Subs.NameH">36</constant>
+    <constant name="Kozie.Subs.FileTop">42</constant>
+    <constant name="Kozie.Subs.FileH">28</constant>
+    <constant name="Kozie.Subs.TextW">396</constant>
+    <constant name="Kozie.Subs.NoteLeft">484</constant>
+    <constant name="Kozie.Subs.NoteW">112</constant>
+    <!-- Volume (DialogVolumeBar.xml, DialogMuteBug.xml): a small panel at the top right. -->
+    <constant name="Kozie.Volume.Left">1424</constant>
+    <constant name="Kozie.Volume.Top">48</constant>
+    <constant name="Kozie.Volume.W">400</constant>
+    <constant name="Kozie.Volume.H">80</constant>
+    <constant name="Kozie.Volume.IconW">80</constant>
+    <constant name="Kozie.Volume.BarLeft">80</constant>
+    <constant name="Kozie.Volume.BarTop">36</constant>
+    <constant name="Kozie.Volume.BarW">288</constant>
+    <constant name="Kozie.Volume.BarH">8</constant>
+    <constant name="Kozie.Volume.MuteW">200</constant>
+    <constant name="Kozie.Volume.MuteLeft">1624</constant>
+    <!-- Mouse pointer (Pointer.xml). -->
+    <constant name="Kozie.Pointer">40</constant>
+
+    <!-- Browse grid: the page title, a count, then posters eight across. -->
+    <!-- Season page (KozieSeason.xml, Kozie Helper's seasonpage.py): the show and its seasons
+         on the left, the chosen season's episodes in a column on the right, each a still with
+         its number, name, length and story beside it. -->
+    <constant name="Kozie.Season.HeadTop">80</constant>
+    <constant name="Kozie.Season.LogoH">180</constant>
+    <constant name="Kozie.Season.MenuTop">296</constant>
+    <constant name="Kozie.Season.MenuH">720</constant>
+    <constant name="Kozie.Season.ListLeft">720</constant>
+    <constant name="Kozie.Season.ListTop">72</constant>
+    <constant name="Kozie.Season.ListW">1140</constant>
+    <constant name="Kozie.Season.ListH">992</constant>
+    <constant name="Kozie.Season.ItemH">248</constant>
+    <constant name="Kozie.Season.CardTop">16</constant>
+    <constant name="Kozie.Season.TextLeft">416</constant>
+    <constant name="Kozie.Season.TextW">724</constant>
+    <constant name="Kozie.Season.TitleTop">16</constant>
+    <constant name="Kozie.Season.TitleH">48</constant>
+    <constant name="Kozie.Season.MetaTop">64</constant>
+    <constant name="Kozie.Season.MetaH">36</constant>
+    <constant name="Kozie.Season.PlotTop">106</constant>
+    <constant name="Kozie.Season.PlotH">126</constant>
+    <constant name="Kozie.Season.SpinLeft">1258</constant>
+    <constant name="Kozie.Season.SpinTop">508</constant>
+    <!-- Browse views (Includes_Browse.xml). Walls step down by StepV; Faces are round pictures
+         with a ring drawn RING px outside them; Spotlight rows sit under a hero; Details rows
+         show a small poster; Showcase lists names over the focused title's picture. -->
+    <constant name="Kozie.Card.Wide.StepV">248</constant>
+    <constant name="Kozie.Card.Square.StepV">264</constant>
+    <constant name="Kozie.Face.RoundSize">200</constant>
+    <constant name="Kozie.Round.Ring">208</constant>
+    <constant name="Kozie.Round.Inset">4</constant>
+    <constant name="Kozie.Round.Step">232</constant>
+    <constant name="Kozie.Round.StepV">312</constant>
+    <constant name="Kozie.Round.NameTop">216</constant>
+    <constant name="Kozie.Round.RoleTop">252</constant>
+    <constant name="Kozie.Round.NameH">36</constant>
+    <constant name="Kozie.Browse.RowTop">640</constant>
+    <constant name="Kozie.Browse.RowW">1748</constant>
+    <constant name="Kozie.Browse.ListW">1040</constant>
+    <constant name="Kozie.Browse.RowH">168</constant>
+    <constant name="Kozie.Browse.RowStep">184</constant>
+    <constant name="Kozie.Browse.ThumbInset">12</constant>
+    <constant name="Kozie.Browse.ThumbW">96</constant>
+    <constant name="Kozie.Browse.ThumbH">144</constant>
+    <constant name="Kozie.Browse.TextLeft">132</constant>
+    <constant name="Kozie.Browse.TextW">880</constant>
+    <constant name="Kozie.Browse.TitleTop">10</constant>
+    <constant name="Kozie.Browse.TitleH">44</constant>
+    <constant name="Kozie.Browse.MetaTop">54</constant>
+    <constant name="Kozie.Browse.MetaH">34</constant>
+    <constant name="Kozie.Browse.PlotTop">92</constant>
+    <constant name="Kozie.Browse.PlotH">60</constant>
+    <constant name="Kozie.Browse.AsideLeft">1300</constant>
+    <constant name="Kozie.Browse.AsideW">456</constant>
+    <constant name="Kozie.Browse.AsideH">684</constant>
+    <constant name="Kozie.Browse.MarkW">72</constant>
+    <constant name="Kozie.Browse.PlainLabelW">1180</constant>
+    <constant name="Kozie.Browse.PlainLabel2Left">1260</constant>
+    <constant name="Kozie.Browse.PlainLabel2W">372</constant>
+    <constant name="Kozie.Browse.ViewLeft">1460</constant>
+    <constant name="Kozie.Browse.ViewTop">64</constant>
+    <constant name="Kozie.Browse.ViewW">376</constant>
+    <constant name="Kozie.Showcase.ListW">560</constant>
+    <constant name="Kozie.Showcase.ItemH">72</constant>
+    <constant name="Kozie.Showcase.MarkTop">12</constant>
+    <constant name="Kozie.Showcase.TextLeft">28</constant>
+    <constant name="Kozie.Showcase.TextW">520</constant>
+    <constant name="Kozie.Showcase.InfoLeft">820</constant>
+    <constant name="Kozie.Showcase.InfoW">940</constant>
+    <constant name="Kozie.Showcase.LogoTop">200</constant>
+    <constant name="Kozie.Showcase.LogoH">200</constant>
+    <constant name="Kozie.Showcase.MetaTop">424</constant>
+    <constant name="Kozie.Showcase.MetaH">40</constant>
+    <constant name="Kozie.Showcase.PlotTop">476</constant>
+    <constant name="Kozie.Showcase.PlotH">252</constant>
+    <constant name="Kozie.Grid.TitleTop">56</constant>
+    <constant name="Kozie.Grid.TitleH">80</constant>
+    <constant name="Kozie.Grid.CountTop">136</constant>
+    <constant name="Kozie.Grid.CountH">40</constant>
+    <constant name="Kozie.Grid.Top">200</constant>
+    <constant name="Kozie.Grid.W">1664</constant>
+    <constant name="Kozie.Grid.H">880</constant>
+    <constant name="Kozie.Card.Poster.StepV">320</constant>
+
+    <!-- Search: query box and keys on the left, results on the right. -->
+    <constant name="Kozie.Search.TitleTop">40</constant>
+    <constant name="Kozie.Search.TitleH">72</constant>
+    <constant name="Kozie.Search.BoxTop">152</constant>
+    <constant name="Kozie.Search.BoxH">80</constant>
+    <constant name="Kozie.Search.BoxW">712</constant>
+    <constant name="Kozie.Search.BoxIconW">72</constant>
+    <constant name="Kozie.Search.TextLeft">72</constant>
+    <constant name="Kozie.Search.TextW">616</constant>
+    <constant name="Kozie.Search.KeysTop">264</constant>
+    <constant name="Kozie.Search.KeysW">720</constant>
+    <constant name="Kozie.Search.KeysH">288</constant>
+    <constant name="Kozie.Search.ActionsTop">560</constant>
+    <constant name="Kozie.Search.ActionsH">72</constant>
+    <constant name="Kozie.Search.ResultsLeft">976</constant>
+    <constant name="Kozie.Search.ResultsTop">120</constant>
+    <constant name="Kozie.Search.ResultsW">944</constant>
+    <!-- Keys and buttons: W x H is the button; Step adds the 8 px gap. -->
+    <constant name="Kozie.Key.W">64</constant>
+    <constant name="Kozie.Key.H">64</constant>
+    <constant name="Kozie.Key.Step">72</constant>
+    <constant name="Kozie.Key.StepV">72</constant>
+    <constant name="Kozie.Key.WideW">172</constant>
+    <constant name="Kozie.Key.WideStep">180</constant>
+
+    <!-- One gap between buttons in a row or column. -->
+    <constant name="Kozie.Gap">8</constant>
+    <!-- The red "on" dot on a toggle key, top-right corner. Size matches tools/make_media.py DOT. -->
+    <constant name="Kozie.Dot">12</constant>
+    <constant name="Kozie.Dot.Inset">8</constant>
+
+    <!-- Keyboard: Kodi's typing dialog, a floating panel near the bottom that slides up, the page
+         still in view above it. Laid out like a real keyboard: rows step in, Backspace top right,
+         Done in the Enter spot, Shift bottom left, a Space bar underneath. Keys 76 x 60, 8 apart;
+         every row is 1258 wide (13 keys are 1084 with their gaps; the wide keys make up the rest). -->
+    <constant name="Kozie.Keyboard.Left">210</constant>
+    <constant name="Kozie.Keyboard.Top">502</constant>
+    <constant name="Kozie.Keyboard.PanelW">1500</constant>
+    <constant name="Kozie.Keyboard.PanelH">546</constant>
+    <constant name="Kozie.Keyboard.SlideH">578</constant>
+    <constant name="Kozie.Keyboard.Pad">55</constant>
+    <constant name="Kozie.Keyboard.W">1390</constant>
+    <constant name="Kozie.Keyboard.HeadingTop">32</constant>
+    <constant name="Kozie.Keyboard.HeadingH">48</constant>
+    <constant name="Kozie.Keyboard.HeadingW">760</constant>
+    <constant name="Kozie.Keyboard.HintLeft">780</constant>
+    <constant name="Kozie.Keyboard.HintCodeW">120</constant>
+    <constant name="Kozie.Keyboard.HintListLeft">916</constant>
+    <constant name="Kozie.Keyboard.HintListW">474</constant>
+    <constant name="Kozie.Keyboard.EditTop">92</constant>
+    <constant name="Kozie.Keyboard.EditH">70</constant>
+    <constant name="Kozie.Keyboard.TextLeft">24</constant>
+    <constant name="Kozie.Keyboard.TextW">1134</constant>
+    <constant name="Kozie.Keyboard.RevealLeft">1182</constant>
+    <constant name="Kozie.Keyboard.RevealTop">103</constant>
+    <constant name="Kozie.Keyboard.RevealW">200</constant>
+    <constant name="Kozie.Keyboard.RevealH">48</constant>
+    <constant name="Kozie.Keyboard.KeysTop">182</constant>
+    <constant name="Kozie.Keyboard.KeysLeft">66</constant>
+    <constant name="Kozie.Keyboard.RowsW">1258</constant>
+    <constant name="Kozie.Keyboard.KeyW">76</constant>
+    <constant name="Kozie.Keyboard.KeyH">60</constant>
+    <constant name="Kozie.Keyboard.Gap">8</constant>
+    <constant name="Kozie.Keyboard.Row1Top">68</constant>
+    <constant name="Kozie.Keyboard.Row2Top">136</constant>
+    <constant name="Kozie.Keyboard.Row3Top">204</constant>
+    <constant name="Kozie.Keyboard.SpaceTop">272</constant>
+    <constant name="Kozie.Keyboard.SpaceLeft">369</constant>
+    <constant name="Kozie.Keyboard.SpaceW">520</constant>
+    <constant name="Kozie.Keyboard.BackW">166</constant>
+    <constant name="Kozie.Keyboard.SymbolsW">166</constant>
+    <constant name="Kozie.Keyboard.SymbolsDot">146</constant>
+    <constant name="Kozie.Keyboard.CapsW">163</constant>
+    <constant name="Kozie.Keyboard.CapsDot">143</constant>
+    <constant name="Kozie.Keyboard.DoneW">163</constant>
+    <constant name="Kozie.Keyboard.ShiftW">205</constant>
+    <constant name="Kozie.Keyboard.ShiftDot">185</constant>
+    <constant name="Kozie.Keyboard.ClearW">205</constant>
+
+    <!-- Dialog: the yes/no, OK and progress pop-up, centred. Its content is a column centred
+         inside the panel; the text grows with what it says, up to six lines, then scrolls. -->
+    <constant name="Kozie.Dialog.Left">480</constant>
+    <constant name="Kozie.Dialog.W">960</constant>
+    <constant name="Kozie.Dialog.H">520</constant>
+    <constant name="Kozie.Dialog.Inset">56</constant>
+    <constant name="Kozie.Dialog.InnerW">848</constant>
+    <constant name="Kozie.Dialog.HeadingH">56</constant>
+
+    <!-- Modal: lists that ask for a choice (pick-from-a-list, choosing a player, the options menu)
+         open in the middle of the screen over the dimmed page, the same width as a sheet. Jimmy,
+         5 Dec 2026: centred, not on the right. The player's Audio and Subtitles lists, subtitle
+         search and Up Next stay sheets on the right. -->
+    <constant name="Kozie.Modal.Left">606</constant>
+    <!-- 2.1: each pop-up's panel fits its rows (Kozie.Fit.*); these are the full size, the one a
+         long list scrolls in. Top centres the tallest panel; shorter ones move down from it. -->
+    <constant name="Kozie.Modal.Top">106</constant>
+    <!-- Seven plain rows or six detailed rows, always whole rows, then the buttons. -->
+    <constant name="Kozie.Modal.ListH">600</constant>
+    <constant name="Kozie.Modal.DetailListH">608</constant>
+    <constant name="Kozie.Modal.ButtonsTop">764</constant>
+    <!-- Menus have no buttons: seven rows and the panel's foot. -->
+    <constant name="Kozie.Modal.MenuTop">158</constant>
+    <constant name="Kozie.Modal.MenuListH">600</constant>
+    <!-- The heading, and the item count beside it (only when the list is longer than it shows). -->
+    <constant name="Kozie.Modal.HeadingTop">40</constant>
+    <constant name="Kozie.Modal.HeadingH">60</constant>
+    <constant name="Kozie.Modal.HeadingNarrowW">440</constant>
+    <constant name="Kozie.Modal.CountLeft">504</constant>
+    <constant name="Kozie.Modal.CountW">160</constant>
+    <constant name="Kozie.Modal.ListTop">124</constant>
+
+    <!-- Sheet: lists and menus float in from the right as a rounded panel (pick-from-a-list, the
+         options menu), with the page still in view on the left. -->
+    <constant name="Kozie.Sheet.Left">1194</constant>
+    <constant name="Kozie.Sheet.Top">18</constant>
+    <constant name="Kozie.Sheet.W">708</constant>
+    <constant name="Kozie.Sheet.H">1044</constant>
+    <constant name="Kozie.Sheet.Inset">44</constant>
+    <constant name="Kozie.Sheet.InnerW">620</constant>
+    <constant name="Kozie.Sheet.HeadingTop">48</constant>
+    <constant name="Kozie.Sheet.HeadingH">60</constant>
+    <constant name="Kozie.Sheet.CountH">40</constant>
+    <constant name="Kozie.Sheet.ButtonsTop">936</constant>
+    <!-- A plain row in a sheet: a raised tile 72 high, 16 apart. -->
+    <constant name="Kozie.Item.H">72</constant>
+    <constant name="Kozie.Item.Gap">16</constant>
+    <constant name="Kozie.Item.Step">88</constant>
+    <constant name="Kozie.Item.TextLeft">24</constant>
+    <constant name="Kozie.Item.LabelW">380</constant>
+    <constant name="Kozie.Item.Label2Left">412</constant>
+    <constant name="Kozie.Item.Label2W">136</constant>
+    <constant name="Kozie.Item.TickLeft">556</constant>
+    <constant name="Kozie.Item.TickW">48</constant>
+    <!-- A language's flag at the start of a row (media/kozie/flags, tools/make_flags.py), and
+         where the row's text starts after it. -->
+    <constant name="Kozie.Flag.W">48</constant>
+    <constant name="Kozie.Flag.H">36</constant>
+    <constant name="Kozie.Flag.Top">18</constant>
+    <constant name="Kozie.Item.FlagTextLeft">88</constant>
+    <!-- A detailed row (the source picker): picture, name, details line. 88 high, 16 apart. -->
+    <constant name="Kozie.Detail.H">88</constant>
+    <constant name="Kozie.Detail.Step">104</constant>
+    <constant name="Kozie.Detail.IconInset">12</constant>
+    <constant name="Kozie.Detail.Icon">64</constant>
+    <constant name="Kozie.Detail.TextLeft">96</constant>
+    <constant name="Kozie.Detail.TextW">452</constant>
+    <constant name="Kozie.Detail.LabelTop">10</constant>
+    <constant name="Kozie.Detail.LabelH">40</constant>
+    <constant name="Kozie.Detail.Label2Top">48</constant>
+    <constant name="Kozie.Detail.Label2H">32</constant>
+
+    <!-- POV's screens (sources_results.xml, progress_media.xml, sources_info.xml): a large
+         floating panel for choosing a source, a full-screen picture while it works. -->
+    <constant name="Kozie.Sources.Left">48</constant>
+    <constant name="Kozie.Sources.Top">48</constant>
+    <constant name="Kozie.Sources.W">1824</constant>
+    <constant name="Kozie.Sources.H">984</constant>
+    <constant name="Kozie.Sources.Inset">48</constant>
+    <constant name="Kozie.Sources.HeadingTop">40</constant>
+    <constant name="Kozie.Sources.CountTop">104</constant>
+    <constant name="Kozie.Sources.ListTop">172</constant>
+    <constant name="Kozie.Sources.ListW">1304</constant>
+    <constant name="Kozie.Sources.ListH">768</constant>
+    <constant name="Kozie.Sources.Row">80</constant>
+    <constant name="Kozie.Sources.Step">96</constant>
+    <!-- The quality as a tag: the row's left end in black, a red line, then the rest. -->
+    <constant name="Kozie.Sources.QualityLeft">28</constant>
+    <constant name="Kozie.Sources.TagW">172</constant>
+    <constant name="Kozie.Sources.Divider">3</constant>
+    <constant name="Kozie.Sources.TextLeft">199</constant>
+    <constant name="Kozie.Sources.TextW">1073</constant>
+    <!-- Columns after the tag: a status icon, the words, the size right-aligned at the end, so
+         sizes line up down the list. -->
+    <constant name="Kozie.Sources.IconW">32</constant>
+    <constant name="Kozie.Sources.Line1Left">239</constant>
+    <constant name="Kozie.Sources.Line1W">833</constant>
+    <constant name="Kozie.Sources.SizeLeft">1088</constant>
+    <constant name="Kozie.Sources.SizeW">188</constant>
+    <constant name="Kozie.Sources.Line2W">889</constant>
+    <constant name="Kozie.Sources.PositionLeft">904</constant>
+    <constant name="Kozie.Sources.PositionW">400</constant>
+    <constant name="Kozie.Sources.HintTop">944</constant>
+    <constant name="Kozie.Sources.HintH">32</constant>
+    <constant name="Kozie.Sources.FullLeft">76</constant>
+    <constant name="Kozie.Sources.Line1Top">8</constant>
+    <constant name="Kozie.Sources.Line1H">36</constant>
+    <constant name="Kozie.Sources.Line2Top">44</constant>
+    <constant name="Kozie.Sources.Line2H">28</constant>
+    <constant name="Kozie.Sources.PosterLeft">1400</constant>
+    <constant name="Kozie.Sources.PosterW">376</constant>
+    <constant name="Kozie.Sources.PosterH">564</constant>
+    <constant name="Kozie.Sources.CaptionTop">756</constant>
+    <constant name="Kozie.Sources.CaptionH">44</constant>
+    <constant name="Kozie.Sources.PlotTop">808</constant>
+    <constant name="Kozie.Sources.PlotH">128</constant>
+    <constant name="Kozie.Work.TitleTop">300</constant>
+    <constant name="Kozie.Work.TitleW">900</constant>
+    <constant name="Kozie.Work.LogoH">200</constant>
+    <constant name="Kozie.Work.YearTop">516</constant>
+    <constant name="Kozie.Work.TextTop">584</constant>
+    <constant name="Kozie.Work.TextH">168</constant>
+    <constant name="Kozie.Work.BarTop">776</constant>
+    <constant name="Kozie.Work.BarW">700</constant>
+    <constant name="Kozie.Work.SpinLeft">732</constant>
+    <constant name="Kozie.Work.SpinTop">756</constant>
+    <constant name="Kozie.Work.SpinSize">48</constant>
+    <constant name="Kozie.Work.ButtonsTop">776</constant>
+    <constant name="Kozie.Work.ButtonW">320</constant>
+    <constant name="Kozie.Work.HintTop">1000</constant>
+    <constant name="Kozie.Details.Top">300</constant>
+    <constant name="Kozie.Details.H">480</constant>
+    <constant name="Kozie.Details.InnerH">368</constant>
+    <constant name="Kozie.Details.LabelW">220</constant>
+    <constant name="Kozie.Details.ValueLeft">236</constant>
+    <constant name="Kozie.Details.ValueW">612</constant>
+    <constant name="Kozie.Details.LineH">40</constant>
+    <constant name="Kozie.Details.NameH">88</constant>
+    <constant name="Kozie.Next.ButtonW">205</constant>
+
+    <!-- Loading spinner: a small dark disc in the middle of the screen. -->
+    <constant name="Kozie.Busy.Left">904</constant>
+    <constant name="Kozie.Busy.Top">484</constant>
+    <constant name="Kozie.Busy.Size">112</constant>
+    <constant name="Kozie.Busy.Inset">24</constant>
+    <constant name="Kozie.Busy.SpinSize">64</constant>
+    <constant name="Kozie.Time.Spin">900</constant>
+
+    <!-- Notification: top right; slides down below the background progress panel when both show. -->
+    <constant name="Kozie.Note.H">112</constant>
+    <constant name="Kozie.Note.Icon">64</constant>
+    <constant name="Kozie.Note.TextLeft">104</constant>
+    <constant name="Kozie.Note.TextW">472</constant>
+    <constant name="Kozie.Note.CaptionTop">18</constant>
+    <constant name="Kozie.Note.TextTop">56</constant>
+    <constant name="Kozie.Note.Below">144</constant>
+
+    <!-- Number pad: PINs, times, jumping to a minute. Centred. -->
+    <constant name="Kozie.Numeric.Left">696</constant>
+    <constant name="Kozie.Numeric.Top">262</constant>
+    <constant name="Kozie.Numeric.W">528</constant>
+    <constant name="Kozie.Numeric.H">556</constant>
+    <constant name="Kozie.Numeric.InnerW">432</constant>
+    <constant name="Kozie.Numeric.DisplayTop">112</constant>
+    <constant name="Kozie.Numeric.DisplayH">80</constant>
+    <constant name="Kozie.Numeric.DisplayLeft">76</constant>
+    <constant name="Kozie.Numeric.DisplayW">280</constant>
+    <constant name="Kozie.Numeric.NextLeft">368</constant>
+    <constant name="Kozie.Numeric.KeysTop">216</constant>
+    <constant name="Kozie.Numeric.KeyW">136</constant>
+    <constant name="Kozie.Numeric.Col1">148</constant>
+    <constant name="Kozie.Numeric.Col2">296</constant>
+    <constant name="Kozie.Numeric.Row1">76</constant>
+    <constant name="Kozie.Numeric.Row2">152</constant>
+    <constant name="Kozie.Numeric.Row3">228</constant>
+
+    <!-- Text viewer: changelogs, add-on descriptions, long messages. Centred. -->
+    <constant name="Kozie.Reader.Left">240</constant>
+    <constant name="Kozie.Reader.Top">100</constant>
+    <constant name="Kozie.Reader.W">1440</constant>
+    <constant name="Kozie.Reader.H">880</constant>
+    <constant name="Kozie.Reader.TextTop">136</constant>
+    <constant name="Kozie.Reader.TextW">1280</constant>
+    <constant name="Kozie.Reader.TextH">684</constant>
+    <constant name="Kozie.Reader.BarLeft">1360</constant>
+    <constant name="Kozie.Reader.BarW">8</constant>
+
+    <!-- Kozie Settings (Kozie Helper's screen, restyled here): wordmark, title and a rule across;
+         section tiles on the left, a thin rule, the open section's options as bordered cards. -->
+    <constant name="Kozie.Settings.TitleTop">120</constant>
+    <constant name="Kozie.Settings.TitleH">80</constant>
+    <constant name="Kozie.Settings.TitleW">800</constant>
+    <constant name="Kozie.Settings.RuleTop">226</constant>
+    <constant name="Kozie.Settings.RuleW">1678</constant>
+    <constant name="Kozie.Settings.Rule">2</constant>
+    <constant name="Kozie.Settings.MenuTop">274</constant>
+    <constant name="Kozie.Settings.MenuW">388</constant>
+    <constant name="Kozie.Settings.MenuH">480</constant>
+    <constant name="Kozie.Settings.ItemH">64</constant>
+    <constant name="Kozie.Settings.ItemStep">80</constant>
+    <constant name="Kozie.Settings.MenuTextLeft">32</constant>
+    <constant name="Kozie.Settings.MarkerTop">14</constant>
+    <constant name="Kozie.Settings.MenuTextW">340</constant>
+    <constant name="Kozie.Settings.SplitLeft">604</constant>
+    <constant name="Kozie.Settings.SplitTop">254</constant>
+    <constant name="Kozie.Settings.SplitH">746</constant>
+    <constant name="Kozie.Settings.PanelLeft">662</constant>
+    <constant name="Kozie.Settings.PanelW">1188</constant>
+    <constant name="Kozie.Settings.SectionTop">256</constant>
+    <constant name="Kozie.Settings.SectionH">60</constant>
+    <constant name="Kozie.Settings.AboutTop">320</constant>
+    <constant name="Kozie.Settings.AboutH">44</constant>
+    <constant name="Kozie.Settings.ListTop">402</constant>
+    <constant name="Kozie.Settings.ListH">660</constant>
+    <constant name="Kozie.Option.H">112</constant>
+    <constant name="Kozie.Option.Step">132</constant>
+    <constant name="Kozie.Option.TextLeft">30</constant>
+    <constant name="Kozie.Option.TextW">860</constant>
+    <constant name="Kozie.Option.LabelTop">16</constant>
+    <constant name="Kozie.Option.LabelH">44</constant>
+    <constant name="Kozie.Option.DescTop">62</constant>
+    <constant name="Kozie.Option.DescH">34</constant>
+    <constant name="Kozie.Option.ValueLeft">880</constant>
+    <constant name="Kozie.Option.ValueW">270</constant>
+    <!-- The on/off switch, drawn from switch.png and knob.png at this size. -->
+    <constant name="Kozie.Switch.W">80</constant>
+    <constant name="Kozie.Switch.H">44</constant>
+    <constant name="Kozie.Switch.Left">1070</constant>
+    <constant name="Kozie.Switch.Top">34</constant>
+    <constant name="Kozie.Knob">36</constant>
+    <constant name="Kozie.Knob.Top">38</constant>
+    <constant name="Kozie.Knob.OffLeft">1074</constant>
+    <constant name="Kozie.Knob.OnLeft">1110</constant>
+
+    <!-- Toast: small panel in the top-right corner for background progress. -->
+    <constant name="Kozie.Toast.Left">1272</constant>
+    <constant name="Kozie.Toast.Top">48</constant>
+    <constant name="Kozie.Toast.W">600</constant>
+    <constant name="Kozie.Toast.H">128</constant>
+    <constant name="Kozie.Toast.Inset">24</constant>
+    <constant name="Kozie.Toast.InnerW">552</constant>
+    <constant name="Kozie.Toast.LineH">36</constant>
+    <constant name="Kozie.Toast.LineTop">56</constant>
+    <constant name="Kozie.Toast.BarTop">100</constant>
+    <!-- Corners that must not stretch, in panel.png and the button images -->
+    <constant name="Kozie.Panel.Slice">16</constant>
+    <!-- tag.png keeps its rounded left end; its square right edge stretches. -->
+    <constant name="Kozie.Tag.Slice">16,16,0,16</constant>
+    <!-- Corners that must not stretch in sheet.png and sheet-edge.png (24 px radius) -->
+    <constant name="Kozie.Sheet.Slice">32</constant>
+
+    <!-- Motion, in milliseconds (2.2: one system). Quick: anything you touch (focus, exits, a
+         text dip). Move: opens, scrolls, rises. Scene: the picture (backdrop crossfade, arrivals,
+         the paused dim, title cards). Drift: the slow push-in, only with Kozie.Cinematic.
+         Easing by convention: cubic out for arrivals, cubic in for exits, sine inout for pictures. -->
+    <constant name="Kozie.Time.Quick">160</constant>
+    <constant name="Kozie.Time.Move">300</constant>
+    <constant name="Kozie.Time.Scene">400</constant>
+    <constant name="Kozie.Time.Drift">24000</constant>
+    <!-- Long dialog text: wait, scroll, wait again before starting over. -->
+    <constant name="Kozie.Time.ReadDelay">3000</constant>
+    <constant name="Kozie.Time.ReadScroll">4000</constant>
+    <constant name="Kozie.Time.ReadRepeat">6000</constant>
+
+    <!-- Kodi reads scroll times as plain numbers, not tokens, so the one value lives here. -->
+    <include name="Kozie.Scroll">
+        <scrolltime tween="cubic" easing="out">300</scrolltime>
+    </include>
+    <!-- Dialog text sized to what it says: one line at least, four at most (then it scrolls).
+         Kodi doesn't resolve constants in an auto height's min/max, so the numbers live here. -->
+    <!-- Pop-up buttons as wide as their words ("Connect Trakt"), never narrower than a short one. -->
+    <include name="Kozie.Dialog.ButtonSize">
+        <width min="196" max="440">auto</width>
+        <textoffsetx>28</textoffsetx>
+    </include>
+    <!-- 2.1 A: the pop-up's text grows to six lines (five in the large font set), then scrolls;
+         always whole lines, so a long message never shows half a line. -->
+    <include name="Kozie.Dialog.TextHeight.Default">
+        <height min="40" max="216">auto</height>
+    </include>
+    <include name="Kozie.Dialog.TextHeight.Large">
+        <height min="44" max="220">auto</height>
+    </include>
+    <include name="Kozie.Dialog.TextHeight.All">
+        <height min="40" max="210">auto</height>
+    </include>
+    <!-- 2.1 D: the player (button names, language tags, paused screen) and Who's watching -->
+    <constant name="Kozie.Player.TagRowTop">1034</constant>
+    <constant name="Kozie.Player.TagH">32</constant>
+    <constant name="Kozie.Player.NameLeft">720</constant>
+    <constant name="Kozie.Player.NameH">36</constant>
+    <constant name="Kozie.Player.HintTop">1006</constant>
+    <constant name="Kozie.Player.HintH">30</constant>
+    <constant name="Kozie.Player.BarRim">-2</constant>
+    <constant name="Kozie.Player.BarRimW">1732</constant>
+    <constant name="Kozie.Player.BarRimH">12</constant>
+    <constant name="Kozie.Paused.Top">300</constant>
+    <constant name="Kozie.Paused.W">1040</constant>
+    <constant name="Kozie.Paused.KickerH">40</constant>
+    <constant name="Kozie.Paused.TitleTop">48</constant>
+    <constant name="Kozie.Paused.TitleH">96</constant>
+    <constant name="Kozie.Paused.SubTop">148</constant>
+    <constant name="Kozie.Paused.SubH">44</constant>
+    <constant name="Kozie.Paused.PlotTop">212</constant>
+    <constant name="Kozie.Paused.PlotH">200</constant>
+    <constant name="Kozie.Profiles.ButtonsTop">780</constant>
+    <!-- 2.1 C: browse, search, Home rows, side menu -->
+    <constant name="Kozie.Search.ResultsFitH">880</constant>
+    <constant name="Kozie.Rows.PageTop">436</constant>
+    <constant name="Kozie.Rows.PageH">644</constant>
+    <constant name="Kozie.Rows.PageGap">-220</constant>
+    <constant name="Kozie.Rows.PageLead">268</constant>
+    <constant name="Kozie.Rows.PageDrop">220</constant>
+    <constant name="Kozie.Card.Poster.PageListH">424</constant>
+    <constant name="Kozie.Card.Wide.PageListH">424</constant>
+    <constant name="Kozie.Card.Tile.PageListH">424</constant>
+    <constant name="Kozie.Empty.ButtonsReach">236</constant>
+    <constant name="Kozie.Rail.FadeW">720</constant>
+    <constant name="Kozie.Loading.Top">720</constant>
+    <constant name="Kozie.Loading.TextLeft">88</constant>
+    <constant name="Kozie.Loading.TextW">900</constant>
+    <constant name="Kozie.Loading.Delay">600</constant>
+    <constant name="Kozie.Empty.W">1200</constant>
+    <constant name="Kozie.Empty.MsgH">120</constant>
+    <constant name="Kozie.Empty.TitleH">56</constant>
+    <constant name="Kozie.Empty.LineTop">64</constant>
+    <constant name="Kozie.Empty.LineH">44</constant>
+    <constant name="Kozie.Now.Left">1060</constant>
+    <constant name="Kozie.Now.Top">44</constant>
+    <constant name="Kozie.Now.W">700</constant>
+    <include name="Kozie.Now.Size">
+        <width min="200" max="700">auto</width>
+        <textoffsetx>28</textoffsetx>
+    </include>
+    <!-- 2.1 A: dialogs and pop-ups. A row with no flag or symbol starts its words at the row's
+         left; a detailed row with no picture does the same. -->
+    <constant name="Kozie.Item.FlagShift">-64</constant>
+    <constant name="Kozie.Detail.NoIconShift">-72</constant>
+    <!-- Pop-ups that fit their rows (Includes_Button.xml, Kozie.Fit.*): P plain rows and D detailed
+         rows in a pick-from-a-list (panel height, how far the buttons move up, how far the panel
+         moves down to stay centred), M menus with no buttons, T the player's track lists. -->
+    <constant name="Kozie.Fit.P1H">332</constant>
+    <constant name="Kozie.Fit.P1Up">-536</constant>
+    <constant name="Kozie.Fit.P1Down">268</constant>
+    <constant name="Kozie.Fit.P2H">420</constant>
+    <constant name="Kozie.Fit.P2Up">-448</constant>
+    <constant name="Kozie.Fit.P2Down">224</constant>
+    <constant name="Kozie.Fit.P3H">508</constant>
+    <constant name="Kozie.Fit.P3Up">-360</constant>
+    <constant name="Kozie.Fit.P3Down">180</constant>
+    <constant name="Kozie.Fit.P4H">596</constant>
+    <constant name="Kozie.Fit.P4Up">-272</constant>
+    <constant name="Kozie.Fit.P4Down">136</constant>
+    <constant name="Kozie.Fit.P5H">684</constant>
+    <constant name="Kozie.Fit.P5Up">-184</constant>
+    <constant name="Kozie.Fit.P5Down">92</constant>
+    <constant name="Kozie.Fit.P6H">772</constant>
+    <constant name="Kozie.Fit.P6Up">-96</constant>
+    <constant name="Kozie.Fit.P6Down">48</constant>
+    <constant name="Kozie.Fit.P7H">860</constant>
+    <constant name="Kozie.Fit.P7Up">-8</constant>
+    <constant name="Kozie.Fit.P7Down">4</constant>
+    <constant name="Kozie.Fit.D1H">348</constant>
+    <constant name="Kozie.Fit.D1Up">-520</constant>
+    <constant name="Kozie.Fit.D1Down">260</constant>
+    <constant name="Kozie.Fit.D2H">452</constant>
+    <constant name="Kozie.Fit.D2Up">-416</constant>
+    <constant name="Kozie.Fit.D2Down">208</constant>
+    <constant name="Kozie.Fit.D3H">556</constant>
+    <constant name="Kozie.Fit.D3Up">-312</constant>
+    <constant name="Kozie.Fit.D3Down">156</constant>
+    <constant name="Kozie.Fit.D4H">660</constant>
+    <constant name="Kozie.Fit.D4Up">-208</constant>
+    <constant name="Kozie.Fit.D4Down">104</constant>
+    <constant name="Kozie.Fit.D5H">764</constant>
+    <constant name="Kozie.Fit.D5Up">-104</constant>
+    <constant name="Kozie.Fit.D5Down">52</constant>
+    <constant name="Kozie.Fit.D6H">868</constant>
+    <constant name="Kozie.Fit.D6Up">0</constant>
+    <constant name="Kozie.Fit.D6Down">0</constant>
+    <constant name="Kozie.Fit.M1H">236</constant>
+    <constant name="Kozie.Fit.M1Down">264</constant>
+    <constant name="Kozie.Fit.T1Down">528</constant>
+    <constant name="Kozie.Fit.M2H">324</constant>
+    <constant name="Kozie.Fit.M2Down">220</constant>
+    <constant name="Kozie.Fit.T2Down">440</constant>
+    <constant name="Kozie.Fit.M3H">412</constant>
+    <constant name="Kozie.Fit.M3Down">176</constant>
+    <constant name="Kozie.Fit.T3Down">352</constant>
+    <constant name="Kozie.Fit.M4H">500</constant>
+    <constant name="Kozie.Fit.M4Down">132</constant>
+    <constant name="Kozie.Fit.T4Down">264</constant>
+    <constant name="Kozie.Fit.M5H">588</constant>
+    <constant name="Kozie.Fit.M5Down">88</constant>
+    <constant name="Kozie.Fit.T5Down">176</constant>
+    <constant name="Kozie.Fit.M6H">676</constant>
+    <constant name="Kozie.Fit.M6Down">44</constant>
+    <constant name="Kozie.Fit.T6Down">88</constant>
+    <constant name="Kozie.Fit.M7H">764</constant>
+    <constant name="Kozie.Fit.M7Down">0</constant>
+    <constant name="Kozie.Fit.T7Down">0</constant>
+    <!-- The yes/no, OK and progress pop-up (DialogConfirm.xml): it grows with what it says. Top and
+         FootTop place the rounded top and foot for an empty pop-up (centred on the screen); each
+         part that shows moves them apart (Up, Down). CapH is the top and foot pieces' height,
+         MiddleH the plain middle's: together they cover any pop-up from 200 to 580 high with
+         no corner showing inside it. MeasureH holds one line in every font set. -->
+    <constant name="Kozie.Confirm.PadY">48</constant>
+    <constant name="Kozie.Confirm.Gap">24</constant>
+    <constant name="Kozie.Confirm.CapH">200</constant>
+    <constant name="Kozie.Confirm.Top">504</constant>
+    <constant name="Kozie.Confirm.FootTop">376</constant>
+    <constant name="Kozie.Confirm.MiddleTop">450</constant>
+    <constant name="Kozie.Confirm.MiddleH">180</constant>
+    <constant name="Kozie.Confirm.ColumnH">460</constant>
+    <constant name="Kozie.Confirm.MeasureH">60</constant>
+    <constant name="Kozie.Confirm.HeadingUp">-40</constant>
+    <constant name="Kozie.Confirm.HeadingDown">40</constant>
+    <constant name="Kozie.Confirm.ProgressUp">-15</constant>
+    <constant name="Kozie.Confirm.ProgressDown">15</constant>
+    <constant name="Kozie.Confirm.ButtonsUp">-44</constant>
+    <constant name="Kozie.Confirm.ButtonsDown">44</constant>
+    <constant name="Kozie.Confirm.Def1Up">-32</constant>
+    <constant name="Kozie.Confirm.Def1Down">32</constant>
+    <constant name="Kozie.Confirm.Def2Up">-48</constant>
+    <constant name="Kozie.Confirm.Def2Down">48</constant>
+    <constant name="Kozie.Confirm.Def3Up">-66</constant>
+    <constant name="Kozie.Confirm.Def3Down">66</constant>
+    <constant name="Kozie.Confirm.Def4Up">-84</constant>
+    <constant name="Kozie.Confirm.Def4Down">84</constant>
+    <constant name="Kozie.Confirm.Def5Up">-102</constant>
+    <constant name="Kozie.Confirm.Def5Down">102</constant>
+    <constant name="Kozie.Confirm.Def6Up">-120</constant>
+    <constant name="Kozie.Confirm.Def6Down">120</constant>
+    <constant name="Kozie.Confirm.Def7Up">-120</constant>
+    <constant name="Kozie.Confirm.Def7Down">120</constant>
+    <constant name="Kozie.Confirm.Big1Up">-34</constant>
+    <constant name="Kozie.Confirm.Big1Down">34</constant>
+    <constant name="Kozie.Confirm.Big2Up">-56</constant>
+    <constant name="Kozie.Confirm.Big2Down">56</constant>
+    <constant name="Kozie.Confirm.Big3Up">-78</constant>
+    <constant name="Kozie.Confirm.Big3Down">78</constant>
+    <constant name="Kozie.Confirm.Big4Up">-100</constant>
+    <constant name="Kozie.Confirm.Big4Down">100</constant>
+    <constant name="Kozie.Confirm.Big5Up">-122</constant>
+    <constant name="Kozie.Confirm.Big5Down">122</constant>
+    <constant name="Kozie.Confirm.Big6Up">-122</constant>
+    <constant name="Kozie.Confirm.Big6Down">122</constant>
+    <constant name="Kozie.Confirm.All1Up">-32</constant>
+    <constant name="Kozie.Confirm.All1Down">32</constant>
+    <constant name="Kozie.Confirm.All2Up">-47</constant>
+    <constant name="Kozie.Confirm.All2Down">47</constant>
+    <constant name="Kozie.Confirm.All3Up">-64</constant>
+    <constant name="Kozie.Confirm.All3Down">65</constant>
+    <constant name="Kozie.Confirm.All4Up">-82</constant>
+    <constant name="Kozie.Confirm.All4Down">82</constant>
+    <constant name="Kozie.Confirm.All5Up">-99</constant>
+    <constant name="Kozie.Confirm.All5Down">100</constant>
+    <constant name="Kozie.Confirm.All6Up">-117</constant>
+    <constant name="Kozie.Confirm.All6Down">117</constant>
+    <constant name="Kozie.Confirm.All7Up">-117</constant>
+    <constant name="Kozie.Confirm.All7Down">117</constant>
+    <!-- The text viewer's foot fade (font sets whose lines don't divide its 684-high box). -->
+    <constant name="Kozie.Reader.FadeTop">776</constant>
+    <constant name="Kozie.Reader.FadeH">44</constant>
+    <!-- end 2.1 A -->
+    <!-- 2.1 B: title page -->
+    <!-- The thin bar under Resume: just below the buttons, above the first row's heading. -->
+    <constant name="Kozie.Info.BarTop">586</constant>
+    <!-- end 2.1 B -->
+    <!-- 2.1 E: Kozie Settings and Kodi's settings pages. Every row in Kodi's settings is one
+         step tall (a row, or a group heading in place of the old rule), so the list ends on a
+         whole row: Form.ListH = 7 steps of RowH + Gap, less one Gap. -->
+    <constant name="Kozie.Option.RuleTop">121</constant>
+    <constant name="Kozie.Form.NoCategoryShift">-490</constant>
+    <constant name="Kozie.Form.GroupTextY">40</constant>
+    <!-- 2.1 E: Kodi windows Kozie now draws itself. File picker: 7 rows of Item.Step. -->
+    <constant name="Kozie.Browser.Left">240</constant>
+    <constant name="Kozie.Browser.Top">78</constant>
+    <constant name="Kozie.Browser.W">1440</constant>
+    <constant name="Kozie.Browser.H">924</constant>
+    <constant name="Kozie.Browser.InnerW">1352</constant>
+    <constant name="Kozie.Browser.PathTop">104</constant>
+    <constant name="Kozie.Browser.PathH">40</constant>
+    <constant name="Kozie.Browser.ListTop">168</constant>
+    <constant name="Kozie.Browser.ListH">600</constant>
+    <constant name="Kozie.Browser.LabelW">1000</constant>
+    <constant name="Kozie.Browser.Label2Left">1016</constant>
+    <constant name="Kozie.Browser.Label2W">312</constant>
+    <constant name="Kozie.Browser.ButtonsTop">804</constant>
+    <!-- Add source: 3 folder rows, their buttons, the name, OK and Cancel, one column. -->
+    <constant name="Kozie.Source.Left">360</constant>
+    <constant name="Kozie.Source.Top">194</constant>
+    <constant name="Kozie.Source.W">1200</constant>
+    <constant name="Kozie.Source.H">692</constant>
+    <constant name="Kozie.Source.InnerW">1112</constant>
+    <constant name="Kozie.Source.ColumnTop">120</constant>
+    <constant name="Kozie.Source.ColumnH">528</constant>
+    <constant name="Kozie.Source.Gap">24</constant>
+    <constant name="Kozie.Source.ListH">248</constant>
+    <constant name="Kozie.Source.LabelW">1040</constant>
+    <!-- Slider pop-up, low on the screen. -->
+    <constant name="Kozie.Slide.Left">560</constant>
+    <constant name="Kozie.Slide.Top">848</constant>
+    <constant name="Kozie.Slide.W">800</constant>
+    <constant name="Kozie.Slide.H">168</constant>
+    <constant name="Kozie.Slide.InnerW">712</constant>
+    <constant name="Kozie.Slide.TextTop">36</constant>
+    <constant name="Kozie.Slide.TextH">48</constant>
+    <constant name="Kozie.Slide.BarTop">104</constant>
+    <!-- Colour picker: 7 swatches a row, 4 rows. -->
+    <constant name="Kozie.Colour.Left">468</constant>
+    <constant name="Kozie.Colour.Top">130</constant>
+    <constant name="Kozie.Colour.W">984</constant>
+    <constant name="Kozie.Colour.H">820</constant>
+    <constant name="Kozie.Colour.InnerW">896</constant>
+    <constant name="Kozie.Colour.GridTop">124</constant>
+    <constant name="Kozie.Colour.GridH">512</constant>
+    <constant name="Kozie.Colour.Step">128</constant>
+    <constant name="Kozie.Colour.Inset">8</constant>
+    <constant name="Kozie.Colour.Swatch">112</constant>
+    <constant name="Kozie.Colour.NameTop">648</constant>
+    <constant name="Kozie.Colour.NameH">44</constant>
+    <constant name="Kozie.Colour.ButtonsTop">712</constant>
+    <!-- Info during a video. -->
+    <constant name="Kozie.PlayInfo.PlotTop">176</constant>
+    <constant name="Kozie.PlayInfo.PlotW">1100</constant>
+    <constant name="Kozie.PlayInfo.PlotH">136</constant>
+    <!-- The player's technical details: 7 lines. -->
+    <constant name="Kozie.Process.Top">56</constant>
+    <constant name="Kozie.Process.W">920</constant>
+    <constant name="Kozie.Process.H">396</constant>
+    <constant name="Kozie.Process.InnerW">832</constant>
+    <constant name="Kozie.Process.InnerH">308</constant>
+    <constant name="Kozie.Process.LineH">44</constant>
+    <constant name="Kozie.Process.NameW">240</constant>
+    <constant name="Kozie.Process.ValueLeft">256</constant>
+    <constant name="Kozie.Process.ValueW">576</constant>
+    <!-- end 2.1 E -->
+    <!-- 2.2 H: title page, season page, player, pop-up motion, Who's watching -->
+    <!-- Pop-ups: centred ones grow from 96% (shrink to 98% as they go); sheets rise 48 px and
+         sink 24 px as they close. -->
+    <constant name="Kozie.Motion.ModalFrom">96</constant>
+    <constant name="Kozie.Motion.ModalTo">98</constant>
+    <constant name="Kozie.Motion.SheetRise">48</constant>
+    <constant name="Kozie.Motion.SheetSink">24</constant>
+    <!-- The title page arrives: the picture settles from 106%, then title and buttons rise 24 px,
+         then the rows; a focused button grows a little. -->
+    <constant name="Kozie.Motion.Settle">106</constant>
+    <constant name="Kozie.Motion.Rise">24</constant>
+    <constant name="Kozie.Motion.ButtonLift">104</constant>
+    <!-- The player: the bottom rises 32 px, the header drops 24 px, closing sinks 16 px; the
+         paused words rise 16 px. -->
+    <constant name="Kozie.Motion.OsdRise">32</constant>
+    <constant name="Kozie.Motion.OsdSink">16</constant>
+    <constant name="Kozie.Motion.HeaderDrop">-24</constant>
+    <constant name="Kozie.Motion.TextRise">16</constant>
+    <!-- Title page rows: Home's row geometry (Rows.Page*), 40 px lower, so a focused row's title
+         always sits at 640, a clear 64 px under the buttons; three lines of story. -->
+    <constant name="Kozie.Info.RowsTop">476</constant>
+    <constant name="Kozie.Info.PlotH">112</constant>
+    <constant name="Kozie.Card.Person.PageListH">424</constant>
+    <!-- Season page: an episode out of focus shows its name alone, level with its still's middle. -->
+    <constant name="Kozie.Season.QuietTop">100</constant>
+    <!-- Paused: scope bars (1080 - 1920/2.39 = 277, split top and bottom), sliding in from off
+         screen; the words rise a beat after the dim (ReadDelay + Quick). -->
+    <constant name="Kozie.Paused.BarH">138</constant>
+    <constant name="Kozie.Paused.BarOff">-138</constant>
+    <constant name="Kozie.Paused.LowBarTop">942</constant>
+    <constant name="Kozie.Paused.WordsDelay">3160</constant>
+    <!-- The start card, centred: the kicker, the logo box (720x240), the episode line, the line. -->
+    <constant name="Kozie.Start.KickerTop">256</constant>
+    <constant name="Kozie.Start.LogoLeft">600</constant>
+    <constant name="Kozie.Start.LogoTop">316</constant>
+    <constant name="Kozie.Start.LogoW">720</constant>
+    <constant name="Kozie.Start.LogoH">240</constant>
+    <constant name="Kozie.Start.EpisodeTop">580</constant>
+    <constant name="Kozie.Start.LineH">40</constant>
+    <constant name="Kozie.Start.BarLeft">720</constant>
+    <constant name="Kozie.Start.BarTop">660</constant>
+    <constant name="Kozie.Start.BarW">480</constant>
+    <constant name="Kozie.Start.BarH">2</constant>
+    <!-- end 2.2 H -->
+    <!-- 2.2 F: the cinema pass's shared parts (media from next/tools/make_media.py). -->
+    <!-- A focused card grows to this percentage of its size (zoom, Kozie.Time.Quick). -->
+    <constant name="Kozie.Card.Lift">105</constant>
+    <!-- shadow.png under a focused card: Pad larger than the card on every side, dropped Drop
+         px, tinted Kozie.Glow; its blurred corners must not stretch (Slice). -->
+    <constant name="Kozie.Shadow.Slice">32</constant>
+    <constant name="Kozie.Shadow.Pad">12</constant>
+    <constant name="Kozie.Shadow.Drop">10</constant>
+    <!-- outline.png: an outline button's 2 px rim (radius 10, as panel.png), tinted Kozie.Ghost. -->
+    <constant name="Kozie.Outline.Slice">16</constant>
+    <!-- The player's round buttons (round.png filled for focus, round-outline.png at rest). -->
+    <constant name="Kozie.Round.Size">64</constant>
+    <!-- badge.png: the age rating's outlined box (radius 4); Pad each side of the words. -->
+    <constant name="Kozie.Badge.Slice">8</constant>
+    <constant name="Kozie.Badge.H">34</constant>
+    <constant name="Kozie.Badge.Pad">10</constant>
+    <!-- Kodi reads min/max as plain numbers: never narrower than it is tall (Badge.H). -->
+    <include name="Kozie.Badge.Size">
+        <width min="34">auto</width>
+    </include>
+    <!-- fade-top.png's height over the hero (a letterbox-like top edge), tinted Kozie.TopFall. -->
+    <constant name="Kozie.TopFall.H">220</constant>
+    <!-- Motion switches. Kozie.Motion: anything that moves (off with Reduce motion, Kozie Settings
+         > Look). Kozie.Cinematic: the slow extras on top (the push-in on still pictures), only
+         when "Slow picture motion" is on and Reduce motion is off. -->
+    <expression name="Kozie.Motion">!Skin.HasSetting(Kozie.ReduceMotion)</expression>
+    <expression name="Kozie.Cinematic">!Skin.HasSetting(Kozie.ReduceMotion) + Skin.HasSetting(Kozie.CinematicMotion)</expression>
+    <!-- end 2.2 F -->
+    <!-- 2.2 G: Home, rows, cards, menu (the cinema pass). -->
+    <!-- Home's story is two lines (the title page passes its own three, Kozie.Info.PlotH); a title
+         with no logo is set in Kozie.Marquee across this width, two lines at most. -->
+    <constant name="Kozie.Hero.PlotShortH">80</constant>
+    <constant name="Kozie.Hero.MarqueeW">900</constant>
+    <!-- The details line's parts sit this far apart: "★ 7.6 • 2026", the age badge, the rest. -->
+    <constant name="Kozie.Hero.MetaGap">16</constant>
+    <!-- The logo's dark copy sits this far down and right of it (Kozie.LogoShadow). -->
+    <constant name="Kozie.Hero.LogoShadow">3</constant>
+    <!-- The badge sits centred on the line: (Hero.MetaH - Badge.H) / 2. -->
+    <constant name="Kozie.Hero.BadgeTop">3</constant>
+    <include name="Kozie.Hero.MetaPart">
+        <width max="900">auto</width>
+    </include>
+    <include name="Kozie.Hero.BadgeSize">
+        <width min="34" max="160">auto</width>
+        <textoffsetx>10</textoffsetx>
+    </include>
+    <!-- The soft shadow under a focused card: Shadow.Pad bigger than the card on every side and
+         dropped Shadow.Drop (Kozie.Card draws it at Card.ShadowLeft, Card.ShadowTop). -->
+    <constant name="Kozie.Card.ShadowLeft">-12</constant>
+    <constant name="Kozie.Card.ShadowTop">-2</constant>
+    <constant name="Kozie.Card.Poster.ShadowW">216</constant>
+    <constant name="Kozie.Card.Poster.ShadowH">312</constant>
+    <constant name="Kozie.Card.Wide.ShadowW">408</constant>
+    <constant name="Kozie.Card.Wide.ShadowH">240</constant>
+    <constant name="Kozie.Card.Tile.ShadowW">312</constant>
+    <constant name="Kozie.Card.Tile.ShadowH">184</constant>
+    <constant name="Kozie.Card.Square.ShadowW">240</constant>
+    <constant name="Kozie.Card.Square.ShadowH">240</constant>
+    <constant name="Kozie.Card.Person.ShadowW">216</constant>
+    <constant name="Kozie.Card.Person.ShadowH">312</constant>
+    <!-- The menu's words slide in from this far left as it opens. -->
+    <constant name="Kozie.Motion.MenuIn">-24</constant>
+    <!-- Slow picture motion (Kozie.Cinematic): Home's picture pushes in to this percentage after
+         Kozie.Motion.IdleSecs untouched. -->
+    <constant name="Kozie.Motion.Drift">105</constant>
+    <!-- The title card while the rows first load: the K mark in the middle of the screen, the
+         words under it. -->
+    <constant name="Kozie.Loading.MarkSize">120</constant>
+    <constant name="Kozie.Loading.MarkLeft">900</constant>
+    <constant name="Kozie.Loading.MarkTop">420</constant>
+    <constant name="Kozie.Loading.WordsTop">572</constant>
+    <constant name="Kozie.Loading.WordsLeft">620</constant>
+    <constant name="Kozie.Loading.WordsW">680</constant>
+    <constant name="Kozie.Loading.WordsH">44</constant>
+    <!-- One slow breath of the mark while rows load (fades to 45% and back). -->
+    <constant name="Kozie.Loading.Pulse">1400</constant>
+    <!-- end 2.2 G -->
+    <!-- 2.5 X: pictures, the slideshow, programs and favourites -->
+    <!-- Photo grid: seven square tiles a row (Kozie.Card Square), from the page edge. -->
+    <constant name="Kozie.Photos.W">1680</constant>
+    <constant name="Kozie.Photos.H">880</constant>
+    <!-- Each tile sits CardTop into its cell, so an album's stack has room above it inside the
+         grid (Kodi clips a grid to its edges). Rows step StepV. -->
+    <constant name="Kozie.Photos.CardTop">16</constant>
+    <constant name="Kozie.Photos.StepV">256</constant>
+    <!-- An album: two thin tiles behind its cover, peeking out above it, like a stack of prints. -->
+    <constant name="Kozie.Photos.Stack1Left">12</constant>
+    <constant name="Kozie.Photos.Stack1Top">8</constant>
+    <constant name="Kozie.Photos.Stack1W">192</constant>
+    <constant name="Kozie.Photos.Stack2Left">24</constant>
+    <constant name="Kozie.Photos.Stack2Top">0</constant>
+    <constant name="Kozie.Photos.Stack2W">168</constant>
+    <!-- An album's name, over the foot of its cover (a soft fade behind it). -->
+    <constant name="Kozie.Photos.CaptionLeft">14</constant>
+    <constant name="Kozie.Photos.CaptionTop">162</constant>
+    <constant name="Kozie.Photos.CaptionW">188</constant>
+    <constant name="Kozie.Photos.CaptionH">44</constant>
+    <!-- Apps and favorites: the name under the tile, so it never covers the icon. -->
+    <constant name="Kozie.Apps.StepV">296</constant>
+    <constant name="Kozie.Apps.NameTop">244</constant>
+    <constant name="Kozie.Apps.NameH">40</constant>
+    <!-- Nothing in the folder: one quiet line where the grid would be. -->
+    <constant name="Kozie.Photos.EmptyTop">260</constant>
+    <constant name="Kozie.Photos.EmptyH">48</constant>
+    <!-- The slideshow's bar: a fade up from the foot, the photo's name, its date and size, and
+         where it is in the set on the right. Only while paused. -->
+    <constant name="Kozie.Slideshow.FadeTop">700</constant>
+    <constant name="Kozie.Slideshow.FadeH">380</constant>
+    <constant name="Kozie.Slideshow.Left">96</constant>
+    <constant name="Kozie.Slideshow.W">1728</constant>
+    <constant name="Kozie.Slideshow.NameTop">900</constant>
+    <constant name="Kozie.Slideshow.NameH">52</constant>
+    <constant name="Kozie.Slideshow.MetaTop">956</constant>
+    <constant name="Kozie.Slideshow.MetaH">40</constant>
+    <constant name="Kozie.Slideshow.Rise">24</constant>
+    <!-- Photo info: a glass panel on the right, one fact a row (name on the left, value right). -->
+    <constant name="Kozie.PhotoInfo.Left">1080</constant>
+    <constant name="Kozie.PhotoInfo.Top">80</constant>
+    <constant name="Kozie.PhotoInfo.W">760</constant>
+    <constant name="Kozie.PhotoInfo.H">920</constant>
+    <constant name="Kozie.PhotoInfo.Inset">40</constant>
+    <constant name="Kozie.PhotoInfo.InnerW">680</constant>
+    <constant name="Kozie.PhotoInfo.HeadingTop">32</constant>
+    <constant name="Kozie.PhotoInfo.HeadingH">60</constant>
+    <constant name="Kozie.PhotoInfo.ListTop">112</constant>
+    <constant name="Kozie.PhotoInfo.ListH">784</constant>
+    <constant name="Kozie.PhotoInfo.RowH">56</constant>
+    <constant name="Kozie.PhotoInfo.RuleTop">54</constant>
+    <constant name="Kozie.PhotoInfo.ValueLeft">260</constant>
+    <constant name="Kozie.PhotoInfo.ValueW">420</constant>
+    <constant name="Kozie.PhotoInfo.LabelW">240</constant>
+    <!-- end 2.5 X -->
+    <!-- 2.5 M: music. The library (one panel whose items take the shape of what the folder
+         holds), an album or artist as a page, now playing and its controls. -->
+    <constant name="Kozie.Music.GridW">1680</constant>
+    <!-- Albums: a square cover (Kozie.Card Square), the name and the artist under it. -->
+    <constant name="Kozie.Music.CoverStepV">336</constant>
+    <constant name="Kozie.Music.CoverNameTop">228</constant>
+    <constant name="Kozie.Music.CoverNameH">36</constant>
+    <constant name="Kozie.Music.CoverSubTop">264</constant>
+    <constant name="Kozie.Music.CoverSubH">30</constant>
+    <!-- Artists: round photos, the name and the genre under them. -->
+    <constant name="Kozie.Music.Face">200</constant>
+    <constant name="Kozie.Music.FaceRing">208</constant>
+    <constant name="Kozie.Music.FaceInset">4</constant>
+    <constant name="Kozie.Music.FaceStep">232</constant>
+    <constant name="Kozie.Music.FaceStepV">312</constant>
+    <constant name="Kozie.Music.FaceNameTop">216</constant>
+    <constant name="Kozie.Music.FaceSubTop">252</constant>
+    <constant name="Kozie.Music.FaceLineH">36</constant>
+    <!-- Songs: one row each, the number (or a small cover), two lines of words, the length. -->
+    <constant name="Kozie.Music.RowW">1660</constant>
+    <constant name="Kozie.Music.RowH">72</constant>
+    <constant name="Kozie.Music.RowStep">80</constant>
+    <constant name="Kozie.Music.NumW">64</constant>
+    <constant name="Kozie.Music.Thumb">48</constant>
+    <constant name="Kozie.Music.ThumbInset">12</constant>
+    <constant name="Kozie.Music.TitleLeft">80</constant>
+    <constant name="Kozie.Music.RowTitleTop">6</constant>
+    <constant name="Kozie.Music.RowTitleH">34</constant>
+    <constant name="Kozie.Music.RowSubTop">38</constant>
+    <constant name="Kozie.Music.RowSubH">28</constant>
+    <!-- How far a one-line title moves down to sit in the middle of the row. -->
+    <constant name="Kozie.Music.RowCenter">13</constant>
+    <constant name="Kozie.Music.DurW">120</constant>
+    <constant name="Kozie.Music.RowTextW">1430</constant>
+    <constant name="Kozie.Music.RowDurLeft">1524</constant>
+    <!-- An album's page: the cover on the left with Play and Shuffle under it, the tracks to
+         its right (the list slides AlbumShift along and its rows are TrackW wide). -->
+    <constant name="Kozie.Music.AlbumCover">480</constant>
+    <constant name="Kozie.Music.AlbumShift">560</constant>
+    <constant name="Kozie.Music.AlbumButtonsTop">712</constant>
+    <constant name="Kozie.Music.AlbumButtonW">232</constant>
+    <constant name="Kozie.Music.AlbumButtonsW">480</constant>
+    <constant name="Kozie.Music.TrackW">1100</constant>
+    <constant name="Kozie.Music.TrackTextW">870</constant>
+    <constant name="Kozie.Music.TrackDurLeft">964</constant>
+    <!-- Now playing: the cover on the left, the words and the bar beside it; the controls
+         (MusicOSD) sit in the gap under the bar. -->
+    <constant name="Kozie.Music.NowCover">560</constant>
+    <constant name="Kozie.Music.NowCoverLeft">200</constant>
+    <constant name="Kozie.Music.NowCoverTop">220</constant>
+    <constant name="Kozie.Music.NowShadow">-24</constant>
+    <constant name="Kozie.Music.NowShadowTop">-14</constant>
+    <constant name="Kozie.Music.NowShadowW">608</constant>
+    <constant name="Kozie.Music.NowTextLeft">880</constant>
+    <constant name="Kozie.Music.NowTextW">840</constant>
+    <constant name="Kozie.Music.NowKickerTop">250</constant>
+    <constant name="Kozie.Music.NowKickerH">40</constant>
+    <constant name="Kozie.Music.NowTitleTop">292</constant>
+    <constant name="Kozie.Music.NowTitleH">80</constant>
+    <constant name="Kozie.Music.NowArtistTop">380</constant>
+    <constant name="Kozie.Music.NowAlbumTop">432</constant>
+    <constant name="Kozie.Music.NowLineH">48</constant>
+    <constant name="Kozie.Music.NowBarTop">540</constant>
+    <constant name="Kozie.Music.NowRimTop">538</constant>
+    <constant name="Kozie.Music.NowRimW">844</constant>
+    <constant name="Kozie.Music.NowTimeTop">560</constant>
+    <constant name="Kozie.Music.NowTimeH">36</constant>
+    <constant name="Kozie.Music.NowNextTop">780</constant>
+    <!-- The controls: Shuffle, Previous, Play, Next, Repeat, Stop (Key.H + Item.Gap apart);
+         the on-marks under Shuffle (1st) and Repeat (5th), a "1" by Repeat for one song; the
+         focused control's name under the row; the seek bar over now playing's bar. -->
+    <constant name="Kozie.Music.ButtonsTop">640</constant>
+    <constant name="Kozie.Music.ButtonsW">464</constant>
+    <constant name="Kozie.Music.DotTop">716</constant>
+    <constant name="Kozie.Music.ShuffleDot">26</constant>
+    <constant name="Kozie.Music.RepeatDot">346</constant>
+    <constant name="Kozie.Music.OneLeft">364</constant>
+    <constant name="Kozie.Music.OneTop">632</constant>
+    <constant name="Kozie.Music.OneW">24</constant>
+    <constant name="Kozie.Music.NameTop">728</constant>
+    <constant name="Kozie.Music.NameH">36</constant>
+    <constant name="Kozie.Music.SeekTop">530</constant>
+    <constant name="Kozie.Music.SeekH">28</constant>
+    <!-- The queue and the playlist editor: the title, the buttons at the top right (Shuffle has
+         a red dot while on), the editor's two lists side by side. -->
+    <constant name="Kozie.Music.QueueTitleW">1200</constant>
+    <constant name="Kozie.Music.QueueButtonsLeft">836</constant>
+    <constant name="Kozie.Music.QueueButtonsW">1000</constant>
+    <constant name="Kozie.Music.QueueButtonW">200</constant>
+    <constant name="Kozie.Music.QueueDot">176</constant>
+    <constant name="Kozie.Music.EditorListW">780</constant>
+    <constant name="Kozie.Music.EditorRightLeft">1032</constant>
+    <constant name="Kozie.Music.EditorRightW">800</constant>
+    <constant name="Kozie.Music.EditorTextW">570</constant>
+    <constant name="Kozie.Music.EditorDurLeft">664</constant>
+    <constant name="Kozie.Music.EditorHeadH">48</constant>
+    <constant name="Kozie.Music.EditorListTop">256</constant>
+    <constant name="Kozie.Music.EditorListH">792</constant>
+    <!-- An artist's, album's or song's page: the picture left, the words and buttons beside it,
+         the tracks or albums under them (five rows). -->
+    <constant name="Kozie.Music.InfoTop">140</constant>
+    <constant name="Kozie.Music.InfoArt">400</constant>
+    <constant name="Kozie.Music.InfoTextLeft">652</constant>
+    <constant name="Kozie.Music.InfoTextW">1100</constant>
+    <constant name="Kozie.Music.InfoNameTop">40</constant>
+    <constant name="Kozie.Music.InfoMetaTop">124</constant>
+    <constant name="Kozie.Music.InfoPlotTop">180</constant>
+    <constant name="Kozie.Music.InfoPlotH">180</constant>
+    <constant name="Kozie.Music.InfoButtonsTop">520</constant>
+    <constant name="Kozie.Music.InfoListTop">616</constant>
+    <constant name="Kozie.Music.InfoRowsTop">48</constant>
+    <constant name="Kozie.Music.InfoRowsH">400</constant>
+    <constant name="Kozie.Music.InfoRowInset">24</constant>
+    <constant name="Kozie.Music.InfoNoPlotUp">-200</constant>
+    <!-- end 2.5 M -->
+    <!-- 2.5 P: Live TV (Includes_PVR.xml, MyPVR*.xml, DialogPVR*.xml, the live player). -->
+    <!-- The pages' header: title (Grid.TitleTop), the tabs under it, content below. -->
+    <constant name="Kozie.Live.TabsTop">150</constant>
+    <constant name="Kozie.Live.TabsW">1240</constant>
+    <constant name="Kozie.Live.ContentTop">246</constant>
+    <!-- Channels: a list of rows on the left, the focused channel's now and next on the right. -->
+    <constant name="Kozie.Live.ListW">1040</constant>
+    <constant name="Kozie.Live.ListH">732</constant>
+    <constant name="Kozie.Live.RowH">112</constant>
+    <constant name="Kozie.Live.RowStep">124</constant>
+    <constant name="Kozie.Live.LogoLeft">12</constant>
+    <constant name="Kozie.Live.LogoTop">11</constant>
+    <constant name="Kozie.Live.LogoW">160</constant>
+    <constant name="Kozie.Live.LogoH">90</constant>
+    <constant name="Kozie.Live.LogoInset">12</constant>
+    <constant name="Kozie.Live.LogoInW">136</constant>
+    <constant name="Kozie.Live.LogoInH">66</constant>
+    <constant name="Kozie.Live.LogoBarTop">95</constant>
+    <constant name="Kozie.Live.BarH">6</constant>
+    <constant name="Kozie.Live.TextLeft">196</constant>
+    <constant name="Kozie.Live.TextW">560</constant>
+    <constant name="Kozie.Live.NameTop">8</constant>
+    <constant name="Kozie.Live.NameH">42</constant>
+    <constant name="Kozie.Live.NowTop">48</constant>
+    <constant name="Kozie.Live.NowH">34</constant>
+    <constant name="Kozie.Live.NextTop">80</constant>
+    <constant name="Kozie.Live.NextH">28</constant>
+    <constant name="Kozie.Live.TimeLeft">772</constant>
+    <constant name="Kozie.Live.TimeW">244</constant>
+    <constant name="Kozie.Live.NumberW">64</constant>
+    <!-- The aside: the focused channel's show, as big as a title page's words. -->
+    <constant name="Kozie.Live.AsideLeft">1260</constant>
+    <constant name="Kozie.Live.AsideW">576</constant>
+    <constant name="Kozie.Live.AsideLogoW">240</constant>
+    <constant name="Kozie.Live.AsideLogoH">135</constant>
+    <constant name="Kozie.Live.AsideLogoInset">20</constant>
+    <constant name="Kozie.Live.AsideLogoInW">200</constant>
+    <constant name="Kozie.Live.AsideLogoInH">95</constant>
+    <constant name="Kozie.Live.KickerTop">163</constant>
+    <constant name="Kozie.Live.AsideColumnH">400</constant>
+    <constant name="Kozie.Live.AsideGap">8</constant>
+    <constant name="Kozie.Live.AsideBarRowH">28</constant>
+    <constant name="Kozie.Live.AsideBarPad">8</constant>
+    <constant name="Kozie.Live.KickerH">36</constant>
+    <constant name="Kozie.Live.ShowH">104</constant>
+    <constant name="Kozie.Live.MetaH">36</constant>
+    <constant name="Kozie.Live.PlotH">172</constant>
+    <constant name="Kozie.Live.NextKickerTop">577</constant>
+    <constant name="Kozie.Live.NextShowTop">613</constant>
+    <constant name="Kozie.Live.NextShowH">42</constant>
+    <constant name="Kozie.Live.NextTimeTop">655</constant>
+    <constant name="Kozie.Live.NextTimeH">32</constant>
+    <!-- Guide: the focused show above, the grid below (a ruler, then seven channels). -->
+    <constant name="Kozie.Guide.InfoTop">240</constant>
+    <constant name="Kozie.Guide.LogoW">200</constant>
+    <constant name="Kozie.Guide.LogoH">112</constant>
+    <constant name="Kozie.Guide.LogoInset">16</constant>
+    <constant name="Kozie.Guide.LogoInW">168</constant>
+    <constant name="Kozie.Guide.LogoInH">80</constant>
+    <constant name="Kozie.Guide.InfoLeft">232</constant>
+    <constant name="Kozie.Guide.InfoW">1240</constant>
+    <constant name="Kozie.Guide.ShowH">52</constant>
+    <constant name="Kozie.Guide.MetaTop">54</constant>
+    <constant name="Kozie.Guide.MetaH">36</constant>
+    <constant name="Kozie.Guide.PlotTop">94</constant>
+    <constant name="Kozie.Guide.PlotH">84</constant>
+    <constant name="Kozie.Guide.Top">430</constant>
+    <constant name="Kozie.Guide.H">622</constant>
+    <constant name="Kozie.Guide.W">1700</constant>
+    <!-- The Guide's width in five-minute blocks (30: two and a half hours) and a time label
+         every 6 blocks (half an hour). Kodi reads these two as plain numbers, not constants:
+         a constant here reads as 0 and Kodi crashes dividing by it. -->
+    <include name="Kozie.Guide.Blocks">
+        <timeblocks>30</timeblocks>
+        <rulerunit>6</rulerunit>
+    </include>
+    <constant name="Kozie.Guide.RulerH">48</constant>
+    <constant name="Kozie.Guide.RulerW">280</constant>
+    <constant name="Kozie.Guide.ChannelW">300</constant>
+    <constant name="Kozie.Guide.RowH">82</constant>
+    <constant name="Kozie.Guide.CellTop">4</constant>
+    <constant name="Kozie.Guide.CellH">74</constant>
+    <constant name="Kozie.Guide.CellW">40</constant>
+    <constant name="Kozie.Guide.CellInset">16</constant>
+    <constant name="Kozie.Guide.ChLogoW">112</constant>
+    <constant name="Kozie.Guide.ChLogoH">63</constant>
+    <constant name="Kozie.Guide.ChLogoTop">10</constant>
+    <constant name="Kozie.Guide.ChLogoInset">10</constant>
+    <constant name="Kozie.Guide.ChLogoInW">92</constant>
+    <constant name="Kozie.Guide.ChLogoInH">43</constant>
+    <constant name="Kozie.Guide.ChTextLeft">128</constant>
+    <constant name="Kozie.Guide.ChTextW">156</constant>
+    <constant name="Kozie.Guide.TickW">2</constant>
+    <constant name="Kozie.Guide.TickH">16</constant>
+    <constant name="Kozie.Guide.TickTop">32</constant>
+    <constant name="Kozie.Guide.NowSlice">3</constant>
+    <!-- Show info pop-up (DialogPVRInfo.xml). -->
+    <constant name="Kozie.LiveInfo.W">1200</constant>
+    <constant name="Kozie.LiveInfo.H">700</constant>
+    <constant name="Kozie.LiveInfo.Left">360</constant>
+    <constant name="Kozie.LiveInfo.Top">190</constant>
+    <constant name="Kozie.LiveInfo.Inset">48</constant>
+    <constant name="Kozie.LiveInfo.InnerW">1104</constant>
+    <constant name="Kozie.LiveInfo.LogoTop">48</constant>
+    <constant name="Kozie.LiveInfo.TextLeft">228</constant>
+    <constant name="Kozie.LiveInfo.TextW">924</constant>
+    <constant name="Kozie.LiveInfo.ChannelTop">48</constant>
+    <constant name="Kozie.LiveInfo.ChannelH">36</constant>
+    <constant name="Kozie.LiveInfo.ShowTop">84</constant>
+    <constant name="Kozie.LiveInfo.ShowH">56</constant>
+    <constant name="Kozie.LiveInfo.EpisodeTop">140</constant>
+    <constant name="Kozie.LiveInfo.EpisodeH">36</constant>
+    <constant name="Kozie.LiveInfo.MetaTop">204</constant>
+    <constant name="Kozie.LiveInfo.MetaH">36</constant>
+    <constant name="Kozie.LiveInfo.BarTop">250</constant>
+    <constant name="Kozie.LiveInfo.PlotTop">276</constant>
+    <constant name="Kozie.LiveInfo.PlotH">258</constant>
+    <constant name="Kozie.LiveInfo.ButtonsTop">588</constant>
+    <!-- The channel list and a channel's guide from the player (left-hand glass panels). -->
+    <constant name="Kozie.LiveOsd.Left">48</constant>
+    <constant name="Kozie.LiveOsd.Top">48</constant>
+    <constant name="Kozie.LiveOsd.W">680</constant>
+    <constant name="Kozie.LiveOsd.H">984</constant>
+    <constant name="Kozie.LiveOsd.Inset">24</constant>
+    <constant name="Kozie.LiveOsd.InnerW">632</constant>
+    <constant name="Kozie.LiveOsd.HeadTop">28</constant>
+    <constant name="Kozie.LiveOsd.HeadH">56</constant>
+    <constant name="Kozie.LiveOsd.ListTop">100</constant>
+    <constant name="Kozie.LiveOsd.ListH">860</constant>
+    <constant name="Kozie.LiveOsd.RowH">96</constant>
+    <constant name="Kozie.LiveOsd.RowStep">108</constant>
+    <constant name="Kozie.LiveOsd.NumW">60</constant>
+    <constant name="Kozie.LiveOsd.LogoLeft">64</constant>
+    <constant name="Kozie.LiveOsd.LogoTop">12</constant>
+    <constant name="Kozie.LiveOsd.LogoW">128</constant>
+    <constant name="Kozie.LiveOsd.LogoH">72</constant>
+    <constant name="Kozie.LiveOsd.LogoInset">10</constant>
+    <constant name="Kozie.LiveOsd.LogoInW">108</constant>
+    <constant name="Kozie.LiveOsd.LogoInH">52</constant>
+    <constant name="Kozie.LiveOsd.TextLeft">208</constant>
+    <constant name="Kozie.LiveOsd.TextW">400</constant>
+    <constant name="Kozie.LiveOsd.NameTop">10</constant>
+    <constant name="Kozie.LiveOsd.NameH">40</constant>
+    <constant name="Kozie.LiveOsd.NowTop">48</constant>
+    <constant name="Kozie.LiveOsd.NowH">32</constant>
+    <constant name="Kozie.LiveOsd.BarTop">82</constant>
+    <constant name="Kozie.LiveOsd.BarW">400</constant>
+    <constant name="Kozie.LiveOsd.MarkW">6</constant>
+    <constant name="Kozie.LiveOsd.TimeW">150</constant>
+    <constant name="Kozie.LiveOsd.ShowLeft">170</constant>
+    <constant name="Kozie.LiveOsd.ShowW">440</constant>
+    <constant name="Kozie.LiveOsd.RowLeft">72</constant>
+    <constant name="Kozie.LiveOsd.ListAbs">148</constant>
+    <constant name="Kozie.LiveOsd.SubTop">56</constant>
+    <!-- The channel banner over a live picture (DialogSeekBar.xml): logo, number and name, the
+         show and its progress, what's next. -->
+    <constant name="Kozie.Banner.Left">96</constant>
+    <constant name="Kozie.Banner.Top">812</constant>
+    <constant name="Kozie.Banner.W">1728</constant>
+    <constant name="Kozie.Banner.H">208</constant>
+    <constant name="Kozie.Banner.Inset">28</constant>
+    <constant name="Kozie.Banner.LogoW">272</constant>
+    <constant name="Kozie.Banner.LogoH">152</constant>
+    <constant name="Kozie.Banner.LogoInset">20</constant>
+    <constant name="Kozie.Banner.LogoInW">232</constant>
+    <constant name="Kozie.Banner.LogoInH">112</constant>
+    <constant name="Kozie.Banner.TextLeft">332</constant>
+    <constant name="Kozie.Banner.TextW">1360</constant>
+    <constant name="Kozie.Banner.ChTop">28</constant>
+    <constant name="Kozie.Banner.ChH">40</constant>
+    <constant name="Kozie.Banner.ShowTop">68</constant>
+    <constant name="Kozie.Banner.ShowH">52</constant>
+    <constant name="Kozie.Banner.BarTop">132</constant>
+    <constant name="Kozie.Banner.BarW">820</constant>
+    <constant name="Kozie.Banner.TimeLeft">840</constant>
+    <constant name="Kozie.Banner.TimeW">520</constant>
+    <constant name="Kozie.Banner.TimeTop">117</constant>
+    <constant name="Kozie.Banner.NextTop">148</constant>
+    <constant name="Kozie.Banner.NextH">36</constant>
+    <constant name="Kozie.Banner.InputW">320</constant>
+    <constant name="Kozie.Banner.InputH">160</constant>
+    <constant name="Kozie.Banner.InputLeft">1380</constant>
+    <constant name="Kozie.Banner.InputTop">96</constant>
+    <!-- Recordings, the schedule and search: plain rows with a picture. -->
+    <constant name="Kozie.LiveList.RowH">112</constant>
+    <constant name="Kozie.LiveList.RowStep">124</constant>
+    <constant name="Kozie.LiveList.W">1664</constant>
+    <constant name="Kozie.LiveList.TextW">1200</constant>
+    <constant name="Kozie.LiveList.SideW">200</constant>
+    <constant name="Kozie.LiveList.SideLeft">1440</constant>
+    <!-- A show's title in the Live TV aside: one line (Kodi gave an auto height its maximum,
+         leaving a gap under short titles). -->
+    <include name="Kozie.Live.ShowHeight">
+        <height>52</height>
+    </include>
+    <!-- Guide search (centered pop-up). -->
+    <constant name="Kozie.LiveForm.Top">300</constant>
+    <constant name="Kozie.LiveForm.H">460</constant>
+    <constant name="Kozie.LiveForm.FieldTop">124</constant>
+    <constant name="Kozie.LiveForm.SwitchTop">220</constant>
+    <constant name="Kozie.LiveForm.ButtonsTop">340</constant>
+    <constant name="Kozie.LiveForm.SwitchLeft">760</constant>
+    <!-- A channel's card in a Home row (Kozie.Card, wide cards). -->
+    <constant name="Kozie.Card.Live.LogoLeft">72</constant>
+    <constant name="Kozie.Card.Live.LogoTop">24</constant>
+    <constant name="Kozie.Card.Live.LogoW">240</constant>
+    <constant name="Kozie.Card.Live.LogoH">120</constant>
+    <constant name="Kozie.Card.Live.ShowTop">154</constant>
+    <constant name="Kozie.Card.Live.ShowW">352</constant>
+    <constant name="Kozie.Card.Live.ShowH">40</constant>
+    <constant name="Kozie.Card.Live.BarTop">210</constant>
+    <!-- The channel and group managers (one big panel) and the radio text pop-up. -->
+    <constant name="Kozie.LiveMgr.Left">120</constant>
+    <constant name="Kozie.LiveMgr.Top">108</constant>
+    <constant name="Kozie.LiveMgr.W">1680</constant>
+    <constant name="Kozie.LiveMgr.H">864</constant>
+    <constant name="Kozie.LiveMgr.Inset">48</constant>
+    <constant name="Kozie.LiveMgr.InnerW">1584</constant>
+    <constant name="Kozie.LiveMgr.HeadTop">32</constant>
+    <constant name="Kozie.LiveMgr.HeadH">56</constant>
+    <constant name="Kozie.LiveMgr.ColHeadTop">112</constant>
+    <constant name="Kozie.LiveMgr.ColHeadH">40</constant>
+    <constant name="Kozie.LiveMgr.ListTop">160</constant>
+    <constant name="Kozie.LiveMgr.ListH">560</constant>
+    <constant name="Kozie.LiveMgr.RowH">70</constant>
+    <constant name="Kozie.LiveMgr.TextInset">24</constant>
+    <constant name="Kozie.LiveMgr.ColW">480</constant>
+    <constant name="Kozie.LiveMgr.ColTextW">432</constant>
+    <constant name="Kozie.LiveMgr.Col2Left">600</constant>
+    <constant name="Kozie.LiveMgr.Col3Left">1152</constant>
+    <constant name="Kozie.LiveMgr.ButtonsTop">760</constant>
+    <constant name="Kozie.LiveMgr.ChanW">720</constant>
+    <constant name="Kozie.LiveMgr.ChanTextW">520</constant>
+    <constant name="Kozie.LiveMgr.ChanNoteLeft">544</constant>
+    <constant name="Kozie.LiveMgr.ChanNoteW">152</constant>
+    <constant name="Kozie.LiveMgr.FormLeft">840</constant>
+    <constant name="Kozie.LiveMgr.FormW">792</constant>
+    <constant name="Kozie.LiveMgr.Row1">160</constant>
+    <constant name="Kozie.LiveMgr.Row2">252</constant>
+    <constant name="Kozie.LiveMgr.Row3">344</constant>
+    <constant name="Kozie.LiveMgr.Row4">436</constant>
+    <constant name="Kozie.LiveMgr.Row5">528</constant>
+    <constant name="Kozie.LiveMgr.Row6">620</constant>
+    <constant name="Kozie.LiveMgr.SwitchLeft">660</constant>
+    <constant name="Kozie.LiveMgr.LogoLeft">680</constant>
+    <constant name="Kozie.LiveMgr.LogoSize">64</constant>
+    <constant name="Kozie.LiveMgr.LogoInset">8</constant>
+    <constant name="Kozie.LiveRds.Top">200</constant>
+    <constant name="Kozie.LiveRds.H">680</constant>
+    <constant name="Kozie.LiveRds.SpinTop">116</constant>
+    <constant name="Kozie.LiveRds.TextTop">212</constant>
+    <constant name="Kozie.LiveRds.TextH">340</constant>
+    <constant name="Kozie.LiveRds.ButtonTop">580</constant>
+    <!-- end 2.5 P -->
+</includes>

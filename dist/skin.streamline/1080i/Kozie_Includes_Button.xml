@@ -1,0 +1,840 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Kozie.Key: the one button shape, used as a list layout (keys, the Search page's actions,
+        later every list of buttons). A rounded rectangle with the cards' corners: a solid dark tile at rest, solid white with
+        dark text under focus (Jimmy dropped the glass look, 4 Dec). Red is never a focus colour.
+          w, h     size tokens
+          focused  condition for the focus look (a list's focusedlayout passes "this list has focus")
+    -->
+    <include name="Kozie.Key">
+        <param name="w">Kozie.Key.W</param>
+        <param name="h">Kozie.Key.H</param>
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+    <!--
+        Kozie.Button.Look: the same shape for a real button control (dialogs, the keyboard).
+        Goes inside a <control type="button">, "radiobutton" or "edit"; the control sets its size.
+    -->
+    <include name="Kozie.Button.Look">
+        <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texturenofocus>
+        <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texturefocus>
+        <font>Kozie.Button</font>
+        <textcolor>Kozie.Text</textcolor>
+        <focusedcolor>Kozie.Ground</focusedcolor>
+        <!-- A button Kodi switched off reads faint; Kodi's own dialogs hide them where they can. -->
+        <disabledcolor>Kozie.TextFaint</disabledcolor>
+        <!-- Kodi pulses a focused button's texture by default; Kozie's focus stays still. -->
+        <pulseonselect>false</pulseonselect>
+        <align>center</align>
+        <aligny>center</aligny>
+    </include>
+    <!--
+        2.2: Kozie.Button.Outline: a secondary action on the cinema screens (Trailer, My List,
+        Start over, Manage profiles). Clear at rest with a thin rim (outline.png in Kozie.Ghost) so
+        the picture shows through and only the main action is a solid button; solid white with
+        dark words under focus, like every button. Goes inside a <control type="button">.
+    -->
+    <include name="Kozie.Button.Outline">
+        <texturenofocus border="Kozie.Outline.Slice" colordiffuse="Kozie.Ghost">kozie/outline.png</texturenofocus>
+        <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texturefocus>
+        <font>Kozie.Button</font>
+        <textcolor>Kozie.Text</textcolor>
+        <focusedcolor>Kozie.Ground</focusedcolor>
+        <disabledcolor>Kozie.TextFaint</disabledcolor>
+        <pulseonselect>false</pulseonselect>
+        <align>center</align>
+        <aligny>center</aligny>
+    </include>
+    <!--
+        2.2: Kozie.Button.Round: the player's round buttons (Kozie.Round.Size square). A thin ring
+        at rest, a solid white disc with a dark symbol under focus. The control's label is the
+        symbol (an icon font character).
+    -->
+    <include name="Kozie.Button.Round">
+        <width>Kozie.Round.Size</width>
+        <height>Kozie.Round.Size</height>
+        <texturenofocus colordiffuse="Kozie.Ghost">kozie/round-outline.png</texturenofocus>
+        <texturefocus colordiffuse="Kozie.Text">kozie/round.png</texturefocus>
+        <font>Kozie.Icon</font>
+        <textcolor>Kozie.Text</textcolor>
+        <focusedcolor>Kozie.Ground</focusedcolor>
+        <disabledcolor>Kozie.TextFaint</disabledcolor>
+        <pulseonselect>false</pulseonselect>
+        <align>center</align>
+        <aligny>center</aligny>
+    </include>
+    <!--
+        2.2: Kozie.Badge: a short word in a thin outlined box, as wide as the word (the age rating
+        in the details line: "PG-13", "TV-MA"). A switched-off button, so it sizes itself to its
+        words and can never take focus. Put it in a horizontal grouplist; hide it when empty.
+          label    the words
+          visible  when it shows (pass the label's own !String.IsEmpty(...) condition)
+    -->
+    <include name="Kozie.Badge">
+        <param name="label"/>
+        <param name="visible">true</param>
+        <definition>
+            <control type="button">
+                <include>Kozie.Badge.Size</include>
+                <height>Kozie.Badge.H</height>
+                <enable>false</enable>
+                <label>$PARAM[label]</label>
+                <texturenofocus border="Kozie.Badge.Slice" colordiffuse="Kozie.Ghost">kozie/badge.png</texturenofocus>
+                <texturefocus border="Kozie.Badge.Slice" colordiffuse="Kozie.Ghost">kozie/badge.png</texturefocus>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <disabledcolor>Kozie.TextDim</disabledcolor>
+                <textoffsetx>Kozie.Badge.Pad</textoffsetx>
+                <align>center</align>
+                <aligny>center</aligny>
+                <visible>$PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Row.Look: a button that is one row of a menu (the options menu, the power menu). No
+        tile at rest, just its words, dimmed; solid white with dark words under focus, like every
+        row in a list (Kozie.Item). Goes inside a <control type="button">; the control sets its size.
+    -->
+    <include name="Kozie.Row.Look">
+        <texturenofocus/>
+        <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texturefocus>
+        <font>Kozie.Body</font>
+        <textcolor>Kozie.TextDim</textcolor>
+        <focusedcolor>Kozie.Ground</focusedcolor>
+        <disabledcolor>Kozie.TextFaint</disabledcolor>
+        <pulseonselect>false</pulseonselect>
+        <align>left</align>
+        <aligny>center</aligny>
+        <textoffsetx>Kozie.Item.TextLeft</textoffsetx>
+    </include>
+
+    <!--
+        Kozie.Button.Toggle: a key that stays on (Shift, Caps, Symbols). Kodi marks it selected;
+        a small red dot in the top-right corner says so. Red as an accent, never as focus.
+          dot  where the dot sits, from the key's left edge (a token: key width less 20)
+    -->
+    <include name="Kozie.Button.Toggle">
+        <param name="dot"/>
+        <definition>
+            <include>Kozie.Button.Look</include>
+            <radioposx>$PARAM[dot]</radioposx>
+            <radioposy>Kozie.Dot.Inset</radioposy>
+            <radiowidth>Kozie.Dot</radiowidth>
+            <radioheight>Kozie.Dot</radioheight>
+            <textureradioonfocus colordiffuse="Kozie.Red">kozie/dot.png</textureradioonfocus>
+            <textureradioonnofocus colordiffuse="Kozie.Red">kozie/dot.png</textureradioonnofocus>
+            <textureradioofffocus/>
+            <textureradiooffnofocus/>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Keyboard.Key: one letter key. Kodi labels it from the active layout and hides it
+        when the row is shorter, so up/down point at the same column in the next row and Kodi
+        walks past any hidden key in the same direction.
+          id, up, down  control ids
+    -->
+    <include name="Kozie.Keyboard.Key">
+        <definition>
+            <control type="button" id="$PARAM[id]">
+                <width>Kozie.Keyboard.KeyW</width>
+                <height>Kozie.Keyboard.KeyH</height>
+                <onup>$PARAM[up]</onup>
+                <ondown>$PARAM[down]</ondown>
+                <include>Kozie.Button.Look</include>
+            </control>
+        </definition>
+    </include>
+    <!--
+        Kozie.Panel: the floating panel every pop-up sits on. Smoked glass (Kozie.Glass over
+        glass-sheet.png: a soft sheen and a lit rim), 24 px corners and a thin edge.
+          w, h  size tokens (a yes/no dialog's by default)
+    -->
+    <include name="Kozie.Panel">
+        <param name="w">Kozie.Dialog.W</param>
+        <param name="h">Kozie.Dialog.H</param>
+        <param name="show">true</param>
+        <definition>
+            <control type="image">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Glass">kozie/glass-sheet.png</texture>
+                <visible>$PARAM[show]</visible>
+            </control>
+            <control type="image">
+                <width>$PARAM[w]</width>
+                <height>$PARAM[h]</height>
+                <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.Edge">kozie/sheet-edge.png</texture>
+                <visible>$PARAM[show]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Pop-ups fit what is in them (2.1): no panel is taller than its rows. Kodi can't size a
+        picture to a list, so each pop-up has one panel per row count (1 to 7, then the full size
+        that scrolls), and only the one that fits shows. The panel then moves down by half what it
+        saved, so it stays in the middle of the screen, and the buttons move up to sit right under
+        the last row. Sizes: Tokens.xml, Kozie.Fit.*.
+          Kozie.Fit.Select.*   pick-from-a-list: plain rows (list 3) or detailed rows (list 6)
+          Kozie.Fit.Menu.*     a menu with no buttons; c1..c7 say "it has exactly n rows" (c7: 7 or
+                               more); panel the width token's group (Sheet, Tracks); kind M centres it, T (the
+                               player's track lists) keeps its foot above the progress bar
+          Kozie.Fit.List.*     the same, counted from a list: items = Container(id).NumItems
+    -->
+    <!-- The yes/no, OK and progress pop-up grows with what it says (DialogConfirm.xml): Rise moves
+         its top up, Fall moves its foot down, half of each shown part's height each way. -->
+    <include name="Kozie.Confirm.Rise">
+        <animation effect="slide" end="0,Kozie.Confirm.HeadingUp" time="0" condition="!String.IsEmpty(Control.GetLabel(1))">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.ProgressUp" time="0" condition="Control.IsVisible(20)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.ButtonsUp" time="0" condition="Control.IsVisible(10) | Control.IsVisible(11) | Control.IsVisible(12)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def1Up" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsLess(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def2Up" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def3Up" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,3)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def4Up" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,4)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def5Up" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def6Up" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,6)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def7Up" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsGreater(Container(9091).NumPages,6)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big1Up" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsLess(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big2Up" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big3Up" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,3)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big4Up" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,4)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big5Up" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big6Up" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsGreater(Container(9091).NumPages,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All1Up" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsLess(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All2Up" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All3Up" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,3)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All4Up" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,4)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All5Up" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All6Up" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,6)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All7Up" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsGreater(Container(9091).NumPages,6)">Conditional</animation>
+    </include>
+    <include name="Kozie.Confirm.Fall">
+        <animation effect="slide" end="0,Kozie.Confirm.HeadingDown" time="0" condition="!String.IsEmpty(Control.GetLabel(1))">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.ProgressDown" time="0" condition="Control.IsVisible(20)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.ButtonsDown" time="0" condition="Control.IsVisible(10) | Control.IsVisible(11) | Control.IsVisible(12)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def1Down" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsLess(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def2Down" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def3Down" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,3)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def4Down" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,4)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def5Down" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def6Down" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,6)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Def7Down" time="0" condition="String.IsEqual(Skin.Font,Default) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsGreater(Container(9091).NumPages,6)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big1Down" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsLess(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big2Down" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big3Down" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,3)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big4Down" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,4)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big5Down" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.Big6Down" time="0" condition="String.IsEqual(Skin.Font,Large) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsGreater(Container(9091).NumPages,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All1Down" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsLess(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All2Down" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All3Down" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,3)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All4Down" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,4)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All5Down" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All6Down" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsEqual(Container(9091).NumPages,6)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Confirm.All7Down" time="0" condition="String.IsEqual(Skin.Font,All languages) + !String.IsEmpty(Control.GetLabel(9)) + Integer.IsGreater(Container(9091).NumPages,6)">Conditional</animation>
+    </include>
+    <!-- The pop-up's text as she reads it: Kodi's own box (9) is out of sight, and this copy,
+         one per font set so its tallest size is whole lines, shows what it says. -->
+    <include name="Kozie.Confirm.Text">
+        <param name="font"/>
+        <param name="set"/>
+        <definition>
+            <control type="textbox">
+                <width>Kozie.Dialog.InnerW</width>
+                <include>Kozie.Dialog.TextHeight.$PARAM[set]</include>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[Control.GetLabel(9)]</label>
+                <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">true</autoscroll>
+                <visible>!String.IsEmpty(Control.GetLabel(9)) + String.IsEqual(Skin.Font,$PARAM[font])</visible>
+            </control>
+        </definition>
+    </include>
+    <!-- The number pad's entry has parts to step between (a time, a date, an address). -->
+    <expression name="Kozie.Numeric.HasParts">String.Contains(Control.GetLabel(4),:) | String.Contains(Control.GetLabel(4),/) | String.Contains(Control.GetLabel(4),.)</expression>
+    <!-- The list is longer than its panel shows (it scrolls): only then is the item count worth a word. -->
+    <expression name="Kozie.Select.Scrolls">!String.IsEmpty(Control.GetLabel(2)) + [[Control.IsVisible(3) + Integer.IsGreater(Container(3).NumItems,7)] | [Control.IsVisible(6) + Integer.IsGreater(Container(6).NumItems,6)]]</expression>
+    <include name="Kozie.Fit.Select.Panels">
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.P1H"/>
+            <param name="show" value="Control.IsVisible(3) + Integer.IsLess(Container(3).NumItems,2)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.P2H"/>
+            <param name="show" value="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,2)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.P3H"/>
+            <param name="show" value="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,3)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.P4H"/>
+            <param name="show" value="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,4)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.P5H"/>
+            <param name="show" value="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.P6H"/>
+            <param name="show" value="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,6)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.P7H"/>
+            <param name="show" value="Control.IsVisible(3) + Integer.IsGreater(Container(3).NumItems,6)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.D1H"/>
+            <param name="show" value="Control.IsVisible(6) + Integer.IsLess(Container(6).NumItems,2)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.D2H"/>
+            <param name="show" value="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,2)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.D3H"/>
+            <param name="show" value="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,3)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.D4H"/>
+            <param name="show" value="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.D5H"/>
+            <param name="show" value="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)"/>
+        </include>
+        <include content="Kozie.Panel">
+            <param name="w" value="Kozie.Sheet.W"/>
+            <param name="h" value="Kozie.Fit.D6H"/>
+            <param name="show" value="Control.IsVisible(6) + Integer.IsGreater(Container(6).NumItems,5)"/>
+        </include>
+    </include>
+    <include name="Kozie.Fit.Select.Centre">
+        <animation effect="slide" end="0,Kozie.Fit.P1Down" time="0" condition="Control.IsVisible(3) + Integer.IsLess(Container(3).NumItems,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P2Down" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P3Down" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,3)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P4Down" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,4)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P5Down" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P6Down" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,6)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P7Down" time="0" condition="Control.IsVisible(3) + Integer.IsGreater(Container(3).NumItems,6)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D1Down" time="0" condition="Control.IsVisible(6) + Integer.IsLess(Container(6).NumItems,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D2Down" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D3Down" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,3)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D4Down" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D5Down" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D6Down" time="0" condition="Control.IsVisible(6) + Integer.IsGreater(Container(6).NumItems,5)">Conditional</animation>
+    </include>
+    <include name="Kozie.Fit.Select.Buttons">
+        <animation effect="slide" end="0,Kozie.Fit.P1Up" time="0" condition="Control.IsVisible(3) + Integer.IsLess(Container(3).NumItems,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P2Up" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P3Up" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,3)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P4Up" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,4)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P5Up" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P6Up" time="0" condition="Control.IsVisible(3) + Integer.IsEqual(Container(3).NumItems,6)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.P7Up" time="0" condition="Control.IsVisible(3) + Integer.IsGreater(Container(3).NumItems,6)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D1Up" time="0" condition="Control.IsVisible(6) + Integer.IsLess(Container(6).NumItems,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D2Up" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,2)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D3Up" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,3)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D4Up" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,4)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D5Up" time="0" condition="Control.IsVisible(6) + Integer.IsEqual(Container(6).NumItems,5)">Conditional</animation>
+        <animation effect="slide" end="0,Kozie.Fit.D6Up" time="0" condition="Control.IsVisible(6) + Integer.IsGreater(Container(6).NumItems,5)">Conditional</animation>
+    </include>
+    <include name="Kozie.Fit.Menu.Panels">
+        <param name="c1"/>
+        <param name="c2"/>
+        <param name="c3"/>
+        <param name="c4"/>
+        <param name="c5"/>
+        <param name="c6"/>
+        <param name="c7"/>
+        <param name="panel">Sheet</param>
+        <definition>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.$PARAM[panel].W"/>
+                <param name="h" value="Kozie.Fit.M1H"/>
+                <param name="show" value="$PARAM[c1]"/>
+            </include>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.$PARAM[panel].W"/>
+                <param name="h" value="Kozie.Fit.M2H"/>
+                <param name="show" value="$PARAM[c2]"/>
+            </include>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.$PARAM[panel].W"/>
+                <param name="h" value="Kozie.Fit.M3H"/>
+                <param name="show" value="$PARAM[c3]"/>
+            </include>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.$PARAM[panel].W"/>
+                <param name="h" value="Kozie.Fit.M4H"/>
+                <param name="show" value="$PARAM[c4]"/>
+            </include>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.$PARAM[panel].W"/>
+                <param name="h" value="Kozie.Fit.M5H"/>
+                <param name="show" value="$PARAM[c5]"/>
+            </include>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.$PARAM[panel].W"/>
+                <param name="h" value="Kozie.Fit.M6H"/>
+                <param name="show" value="$PARAM[c6]"/>
+            </include>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.$PARAM[panel].W"/>
+                <param name="h" value="Kozie.Fit.M7H"/>
+                <param name="show" value="$PARAM[c7]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="Kozie.Fit.Menu.Slides">
+        <param name="c1"/>
+        <param name="c2"/>
+        <param name="c3"/>
+        <param name="c4"/>
+        <param name="c5"/>
+        <param name="c6"/>
+        <param name="c7"/>
+        <param name="kind">M</param>
+        <definition>
+            <animation effect="slide" end="0,Kozie.Fit.$PARAM[kind]1Down" time="0" condition="$PARAM[c1]">Conditional</animation>
+            <animation effect="slide" end="0,Kozie.Fit.$PARAM[kind]2Down" time="0" condition="$PARAM[c2]">Conditional</animation>
+            <animation effect="slide" end="0,Kozie.Fit.$PARAM[kind]3Down" time="0" condition="$PARAM[c3]">Conditional</animation>
+            <animation effect="slide" end="0,Kozie.Fit.$PARAM[kind]4Down" time="0" condition="$PARAM[c4]">Conditional</animation>
+            <animation effect="slide" end="0,Kozie.Fit.$PARAM[kind]5Down" time="0" condition="$PARAM[c5]">Conditional</animation>
+            <animation effect="slide" end="0,Kozie.Fit.$PARAM[kind]6Down" time="0" condition="$PARAM[c6]">Conditional</animation>
+            <animation effect="slide" end="0,Kozie.Fit.$PARAM[kind]7Down" time="0" condition="$PARAM[c7]">Conditional</animation>
+        </definition>
+    </include>
+    <include name="Kozie.Fit.List.Panels">
+        <param name="items"/>
+        <param name="panel">Sheet</param>
+        <definition>
+            <include content="Kozie.Fit.Menu.Panels">
+                <param name="c1" value="Integer.IsLess($PARAM[items],2)"/>
+                <param name="c2" value="Integer.IsEqual($PARAM[items],2)"/>
+                <param name="c3" value="Integer.IsEqual($PARAM[items],3)"/>
+                <param name="c4" value="Integer.IsEqual($PARAM[items],4)"/>
+                <param name="c5" value="Integer.IsEqual($PARAM[items],5)"/>
+                <param name="c6" value="Integer.IsEqual($PARAM[items],6)"/>
+                <param name="c7" value="Integer.IsGreater($PARAM[items],6)"/>
+                <param name="panel" value="$PARAM[panel]"/>
+            </include>
+        </definition>
+    </include>
+    <include name="Kozie.Fit.List.Slides">
+        <param name="items"/>
+        <param name="kind">M</param>
+        <definition>
+            <include content="Kozie.Fit.Menu.Slides">
+                <param name="c1" value="Integer.IsLess($PARAM[items],2)"/>
+                <param name="c2" value="Integer.IsEqual($PARAM[items],2)"/>
+                <param name="c3" value="Integer.IsEqual($PARAM[items],3)"/>
+                <param name="c4" value="Integer.IsEqual($PARAM[items],4)"/>
+                <param name="c5" value="Integer.IsEqual($PARAM[items],5)"/>
+                <param name="c6" value="Integer.IsEqual($PARAM[items],6)"/>
+                <param name="c7" value="Integer.IsGreater($PARAM[items],6)"/>
+                <param name="kind" value="$PARAM[kind]"/>
+            </include>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Modal.Scrim: the page behind a centred list dims, as under the yes/no pop-up. Goes
+        just before Kozie.TapToClose.
+        Kozie.Modal.Motion: the centred list fades in and grows slightly into place (from 96%).
+    -->
+    <include name="Kozie.Modal.Scrim">
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.ModalScrim">kozie/white.png</texture>
+            <!-- The dim arrives a beat softer than the panel. -->
+            <animation effect="fade" time="Kozie.Time.Move" tween="sine" easing="out">WindowOpen</animation>
+        </control>
+    </include>
+    <include name="Kozie.Modal.Motion">
+        <animation type="WindowOpen" condition="$EXP[Kozie.Motion]">
+            <effect type="fade" start="0" end="100" time="Kozie.Time.Quick"/>
+            <effect type="zoom" start="Kozie.Motion.ModalFrom" end="100" center="auto" time="Kozie.Time.Move" tween="cubic" easing="out"/>
+        </animation>
+        <animation type="WindowClose" condition="$EXP[Kozie.Motion]">
+            <effect type="fade" start="100" end="0" time="Kozie.Time.Quick"/>
+            <effect type="zoom" start="100" end="Kozie.Motion.ModalTo" center="auto" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
+        </animation>
+        <animation effect="fade" time="Kozie.Time.Quick" condition="!$EXP[Kozie.Motion]">WindowOpen</animation>
+        <animation effect="fade" time="Kozie.Time.Quick" condition="!$EXP[Kozie.Motion]">WindowClose</animation>
+    </include>
+
+    <!--
+        Kozie.TapToClose: touch, a tap anywhere outside a sheet closes it, as Back does. An
+        invisible button under the whole screen; it goes first in a window's controls so the sheet
+        sits on top of it, and nothing navigates to it, so a remote never lands there.
+    -->
+    <include name="Kozie.TapToClose">
+        <control type="button" id="9990">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texturefocus/>
+            <texturenofocus/>
+            <onclick>Action(Back)</onclick>
+        </control>
+    </include>
+
+    <!--
+        Kozie.Sheet.Motion: a floating panel rises into place as it opens and sinks a little as it closes.
+        Goes at the top of a window, beside its other window-level tags.
+    -->
+    <include name="Kozie.Sheet.Motion">
+        <animation type="WindowOpen" condition="$EXP[Kozie.Motion]">
+            <effect type="fade" start="0" end="100" time="Kozie.Time.Quick"/>
+            <effect type="slide" start="0,Kozie.Motion.SheetRise" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out"/>
+        </animation>
+        <animation type="WindowClose" condition="$EXP[Kozie.Motion]">
+            <effect type="fade" start="100" end="0" time="Kozie.Time.Quick"/>
+            <effect type="slide" start="0,0" end="0,Kozie.Motion.SheetSink" time="Kozie.Time.Quick" tween="cubic" easing="in"/>
+        </animation>
+        <!-- Reduce motion (Kozie Settings > Look): the sheet fades in place instead of rising. -->
+        <animation effect="fade" time="Kozie.Time.Quick" condition="!$EXP[Kozie.Motion]">WindowOpen</animation>
+        <animation effect="fade" time="Kozie.Time.Quick" condition="!$EXP[Kozie.Motion]">WindowClose</animation>
+    </include>
+
+    <!--
+        Kozie.Item: a plain row in a list. No tile at rest, just dimmed words (the current choice reads
+        brighter); solid white under focus. Label left, Label2 (a detail, e.g. the current choice) right, dim; a tick
+        when Kodi marks the item selected (the current choice, or picked in a multi-select): red,
+        one of Kozie's small accents, and dark on the white focused row.
+        Every label sets selectedcolor: Kodi draws a selected item's text in it, clear if unset.
+          focused  condition for the focus look
+          labelw, label2left, label2w  how the row splits between the label and the detail
+          w        the row's width (default a sheet's)
+          text     what the row says (default the item's label)
+          A long name or detail scrolls while its row has focus.
+          flag     a flag picture before the label (a language's), textleft where the label then
+                   starts (Kozie.Item.FlagTextLeft), tickleft where the tick sits in a wider row
+          A row with no flag can carry a small symbol instead (ListItem.Property(glyph): Off,
+          Subtitle size); unflagged is the condition "this row has neither", and its words then
+          start at the row's left like any other row, with no empty gap.
+          Label2 that is only an add-on's id (plugin..., script..., xbmc...) is not shown.
+    -->
+    <!-- The options menu's heading: "Options", unless a button asked for its own. -->
+    <variable name="Kozie.Menu.Heading">
+        <value condition="!String.IsEmpty(Window(Home).Property(Kozie.MenuHeading))">$INFO[Window(Home).Property(Kozie.MenuHeading)]</value>
+        <value>$LOCALIZE[32070]</value>
+    </variable>
+
+    <expression name="Kozie.Item.Label2Shown">!String.IsEmpty(ListItem.Label2) + !String.StartsWith(ListItem.Label2,plugin.) + !String.StartsWith(ListItem.Label2,script.) + !String.StartsWith(ListItem.Label2,xbmc.) + !String.StartsWith(ListItem.Label2,resource.) + !String.StartsWith(ListItem.Label2,repository.)</expression>
+    <include name="Kozie.Item.Text">
+        <param name="focused">false</param>
+        <param name="unflagged">false</param>
+        <definition>
+            <control type="group">
+                <animation effect="slide" end="Kozie.Item.FlagShift,0" time="0" condition="$PARAM[unflagged]">Conditional</animation>
+                <control type="label">
+                    <left>$PARAM[textleft]</left>
+                    <width>$PARAM[labelw]</width>
+                    <height>Kozie.Item.H</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <selectedcolor>Kozie.Text</selectedcolor>
+                    <label>$PARAM[text]</label>
+                    <visible>!$PARAM[focused]</visible>
+                </control>
+                <control type="label">
+                    <left>$PARAM[textleft]</left>
+                    <width>$PARAM[labelw]</width>
+                    <height>Kozie.Item.H</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.Ground</textcolor>
+                    <selectedcolor>Kozie.Ground</selectedcolor>
+                    <scroll>true</scroll>
+                    <label>$PARAM[text]</label>
+                    <visible>$PARAM[focused]</visible>
+                </control>
+            </control>
+        </definition>
+    </include>
+    <include name="Kozie.Item">
+        <param name="focused">false</param>
+        <param name="w">Kozie.Sheet.InnerW</param>
+        <param name="labelw">Kozie.Item.LabelW</param>
+        <param name="label2left">Kozie.Item.Label2Left</param>
+        <param name="label2w">Kozie.Item.Label2W</param>
+        <param name="flag"></param>
+        <param name="text">$INFO[ListItem.Label]</param>
+        <param name="textleft">Kozie.Item.TextLeft</param>
+        <param name="tickleft">Kozie.Item.TickLeft</param>
+        <param name="unflagged">false</param>
+        <definition>
+            <control type="image">
+                <width>$PARAM[w]</width>
+                <height>Kozie.Item.H</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="image">
+                <left>Kozie.Item.TextLeft</left>
+                <top>Kozie.Flag.Top</top>
+                <width>Kozie.Flag.W</width>
+                <height>Kozie.Flag.H</height>
+                <texture>$PARAM[flag]</texture>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.TextLeft</left>
+                <width>Kozie.Flag.W</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Property(glyph)]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.TextLeft</left>
+                <width>Kozie.Flag.W</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <label>$INFO[ListItem.Property(glyph)]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <include content="Kozie.Item.Text">
+                <param name="focused" value="$PARAM[focused]"/>
+                <param name="unflagged" value="$PARAM[unflagged]"/>
+                <param name="textleft" value="$PARAM[textleft]"/>
+                <param name="labelw" value="$PARAM[labelw]"/>
+                <param name="text" value="$PARAM[text]"/>
+            </include>
+            <control type="label">
+                <left>$PARAM[label2left]</left>
+                <width>$PARAM[label2w]</width>
+                <height>Kozie.Item.H</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <selectedcolor>Kozie.TextDim</selectedcolor>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>!$PARAM[focused] + $EXP[Kozie.Item.Label2Shown]</visible>
+            </control>
+            <control type="label">
+                <left>$PARAM[label2left]</left>
+                <width>$PARAM[label2w]</width>
+                <height>Kozie.Item.H</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <scroll>true</scroll>
+                <label>$INFO[ListItem.Label2]</label>
+                <visible>$PARAM[focused] + $EXP[Kozie.Item.Label2Shown]</visible>
+            </control>
+            <control type="label">
+                <left>$PARAM[tickleft]</left>
+                <width>Kozie.Item.TickW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Red</textcolor>
+                <selectedcolor>Kozie.Red</selectedcolor>
+                <label>&#xf00c;</label>
+                <visible>ListItem.IsSelected + !$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>$PARAM[tickleft]</left>
+                <width>Kozie.Item.TickW</width>
+                <height>Kozie.Item.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>&#xf00c;</label>
+                <visible>ListItem.IsSelected + $PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Detail: a detailed row (the one source picker, "Play with"). The add-on's picture, the
+        name, and its details underneath (quality, size, where from: Label2). Same focus look as
+        Kozie.Item. With no picture the words start at the row's left, with no empty square; with no
+        details (or only an add-on id) the name sits in the middle of the row.
+          focused  condition for the focus look
+    -->
+    <include name="Kozie.Detail.Words">
+        <param name="top"/>
+        <param name="tall"/>
+        <param name="font"/>
+        <param name="label"/>
+        <param name="ink"/>
+        <param name="focused"/>
+        <param name="shown"/>
+        <definition>
+            <control type="label">
+                <left>Kozie.Detail.TextLeft</left>
+                <top>$PARAM[top]</top>
+                <width>Kozie.Detail.TextW</width>
+                <height>$PARAM[tall]</height>
+                <aligny>center</aligny>
+                <font>$PARAM[font]</font>
+                <textcolor>$PARAM[ink]</textcolor>
+                <selectedcolor>$PARAM[ink]</selectedcolor>
+                <label>$PARAM[label]</label>
+                <visible>$PARAM[shown] + !$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Detail.TextLeft</left>
+                <top>$PARAM[top]</top>
+                <width>Kozie.Detail.TextW</width>
+                <height>$PARAM[tall]</height>
+                <aligny>center</aligny>
+                <font>$PARAM[font]</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <scroll>true</scroll>
+                <label>$PARAM[label]</label>
+                <visible>$PARAM[shown] + $PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+    <include name="Kozie.Detail">
+        <param name="focused">false</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Detail.H</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="group">
+                <visible>!String.IsEmpty(ListItem.Icon)</visible>
+                <control type="image">
+                    <left>Kozie.Detail.IconInset</left>
+                    <top>Kozie.Detail.IconInset</top>
+                    <width>Kozie.Detail.Icon</width>
+                    <height>Kozie.Detail.Icon</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
+                </control>
+                <control type="image">
+                    <left>Kozie.Detail.IconInset</left>
+                    <top>Kozie.Detail.IconInset</top>
+                    <width>Kozie.Detail.Icon</width>
+                    <height>Kozie.Detail.Icon</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture>$INFO[ListItem.Icon]</texture>
+                </control>
+            </control>
+            <control type="group">
+                <animation effect="slide" end="Kozie.Detail.NoIconShift,0" time="0" condition="String.IsEmpty(ListItem.Icon)">Conditional</animation>
+                <include content="Kozie.Detail.Words">
+                    <param name="top" value="Kozie.Detail.LabelTop"/>
+                    <param name="tall" value="Kozie.Detail.LabelH"/>
+                    <param name="font" value="Kozie.Button"/>
+                    <param name="label" value="$INFO[ListItem.Label]"/>
+                    <param name="ink" value="Kozie.Text"/>
+                    <param name="focused" value="$PARAM[focused]"/>
+                    <param name="shown" value="$EXP[Kozie.Item.Label2Shown]"/>
+                </include>
+                <include content="Kozie.Detail.Words">
+                    <param name="top" value="0"/>
+                    <param name="tall" value="Kozie.Detail.H"/>
+                    <param name="font" value="Kozie.Button"/>
+                    <param name="label" value="$INFO[ListItem.Label]"/>
+                    <param name="ink" value="Kozie.Text"/>
+                    <param name="focused" value="$PARAM[focused]"/>
+                    <param name="shown" value="!$EXP[Kozie.Item.Label2Shown]"/>
+                </include>
+                <include content="Kozie.Detail.Words">
+                    <param name="top" value="Kozie.Detail.Label2Top"/>
+                    <param name="tall" value="Kozie.Detail.Label2H"/>
+                    <param name="font" value="Kozie.Small"/>
+                    <param name="label" value="$INFO[ListItem.Label2]"/>
+                    <param name="ink" value="Kozie.TextDim"/>
+                    <param name="focused" value="$PARAM[focused]"/>
+                    <param name="shown" value="$EXP[Kozie.Item.Label2Shown]"/>
+                </include>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.TickLeft</left>
+                <width>Kozie.Item.TickW</width>
+                <height>Kozie.Detail.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Red</textcolor>
+                <selectedcolor>Kozie.Red</selectedcolor>
+                <label>&#xf00c;</label>
+                <visible>ListItem.IsSelected + !$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Item.TickLeft</left>
+                <width>Kozie.Item.TickW</width>
+                <height>Kozie.Detail.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.Ground</textcolor>
+                <selectedcolor>Kozie.Ground</selectedcolor>
+                <label>&#xf00c;</label>
+                <visible>ListItem.IsSelected + $PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+</includes>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kozie's type: two voices and one icon font. Inter Display for everything you read and operate;
+     Barlow Condensed (OFL, fonts/BarlowCondensed-OFL.txt) for the cinema voice: a title with no
+     logo (Kozie.Marquee, always in capitals) and a one-line label above a title (Kozie.Kicker,
+     capitals; Kodi can't space letters, the condensed face's own spacing reads as tracked). A
+     screen picks a style by name; sizes live only here. Row headings (Kozie.RowTitle) sit below
+     the hero's name line so the film outranks the shelf. Body text keeps its size: pop-ups measure
+     their lines by it (2.1). -->
+<fonts>
+    <fontset id="Default" idloc="32390">
+        <!-- Kodi falls back to font13 for its own messages, so it mirrors Kozie.Body. -->
+        <font><name>font13</name><filename>InterDisplay-Regular.ttf</filename><size>30</size></font>
+        <font><name>Kozie.Hero</name><filename>InterDisplay-Bold.ttf</filename><size>72</size></font>
+        <font><name>Kozie.Display</name><filename>InterDisplay-SemiBold.ttf</filename><size>56</size></font>
+        <font><name>Kozie.Heading</name><filename>InterDisplay-SemiBold.ttf</filename><size>40</size></font>
+        <font><name>Kozie.Title</name><filename>InterDisplay-SemiBold.ttf</filename><size>34</size></font>
+        <font><name>Kozie.Button</name><filename>InterDisplay-SemiBold.ttf</filename><size>30</size></font>
+        <font><name>Kozie.Body</name><filename>InterDisplay-Regular.ttf</filename><size>30</size></font>
+        <font><name>Kozie.Meta</name><filename>InterDisplay-Medium.ttf</filename><size>26</size></font>
+        <font><name>Kozie.Small</name><filename>InterDisplay-Regular.ttf</filename><size>24</size></font>
+        <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>30</size></font>
+        <font><name>Kozie.IconLarge</name><filename>fa-solid-900.ttf</filename><size>48</size></font>
+        <font><name>Kozie.CardTitle</name><filename>InterDisplay-SemiBold.ttf</filename><size>24</size></font>
+        <font><name>Kozie.Marquee</name><filename>BarlowCondensed-SemiBold.ttf</filename><size>112</size></font>
+        <font><name>Kozie.Kicker</name><filename>BarlowCondensed-Medium.ttf</filename><size>28</size></font>
+        <font><name>Kozie.RowTitle</name><filename>InterDisplay-SemiBold.ttf</filename><size>28</size></font>
+            <!-- Arctic Fuse 3's player fonts -->
+        <include>Font_Default</include>
+    </fontset>
+    <!-- Bigger text (Kozie Settings > Look): every style about a fifth larger, same fonts. -->
+    <fontset id="Large" idloc="32392">
+        <font><name>font13</name><filename>InterDisplay-Regular.ttf</filename><size>36</size></font>
+        <font><name>Kozie.Hero</name><filename>InterDisplay-Bold.ttf</filename><size>86</size></font>
+        <font><name>Kozie.Display</name><filename>InterDisplay-SemiBold.ttf</filename><size>68</size></font>
+        <font><name>Kozie.Heading</name><filename>InterDisplay-SemiBold.ttf</filename><size>48</size></font>
+        <font><name>Kozie.Title</name><filename>InterDisplay-SemiBold.ttf</filename><size>40</size></font>
+        <font><name>Kozie.Button</name><filename>InterDisplay-SemiBold.ttf</filename><size>36</size></font>
+        <font><name>Kozie.Body</name><filename>InterDisplay-Regular.ttf</filename><size>36</size></font>
+        <font><name>Kozie.Meta</name><filename>InterDisplay-Medium.ttf</filename><size>32</size></font>
+        <font><name>Kozie.Small</name><filename>InterDisplay-Regular.ttf</filename><size>30</size></font>
+        <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>36</size></font>
+        <font><name>Kozie.IconLarge</name><filename>fa-solid-900.ttf</filename><size>58</size></font>
+        <font><name>Kozie.CardTitle</name><filename>InterDisplay-SemiBold.ttf</filename><size>28</size></font>
+        <font><name>Kozie.Marquee</name><filename>BarlowCondensed-SemiBold.ttf</filename><size>132</size></font>
+        <font><name>Kozie.Kicker</name><filename>BarlowCondensed-Medium.ttf</filename><size>34</size></font>
+        <font><name>Kozie.RowTitle</name><filename>InterDisplay-SemiBold.ttf</filename><size>34</size></font>
+            <!-- Arctic Fuse 3's player fonts -->
+        <include>Font_Default</include>
+    </fontset>
+    <!--
+        Korean, Japanese, Chinese and other scripts Inter doesn't draw (K-Drama titles, cast names):
+        the same styles in Kodi's own arial.ttf, which every Kodi installs and which covers them.
+        Kozie Settings > Look > "Korean, Japanese and Chinese text" switches to it; Kodi also picks
+        it by itself for a menu language that needs it (unicode="true").
+    -->
+    <fontset id="All languages" idloc="32391" unicode="true">
+        <font><name>font13</name><filename>arial.ttf</filename><size>30</size></font>
+        <font><name>Kozie.Hero</name><filename>arial.ttf</filename><size>72</size><style>bold</style></font>
+        <font><name>Kozie.Display</name><filename>arial.ttf</filename><size>56</size><style>bold</style></font>
+        <font><name>Kozie.Heading</name><filename>arial.ttf</filename><size>40</size><style>bold</style></font>
+        <font><name>Kozie.Title</name><filename>arial.ttf</filename><size>34</size><style>bold</style></font>
+        <font><name>Kozie.Button</name><filename>arial.ttf</filename><size>30</size><style>bold</style></font>
+        <font><name>Kozie.Body</name><filename>arial.ttf</filename><size>30</size></font>
+        <font><name>Kozie.Meta</name><filename>arial.ttf</filename><size>26</size></font>
+        <font><name>Kozie.Small</name><filename>arial.ttf</filename><size>24</size></font>
+        <font><name>Kozie.Icon</name><filename>fa-solid-900.ttf</filename><size>30</size></font>
+        <font><name>Kozie.IconLarge</name><filename>fa-solid-900.ttf</filename><size>48</size></font>
+        <font><name>Kozie.CardTitle</name><filename>arial.ttf</filename><size>24</size><style>bold</style></font>
+        <font><name>Kozie.Marquee</name><filename>arial.ttf</filename><size>92</size><style>bold</style></font>
+        <font><name>Kozie.Kicker</name><filename>arial.ttf</filename><size>24</size><style>bold</style></font>
+        <font><name>Kozie.RowTitle</name><filename>arial.ttf</filename><size>28</size><style>bold</style></font>
+            <!-- Arctic Fuse 3's player fonts -->
+        <include>Font_Default</include>
+    </fontset>
+</fonts>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Text viewer: changelogs, add-on descriptions, long messages. A large centred panel over the
+    dimmed page. Up and Down scroll (the scroll bar has focus); Back closes.
+    Ids are Kodi's (xbmc/dialogs/GUIDialogTextViewer.cpp): 1 heading, 5 the text. 60 the scroll
+    bar: ours.
+-->
+<window>
+    <defaultcontrol>60</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <include>Kozie.Modal.Scrim</include>
+        <include>Kozie.TapToClose</include>
+        <control type="group">
+            <left>Kozie.Reader.Left</left>
+            <top>Kozie.Reader.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Reader.W"/>
+                <param name="h" value="Kozie.Reader.H"/>
+            </include>
+            <control type="label" id="1">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Dialog.Inset</top>
+                <width>Kozie.Reader.TextW</width>
+                <height>Kozie.Dialog.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+            </control>
+            <control type="textbox" id="5">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Reader.TextTop</top>
+                <width>Kozie.Reader.TextW</width>
+                <height>Kozie.Reader.TextH</height>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <pagecontrol>60</pagecontrol>
+            </control>
+            <!-- The box is whole lines in the usual font set; in the others the last line fades out
+                 into the panel instead of being cut. -->
+            <control type="image">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Reader.FadeTop</top>
+                <width>Kozie.Reader.TextW</width>
+                <height>Kozie.Reader.FadeH</height>
+                <texture colordiffuse="Kozie.Surface">kozie/fade-bottom.png</texture>
+                <visible>!String.IsEqual(Skin.Font,Default)</visible>
+            </control>
+            <control type="scrollbar" id="60">
+                <left>Kozie.Reader.BarLeft</left>
+                <top>Kozie.Reader.TextTop</top>
+                <width>Kozie.Reader.BarW</width>
+                <height>Kozie.Reader.TextH</height>
+                <orientation>vertical</orientation>
+                <showonepage>false</showonepage>
+                <texturesliderbackground colordiffuse="Kozie.Track">kozie/white.png</texturesliderbackground>
+                <texturesliderbar colordiffuse="Kozie.TextDim">kozie/white.png</texturesliderbar>
+                <texturesliderbarfocus colordiffuse="Kozie.Text">kozie/white.png</texturesliderbarfocus>
+            </control>
+        </control>
+    </controls>
+</window>

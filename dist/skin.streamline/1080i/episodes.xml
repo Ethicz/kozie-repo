@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    POV's next episode, "Still watching?" and "Skip intro?": Kozie's look replaces POV's own
+    (same file name). The same bottom-right panel as Up Next (Kozie.UpNext). For the next
+    episode: Play now, Hide (keep watching, this one plays when it ends) and Cancel (it won't);
+    for POV's questions: Yes and No.
+    POV's side: 11 play or yes, 10 hide or no, 12 cancel, 5000 the countdown bar; window
+    properties tikiskins.title, .fanart, .nextep_prompt, .nextep_function (next_ep, confirm,
+    skip_intro).
+-->
+<window>
+    <defaultcontrol>11</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
+    <controls>
+        <include content="Kozie.UpNext">
+            <param name="kicker" value="$VAR[Kozie.Next.Kicker]"/>
+            <param name="count" value="$VAR[Kozie.Next.Count]"/>
+            <param name="still" value="$INFO[Window.Property(tikiskins.fanart)]"/>
+            <param name="name" value="$INFO[Window.Property(tikiskins.title)]"/>
+            <param name="meta" value=""/>
+            <param name="barid" value="5000"/>
+            <param name="playid" value="11"/>
+            <param name="closeid" value="10"/>
+            <param name="play" value="$VAR[Kozie.Next.Play]"/>
+            <param name="close" value="$VAR[Kozie.Next.Close]"/>
+            <param name="buttonw" value="Kozie.Next.ButtonW"/>
+            <param name="thirdid" value="12"/>
+            <param name="third" value="$LOCALIZE[32112]"/>
+            <param name="thirdshow" value="String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)"/>
+        </include>
+    </controls>
+</window>

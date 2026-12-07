@@ -150,15 +150,31 @@ def on_kozie():
     return xbmc.getSkinDir() in KOZIE_SKINS
 
 
+FUSE_PLAYER_MARKER = "special://skin/1080i/Kozie_FusePlayer.xml"
+
+
+def fuse_player():
+    """True when the Kozie skin in use has Arctic Fuse 3's player (Kozie 2.7 and later, and
+    Kozie Fuse). Its build leaves a marker file in the skin (tools/fuse/make_fuse.py)."""
+    if not on_kozie():
+        return False
+    try:
+        import xbmcvfs
+        return bool(xbmcvfs.exists(FUSE_PLAYER_MARKER))
+    except (ImportError, RuntimeError):
+        return False
+
+
 def kozie_player():
-    """True while Kozie's own player is in use (the Kozie skin). Under Kozie Fuse, Arctic Fuse 3's
-    player and Kodi handle subtitles, audio and the player screens, so none of Kozie's subtitle
-    handling, lift or player info runs (Kozie Helper 2.11)."""
-    return xbmc.getSkinDir() == KOZIE_SKIN
+    """True while Kozie's own player is in use (Kozie up to 2.6). With Arctic Fuse 3's player,
+    Fuse and Kodi handle subtitles, audio and the player screens, so none of Kozie's subtitle
+    handling, lift or player info runs."""
+    return on_kozie() and not fuse_player()
 
 
 def on_fuse():
-    return xbmc.getSkinDir() == FUSE_SKIN
+    """Arctic Fuse 3's player is in use (Kozie 2.7+, or Kozie Fuse)."""
+    return fuse_player()
 
 
 def skin_id():

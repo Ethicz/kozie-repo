@@ -23,7 +23,15 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ADDONS = os.path.normpath(os.path.join(HERE, "..", "..", "addons"))
-SHIP = ["repository.kozie", "script.streamline.helper", "script.kozie.backup", "skin.streamline", "skin.kozie.fuse"]
+SHIP = ["repository.kozie", "script.streamline.helper", "script.kozie.backup", "skin.streamline"]
+# Kozie 2.7 (Dec 2026, Jimmy): the published Kozie is the build with Arctic Fuse 3's player
+# (tools/fuse/make_fuse.py writes it to dist/). addons/skin.streamline stays the source it starts from.
+FROM_DIST = {"skin.streamline"}
+DIST = os.path.normpath(os.path.join(HERE, "..", "..", "dist"))
+
+
+def addon_dir(addon_id):
+    return os.path.join(DIST if addon_id in FROM_DIST else ADDONS, addon_id)
 TARGETS = {  # folder: (label, xbmc.gui version the skin requires there)
     "omega": ("Kodi 21 (Omega) and newer", "5.17.0"),
 }
@@ -37,7 +45,7 @@ ZIP_TIME = (2026, 1, 1, 0, 0, 0)
 
 
 def addon_xml(addon_id):
-    with open(os.path.join(ADDONS, addon_id, "addon.xml"), encoding="utf-8") as f:
+    with open(os.path.join(addon_dir(addon_id), "addon.xml"), encoding="utf-8") as f:
         return f.read()
 
 
@@ -53,7 +61,7 @@ def patch_for(target, addon_id, xml):
 
 
 def build_zip(addon_id, xml, out_path):
-    root = os.path.join(ADDONS, addon_id)
+    root = addon_dir(addon_id)
     entries = []
     for d, dirs, files in os.walk(root):
         dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS)
@@ -90,7 +98,7 @@ def copy_assets(addon_id, xml, dest_dir):
     for tag in ("icon", "fanart"):
         m = re.search(r"<%s>([^<]+)</%s>" % (tag, tag), xml)
         if m:
-            src = os.path.join(ADDONS, addon_id, m.group(1))
+            src = os.path.join(addon_dir(addon_id), m.group(1))
             if os.path.isfile(src):
                 dst = os.path.join(dest_dir, m.group(1))
                 os.makedirs(os.path.dirname(dst), exist_ok=True)

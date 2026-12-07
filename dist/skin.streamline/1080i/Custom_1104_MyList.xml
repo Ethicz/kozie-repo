@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    My List: the Home layout with her own lists as rows: the Trakt watchlist split into movies and
+    shows, then her own Trakt lists (Kozie Settings > Rows > My List rows chooses them; Kozie
+    Helper mylists.py, homerows.py).
+    Ids: 5000 rows column, 5090-5092 nothing-to-show buttons, 5095-5096 Now playing, 5101-5136 rows (three per row, one per card shape; Kozie.Slot), 9000 rail.
+-->
+<window type="window" id="1104">
+    <defaultcontrol>5000</defaultcontrol>
+    <include content="Kozie.Page.Open">
+        <param name="rail" value="4"/>
+    </include>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <controls>
+        <!-- The big picture, but not under a full-screen page on top (the title page, a season,
+             Kozie Settings): Kodi would draw it again underneath every frame. It hides once that
+             page has finished opening over it and is back at once as it closes. The rows stay,
+             so the card she was on keeps its focus. -->
+        <control type="group">
+            <include>Kozie.Page.Covered</include>
+            <include>Kozie.Hero</include>
+        </control>
+        <include content="Kozie.Page.Column">
+            <param name="up" value="5096"/>
+            <param name="top" value="Kozie.Rows.PageTop"/>
+            <param name="h" value="Kozie.Rows.PageH"/>
+            <param name="gap" value="Kozie.Rows.PageGap"/>
+            <param name="lead" value="Kozie.Rows.PageLead"/>
+            <!-- Nothing to show: a message and Try again, first so the page's focus lands there. -->
+            <include>Kozie.Rows.Empty</include>
+            <!-- The page's rows, as Kozie Helper keeps them (Kozie Settings > My List rows). -->
+            <include>Kozie.Slots.MyList</include>
+        </include>
+        <include>Kozie.Rows.Loading</include>
+        <include>Kozie.Now.Playing</include>
+        <include content="Kozie.Rail">
+            <param name="current" value="mylist"/>
+        </include>
+    </controls>
+</window>

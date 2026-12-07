@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Programs (program add-ons): an app grid. Each add-on's icon on a square tile with its name
+    over the foot; one with no icon shows a puzzle piece. Layout: Kozie.Tile.Grid and
+    Kozie.App.Tile (Includes_Pictures.xml).
+-->
+<window>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <controls>
+        <include content="Kozie.Tile.Grid">
+            <param name="tile" value="Kozie.App.Tile"/>
+            <param name="glyph" value="&#xf12e;"/>
+            <param name="stepv" value="Kozie.Apps.StepV"/>
+            <param name="title" value="$VAR[Kozie.Apps.Title]"/>
+        </include>
+    </controls>
+</window>

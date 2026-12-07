@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The channel list over live TV (Channels in the player controls). A glass panel on the left,
+    the picture keeps playing beside it: number, logo, name, what's on now and how far in. The
+    channel playing has a red mark. OK switches, Info opens the show, Back closes.
+    Ids are Kodi's (xbmc/pvr/dialogs/GUIDialogPVRChannelsOSD.cpp): 11 the list.
+-->
+<window>
+    <defaultcontrol>11</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
+    <controls>
+        <include>Kozie.TapToClose</include>
+        <include content="Kozie.LiveOsd.Panel">
+            <param name="heading" value="32761"/>
+        </include>
+        <control type="list" id="11">
+            <left>Kozie.LiveOsd.RowLeft</left>
+            <top>Kozie.LiveOsd.ListAbs</top>
+            <width>Kozie.LiveOsd.InnerW</width>
+            <height>Kozie.LiveOsd.ListH</height>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.LiveOsd.InnerW" height="Kozie.LiveOsd.RowStep">
+                <include>Kozie.LiveOsd.ChannelRow</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.LiveOsd.InnerW" height="Kozie.LiveOsd.RowStep">
+                <include content="Kozie.LiveOsd.ChannelRow">
+                    <param name="focused" value="Control.HasFocus(11)"/>
+                    <param name="text" value="$VAR[Kozie.LiveOsd.FocusText]"/>
+                    <param name="dim" value="$VAR[Kozie.LiveOsd.FocusDim]"/>
+                </include>
+            </focusedlayout>
+        </control>
+    </controls>
+</window>

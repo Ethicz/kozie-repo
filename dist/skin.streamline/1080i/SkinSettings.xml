@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Kodi's "Configure skin" (Settings > Interface > Skin): Kozie's settings live in Kozie Settings,
+    so this page steps straight back and opens them.
+-->
+<window>
+    <onload>Action(Back)</onload>
+    <onload>RunScript(script.streamline.helper,action=settings)</onload>
+    <controls>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
+        </control>
+    </controls>
+</window>

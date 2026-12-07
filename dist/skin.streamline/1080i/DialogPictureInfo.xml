@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Photo info (Info on a photo, or during a slideshow): a smoked-glass panel on the right, the
+    photo still in view on the left, one fact a row (Kodi fills list 5: Label the fact's name,
+    Label2 its value). Up and Down scroll; Back or Info closes.
+-->
+<window>
+    <defaultcontrol>5</defaultcontrol>
+    <onload>SetFocus(5)</onload>
+    <include>Kozie.Modal.Motion</include>
+    <controls>
+        <!-- Over the photo grid the page dims; over a slideshow the photo stays bright. -->
+        <control type="group">
+            <visible>!Window.IsActive(slideshow)</visible>
+            <include>Kozie.Modal.Scrim</include>
+        </control>
+        <include>Kozie.TapToClose</include>
+        <control type="group">
+            <left>Kozie.PhotoInfo.Left</left>
+            <top>Kozie.PhotoInfo.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.PhotoInfo.W"/>
+                <param name="h" value="Kozie.PhotoInfo.H"/>
+            </include>
+            <control type="label">
+                <left>Kozie.PhotoInfo.Inset</left>
+                <top>Kozie.PhotoInfo.HeadingTop</top>
+                <width>Kozie.PhotoInfo.InnerW</width>
+                <height>Kozie.PhotoInfo.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$LOCALIZE[32873]</label>
+            </control>
+            <control type="list" id="5">
+                <left>Kozie.PhotoInfo.Inset</left>
+                <top>Kozie.PhotoInfo.ListTop</top>
+                <width>Kozie.PhotoInfo.InnerW</width>
+                <height>Kozie.PhotoInfo.ListH</height>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.PhotoInfo.InnerW" height="Kozie.PhotoInfo.RowH">
+                    <include>Kozie.PhotoInfo.Row</include>
+                </itemlayout>
+                <focusedlayout width="Kozie.PhotoInfo.InnerW" height="Kozie.PhotoInfo.RowH">
+                    <include>Kozie.PhotoInfo.Row</include>
+                </focusedlayout>
+            </control>
+        </control>
+    </controls>
+</window>

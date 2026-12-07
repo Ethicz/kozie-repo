@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Live TV: the channels (also radio stations, the same window). A list on the left: logo, number
+    and name, what's on now with how far in, what's next. On the right, the focused channel's show
+    in full. OK plays the channel; Info opens the show's details. Tabs above switch to the Guide
+    (and Recordings or Scheduled when the source has them); the button at the top right picks a
+    channel group. Layout: next/screens/live-tv.md.
+    Ids: Kodi's 28 (group), 29-30 (header labels), 50 (the list); ours 9300 (tabs), 9000 (rail).
+-->
+<window>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <onload>SetProperty(Kozie.Live.Tab,channels)</onload>
+    <animation effect="fade" time="Kozie.Time.Move">WindowOpen</animation>
+    <controls>
+        <include content="Kozie.Live.Page">
+            <param name="tab" value="channels"/>
+            <param name="groups" value="true"/>
+        </include>
+        <control type="list" id="50">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Live.ContentTop</top>
+            <width>Kozie.Live.ListW</width>
+            <height>Kozie.Live.ListH</height>
+            <onup>9300</onup>
+            <onleft>9000</onleft>
+            <onright>28</onright>
+            <viewtype label="32761">list</viewtype>
+            <preloaditems>1</preloaditems>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.Live.ListW" height="Kozie.Live.RowStep">
+                <include>Kozie.Live.ChannelRow</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Live.ListW" height="Kozie.Live.RowStep">
+                <include content="Kozie.Live.ChannelRow">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                    <param name="text" value="$VAR[Kozie.Live.RowText]"/>
+                    <param name="dim" value="$VAR[Kozie.Live.RowDim]"/>
+                    <param name="mute" value="$VAR[Kozie.Live.RowDim]"/>
+                </include>
+            </focusedlayout>
+        </control>
+        <include content="Kozie.Live.Empty">
+            <param name="label" value="32768"/>
+        </include>
+        <include>Kozie.Live.Aside</include>
+    </controls>
+</window>

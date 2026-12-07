@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kozie Fuse: Arctic Fuse 3's player includes, then Kozie's (built by tools/fuse/make_fuse.py). -->
+<includes>
+    <include file="Includes_Font.xml"/>
+    <include file="Includes_Constants_FlixArt_Large.xml" condition="Skin.String(Skin.FlixArt.Size,Large)" />
+    <include file="Includes_Constants_FlixArt_ExtraLarge.xml" condition="Skin.String(Skin.FlixArt.Size,ExtraLarge)" />
+    <include file="Includes_Constants_FlixArt_FullScreen.xml" condition="Skin.String(Skin.FlixArt.Size,FullScreen)" />
+    <include file="Includes_Constants_4x3.xml" condition="String.IsEqual(Skin.AspectRatio,4:3)" />
+    <include file="Includes_Constants_3x2.xml" condition="String.IsEqual(Skin.AspectRatio,3:2)" />
+    <include file="Includes_Constants_16x10.xml" condition="String.IsEqual(Skin.AspectRatio,16:10)" />
+    <include file="Includes_Constants_17x9.xml" condition="String.IsEqual(Skin.AspectRatio,17:9)" />
+    <include file="Includes_Constants_18x9.xml" condition="String.IsEqual(Skin.AspectRatio,18:9)" />
+    <include file="Includes_Constants_19.5x9.xml" condition="String.IsEqual(Skin.AspectRatio,19.5:9)" />
+    <include file="Includes_Constants_21x9.xml" condition="String.IsEqual(Skin.AspectRatio,21:9)" />
+    <include file="Includes_Constants.xml"/>
+    <include file="Includes_Settings.xml"/>
+    <include file="Includes_Hubs.xml"/>
+    <include file="Includes_Expressions.xml"/>
+    <include file="Includes_Colors.xml"/>
+    <include file="Includes_Defaults.xml"/>
+    <include file="Includes_Dimensions.xml"/>
+    <include file="Includes_Labels.xml"/>
+    <include file="Includes_Maps_MPAA.xml"/>
+    <include file="Includes_Images.xml"/>
+    <include file="Includes_Buttons.xml"/>
+    <include file="Dialog_Parts.xml"/>
+    <include file="Dialog_Sizes.xml"/>
+    <include file="Dialog_DialogProcessInfo.xml"/>
+    <include file="Dialog_DialogSelect.xml"/>
+    <include file="Dialog_DialogSettings.xml"/>
+    <include file="Dialog_DialogSlider.xml"/>
+    <include file="Dialog_DialogSubtitles.xml"/>
+    <include file="Includes_InfoLine.xml"/>
+    <include file="Includes_DialogInfo.xml"/>
+    <include file="Includes_Furniture.xml"/>
+    <include file="Includes_Textures.xml"/>
+    <include file="Includes_Objects.xml"/>
+    <include file="Includes_Info.xml"/>
+    <include file="Includes_OSD.xml"/>
+    <include file="Includes_OSD_CastInfo.xml"/>
+    <include file="Includes_Actions.xml"/>
+    <include file="Includes_Animations.xml"/>
+    <include file="Includes_Lists.xml"/>
+    <include file="Includes_Layouts.xml"/>
+    <include file="Includes_Widgets.xml"/>
+    <include file="Includes_Paths.xml"/>
+    <include file="Includes_Views.xml"/>
+    <include file="Includes_Views_Combined.xml"/>
+    <include file="Includes_Search.xml"/>
+    <include file="script-skinvariables-images-includes.xml"/>
+    <include file="script-skinvariables-labels-includes.xml"/>
+    <include file="Includes_Overlay.xml"/>
+    <include file="Kozie_FuseFallbacks.xml"/>
+    <include file="Kozie_Tokens.xml"/>
+    <include file="Kozie_Includes_Card.xml"/>
+    <include file="Kozie_Includes_Row.xml"/>
+    <include file="Kozie_Includes_Slots.xml"/>
+    <include file="Kozie_Includes_Hero.xml"/>
+    <include file="Kozie_Includes_Rail.xml"/>
+    <include file="Kozie_Includes_Page.xml"/>
+    <include file="Kozie_Includes_Browse.xml"/>
+    <include file="Kozie_Includes_Button.xml"/>
+    <include file="Kozie_Includes_Settings.xml"/>
+    <include file="Kozie_Includes_Info.xml"/>
+    <include file="Kozie_Includes_Player.xml"/>
+    <include file="Kozie_Includes_PVR.xml"/>
+    <include file="Kozie_Includes_Form.xml"/>
+    <include file="Kozie_Includes_Music.xml"/>
+    <include file="Kozie_Includes_Sources.xml"/>
+    <include file="Kozie_Includes_Pictures.xml"/>
+</includes>

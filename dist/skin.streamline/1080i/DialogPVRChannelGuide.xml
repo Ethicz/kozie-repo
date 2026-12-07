@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    This channel's guide over live TV (Guide in the player controls): the same left glass panel
+    as the channel list, the channel's shows in order with their start times; the one on now is
+    marked and shows how far in. OK on a show opens its details, Back closes.
+    Ids are Kodi's (xbmc/pvr/dialogs/GUIDialogPVRChannelGuide.cpp): 11 the list.
+-->
+<window>
+    <defaultcontrol>11</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
+    <controls>
+        <include>Kozie.TapToClose</include>
+        <include content="Kozie.LiveOsd.Panel">
+            <param name="heading" value="32779"/>
+            <param name="sub" value="$INFO[VideoPlayer.ChannelName]"/>
+        </include>
+        <control type="list" id="11">
+            <left>Kozie.LiveOsd.RowLeft</left>
+            <top>Kozie.LiveOsd.ListAbs</top>
+            <width>Kozie.LiveOsd.InnerW</width>
+            <height>Kozie.LiveOsd.ListH</height>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.LiveOsd.InnerW" height="Kozie.LiveOsd.RowStep">
+                <include>Kozie.LiveOsd.ShowRow</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.LiveOsd.InnerW" height="Kozie.LiveOsd.RowStep">
+                <include content="Kozie.LiveOsd.ShowRow">
+                    <param name="focused" value="Control.HasFocus(11)"/>
+                    <param name="text" value="$VAR[Kozie.LiveOsd.FocusText]"/>
+                    <param name="dim" value="$VAR[Kozie.LiveOsd.FocusDim]"/>
+                </include>
+            </focusedlayout>
+        </control>
+    </controls>
+</window>

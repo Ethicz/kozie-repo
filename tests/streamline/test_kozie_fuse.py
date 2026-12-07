@@ -63,6 +63,13 @@ class BuiltSkin(unittest.TestCase):
         self.assertIn("jurialmunkey", addon)
         self.assertIn("jurialmunkey", read(FUSE, "LICENSE.txt"))
 
+    def test_release_is_kozie(self):
+        rel = os.path.join(ROOT, "dist", "skin.streamline")
+        addon = read(rel, "addon.xml")
+        self.assertIn('id="skin.streamline" name="Kozie"', addon)
+        self.assertTrue(os.path.isfile(os.path.join(rel, "1080i", "Kozie_FusePlayer.xml")))
+        self.assertFalse(os.path.exists(os.path.join(rel, "media", "Textures.xbt")))
+
     def test_original_kozie_untouched(self):
         """The build copies Kozie; it never changes addons/skin.streamline."""
         self.assertFalse(os.path.exists(os.path.join(KOZIE, "1080i", "Kozie_Includes_Rail.xml")))
@@ -83,9 +90,17 @@ class HelperSkinChecks(unittest.TestCase):
     def tearDown(self):
         if self._old is not None:
             self.xbmc.getSkinDir = self._old
+        if hasattr(self, "_old_exists"):
+            import xbmcvfs
+            xbmcvfs.exists = self._old_exists
 
-    def use(self, skin):
+    def use(self, skin, fuse_player=None):
         self.xbmc.getSkinDir = lambda: skin
+        if fuse_player is None:
+            fuse_player = skin == "skin.kozie.fuse"
+        import xbmcvfs
+        self._old_exists = getattr(self, "_old_exists", xbmcvfs.exists)
+        xbmcvfs.exists = lambda p: fuse_player if p.endswith("Kozie_FusePlayer.xml") else self._old_exists(p)
 
     def test_kozie_runs_its_own_player(self):
         self.use("skin.streamline")
@@ -97,6 +112,13 @@ class HelperSkinChecks(unittest.TestCase):
         self.assertTrue(self.kodi.on_kozie())
         self.assertFalse(self.kodi.kozie_player())
         self.assertEqual(self.kodi.skin_id(), "skin.kozie.fuse")
+
+    def test_kozie_27_has_fuses_player(self):
+        """Kozie 2.7 is published as skin.streamline with Fuse's player: Kozie's player work stays off."""
+        self.use("skin.streamline", fuse_player=True)
+        self.assertTrue(self.kodi.on_kozie())
+        self.assertFalse(self.kodi.kozie_player())
+        self.assertTrue(self.kodi.on_fuse())
 
     def test_other_skin(self):
         self.use("skin.estuary")

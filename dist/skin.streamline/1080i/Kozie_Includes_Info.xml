@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        The title page's addresses and labels (DialogVideoInfo.xml). ListItem there is always the
+        title the page was opened for, rows with focus or not. A film reads as "movie" to TMDb
+        Helper; a show, one of its seasons or one of its episodes as "tv", with the show's id.
+        Addresses for the other kind are left empty, so those rows load nothing and hide.
+    -->
+    <!--
+        Conditions here read the title from what the page noted as it opened (Kozie.Info.Page.*,
+        set in DialogVideoInfo.xml with focus on the buttons), never ListItem directly: on this
+        screen a condition that reads ListItem follows whichever card has focus, while a label
+        that reads ListItem stays on the title. Without this the page changed its mind about
+        what it was showing (a show, a film) as she moved through the cast.
+    -->
+    <expression name="Kozie.Info.IsShow">String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),tvshow) | String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),season) | String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),episode)</expression>
+    <expression name="Kozie.Info.IsMovie">String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),movie)</expression>
+    <expression name="Kozie.Info.IsEpisode">String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),episode)</expression>
+    <expression name="Kozie.Info.IsTvShow">String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),tvshow)</expression>
+    <!-- A show or one of its seasons: Play picks the episode. -->
+    <expression name="Kozie.Info.IsShowOrSeason">String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),tvshow) | String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Type),season)</expression>
+
+    <!--
+        Which title this is, to TMDb Helper. Its own cards carry Property(tmdb_id) (for a season or
+        an episode: the show's). A film or show from Kodi's library carries UniqueID(tmdb) instead.
+        Anything else (a library episode, another add-on's video) has none: the page then plays
+        the file itself and leaves out what needs TMDb (Add to list, the rows).
+    -->
+    <!-- Nothing on this box can play TMDb Helper titles (Kozie Helper playcheck.py). -->
+    <expression name="Kozie.NoPlayers">String.IsEqual(Window(Home).Property(Kozie.NoPlayers),1)</expression>
+    <expression name="Kozie.Info.FromTmdb">!String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.Tmdb))</expression>
+    <expression name="Kozie.Info.HasId">!String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.Id))</expression>
+    <!-- Read once, as the page opens (focus on the buttons): the id the rows and buttons use. -->
+    <variable name="Kozie.Info.IdAtOpen">
+        <value condition="!String.IsEmpty(ListItem.Property(tmdb_id))">$INFO[ListItem.Property(tmdb_id)]</value>
+        <value condition="String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.UniqueID(tmdb)]</value>
+    </variable>
+
+    <!-- A row with nothing to show still needs an address: Kodi keeps a list's last cards when
+         its address goes empty, so the last title's seasons or episodes would stay on screen.
+         This one is a folder the skin doesn't have, which Kodi reads as empty at once. -->
+    <variable name="Kozie.Info.Nothing">
+        <value>special://skin/kozie-nothing/</value>
+    </variable>
+
+    <variable name="Kozie.Info.Cast">
+        <value condition="$EXP[Kozie.Info.HasId] + $EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+        <value condition="$EXP[Kozie.Info.HasId]">plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_type=movie&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+        <value>$VAR[Kozie.Info.Nothing]</value>
+    </variable>
+    <variable name="Kozie.Info.More">
+        <value condition="$EXP[Kozie.Info.HasId] + $EXP[Kozie.Info.IsShow]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+        <value condition="$EXP[Kozie.Info.HasId]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=movie&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+        <value>$VAR[Kozie.Info.Nothing]</value>
+    </variable>
+
+    <!-- The hero follows the episode or season with focus: its name, details and story. -->
+    <variable name="Kozie.Info.Name">
+        <value condition="Control.HasFocus(5101)">$INFO[Container(5101).ListItem.Season,S]$INFO[Container(5101).ListItem.Episode, E]$INFO[Container(5101).ListItem.Title,  •  ]</value>
+        <value condition="Control.HasFocus(5102)">$INFO[Container(5102).ListItem.Label]</value>
+        <value>$INFO[Window(movieinformation).Property(Kozie.Info.Page.Name)]</value>
+    </variable>
+    <variable name="Kozie.Info.Meta">
+        <value condition="Control.HasFocus(5101)">$VAR[Kozie.Info.EpisodeMeta]</value>
+        <value>$INFO[Window(movieinformation).Property(Kozie.Info.Page.Meta)]</value>
+    </variable>
+    <variable name="Kozie.Info.Plot">
+        <value condition="Control.HasFocus(5101) + !String.IsEmpty(Container(5101).ListItem.Plot)">$INFO[Container(5101).ListItem.Plot]</value>
+        <value>$INFO[ListItem.Plot]</value>
+    </variable>
+    <!-- An episode's "52m  •  2024-03-04". -->
+    <variable name="Kozie.Info.EpisodeMeta">
+        <value condition="!Integer.IsGreater(Container(5101).ListItem.Duration(mins),0)">$INFO[Container(5101).ListItem.Premiered]</value>
+        <value condition="Integer.IsGreaterOrEqual(Container(5101).ListItem.Duration(mins),60) + Integer.IsEqual(Container(5101).ListItem.Duration(m),0)">$INFO[Container(5101).ListItem.Duration(h),,h]$INFO[Container(5101).ListItem.Premiered,  •  ]</value>
+        <value condition="Integer.IsGreaterOrEqual(Container(5101).ListItem.Duration(mins),60)">$INFO[Container(5101).ListItem.Duration(h),,h]$INFO[Container(5101).ListItem.Duration(m), ,m]$INFO[Container(5101).ListItem.Premiered,  •  ]</value>
+        <value>$INFO[Container(5101).ListItem.Duration(mins),,m]$INFO[Container(5101).ListItem.Premiered,  •  ]</value>
+    </variable>
+
+    <!-- Which season the episodes row shows: the one opened (a season or an episode), else the
+         season of the show's next episode, else the first. Nothing is asked for while the next
+         episode is still being looked up, so the row loads once, the right season. -->
+    <variable name="Kozie.Info.SeasonNumber">
+        <value condition="!String.IsEmpty(Window(movieinformation).Property(Kozie.Season))">$INFO[Window(movieinformation).Property(Kozie.Season)]</value>
+        <value condition="Integer.IsGreater(Container(70).NumItems,0)">$INFO[Container(70).ListItemAbsolute(0).Season]</value>
+        <value>1</value>
+    </variable>
+    <!-- Every row's address carries TMDb Helper's widget ending itself (the rows pass an empty
+         tail), so a row with nothing to show reads Kozie.Info.Nothing as it is. -->
+    <variable name="Kozie.Info.Episodes">
+        <value condition="$EXP[Kozie.Info.IsTvShow] + Container(70).IsUpdating">$VAR[Kozie.Info.Nothing]</value>
+        <value condition="$EXP[Kozie.Info.IsShow] + $EXP[Kozie.Info.HasId]">plugin://plugin.video.themoviedb.helper/?info=episodes&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;season=$VAR[Kozie.Info.SeasonNumber]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+        <value>$VAR[Kozie.Info.Nothing]</value>
+    </variable>
+    <!-- A show with one season has no Seasons row: its episodes are already right there. -->
+    <variable name="Kozie.Info.Seasons">
+        <value condition="$EXP[Kozie.Info.IsShow] + $EXP[Kozie.Info.HasId] + !String.IsEqual(Window(movieinformation).Property(Kozie.Info.Page.Seasons),1)">plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</value>
+        <value>$VAR[Kozie.Info.Nothing]</value>
+    </variable>
+    <!-- The show's next episode, once there is watch history to go on (Trakt or Kodi's own). -->
+    <variable name="Kozie.Info.NextUp">
+        <value condition="$EXP[Kozie.Info.IsTvShow] + $EXP[Kozie.Info.HasId]">plugin://plugin.video.themoviedb.helper/?info=sync_upnext&amp;tmdb_type=tv&amp;tmdb_id=$INFO[Window(movieinformation).Property(Kozie.Info.Page.Id)]</value>
+        <value>$VAR[Kozie.Info.Nothing]</value>
+    </variable>
+
+    <!-- TMDb Helper's word for the kind of title. -->
+    <variable name="Kozie.Info.TmdbType">
+        <value condition="$EXP[Kozie.Info.IsShow]">tv</value>
+        <value>movie</value>
+    </variable>
+
+    <!-- How far into it she is: the title itself, or for a show its next episode. -->
+    <expression name="Kozie.Info.Started">Integer.IsGreater(Window(movieinformation).Property(Kozie.Info.Page.Percent),0) + !$EXP[Kozie.Info.IsShowOrSeason]</expression>
+    <expression name="Kozie.Info.NextStarted">$EXP[Kozie.Info.IsTvShow] + Integer.IsGreater(Container(70).ListItemAbsolute(0).PercentPlayed,0)</expression>
+    <!-- Start over: only where Kodi plays the file itself, so it can be told to start at 0. -->
+    <expression name="Kozie.Info.CanStartOver">$EXP[Kozie.Info.Started] + !$EXP[Kozie.Info.FromTmdb] + !String.IsEmpty(Window(movieinformation).Property(Kozie.Info.Page.File))</expression>
+
+    <!-- What Play says: "Resume" once started; an episode or a show names the episode it will
+         play; a library show TMDb doesn't know opens its folder. -->
+    <variable name="Kozie.Info.PlayLabel">
+        <value condition="$EXP[Kozie.Info.IsShowOrSeason] + !$EXP[Kozie.Info.HasId]">$LOCALIZE[32473]</value>
+        <value condition="$EXP[Kozie.Info.IsEpisode] + $EXP[Kozie.Info.Started]">$LOCALIZE[32470]$INFO[ListItem.Season, S]$INFO[ListItem.Episode, E]</value>
+        <value condition="$EXP[Kozie.Info.IsEpisode]">$LOCALIZE[32090]$INFO[ListItem.Season, S]$INFO[ListItem.Episode, E]</value>
+        <value condition="$EXP[Kozie.Info.NextStarted]">$LOCALIZE[32470]$INFO[Container(70).ListItemAbsolute(0).Season, S]$INFO[Container(70).ListItemAbsolute(0).Episode, E]</value>
+        <value condition="$EXP[Kozie.Info.IsShow] + Integer.IsGreater(Container(70).NumItems,0)">$LOCALIZE[32090]$INFO[Container(70).ListItemAbsolute(0).Season, S]$INFO[Container(70).ListItemAbsolute(0).Episode, E]</value>
+        <value condition="$EXP[Kozie.Info.IsShow]">$LOCALIZE[32090] S1 E1</value>
+        <value condition="$EXP[Kozie.Info.Started]">$LOCALIZE[32470]</value>
+        <value>$LOCALIZE[32090]</value>
+    </variable>
+    <variable name="Kozie.Info.SeasonLabel">
+        <value condition="$EXP[Kozie.Info.IsTvShow] + Container(70).IsUpdating">$LOCALIZE[32095]</value>
+        <value>$LOCALIZE[32095] $VAR[Kozie.Info.SeasonNumber]</value>
+    </variable>
+
+    <!-- One episode on the season page (KozieSeason.xml): its still (with how far she
+         got, and a tick once watched), then its number and name, length and air date, story. -->
+    <include name="Kozie.Season.Episode">
+        <param name="focused">false</param>
+        <definition>
+            <control type="group">
+                <top>Kozie.Season.CardTop</top>
+                <include content="Kozie.Card">
+                    <param name="card" value="Wide"/>
+                    <param name="art" value="$VAR[Kozie.Art.Wide]"/>
+                    <param name="focused" value="$PARAM[focused]"/>
+                </include>
+            </control>
+            <control type="label">
+                <left>Kozie.Season.TextLeft</left>
+                <top>Kozie.Season.QuietTop</top>
+                <width>Kozie.Season.TextW</width>
+                <height>Kozie.Season.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Episode,,.  ]$INFO[ListItem.Title]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <!-- Only the episode in focus says more: its name in white, then its length and date,
+                 then its story. The others read as a quiet list of names. -->
+            <control type="label">
+                <left>Kozie.Season.TextLeft</left>
+                <top>Kozie.Season.TitleTop</top>
+                <width>Kozie.Season.TextW</width>
+                <height>Kozie.Season.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Episode,,.  ]$INFO[ListItem.Title]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Season.TextLeft</left>
+                <top>Kozie.Season.MetaTop</top>
+                <width>Kozie.Season.TextW</width>
+                <height>Kozie.Season.MetaH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Season.Meta]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+            <control type="textbox">
+                <left>Kozie.Season.TextLeft</left>
+                <top>Kozie.Season.PlotTop</top>
+                <width>Kozie.Season.TextW</width>
+                <height>Kozie.Season.PlotH</height>
+                <font>Kozie.Small</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">$PARAM[focused]</autoscroll>
+                <label>$INFO[ListItem.Plot]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+    <!-- "52m  •  2024-03-04": the running time ("1h 5m" from an hour, "1h" on the hour), then
+         when it aired. -->
+    <variable name="Kozie.Season.Meta">
+        <value condition="String.IsEmpty(ListItem.Duration)">$INFO[ListItem.Premiered]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Duration(mins),60) + Integer.IsEqual(ListItem.Duration(m),0)">$INFO[ListItem.Duration(h),,h]$INFO[ListItem.Premiered,  •  ]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Duration(mins),60)">$INFO[ListItem.Duration(h),,h]$INFO[ListItem.Duration(m), ,m]$INFO[ListItem.Premiered,  •  ]</value>
+        <value>$INFO[ListItem.Duration(mins),,m]$INFO[ListItem.Premiered,  •  ]</value>
+    </variable>
+
+    <!-- A title page button grows a little under focus (none with Reduce motion). -->
+    <include name="Kozie.Info.ButtonLift">
+        <animation effect="zoom" start="100" end="Kozie.Motion.ButtonLift" center="auto" time="Kozie.Time.Quick" tween="cubic" easing="out" condition="$EXP[Kozie.Motion]">Focus</animation>
+        <animation effect="zoom" start="Kozie.Motion.ButtonLift" end="100" center="auto" time="Kozie.Time.Quick" tween="cubic" easing="in" condition="$EXP[Kozie.Motion]">Unfocus</animation>
+    </include>
+</includes>

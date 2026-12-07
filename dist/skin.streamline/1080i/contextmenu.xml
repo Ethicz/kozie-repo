@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    POV's options for a source (the options key on a source). Kozie's look replaces POV's own
+    (same file name): the options sheet, like Kozie's own options menu.
+    POV's side: 2020 the options; each item's words in its property tikiskins.context.label.
+-->
+<window>
+    <defaultcontrol always="true">2020</defaultcontrol>
+    <include>Kozie.Modal.Motion</include>
+    <controls>
+        <include>Kozie.Modal.Scrim</include>
+        <include>Kozie.TapToClose</include>
+        <control type="group">
+            <left>Kozie.Modal.Left</left>
+            <top>Kozie.Modal.MenuTop</top>
+            <include content="Kozie.Fit.List.Slides">
+                <param name="items" value="Container(2020).NumItems"/>
+            </include>
+            <include content="Kozie.Fit.List.Panels">
+                <param name="items" value="Container(2020).NumItems"/>
+            </include>
+            <control type="label">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Modal.HeadingTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Modal.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$LOCALIZE[32070]</label>
+            </control>
+            <control type="list" id="2020">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Modal.ListTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Modal.MenuListH</height>
+                <onup>2020</onup>
+                <ondown>2020</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="text" value="[CAPITALIZE]$INFO[ListItem.Property(tikiskins.context.label)][/CAPITALIZE]"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Sheet.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="focused" value="Control.HasFocus(2020)"/>
+                        <param name="text" value="[CAPITALIZE]$INFO[ListItem.Property(tikiskins.context.label)][/CAPITALIZE]"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </control>
+    </controls>
+</window>

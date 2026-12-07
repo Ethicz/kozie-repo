@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The player's Audio and Subtitles lists (Kozie Helper, tracks.py; this file replaces the
+    helper's plain one). A sheet in the bottom-right corner over the playing video, above the
+    player buttons: the heading, then one row per track (its language's flag, name and notes) and a
+    tick on the one playing. OK switches and the list stays open; Back closes it.
+    Kozie Helper's side: 100 the rows (Label, Label2, property flag = the flag's country,
+    glyph = a symbol for a row with no language (Off, Subtitle size, Find subtitles),
+    selected = playing), window property Kozie.Tracks.Heading. A row with neither starts its
+    words at the row's left. The panel fits the rows and grows upward from above the progress bar.
+-->
+<window>
+    <defaultcontrol>100</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
+    <controls>
+        <include>Kozie.TapToClose</include>
+        <control type="group">
+            <left>Kozie.Tracks.Left</left>
+            <top>Kozie.Tracks.Top</top>
+            <!-- Fits its rows and grows upward: the foot stays just above the progress bar. -->
+            <include content="Kozie.Fit.List.Slides">
+                <param name="items" value="Container(100).NumItems"/>
+                <param name="kind" value="T"/>
+            </include>
+            <include content="Kozie.Fit.List.Panels">
+                <param name="items" value="Container(100).NumItems"/>
+                <param name="panel" value="Tracks"/>
+            </include>
+            <control type="label">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Modal.HeadingTop</top>
+                <width>Kozie.Tracks.InnerW</width>
+                <height>Kozie.Modal.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[Window.Property(Kozie.Tracks.Heading)]</label>
+            </control>
+            <control type="list" id="100">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Modal.ListTop</top>
+                <width>Kozie.Tracks.InnerW</width>
+                <height>Kozie.Tracks.ListH</height>
+                <onup>100</onup>
+                <ondown>100</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Tracks.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="labelw" value="Kozie.Tracks.LabelW"/>
+                        <param name="label2left" value="Kozie.Tracks.Label2Left"/>
+                        <param name="label2w" value="Kozie.Tracks.Label2W"/>
+                        <param name="w" value="Kozie.Tracks.InnerW"/>
+                        <param name="flag" value="$INFO[ListItem.Property(flag),kozie/flags/,.png]"/>
+                        <param name="textleft" value="Kozie.Item.FlagTextLeft"/>
+                        <param name="tickleft" value="Kozie.Tracks.TickLeft"/>
+                        <param name="unflagged" value="String.IsEmpty(ListItem.Property(flag)) + String.IsEmpty(ListItem.Property(glyph))"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Tracks.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="focused" value="Control.HasFocus(100)"/>
+                        <param name="labelw" value="Kozie.Tracks.LabelW"/>
+                        <param name="label2left" value="Kozie.Tracks.Label2Left"/>
+                        <param name="label2w" value="Kozie.Tracks.Label2W"/>
+                        <param name="w" value="Kozie.Tracks.InnerW"/>
+                        <param name="flag" value="$INFO[ListItem.Property(flag),kozie/flags/,.png]"/>
+                        <param name="textleft" value="Kozie.Item.FlagTextLeft"/>
+                        <param name="tickleft" value="Kozie.Tracks.TickLeft"/>
+                        <param name="unflagged" value="String.IsEmpty(ListItem.Property(flag)) + String.IsEmpty(ListItem.Property(glyph))"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </control>
+    </controls>
+</window>

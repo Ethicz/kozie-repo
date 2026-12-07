@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The pop-up for yes/no questions, OK messages and Kodi's own progress ("Installing...").
+    Kodi uses this one file for all three (xbmc/dialogs/GUIDialogBoxBase.cpp and friends):
+      1 heading, 9 text (Kodi fills a textbox when there is one; Kozie shows a copy of it sized
+      for the font set in use), 20 progress bar,
+      90 the column and 100 the button row (ours),
+      10 No / Cancel, 11 Yes / OK, 12 a third choice. Kodi labels, hides and focuses the buttons.
+    Yes comes first so the main answer sits under the text. No <defaultcontrol> on purpose:
+    Kodi picks the button itself (No on a yes/no, OK on a message, Cancel on progress) and a
+    skin default would override that choice, or land on a hidden button and leave no focus.
+
+    The panel fits what it says (2.1): a one-line message is a short panel, a long one a tall
+    panel, always in the middle of the screen with the same space above the heading as below the
+    buttons. Kodi can't size a picture to text, so the panel is three solid pieces that overlap:
+    two rounded panels (the top one carries the top corners, the foot one the foot corners; each
+    hides the other's inner corners) and a plain middle; the top and foot move apart by what shows:
+    the heading if there is one, each line of text, the progress bar, the buttons. Lines are
+    counted by 9091, an invisible copy of the text in a box one line high: its page count is the
+    line count. Line heights differ per font set, hence one step per font (Kozie.Confirm.*).
+    Layout notes: next/screens/dialogs.md.
+-->
+<window>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <include>Kozie.Modal.Scrim</include>
+        <control type="group">
+            <left>Kozie.Dialog.Left</left>
+            <control type="group">
+                <top>Kozie.Confirm.Top</top>
+                <include>Kozie.Confirm.Rise</include>
+                <control type="image">
+                    <width>Kozie.Dialog.W</width>
+                    <height>Kozie.Confirm.CapH</height>
+                    <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.GlassSolid">kozie/glass-sheet.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <top>Kozie.Confirm.FootTop</top>
+                <include>Kozie.Confirm.Fall</include>
+                <control type="image">
+                    <width>Kozie.Dialog.W</width>
+                    <height>Kozie.Confirm.CapH</height>
+                    <texture border="Kozie.Sheet.Slice" colordiffuse="Kozie.GlassSolid">kozie/glass-sheet.png</texture>
+                </control>
+            </control>
+            <control type="image">
+                <top>Kozie.Confirm.MiddleTop</top>
+                <width>Kozie.Dialog.W</width>
+                <height>Kozie.Confirm.MiddleH</height>
+                <texture colordiffuse="Kozie.GlassSolid">kozie/white.png</texture>
+            </control>
+            <!-- Kodi's text box: filled by Kodi, its words see-through (the copies in the column
+                 show them). Kept "visible": Kodi only passes progress text to a box it can see. -->
+            <control type="textbox" id="9">
+                <left>Kozie.Dialog.Inset</left>
+                <width>Kozie.Dialog.InnerW</width>
+                <height>Kozie.Confirm.MeasureH</height>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Clear</textcolor>
+            </control>
+            <!-- The line counter: the text again, invisible, in a box one line high. -->
+            <control type="textbox" id="9091">
+                <left>Kozie.Dialog.Inset</left>
+                <width>Kozie.Dialog.InnerW</width>
+                <height>Kozie.Confirm.MeasureH</height>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Clear</textcolor>
+                <label>$INFO[Control.GetLabel(9)]</label>
+            </control>
+            <control type="group">
+                <top>Kozie.Confirm.Top</top>
+                <include>Kozie.Confirm.Rise</include>
+                <control type="grouplist" id="90">
+                    <left>Kozie.Dialog.Inset</left>
+                    <top>Kozie.Confirm.PadY</top>
+                    <width>Kozie.Dialog.InnerW</width>
+                    <height>Kozie.Confirm.ColumnH</height>
+                    <itemgap>Kozie.Confirm.Gap</itemgap>
+                    <control type="label" id="1">
+                        <width>Kozie.Dialog.InnerW</width>
+                        <height>Kozie.Dialog.HeadingH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Heading</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <visible>!String.IsEmpty(Control.GetLabel(1))</visible>
+                    </control>
+                    <include content="Kozie.Confirm.Text"><param name="font" value="Default"/><param name="set" value="Default"/></include>
+                    <include content="Kozie.Confirm.Text"><param name="font" value="Large"/><param name="set" value="Large"/></include>
+                    <include content="Kozie.Confirm.Text"><param name="font" value="All languages"/><param name="set" value="All"/></include>
+                    <control type="progress" id="20">
+                        <width>Kozie.Dialog.InnerW</width>
+                        <height>Kozie.Card.Progress</height>
+                        <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                        <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                    </control>
+                    <control type="grouplist" id="100">
+                        <width>Kozie.Dialog.InnerW</width>
+                        <height>Kozie.Key.H</height>
+                        <orientation>horizontal</orientation>
+                        <itemgap>Kozie.Gap</itemgap>
+                        <visible>Control.IsVisible(10) | Control.IsVisible(11) | Control.IsVisible(12)</visible>
+                        <control type="button" id="11">
+                            <include>Kozie.Dialog.ButtonSize</include>
+                            <height>Kozie.Key.H</height>
+                            <include>Kozie.Button.Look</include>
+                        </control>
+                        <control type="button" id="10">
+                            <include>Kozie.Dialog.ButtonSize</include>
+                            <height>Kozie.Key.H</height>
+                            <include>Kozie.Button.Look</include>
+                        </control>
+                        <control type="button" id="12">
+                            <include>Kozie.Dialog.ButtonSize</include>
+                            <height>Kozie.Key.H</height>
+                            <include>Kozie.Button.Look</include>
+                        </control>
+                    </control>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

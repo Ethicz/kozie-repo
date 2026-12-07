@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Kodi's settings menu (Kozie Settings > More > Kodi settings): a tile per part of Kodi, each
+    with an icon, its name and a line on what is in it. The window is Kodi's; the menu is ours.
+    100 the tiles; each names the Kodi window it opens (property window).
+-->
+<window>
+    <defaultcontrol>100</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <controls>
+        <control type="image">
+            <left>Kozie.Rail.MarkLeft</left>
+            <top>Kozie.Rail.MarkTop</top>
+            <width>Kozie.Rail.Mark</width>
+            <height>Kozie.Rail.Mark</height>
+            <aspectratio>keep</aspectratio>
+            <texture>kozie/mark.png</texture>
+        </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Settings.TitleTop</top>
+            <width>Kozie.Settings.TitleW</width>
+            <height>Kozie.Settings.TitleH</height>
+            <aligny>center</aligny>
+            <font>Kozie.Display</font>
+            <textcolor>Kozie.Text</textcolor>
+            <label>$LOCALIZE[32119]</label>
+        </control>
+        <control type="image">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Settings.RuleTop</top>
+            <width>Kozie.Settings.RuleW</width>
+            <height>Kozie.Settings.Rule</height>
+            <texture colordiffuse="Kozie.Edge">kozie/white.png</texture>
+        </control>
+        <control type="panel" id="100">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Hub.Top</top>
+            <width>Kozie.Hub.W</width>
+            <height>Kozie.Hub.H</height>
+            <orientation>vertical</orientation>
+            <include>Kozie.Scroll</include>
+            <onclick>ActivateWindow($INFO[ListItem.Property(window)])</onclick>
+            <itemlayout width="Kozie.Hub.StepW" height="Kozie.Hub.StepH">
+                <include>Kozie.Hub.Tile</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Hub.StepW" height="Kozie.Hub.StepH">
+                <include content="Kozie.Hub.Tile">
+                    <param name="focused" value="Control.HasFocus(100)"/>
+                </include>
+            </focusedlayout>
+            <content>
+                    <item>
+                        <label>$LOCALIZE[32120]</label>
+                        <label2>$LOCALIZE[32121]</label2>
+                        <property name="glyph">&#xf04b;</property>
+                        <property name="window">playersettings</property>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32122]</label>
+                        <label2>$LOCALIZE[32123]</label2>
+                        <property name="glyph">&#xf008;</property>
+                        <property name="window">mediasettings</property>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32124]</label>
+                        <label2>$LOCALIZE[32125]</label2>
+                        <property name="glyph">&#xf53f;</property>
+                        <property name="window">interfacesettings</property>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32126]</label>
+                        <label2>$LOCALIZE[32127]</label2>
+                        <property name="glyph">&#xf390;</property>
+                        <property name="window">systemsettings</property>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32128]</label>
+                        <label2>$LOCALIZE[32129]</label2>
+                        <property name="glyph">&#xf1eb;</property>
+                        <property name="window">servicesettings</property>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32130]</label>
+                        <label2>$LOCALIZE[32131]</label2>
+                        <property name="glyph">&#xf12e;</property>
+                        <property name="window">addonbrowser</property>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32132]</label>
+                        <label2>$LOCALIZE[32133]</label2>
+                        <property name="glyph">&#xf007;</property>
+                        <property name="window">profiles</property>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32134]</label>
+                        <label2>$LOCALIZE[32135]</label2>
+                        <property name="glyph">&#xf07c;</property>
+                        <property name="window">filemanager</property>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32136]</label>
+                        <label2>$LOCALIZE[32137]</label2>
+                        <property name="glyph">&#xf05a;</property>
+                        <property name="window">systeminfo</property>
+                    </item>
+            </content>
+        </control>
+    </controls>
+</window>

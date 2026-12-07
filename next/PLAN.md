@@ -760,3 +760,17 @@ finishable. If a milestone runs long, we cut scope inside it rather than add scr
 - Kozie Backup 1.2.0: backs up Kozie Fuse, records the Kozie skin in use, and sets up new
   profiles and restores with that skin.
 - Tests: `tests/streamline/test_kozie_fuse.py` checks the built skin and the helper's skin checks.
+
+## Kozie 2.7.0 (published as skin.streamline), Kozie Helper 2.12.0
+
+- Jimmy: "Put it on the repo as regular Kozie so my mother in law's box will get the update."
+  `make_fuse.py` now also writes `dist/skin.streamline`: the same build under Kozie's id, name and
+  version (`tools/fuse/KOZIE_VERSION`). `make_repo.py` ships skin.streamline from `dist/`
+  (FROM_DIST); `addons/skin.streamline` stays Kozie's own source (originality tests unchanged).
+  Kozie Fuse is no longer published (same thing under another name).
+- Kozie Helper 2.12.0 tells the player apart by a marker the build writes
+  (`1080i/Kozie_FusePlayer.xml`): `kodi.fuse_player()`; `kozie_player()` is Kozie without it.
+- Player buttons and rows use Kozie's 10 px corners (Fuse's pill textures redrawn); Fuse's
+  Textures.xbt isn't shipped (it duplicates the loose pictures and would win over them).
+- Dependencies trimmed: no texturemaker or Inter Unicode font pack; only SkinVariables and the
+  studio logos are new.

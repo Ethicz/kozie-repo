@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Up Next add-on: still watching? (its "simple" style looks the same in Kozie). Kozie's look replaces the add-on's own (same file name).
+     Layout: Kozie.UpNext in Includes_Player.xml. -->
+<window>
+    <defaultcontrol>3012</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
+    <controls>
+        <include content="Kozie.UpNext">
+            <param name="kicker" value="$LOCALIZE[32108]"/>
+            <param name="play" value="$LOCALIZE[32109]"/>
+            <param name="close" value="$LOCALIZE[32110]"/>
+        </include>
+    </controls>
+</window>

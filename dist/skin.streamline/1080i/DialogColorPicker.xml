@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Kodi's colour picker (Settings > Player > Subtitles: text, border and background colour):
+    a grid of round swatches, the focused colour's name under it, and Cancel. OK picks.
+    Ids are Kodi's (xbmc/dialogs/GUIDialogColorPicker.cpp): 1 heading, 6 the colours (Label the
+    name, Label2 the colour as AARRGGBB), 7 Cancel.
+-->
+<window>
+    <defaultcontrol>6</defaultcontrol>
+    <include>Kozie.Modal.Motion</include>
+    <controls>
+        <include>Kozie.Modal.Scrim</include>
+        <control type="group">
+            <left>Kozie.Colour.Left</left>
+            <top>Kozie.Colour.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Colour.W"/>
+                <param name="h" value="Kozie.Colour.H"/>
+            </include>
+            <control type="label" id="1">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.Inset</top>
+                <width>Kozie.Colour.InnerW</width>
+                <height>Kozie.Dialog.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+            </control>
+            <control type="panel" id="6">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Colour.GridTop</top>
+                <width>Kozie.Colour.InnerW</width>
+                <height>Kozie.Colour.GridH</height>
+                <ondown>9001</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Colour.Step" height="Kozie.Colour.Step">
+                    <control type="image">
+                        <left>Kozie.Colour.Inset</left>
+                        <top>Kozie.Colour.Inset</top>
+                        <width>Kozie.Colour.Swatch</width>
+                        <height>Kozie.Colour.Swatch</height>
+                        <texture colordiffuse="$INFO[ListItem.Label2]" diffuse="kozie/mask-round.png">kozie/white.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>Kozie.Colour.Inset</left>
+                        <top>Kozie.Colour.Inset</top>
+                        <width>Kozie.Colour.Swatch</width>
+                        <height>Kozie.Colour.Swatch</height>
+                        <texture colordiffuse="Kozie.Edge">kozie/ring-round.png</texture>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="Kozie.Colour.Step" height="Kozie.Colour.Step">
+                    <control type="image">
+                        <left>Kozie.Colour.Inset</left>
+                        <top>Kozie.Colour.Inset</top>
+                        <width>Kozie.Colour.Swatch</width>
+                        <height>Kozie.Colour.Swatch</height>
+                        <texture colordiffuse="$INFO[ListItem.Label2]" diffuse="kozie/mask-round.png">kozie/white.png</texture>
+                    </control>
+                    <control type="image">
+                        <width>Kozie.Colour.Step</width>
+                        <height>Kozie.Colour.Step</height>
+                        <texture colordiffuse="Kozie.Text">kozie/ring-round.png</texture>
+                        <visible>Control.HasFocus(6)</visible>
+                    </control>
+                </focusedlayout>
+            </control>
+            <control type="label">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Colour.NameTop</top>
+                <width>Kozie.Colour.InnerW</width>
+                <height>Kozie.Colour.NameH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[Container(6).ListItem.Label]</label>
+            </control>
+            <control type="grouplist" id="9001">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Colour.ButtonsTop</top>
+                <width>Kozie.Colour.InnerW</width>
+                <height>Kozie.Key.H</height>
+                <orientation>horizontal</orientation>
+                <align>right</align>
+                <onup>6</onup>
+                <include content="Kozie.Form.Button">
+                    <param name="id" value="7"/>
+                    <param name="label" value="$LOCALIZE[32112]"/>
+                </include>
+            </control>
+        </control>
+    </controls>
+</window>

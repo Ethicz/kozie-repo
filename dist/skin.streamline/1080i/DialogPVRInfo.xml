@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    A live TV show's details (Info on a channel or a guide tile; also a recording's). The channel,
+    the title, the episode, when it's on and how far in, the story, then what you can do: Watch,
+    Watch from the start, Record, Remind me, Set up a recording, Play recording, Close. Kodi hides
+    whatever this show or this TV source can't do, and the row closes up around it.
+    Ids are Kodi's (xbmc/pvr/dialogs/GUIDialogPVRGuideInfo.cpp, GUIDialogPVRRecordingInfo.cpp):
+    5 switch to the channel, 10 play the show (catch-up), 6 record, 11 reminder, 9 add a timer,
+    8 play recording, 7 close; 4 (find similar) is left out. 9000 is ours, the button row.
+-->
+<window>
+    <defaultcontrol>9000</defaultcontrol>
+    <include>Kozie.Modal.Motion</include>
+    <controls>
+        <include>Kozie.Modal.Scrim</include>
+        <include>Kozie.TapToClose</include>
+        <control type="group">
+            <left>Kozie.LiveInfo.Left</left>
+            <top>Kozie.LiveInfo.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.LiveInfo.W"/>
+                <param name="h" value="Kozie.LiveInfo.H"/>
+            </include>
+            <control type="group">
+                <left>Kozie.LiveInfo.Inset</left>
+                <top>Kozie.LiveInfo.LogoTop</top>
+                <include content="Kozie.Live.Logo">
+                    <param name="w" value="Kozie.Live.LogoW"/>
+                    <param name="h" value="Kozie.Live.LogoH"/>
+                    <param name="inset" value="Kozie.Live.LogoInset"/>
+                    <param name="inw" value="Kozie.Live.LogoInW"/>
+                    <param name="inh" value="Kozie.Live.LogoInH"/>
+                </include>
+            </control>
+            <control type="group">
+                <left>Kozie.LiveInfo.TextLeft</left>
+                <control type="label">
+                    <top>Kozie.LiveInfo.ChannelTop</top>
+                    <width>Kozie.LiveInfo.TextW</width>
+                    <height>Kozie.LiveInfo.ChannelH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <selectedcolor>Kozie.TextDim</selectedcolor>
+                    <label>$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.ChannelName]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.LiveInfo.ShowTop</top>
+                    <width>Kozie.LiveInfo.TextW</width>
+                    <height>Kozie.LiveInfo.ShowH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Heading</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <selectedcolor>Kozie.Text</selectedcolor>
+                    <label>$INFO[ListItem.Title]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.LiveInfo.EpisodeTop</top>
+                    <width>Kozie.LiveInfo.TextW</width>
+                    <height>Kozie.LiveInfo.EpisodeH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <selectedcolor>Kozie.TextDim</selectedcolor>
+                    <label>$INFO[ListItem.Season,S,]$INFO[ListItem.Episode, E,]$INFO[ListItem.EpisodeName,  •  ,]</label>
+                    <visible>!String.IsEmpty(ListItem.EpisodeName) | !String.IsEmpty(ListItem.Episode)</visible>
+                </control>
+            </control>
+            <control type="group">
+                <left>Kozie.LiveInfo.Inset</left>
+                <control type="label">
+                    <top>Kozie.LiveInfo.MetaTop</top>
+                    <width>Kozie.LiveInfo.InnerW</width>
+                    <height>Kozie.LiveInfo.MetaH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <selectedcolor>Kozie.TextDim</selectedcolor>
+                    <label>$INFO[ListItem.StartDate]$INFO[ListItem.StartTime,  •  ]$INFO[ListItem.EndTime, – ]$VAR[Kozie.PVR.Length]$INFO[ListItem.Genre,  •  ]</label>
+                </control>
+                <control type="group">
+                    <top>Kozie.LiveInfo.BarTop</top>
+                    <visible>Integer.IsGreater(ListItem.Progress,0) + Integer.IsLess(ListItem.Progress,100)</visible>
+                    <include content="Kozie.Live.Bar">
+                        <param name="w" value="Kozie.LiveInfo.InnerW"/>
+                    </include>
+                </control>
+                <control type="textbox">
+                    <top>Kozie.LiveInfo.PlotTop</top>
+                    <width>Kozie.LiveInfo.InnerW</width>
+                    <height>Kozie.LiveInfo.PlotH</height>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <selectedcolor>Kozie.Text</selectedcolor>
+                    <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">true</autoscroll>
+                    <label>$INFO[ListItem.Plot]</label>
+                </control>
+                <control type="grouplist" id="9000">
+                    <top>Kozie.LiveInfo.ButtonsTop</top>
+                    <width>Kozie.LiveInfo.InnerW</width>
+                    <height>Kozie.Key.H</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>Kozie.Item.Gap</itemgap>
+                    <control type="button" id="5">
+                        <include>Kozie.Dialog.ButtonSize</include>
+                        <height>Kozie.Key.H</height>
+                        <label>$LOCALIZE[32769]</label>
+                        <include>Kozie.Button.Look</include>
+                    </control>
+                    <control type="button" id="10">
+                        <include>Kozie.Dialog.ButtonSize</include>
+                        <height>Kozie.Key.H</height>
+                        <label>$LOCALIZE[32770]</label>
+                        <include>Kozie.Button.Outline</include>
+                    </control>
+                    <control type="button" id="8">
+                        <include>Kozie.Dialog.ButtonSize</include>
+                        <height>Kozie.Key.H</height>
+                        <label>$LOCALIZE[32774]</label>
+                        <include>Kozie.Button.Look</include>
+                    </control>
+                    <control type="button" id="6">
+                        <include>Kozie.Dialog.ButtonSize</include>
+                        <height>Kozie.Key.H</height>
+                        <label>$LOCALIZE[32772]</label>
+                        <include>Kozie.Button.Outline</include>
+                    </control>
+                    <control type="button" id="11">
+                        <include>Kozie.Dialog.ButtonSize</include>
+                        <height>Kozie.Key.H</height>
+                        <label>$LOCALIZE[32771]</label>
+                        <include>Kozie.Button.Outline</include>
+                    </control>
+                    <control type="button" id="9">
+                        <include>Kozie.Dialog.ButtonSize</include>
+                        <height>Kozie.Key.H</height>
+                        <label>$LOCALIZE[32773]</label>
+                        <include>Kozie.Button.Outline</include>
+                    </control>
+                    <control type="button" id="7">
+                        <include>Kozie.Dialog.ButtonSize</include>
+                        <height>Kozie.Key.H</height>
+                        <label>$LOCALIZE[32775]</label>
+                        <include>Kozie.Button.Outline</include>
+                    </control>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

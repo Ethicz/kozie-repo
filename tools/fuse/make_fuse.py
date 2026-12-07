@@ -38,6 +38,7 @@ import zipfile
 from pathlib import Path
 
 from lxml import etree
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "addons" / "skin.kozie.fuse"
@@ -55,10 +56,17 @@ UPSTREAM = {
     "sha256": "fd0e9c1e951917b8b4f16491739c57fc01153b97105abb9d4dd62c160573aedb",
 }
 
+# Jimmy (Dec 2026): ship this as Kozie itself, so boxes on Kozie update to it. The same build is
+# written twice: as Kozie (dist/skin.streamline, published) and as Kozie Fuse (kept for testing
+# side by side with the original). addons/skin.streamline stays Kozie's own source, untouched.
+RELEASE = ROOT / "dist" / "skin.streamline"
+KOZIE_RELEASE = (HERE / "KOZIE_VERSION").read_text(encoding="utf-8").strip()
+MARKER = "Kozie_FusePlayer.xml"   # Kozie Helper looks for this: the player here is Fuse's
+
 ID = "skin.kozie.fuse"
 NAME = "Kozie Fuse"
 VERSION = (HERE / "VERSION").read_text(encoding="utf-8").strip()
-HELPER = ("script.streamline.helper", "2.11.0")   # knows to leave the player to Fuse here
+HELPER = ("script.streamline.helper", "2.12.0")   # knows to leave the player to Fuse here
 
 # Arctic Fuse 3's screens Kozie Fuse uses: everything shown while a video plays, and the
 # settings panels and slider the player opens (audio, subtitle and video settings sit beside the
@@ -73,8 +81,11 @@ PLAYER_WINDOWS = [
     "Custom_1149_OSD_PlaybackSpeed.xml", "Custom_1152_OSD_VideoInfoOverlay.xml",
     "Custom_1153_OSD_VideoInfoOverlayTop.xml", "Custom_1193_VideoOSDInfo.xml",
 ]
-# Fuse's add-on dependencies Kozie Fuse doesn't need (no Fuse start screen or weather).
-DROP_IMPORTS = {"resource.images.arctic.splash", "resource.images.weathericons.white"}
+# Fuse's add-on dependencies Kozie doesn't need (no Fuse start screen, weather or picture
+# effects; the player's fonts come from the skin itself), so updating Kozie needs nothing new
+# beyond SkinVariables and the studio logos from Kodi's own repository.
+DROP_IMPORTS = {"resource.images.arctic.splash", "resource.images.weathericons.white",
+                "script.texturemaker", "resource.font.inter.unicode"}
 KODI_TYPES = ["button", "colorbutton", "edit", "epggrid", "fadelabel", "fixedlist",
               "gamecontroller", "gamecontrollerlist", "gamewindow", "group", "grouplist", "image",
               "label", "list", "mover", "multiimage", "panel", "progress", "radiobutton", "ranges",
@@ -82,6 +93,7 @@ KODI_TYPES = ["button", "colorbutton", "edit", "epggrid", "fadelabel", "fixedlis
               "spincontrolex", "textbox", "togglebutton", "videowindow", "visualisation",
               "wraplist"]
 STRING_SHIFT = 1000
+KOZIE_RADIUS = 10   # Kozie's button and row corners (media/kozie/panel.png), in screen pixels
 
 
 def die(msg):
@@ -328,6 +340,21 @@ def join(fuse):
             lines.append('    <include file="%s"%s/>' % (name, rest.rstrip() + " " if rest.strip() else ""))
             if name.startswith("Includes_Constants") and name not in needed:
                 shutil.copyfile(fuse / "1080i" / name, d / name)
+    # Includes SkinVariables writes for Fuse's own Home (ratings rows): Kozie has no such Home,
+    # so they stay empty instead of filling the log with "invalid include".
+    defined, used = set(), set()
+    for path in d.glob("*.xml"):
+        text = path.read_text(encoding="utf-8")
+        defined |= set(re.findall(r'<include\s+name="([^"]+)"', text))
+        if path.name in needed or path.name in PLAYER_WINDOWS:
+            used |= {n for n in re.findall(r"<include(?:\s+condition=\"[^\"]*\")?>([^<$]+)</include>", text)}
+            used |= set(re.findall(r'<include content="([^"$]+)"', text))
+    missing = sorted(n for n in used - defined if n.startswith("skinvariables-"))
+    (d / "Kozie_FuseFallbacks.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<includes>\n' + "".join(
+            '    <include name="%s"><description>Kozie: not used</description></include>\n' % n for n in missing)
+        + "</includes>\n", encoding="utf-8")
+    lines.append('    <include file="Kozie_FuseFallbacks.xml"/>')
     lines += ['    <include file="Kozie_%s"/>' % n for n in kozie_files]
     (d / "Includes.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -341,8 +368,6 @@ def join(fuse):
     if s2 == s:
         die("Fuse's font13 not found")
     finc.write_text(s2, encoding="utf-8")
-    fuse_font = (fuse / "1080i" / "Font.xml").read_text(encoding="utf-8")
-    unicode_block = re.search(r'<fontset id="Default \(Unicode\)"[^>]*>(.*?)</fontset>', fuse_font, re.S).group(1)
     font = d / "Font.xml"
     s = font.read_text(encoding="utf-8")
     parts = re.split(r"(</fontset>)", s)
@@ -350,7 +375,7 @@ def join(fuse):
     for i, part in enumerate(parts):
         if part == "</fontset>":
             opening = re.findall(r"<fontset [^>]*>", parts[i - 1])[-1]
-            extra = unicode_block if 'unicode="true"' in opening else "\n        <include>Font_Default</include>\n"
+            extra = "\n        <include>Font_Default</include>\n"   # the skin's own Inter files
             out.append("        <!-- Arctic Fuse 3's player fonts -->" + extra + "    ")
         out.append(part)
     font.write_text("".join(out), encoding="utf-8")
@@ -373,9 +398,11 @@ def join(fuse):
     po.write_text(po.read_text(encoding="utf-8").rstrip() + "\n\n# Arctic Fuse 3 (player)\n\n" + entries,
                   encoding="utf-8")
 
-    # 6. Pictures and helper files the player uses.
+    # 6. Pictures and helper files the player uses. Fuse ships every picture both loose and
+    # packed in Textures.xbt; Kodi prefers the packed copy, so only the loose ones come along
+    # (Kozie's pictures, and Kozie-cornered buttons below, then win).
     for f in (fuse / "media").rglob("*"):
-        if f.is_dir():
+        if f.is_dir() or f.name == "Textures.xbt":
             continue
         rel = f.relative_to(fuse / "media")
         dst = OUT / "media" / rel
@@ -404,6 +431,75 @@ def join(fuse):
         shutil.copytree(fuse / "shortcuts", OUT / "shortcuts", dirs_exist_ok=True)
 
 
+def _rounded(size, radius, fill, ring=0, ring_alpha=255, extend_right=0):
+    """A white rounded rectangle (drawn 4x larger, then scaled down for smooth edges)."""
+    k = 4
+    w, h = size
+    big = Image.new("RGBA", ((w + extend_right) * k, h * k), (255, 255, 255, 0))
+    d = ImageDraw.Draw(big)
+    box = (0, 0, (w + extend_right) * k - 1, h * k - 1)
+    d.rounded_rectangle(box, radius=radius * k, fill=(255, 255, 255, fill))
+    if ring:
+        d.rounded_rectangle(box, radius=radius * k, outline=(255, 255, 255, ring_alpha), width=ring * k)
+    big = big.crop((0, 0, w * k, h * k))
+    return big.resize((w, h), Image.LANCZOS)
+
+
+def kozie_corners():
+    """Fuse's pill-shaped buttons and rows get Kozie's corners: same picture sizes and slicing,
+    so every control that uses them changes shape and nothing else."""
+    common = OUT / "media" / "common"
+    shapes = {
+        "menu.png": dict(size=(280, 80), fill=255),
+        "menu-focus-outlined.png": dict(size=(280, 80), fill=179, ring=2),
+        "menu-outlined.png": dict(size=(280, 80), fill=128, ring=2),
+        "menu_x.png": dict(size=(80, 80), fill=255, extend_right=80),
+        "menu_x-focus-outlined.png": dict(size=(80, 80), fill=179, ring=2, extend_right=80),
+    }
+    for name, kw in shapes.items():
+        if not (common / name).exists():
+            die("Fuse's %s is missing; review kozie_corners" % name)
+        with Image.open(common / name) as old:
+            if old.size != kw["size"]:
+                die("Fuse's %s changed size; review kozie_corners" % name)
+        _rounded(radius=KOZIE_RADIUS, **kw).save(common / name)
+
+
+def marker():
+    (OUT / "1080i" / MARKER).write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        "<!-- Kozie with Arctic Fuse 3's player. Kozie Helper reads this file's presence\n"
+        "     (kodi.kozie_player): Kozie's own subtitle handling and player work stay off. -->\n"
+        "<includes/>\n", encoding="utf-8")
+
+
+def as_kozie():
+    """The published Kozie: this build under Kozie's id, name and next version number, so Kodi
+    updates boxes on Kozie to it and keeps their Kozie settings (same add-on id)."""
+    if RELEASE.exists():
+        shutil.rmtree(RELEASE)
+    shutil.copytree(OUT, RELEASE)
+    p = RELEASE / "addon.xml"
+    s = p.read_text(encoding="utf-8")
+    s = re.sub(r'<addon id="[^"]+" name="[^"]+" version="[^"]+" provider-name="[^"]+">',
+               '<addon id="skin.streamline" name="Kozie" version="%s" '
+               'provider-name="Pixel Slasher, with Arctic Fuse 3 by jurialmunkey">' % KOZIE_RELEASE, s, count=1)
+    s = re.sub(r"<summary[^>]*>.*?</summary>",
+               '<summary lang="en_GB">Kozie: streaming-style home, with Arctic Fuse 3\'s player</summary>', s, flags=re.S)
+    s = re.sub(r"<description[^>]*>.*?</description>",
+               '<description lang="en_GB">Kozie is a streaming-style Kodi skin: rows of films and shows from '
+               "TMDb Helper, title pages, My List and profiles. Since Kozie 2.7 the player, its subtitle and "
+               "audio menus and subtitle search come from Arctic Fuse 3 by jurialmunkey. Licensed CC BY-NC-SA "
+               "4.0 like Arctic Fuse 3; see LICENSE.txt for credits and changes.</description>", s, flags=re.S)
+    s = s.replace("</description>", "</description>\n        <news>Kozie %s: the player, subtitles and "
+                  "subtitle search now come from Arctic Fuse 3. Everything else looks and works as "
+                  "before.</news>" % KOZIE_RELEASE, 1)
+    p.write_text(s, encoding="utf-8")
+    lic = RELEASE / "LICENSE.txt"
+    lic.write_text(lic.read_text(encoding="utf-8").replace("Kozie Fuse\n", "Kozie (skin.streamline) %s\n" % KOZIE_RELEASE, 1),
+                   encoding="utf-8")
+
+
 def addon_xml(fuse):
     p = OUT / "addon.xml"
     s = p.read_text(encoding="utf-8")
@@ -428,6 +524,8 @@ def addon_xml(fuse):
 
 
 def overlay():
+    if not OVERLAY.is_dir():
+        return
     for src in OVERLAY.rglob("*"):
         if src.is_file():
             dst = OUT / src.relative_to(OVERLAY)
@@ -465,12 +563,15 @@ def main():
         kozie_player_colors(fuse)
         defaults_to_includes(fuse)
         join(fuse)
+        kozie_corners()
+        marker()
         addon_xml(fuse)
         overlay()
         credits(fuse)
+        as_kozie()
     kozie_version = re.search(r'<addon\b[^>]*\bversion="([^"]+)"', (KOZIE / "addon.xml").read_text()).group(1)
-    print("built %s %s: Kozie %s with the player from %s %s"
-          % (ID, VERSION, kozie_version, UPSTREAM["id"], UPSTREAM["version"]))
+    print("built %s %s and Kozie %s (dist/skin.streamline): Kozie %s with the player from %s %s"
+          % (ID, VERSION, KOZIE_RELEASE, kozie_version, UPSTREAM["id"], UPSTREAM["version"]))
 
 
 if __name__ == "__main__":

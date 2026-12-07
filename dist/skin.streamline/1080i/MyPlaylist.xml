@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The queue: what plays now and next (Kodi's music and video playlists). The track list in
+    Kozie's look, the playing one marked in red; Shuffle (a red dot while on), Repeat (Kodi
+    words it: off, one, all), Save and Clear at the top right. Up from the list reaches them.
+    Ids are Kodi's: 50 the list, 20 Shuffle, 26 Repeat, 21 Save, 22 Clear; 9300 the buttons'
+    row and 9000 the menu are ours.
+-->
+<window>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <controls>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.TitleTop</top>
+            <width>Kozie.Music.QueueTitleW</width>
+            <height>Kozie.Grid.TitleH</height>
+            <font>Kozie.Display</font>
+            <textcolor>Kozie.Text</textcolor>
+            <label>$LOCALIZE[32842]</label>
+        </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.CountTop</top>
+            <width>Kozie.Music.QueueTitleW</width>
+            <height>Kozie.Grid.CountH</height>
+            <font>Kozie.Meta</font>
+            <textcolor>Kozie.TextMute</textcolor>
+            <label>$VAR[Kozie.Music.QueueCount]</label>
+            <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+        </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Grid.W</width>
+            <height>Kozie.Grid.TitleH</height>
+            <font>Kozie.Body</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <label>$LOCALIZE[32843]</label>
+            <visible>Integer.IsEqual(Container(50).NumItems,0)</visible>
+        </control>
+
+        <control type="grouplist" id="9300">
+            <left>Kozie.Music.QueueButtonsLeft</left>
+            <top>Kozie.Browse.ViewTop</top>
+            <width>Kozie.Music.QueueButtonsW</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <ondown>50</ondown>
+            <onleft>9000</onleft>
+            <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+            <control type="radiobutton" id="20">
+                <width>Kozie.Music.QueueButtonW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32830]</label>
+                <include content="Kozie.Button.Toggle">
+                    <param name="dot" value="Kozie.Music.QueueDot"/>
+                </include>
+            </control>
+            <control type="button" id="26">
+                <height>Kozie.Key.H</height>
+                <include>Kozie.Dialog.ButtonSize</include>
+                <include>Kozie.Button.Look</include>
+            </control>
+            <control type="button" id="21">
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32844]</label>
+                <include>Kozie.Dialog.ButtonSize</include>
+                <include>Kozie.Button.Look</include>
+                <visible>Window.IsActive(musicplaylist)</visible>
+            </control>
+            <control type="button" id="22">
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32043]</label>
+                <include>Kozie.Dialog.ButtonSize</include>
+                <include>Kozie.Button.Look</include>
+            </control>
+        </control>
+
+        <control type="list" id="50">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Music.RowW</width>
+            <height>Kozie.Grid.H</height>
+            <onleft>9000</onleft>
+            <onup>9300</onup>
+            <viewtype label="32842">list</viewtype>
+            <include>Kozie.Scroll</include>
+            <itemlayout condition="Window.IsActive(musicplaylist)" width="Kozie.Music.RowW" height="Kozie.Music.RowStep">
+                <include>Kozie.Music.Song</include>
+            </itemlayout>
+            <focusedlayout condition="Window.IsActive(musicplaylist)" width="Kozie.Music.RowW" height="Kozie.Music.RowStep">
+                <include content="Kozie.Music.Song">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+            <itemlayout width="Kozie.Music.RowW" height="Kozie.Item.Step">
+                <include>Kozie.Music.Row</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Music.RowW" height="Kozie.Item.Step">
+                <include content="Kozie.Music.Row">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+        </control>
+
+        <include content="Kozie.Rail">
+            <param name="current" value="music"/>
+            <param name="content" value="50"/>
+            <param name="back" value="SetFocus(50)"/>
+        </include>
+    </controls>
+</window>

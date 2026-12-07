@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Live TV: the Guide. The focused show at the top (logo, title, channel and time, story), the
+    grid under it: channels down the left with their logos, time along the top, each show a tile
+    as long as it runs, a red line at the present minute. Left and right move through time, up
+    and down through channels; OK on a show on now watches it, on a later one opens its details
+    (Kodi's choice, as set in Kodi's Live TV settings). Tabs and the group as on Channels.
+    Ids: Kodi's 28-30; 50 the grid (Kodi's epggrid); ours 9300, 9000.
+-->
+<window>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <onload>SetProperty(Kozie.Live.Tab,guide)</onload>
+    <animation effect="fade" time="Kozie.Time.Move">WindowOpen</animation>
+    <controls>
+        <include content="Kozie.Live.Page">
+            <param name="tab" value="guide"/>
+            <param name="groups" value="true"/>
+        </include>
+
+        <!-- The focused show. -->
+        <control type="group">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Guide.InfoTop</top>
+            <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+            <include content="Kozie.Live.Logo">
+                <param name="w" value="Kozie.Guide.LogoW"/>
+                <param name="h" value="Kozie.Guide.LogoH"/>
+                <param name="inset" value="Kozie.Guide.LogoInset"/>
+                <param name="inw" value="Kozie.Guide.LogoInW"/>
+                <param name="inh" value="Kozie.Guide.LogoInH"/>
+                <param name="icon" value="Container(50).ListItem.Icon"/>
+                <param name="glyphfont" value="Kozie.IconLarge"/>
+            </include>
+            <control type="group">
+                <left>Kozie.Guide.InfoLeft</left>
+                <control type="label">
+                    <width>Kozie.Guide.InfoW</width>
+                    <height>Kozie.Guide.ShowH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Heading</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <selectedcolor>Kozie.Text</selectedcolor>
+                    <label>$VAR[Kozie.Guide.Show]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Guide.MetaTop</top>
+                    <width>Kozie.Guide.InfoW</width>
+                    <height>Kozie.Guide.MetaH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <selectedcolor>Kozie.TextDim</selectedcolor>
+                    <label>$INFO[Container(50).ListItem.ChannelName]$INFO[Container(50).ListItem.StartTime,  •  ]$INFO[Container(50).ListItem.EndTime, – ]$INFO[Container(50).ListItem.Genre,  •  ]$INFO[Container(50).ListItem.EpisodeName,  •  ]</label>
+                </control>
+                <control type="textbox">
+                    <top>Kozie.Guide.PlotTop</top>
+                    <width>Kozie.Guide.InfoW</width>
+                    <height>Kozie.Guide.PlotH</height>
+                    <font>Kozie.Body</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <selectedcolor>Kozie.TextDim</selectedcolor>
+                    <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">true</autoscroll>
+                    <label>$INFO[Container(50).ListItem.Plot]</label>
+                </control>
+            </control>
+        </control>
+
+        <control type="epggrid" id="50">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Guide.Top</top>
+            <width>Kozie.Guide.W</width>
+            <height>Kozie.Guide.H</height>
+            <orientation>vertical</orientation>
+            <include>Kozie.Guide.Blocks</include>
+            <include>Kozie.Scroll</include>
+            <progresstexture border="0,0,3,0" colordiffuse="Kozie.Red">kozie/now-line.png</progresstexture>
+            <onup>9300</onup>
+            <onleft>9000</onleft>
+            <viewtype label="32762">list</viewtype>
+            <rulerdatelayout width="Kozie.Guide.W" height="Kozie.Guide.RulerH">
+                <control type="label">
+                    <width>Kozie.Guide.W</width>
+                    <height>Kozie.Guide.RulerH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <selectedcolor>Kozie.Text</selectedcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </rulerdatelayout>
+            <rulerlayout width="Kozie.Guide.RulerW" height="Kozie.Guide.RulerH">
+                <control type="image">
+                    <top>Kozie.Guide.TickTop</top>
+                    <width>Kozie.Guide.TickW</width>
+                    <height>Kozie.Guide.TickH</height>
+                    <texture colordiffuse="Kozie.Ghost">kozie/white.png</texture>
+                </control>
+                <control type="label">
+                    <width>Kozie.Guide.RulerW</width>
+                    <height>Kozie.Guide.RulerH</height>
+                    <aligny>center</aligny>
+                    <textoffsetx>Kozie.Guide.CellInset</textoffsetx>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <selectedcolor>Kozie.TextDim</selectedcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </rulerlayout>
+            <channellayout width="Kozie.Guide.ChannelW" height="Kozie.Guide.RowH">
+                <include>Kozie.Guide.Channel</include>
+            </channellayout>
+            <focusedchannellayout width="Kozie.Guide.ChannelW" height="Kozie.Guide.RowH">
+                <include content="Kozie.Guide.Channel">
+                    <param name="text" value="Kozie.Text"/>
+                </include>
+            </focusedchannellayout>
+            <itemlayout width="Kozie.Guide.CellW" height="Kozie.Guide.RowH">
+                <include>Kozie.Guide.Cell</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Guide.CellW" height="Kozie.Guide.RowH">
+                <include content="Kozie.Guide.Cell">
+                    <param name="texture" value="kozie/panel.png"/>
+                    <param name="fill" value="$VAR[Kozie.Guide.FocusColour]"/>
+                    <param name="text" value="$VAR[Kozie.Guide.FocusText]"/>
+                </include>
+            </focusedlayout>
+        </control>
+        <include content="Kozie.Live.Empty">
+            <param name="label" value="32768"/>
+        </include>
+    </controls>
+</window>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Season page: a show's seasons down the left, the chosen season's episodes on the right.
+    Opened from the Seasons row on a show's title page. The screen belongs to Kozie Helper
+    (resources/lib/seasonpage.py): it fills both lists, swaps the episodes as she moves through
+    the seasons, starts on the first episode she hasn't watched, plays one on OK and closes once
+    the video starts. Back closes it.
+
+    Kozie Helper's side: 60 the seasons (Label, Property(season)), 50 the episodes (episode
+    details, art, watched and resume). Window properties Kozie.Season.Show, .Logo, .Fanart,
+    .Loading while seasons or episodes load, and .Note: what to say when a season has nothing to
+    show ("No episodes yet.", or that it couldn't be loaded).
+-->
+<window>
+    <defaultcontrol>50</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Scene" tween="sine" easing="inout">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
+    <controls>
+        <!-- No ground fill of its own: Home's pages stop drawing while this is open
+             (Kozie.Page.Covered), so the picture is the first layer (one draw saved). -->
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <aspectratio>scale</aspectratio>
+            <texture background="true">$INFO[Window.Property(Kozie.Season.Fanart)]</texture>
+        </control>
+        <!-- The picture stays readable: the same grade as the hero (left and bottom fall to dark,
+             a soft vignette), and a lighter even dim under the episodes' words. -->
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture>kozie/grade.png</texture>
+        </control>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
+        </control>
+        <control type="group">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Season.HeadTop</top>
+            <control type="image">
+                <width>Kozie.Settings.MenuW</width>
+                <height>Kozie.Season.LogoH</height>
+                <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                <texture background="true">$INFO[Window.Property(Kozie.Season.Logo)]</texture>
+            </control>
+            <control type="label">
+                <width>Kozie.Settings.MenuW</width>
+                <height>Kozie.Season.LogoH</height>
+                <aligny>bottom</aligny>
+                <wrapmultiline>true</wrapmultiline>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[Window.Property(Kozie.Season.Show)]</label>
+                <visible>String.IsEmpty(Window.Property(Kozie.Season.Logo))</visible>
+            </control>
+        </control>
+        <!-- The seasons: white where focus is, a red bar on the one showing. -->
+        <control type="list" id="60">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Season.MenuTop</top>
+            <width>Kozie.Settings.MenuW</width>
+            <height>Kozie.Season.MenuH</height>
+            <onright>50</onright>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.Settings.MenuW" height="Kozie.Settings.ItemStep">
+                <include>Kozie.Settings.Section</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Settings.MenuW" height="Kozie.Settings.ItemStep">
+                <include content="Kozie.Settings.Section">
+                    <param name="focused" value="Control.HasFocus(60)"/>
+                    <param name="current" value="!Control.HasFocus(60)"/>
+                </include>
+            </focusedlayout>
+        </control>
+        <control type="list" id="50">
+            <left>Kozie.Season.ListLeft</left>
+            <top>Kozie.Season.ListTop</top>
+            <width>Kozie.Season.ListW</width>
+            <height>Kozie.Season.ListH</height>
+            <orientation>vertical</orientation>
+            <onleft>60</onleft>
+            <include>Kozie.Scroll</include>
+            <itemlayout height="Kozie.Season.ItemH" width="Kozie.Season.ListW">
+                <include>Kozie.Season.Episode</include>
+            </itemlayout>
+            <focusedlayout height="Kozie.Season.ItemH" width="Kozie.Season.ListW">
+                <include content="Kozie.Season.Episode">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+        </control>
+        <control type="image">
+            <left>Kozie.Season.SpinLeft</left>
+            <top>Kozie.Season.SpinTop</top>
+            <width>Kozie.Busy.SpinSize</width>
+            <height>Kozie.Busy.SpinSize</height>
+            <texture colordiffuse="Kozie.Text">kozie/spinner.png</texture>
+            <animation effect="rotate" end="-360" center="auto" time="Kozie.Time.Spin" loop="true" condition="true">Conditional</animation>
+            <visible>!String.IsEmpty(Window.Property(Kozie.Season.Loading))</visible>
+        </control>
+        <control type="label">
+            <left>Kozie.Season.ListLeft</left>
+            <top>Kozie.Season.SpinTop</top>
+            <width>Kozie.Season.ListW</width>
+            <height>Kozie.Busy.SpinSize</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>Kozie.Body</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <label>$INFO[Window.Property(Kozie.Season.Note)]</label>
+            <visible>String.IsEmpty(Window.Property(Kozie.Season.Loading)) + !Integer.IsGreater(Container(50).NumItems,0)</visible>
+        </control>
+    </controls>
+</window>

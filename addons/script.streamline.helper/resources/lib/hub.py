@@ -103,7 +103,7 @@ def options(section):
             out.append(_toggle("alllang", t("hub_51"), appearance.all_languages_on(), t("hub_52")))
         return out
     if section == "more":
-        return [_opt("updates", t("suite_updates"), "%s %s" % ("Kozie Fuse" if kodi.on_fuse() else "Kozie", _version(kodi.skin_id())), t("upd_desc")),
+        return [_opt("updates", t("suite_updates"), "%s %s" % ("Kozie Fuse" if xbmc.getSkinDir() == kodi.FUSE_SKIN else "Kozie", _version(kodi.skin_id())), t("upd_desc")),
                 _opt("wizard", t("hub_53"), "", t("hub_54")),
                 _opt("backup", t("hub_61"), "", t("hub_62")),
                 _opt("pictures", t("pictures_clear"), "", t("pictures_clear_desc")),
