@@ -73,7 +73,8 @@
                  homerows.settle: only if nobody has pressed anything meanwhile). -->
             <onload>CancelAlarm(KozieRowsSettle,true)</onload>
             <onload>AlarmClock(KozieRowsSettle,RunScript(script.streamline.helper,action=settle),00:03,silent)</onload>
-            <onload condition="String.IsEmpty(Window(Home).Property(Kozie.Rows.Retry))">AlarmClock(KozieRowsRetry,SetProperty(Kozie.Rows.Retry,1,Home),00:10,silent)</onload>
+            <!-- Rows that came back empty get one more try (homerows.settle, then retry_empty a few
+                 seconds on): only then does every row ask again, not on every start. -->
         </definition>
     </include>
 

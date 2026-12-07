@@ -51,7 +51,7 @@ class Slots(unittest.TestCase):
         rows = [row("R%d" % i, "info=popular&tmdb_type=movie&page=%d" % i, "Poster") for i in range(20)]
         out = homerows.slots(rows)
         self.assertEqual(len([k for k, v in out if k.endswith(".Label") and v]), homerows.SLOTS)
-        self.assertEqual(len(out), homerows.SLOTS * 5)
+        self.assertEqual(len(out), homerows.SLOTS * 6)   # Label, 3 shapes, Plays, Personal (2.8)
 
     def test_defaults_are_valid_rows(self):
         for page, _ in homerows.PAGES:

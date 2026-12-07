@@ -1063,3 +1063,7 @@ msgstr ""
 msgctxt "#31850"
 msgid "Choose picture"
 msgstr ""
+
+msgctxt "#31851"
+msgid "Change picture"
+msgstr ""

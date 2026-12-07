@@ -41,8 +41,8 @@
                    pop-up has focus. Other rows (the title page, Search) keep nothing, so the rule
                    never hides them.
         The row hides itself once it has loaded with nothing in it.
-        Kozie.Rows.Retry changes once, soon after start (see Home.xml), which makes every
-        row ask TMDb Helper again.
+        Kozie.Rows.Retry changes when a page's rows came back empty (Kozie Helper
+        homerows.retry_empty) or on Try again, which makes every row ask TMDb Helper again.
     -->
     <include name="Kozie.Row">
         <param name="id"/>

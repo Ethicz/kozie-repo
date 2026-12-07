@@ -95,10 +95,20 @@ class NoArcticFuseFiles(unittest.TestCase):
         drawn |= {f"mask-{card}.png" for card in ("Poster", "Wide", "Tile", "Person", "Profile", "Square")}
         drawn |= {"DefaultIconInfo.png", "DefaultIconWarning.png", "DefaultIconError.png"}
         flags = SKIN / "media" / "kozie" / "flags"
+        # Profile avatars (2.6): drawn by make_avatars.py from Font Awesome Free icons (CC BY 4.0,
+        # credited in LICENSE.txt), one per entry in its AVATARS list.
+        avatars_dir = SKIN / "media" / "kozie" / "avatars"
+        import re as _re
+        tool = (Path(__file__).resolve().parents[1] / "tools" / "make_avatars.py").read_text()
+        avatar_names = {m + ".png" for m in _re.findall(r'^\s+\("([a-z-]+)", 0x', tool, _re.M)} | {"photo.png"}
+        self.assertIn("CC BY 4.0", (SKIN / "LICENSE.txt").read_text())
         for path in (SKIN / "media").rglob("*.png"):
             with self.subTest(image=path.name):
                 if path.parent == flags:
                     continue  # flag-icons (MIT), made into PNGs by make_flags.py; checked below
+                if path.parent == avatars_dir:
+                    self.assertIn(path.name, avatar_names)
+                    continue
                 self.assertIn(path.name, drawn | {"mark.png"})
 
     def test_flags_are_flag_icons_with_their_licence(self):

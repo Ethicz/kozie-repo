@@ -573,8 +573,20 @@
         <value condition="Integer.IsEqual(ListItem.CurrentItem,4) | Integer.IsEqual(ListItem.CurrentItem,9) | Integer.IsEqual(ListItem.CurrentItem,14)">Kozie.Tint4</value>
         <value>Kozie.Tint5</value>
     </variable>
-    <!-- A person's own picture; Kodi's stock one is left out (the outline shows instead). -->
+    <!-- A person's picture: the one picked in Kozie (Kozie Helper avatars.py: Kozie.Avatar.<n>,
+         n = place in the picker), else Kodi's own profile picture; Kodi's stock one is left out
+         (the outline shows instead). -->
     <variable name="Kozie.Profile.Picture">
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,1) + !String.IsEmpty(Skin.String(Kozie.Avatar.1))">$INFO[Skin.String(Kozie.Avatar.1)]</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,2) + !String.IsEmpty(Skin.String(Kozie.Avatar.2))">$INFO[Skin.String(Kozie.Avatar.2)]</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,3) + !String.IsEmpty(Skin.String(Kozie.Avatar.3))">$INFO[Skin.String(Kozie.Avatar.3)]</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,4) + !String.IsEmpty(Skin.String(Kozie.Avatar.4))">$INFO[Skin.String(Kozie.Avatar.4)]</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,5) + !String.IsEmpty(Skin.String(Kozie.Avatar.5))">$INFO[Skin.String(Kozie.Avatar.5)]</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,6) + !String.IsEmpty(Skin.String(Kozie.Avatar.6))">$INFO[Skin.String(Kozie.Avatar.6)]</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,7) + !String.IsEmpty(Skin.String(Kozie.Avatar.7))">$INFO[Skin.String(Kozie.Avatar.7)]</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,8) + !String.IsEmpty(Skin.String(Kozie.Avatar.8))">$INFO[Skin.String(Kozie.Avatar.8)]</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,9) + !String.IsEmpty(Skin.String(Kozie.Avatar.9))">$INFO[Skin.String(Kozie.Avatar.9)]</value>
+        <value condition="Integer.IsEqual(ListItem.CurrentItem,10) + !String.IsEmpty(Skin.String(Kozie.Avatar.10))">$INFO[Skin.String(Kozie.Avatar.10)]</value>
         <value condition="!String.StartsWith(ListItem.Icon,Default)">$INFO[ListItem.Icon]</value>
     </variable>
 

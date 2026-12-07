@@ -189,6 +189,27 @@ def plays(row):
     return any("info=%s" % name in path for name in PLAYS)
 
 
+# Rows that change when something is watched (Continue Watching, My List, Next Up, lists, other
+# add-ons and Kodi's library) take TMDb Helper's reload signal; these don't, so they keep what
+# they loaded instead of fetching again on every page after each video (service.py, make_slots).
+PUBLIC_INFOS = frozenset((
+    "trending_day", "trending_week", "popular", "top_rated", "upcoming", "now_playing",
+    "airing_today", "on_the_air", "discover", "genres", "collection", "revenue_movies",
+    "most_voted", "trakt_trending", "trakt_popular", "trakt_anticipated", "trakt_boxoffice",
+    "trakt_mostplayed", "trakt_mostwatched",
+))
+
+
+def personal(base):
+    """True for an address whose content follows what's been watched (see PUBLIC_INFOS)."""
+    if base == LIVE_PATH:
+        return False
+    if not base.startswith(traktlists.TMDBH + "?"):
+        return True
+    from urllib.parse import parse_qsl
+    return dict(parse_qsl(base.split("?", 1)[1])).get("info", "") not in PUBLIC_INFOS
+
+
 def slots(rows):
     """Rows -> the skin strings for one page: [(name suffix, value)], SLOTS rows long, unused
     rows emptied. Rows that aren't TMDb Helper addresses (old Kodi library rows) are skipped."""
@@ -205,11 +226,73 @@ def slots(rows):
         for s in SHAPES:
             out.append(("%d.%s" % (n, s), base if s == shape else ""))
         out.append(("%d.Plays" % n, "true" if (plays(row) or live) and shape == "Wide" else ""))
+        out.append(("%d.Personal" % n, "true" if personal(base) else ""))
     for m in range(n + 1, SLOTS + 1):
         out.append(("%d.Label" % m, ""))
         out.extend(("%d.%s" % (m, s), "") for s in SHAPES)
         out.append(("%d.Plays" % m, ""))
+        out.append(("%d.Personal" % m, ""))
     return out
+
+
+PAGE_NAMES = ("Home", "Movies", "TV", "MyList")
+FIRST_ROW_ID = 5101   # each page's row n, shape k is list 5101 + 3(n-1) + k (Includes_Slots.xml)
+
+
+def pass_reload(value):
+    """TMDb Helper's reload signal changed (after a video): hand it to the personal rows only
+    (Window(Home).Property(Kozie.Reload.<page>.<n>), read by Includes_Slots.xml)."""
+    import xbmcgui
+    home = xbmcgui.Window(10000)
+    for page in PAGE_NAMES:
+        for n in range(1, SLOTS + 1):
+            if kodi.get_skin_string("Kozie.%s.%d.Personal" % (page, n)) == "true":
+                home.setProperty("Kozie.Reload.%s.%d" % (page, n), value or "")
+
+
+_WINDOW_PAGE = (("home", "Home"), ("1101", "Movies"), ("1102", "TV"), ("1104", "MyList"))
+
+
+def _open_page():
+    for window, page in _WINDOW_PAGE:
+        if kodi.cond("Window.IsActive(%s)" % window):
+            return page
+    return ""
+
+
+def empty_rows(updating_counts=True):
+    """The open page's public rows (not personal) that have an address but nothing in them
+    (ids of their lists). updating_counts=False leaves out lists still loading."""
+    page = _open_page()
+    out = []
+    if not page:
+        return out
+    for n in range(1, SLOTS + 1):
+        for k, shape in enumerate(SHAPES):
+            if not kodi.get_skin_string("Kozie.%s.%d.%s" % (page, n, shape)):
+                continue
+            if kodi.get_skin_string("Kozie.%s.%d.%s" % (page, n, shape)) == LIVE_PATH:
+                continue
+            # A personal row can be empty for real (nothing in Continue Watching, nothing newly
+            # ready); only a public row (Trending...) being empty means something failed.
+            if kodi.get_skin_string("Kozie.%s.%d.Personal" % (page, n)) == "true":
+                continue
+            cid = FIRST_ROW_ID + (n - 1) * len(SHAPES) + k
+            if kodi.cond("Integer.IsEqual(Container(%d).NumItems,0)" % cid) and \
+                    (updating_counts or not kodi.cond("Container(%d).IsUpdating" % cid)):
+                out.append(cid)
+    return out
+
+
+def retry_empty():
+    """A few seconds after settle found an empty row: if one is still empty and done loading,
+    every row asks once more (Kozie.Rows.Retry), kept on screen long enough to load (Wake)."""
+    if not empty_rows(updating_counts=False):
+        return False
+    kodi.builtin("SetProperty(Kozie.Rows.Retry,%s,Home)" % datetime.datetime.now().strftime("%H%M%S"))
+    kodi.builtin("SetProperty(Kozie.Rows.Wake,1,Home)")
+    kodi.builtin("AlarmClock(KozieRowsWake,ClearProperty(Kozie.Rows.Wake,home),00:15,silent)")
+    return True
 
 
 def default_rows(page):
@@ -375,6 +458,9 @@ def settle():
     it never takes the menu away from someone using it. Returns True when it moved focus."""
     if not kodi.cond(ROW_PAGES) or kodi.cond("System.HasActiveModalDialog | System.HasVisibleModalDialog"):
         return False
+    if empty_rows() and not kodi.cond("String.IsEqual(Window(Home).Property(Kozie.Rows.RetryAsked),%s)" % _open_page()):
+        kodi.builtin("SetProperty(Kozie.Rows.RetryAsked,%s,Home)" % _open_page())
+        kodi.builtin("AlarmClock(KozieRowsRetry,RunScript(script.streamline.helper,action=retryempty),00:07,silent)")
     if kodi.cond("ControlGroup(5000).HasFocus") or (kodi.cond("Control.HasFocus(9000)") and kodi.cond("System.IdleTime(2)")):
         kodi.builtin("SetFocus(5000)")
         return True

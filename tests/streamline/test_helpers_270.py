@@ -57,6 +57,27 @@ class NowReady(unittest.TestCase):
         self.assertIn("2 movies", readynotice.message(["A", "B"]))
 
 
+class FasterPages(unittest.TestCase):
+    """2.8: only rows that follow what's watched reload after a video."""
+
+    def test_personal_rows(self):
+        for q in ("info=sync_currentlywatching&tmdb_type=both", "info=sync_watchlist&tmdb_type=movie",
+                  "info=trakt_userlist&list_slug=a&user_slug=b", "info=sync_nextepisodes&tmdb_type=tv"):
+            self.assertTrue(homerows.personal(TM + q), q)
+        for q in ("info=trending_week&tmdb_type=movie", "info=popular&tmdb_type=tv",
+                  "info=discover&tmdb_type=movie&with_release_type=4+%2F+5", "info=genres&tmdb_type=movie"):
+            self.assertFalse(homerows.personal(TM + q), q)
+        self.assertFalse(homerows.personal(homerows.LIVE_PATH))
+        self.assertTrue(homerows.personal("videodb://movies/titles/"))
+
+    def test_slots_mark_personal_rows(self):
+        out = dict(homerows.slots([row("CW", "info=sync_currentlywatching&tmdb_type=both", "Landscape"),
+                                   row("Trending", "info=trending_week&tmdb_type=movie")]))
+        self.assertEqual(out["1.Personal"], "true")
+        self.assertEqual(out["2.Personal"], "")
+        self.assertEqual(out["3.Personal"], "")
+
+
 class PlayCheck(unittest.TestCase):
     def test_player_files(self):
         self.assertEqual(playcheck.plugins_of({"plugin": "plugin.video.example"}), ["plugin.video.example"])
@@ -112,3 +133,39 @@ class NewPerson(unittest.TestCase):
                 row("Trending", "info=trending_week&tmdb_type=movie")]
         self.assertEqual([r["label"] for r in homerows.without_own_lists(rows)],
                          ["Movies on My List", "Trending"])
+
+
+from resources.lib import avatars  # noqa: E402
+
+
+class Avatars(unittest.TestCase):
+    """2.8: profile pictures."""
+
+    def test_names_in_picker_order(self):
+        xml = ("<profiles><profile><id>0</id><name>Master user</name></profile>"
+               "<profile><id>1</id><name>Mom</name></profile><profile><id>2</id><name>Kid</name></profile></profiles>")
+        self.assertEqual(avatars.profile_names(xml), ["Master user", "Mom", "Kid"])
+
+    def test_by_index_only_those_with_a_picture(self):
+        got = avatars.by_index(["Master user", "Mom", "Kid"], {"Kid": "k.png", "Mom": "m.png", "Gone": "x"})
+        self.assertEqual(got, {2: "m.png", 3: "k.png"})
+
+    def test_main_skin_settings_written(self):
+        start = ('<settings><setting id="kozie.preset17" type="bool">true</setting>'
+                 '<setting id="kozie.avatar.2" type="string">old.png</setting></settings>')
+        out = avatars.write_master_skin(start, {1: "a.png"}, limit=3)
+        import xml.etree.ElementTree as ET
+        vals = {s.get("id"): (s.text or "") for s in ET.fromstring(out).iter("setting")}
+        self.assertEqual(vals["kozie.preset17"], "true")
+        self.assertEqual(vals["kozie.avatar.1"], "a.png")
+        self.assertEqual(vals["kozie.avatar.2"], "")
+        self.assertEqual(vals["kozie.avatar.3"], "")
+
+    def test_only_kozies_own_photos_are_ever_deleted(self):
+        from unittest import mock
+        deleted = []
+        with mock.patch.object(avatars.xbmcvfs, "delete", deleted.append, create=True):
+            avatars._forget_photo(avatars.BUILT_IN + "cat.png")
+            avatars._forget_photo("/storage/emulated/0/DCIM/me.jpg")
+            avatars._forget_photo(avatars.STORE + "mom-1.jpg")
+        self.assertEqual(deleted, [avatars.STORE + "mom-1.jpg"])

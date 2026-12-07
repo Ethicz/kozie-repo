@@ -172,7 +172,7 @@
                     <font>Kozie.Icon</font>
                     <textcolor>Kozie.Ground</textcolor>
                     <label>$INFO[ListItem.Property(glyph)]</label>
-                    <visible>$PARAM[focused]</visible>
+                    <visible>$PARAM[focused] + !$EXP[Kozie.Rail.HasPicture]</visible>
                 </control>
                 <control type="label">
                     <width>Kozie.Rail.TileW</width>
@@ -182,7 +182,7 @@
                     <font>Kozie.Icon</font>
                     <textcolor>Kozie.Text</textcolor>
                     <label>$INFO[ListItem.Property(glyph)]</label>
-                    <visible>!$PARAM[focused] + [String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
+                    <visible>!$PARAM[focused] + [String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]] + !$EXP[Kozie.Rail.HasPicture]</visible>
                 </control>
                 <control type="label">
                     <width>Kozie.Rail.TileW</width>
@@ -192,7 +192,17 @@
                     <font>Kozie.Icon</font>
                     <textcolor>Kozie.TextDim</textcolor>
                     <label>$INFO[ListItem.Property(glyph)]</label>
-                    <visible>!$PARAM[focused] + ![String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
+                    <visible>!$PARAM[focused] + ![String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]] + !$EXP[Kozie.Rail.HasPicture]</visible>
+                </control>
+                <!-- Who's watching: the profile's picture in place of the icon (avatars.py). -->
+                <control type="image">
+                    <left>Kozie.Rail.PictureLeft</left>
+                    <top>Kozie.Rail.PictureTop</top>
+                    <width>Kozie.Rail.Picture</width>
+                    <height>Kozie.Rail.Picture</height>
+                    <aspectratio>scale</aspectratio>
+                    <texture background="true" diffuse="kozie/mask-round.png">$INFO[Skin.String(Kozie.MyAvatar)]</texture>
+                    <visible>$EXP[Kozie.Rail.HasPicture]</visible>
                 </control>
                 <control type="group">
                     <visible>$EXP[Kozie.Rail.Open]</visible>
@@ -238,6 +248,7 @@
     <expression name="Kozie.Rail.Open">Control.HasFocus(9000) + !System.HasActiveModalDialog + !System.HasVisibleModalDialog</expression>
     <!-- The profile item: the profile's name, or "Switch profile" while it still has Kodi's
          default name for the first profile. -->
+    <expression name="Kozie.Rail.HasPicture">String.IsEqual(ListItem.Property(page),profile) + !String.IsEmpty(Skin.String(Kozie.MyAvatar))</expression>
     <variable name="Kozie.Rail.Profile">
         <value condition="!String.IsEqual(System.ProfileName,Master user)">$INFO[System.ProfileName]</value>
         <value>$LOCALIZE[31516]</value>

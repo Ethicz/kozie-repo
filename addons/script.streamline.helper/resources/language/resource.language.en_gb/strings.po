@@ -920,3 +920,35 @@ msgstr ""
 msgctxt "#32703"
 msgid "Couldn't send right now. Take a photo of Recent errors instead."
 msgstr ""
+
+msgctxt "#32704"
+msgid "Profile picture"
+msgstr ""
+
+msgctxt "#32705"
+msgid "Pick one of Kozie's pictures or a photo for this profile."
+msgstr ""
+
+msgctxt "#32706"
+msgid "Picture for %s"
+msgstr ""
+
+msgctxt "#32707"
+msgid "Use a photo from this box"
+msgstr ""
+
+msgctxt "#32708"
+msgid "No picture"
+msgstr ""
+
+msgctxt "#32709"
+msgid "That photo is too big. Pick one under 15 MB."
+msgstr ""
+
+msgctxt "#32710"
+msgid "Audio settings"
+msgstr ""
+
+msgctxt "#32711"
+msgid "Delay, volume"
+msgstr ""

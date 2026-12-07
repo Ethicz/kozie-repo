@@ -19,6 +19,10 @@
     <constant name="Kozie.Rail.TileTop">13</constant>
     <constant name="Kozie.Rail.TileW">80</constant>
     <constant name="Kozie.Rail.TileH">60</constant>
+    <!-- The profile's picture in the side menu, centered in the 80 x 60 tile. -->
+    <constant name="Kozie.Rail.Picture">36</constant>
+    <constant name="Kozie.Rail.PictureLeft">22</constant>
+    <constant name="Kozie.Rail.PictureTop">12</constant>
     <constant name="Kozie.Rail.OpenTileW">326</constant>
     <constant name="Kozie.Rail.Marker">6</constant>
     <constant name="Kozie.Rail.MarkerTop">6</constant>

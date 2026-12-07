@@ -100,6 +100,11 @@ def first_run_steps():
             # A profile Kozie Backup just set up from the main one: drop the main profile's own
             # Trakt lists so this person's load (homerows.new_person), once.
             homerows.new_person_once()
+            try:
+                from . import avatars
+                avatars.publish()   # profile pictures (avatars.py)
+            except (OSError, RuntimeError, ValueError, TypeError):
+                pass
             homerows.publish_all()  # every start: the rows files are the source, the skin follows
         except (OSError, RuntimeError, ValueError) as exc:
             xbmc.log("[Kozie] rows not published: %s" % kodi.redact(str(exc)), xbmc.LOGDEBUG)
@@ -359,9 +364,18 @@ def run():
         playcheck.publish()
     except (OSError, RuntimeError, ValueError, TypeError):
         pass   # My List fill attempts this session
+    reload_seen = None
     while not monitor.abortRequested():
         if monitor.waitForAbort(1):
             break
+        # TMDb Helper's reload signal (after a video) goes to the personal rows only.
+        reload_now = xbmcgui.Window(10000).getProperty("TMDbHelper.Widgets.Reload")
+        if reload_now != reload_seen:
+            reload_seen = reload_now
+            try:
+                homerows.pass_reload(reload_now)
+            except (RuntimeError, ValueError, TypeError):
+                pass
         tick += 1
         if tick % 600 == 300 and homerows.cutoff() != published_day:
             # a new day: "Only movies you can watch now" moves its date along

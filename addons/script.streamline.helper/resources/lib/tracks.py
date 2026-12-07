@@ -86,6 +86,10 @@ def rows(kind, props, language_name, words, size_name="", flag_of=None):
             out.append({"label": track_label(s, n, language_name, words), "label2": notes("audio", s, words),
                         "action": "audio", "value": s.get("index"), "current": s.get("index") == playing,
                         "flag": flag(s)})
+        # Kodi's own audio options (delay, volume boost): Audio is always on screen (2.8), and
+        # with a single track this is what it's there for.
+        out.append({"label": words["audio_settings"], "label2": words["audio_settings_note"],
+                    "action": "audiosettings", "value": None, "current": False, "flag": ""})
         return out
     enabled = bool(props.get("subtitleenabled"))
     shown = (props.get("currentsubtitle") or {}).get("index") if enabled else None
@@ -105,7 +109,7 @@ def rows(kind, props, language_name, words, size_name="", flag_of=None):
 
 
 # Symbols for rows that have no flag (the skin draws them in Kozie's icon font).
-GLYPHS = {"search": "\uf002", "off": "\uf05e", "size": "\uf031"}
+GLYPHS = {"search": "\uf002", "off": "\uf05e", "size": "\uf031", "audiosettings": "\uf1de"}
 
 
 def first_row(shown):
@@ -128,7 +132,7 @@ def switch(row, player_id):
 
 # ---- Kodi side -------------------------------------------------------------------------------
 
-WORD_KEYS = ("off", "search", "search_note", "size", "commentary", "described", "sdh", "forced", "ch_mono", "ch_stereo", "ch_many", "track")
+WORD_KEYS = ("off", "search", "search_note", "size", "audio_settings", "audio_settings_note", "commentary", "described", "sdh", "forced", "ch_mono", "ch_stereo", "ch_many", "track")
 
 
 def _words():
@@ -199,6 +203,10 @@ class TrackPicker(xbmcgui.WindowXMLDialog):
         if row["action"] == "search":
             self.close()
             xbmc.executebuiltin("ActivateWindow(subtitlesearch)")
+            return
+        if row["action"] == "audiosettings":
+            self.close()
+            xbmc.executebuiltin("ActivateWindow(osdaudiosettings)")
             return
         if row["action"] == "size":
             appearance.next_subtitle_size()

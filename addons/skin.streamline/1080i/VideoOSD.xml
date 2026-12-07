@@ -4,7 +4,7 @@
     the bar, then icon buttons: play or pause, stop, back and forward 10 seconds on the left; Audio,
     Subtitles and the next episode on the right, each with the language in use under it ("ENG",
     "OFF"). The focused button's name shows in the middle. Buttons that can't do anything are left
-    out: seeking on a live stream, pausing what can't pause, Audio with one track, Next episode
+    out: seeking on a live stream, pausing what can't pause, Next episode
     after a film. Down opens the chapters. Layout and behaviour: next/screens/player.md.
 
     Ids are ours: 9100 left buttons (9101 play, 9104 stop, 9105-9106 Live TV's channels and guide, 9102-9103 seek), 9200 right buttons (9201-9203); for touch, 9900
@@ -157,12 +157,11 @@
                 <itemgap>Kozie.Item.Gap</itemgap>
                 <onleft>9100</onleft>
                 <ondown condition="$EXP[Kozie.Player.HasChapters]">ActivateWindow(videobookmarks)</ondown>
-                <!-- Audio: only with more than one track to choose (Kozie Helper counts them
-                     when the video starts; until it has, the button shows). -->
+                <!-- Audio: always (2.6). Its list has every track plus Kodi's audio options (delay,
+                     volume boost), so it's useful even with a single track. -->
                 <include content="Kozie.Player.Button">
                     <param name="id" value="9201"/>
                     <param name="glyph" value="&#xf1ab;"/>
-                    <param name="show" value="!String.IsEqual(Window(Home).Property(Kozie.Player.AudioCount),1) + !String.IsEqual(Window(Home).Property(Kozie.Player.AudioCount),0)"/>
                     <onclick>RunScript(script.streamline.helper,action=tracks,type=audio)</onclick>
                 </include>
                 <!-- Subtitles: always; the list can search for some when there are none. -->
@@ -193,7 +192,6 @@
                 <itemgap>Kozie.Item.Gap</itemgap>
                 <include content="Kozie.Player.Tag">
                     <param name="tag" value="$VAR[Kozie.Player.AudioTag]"/>
-                    <param name="show" value="!String.IsEqual(Window(Home).Property(Kozie.Player.AudioCount),1) + !String.IsEqual(Window(Home).Property(Kozie.Player.AudioCount),0)"/>
                 </include>
                 <include content="Kozie.Player.Tag">
                     <param name="tag" value="$VAR[Kozie.Player.SubtitleTag]"/>

@@ -653,6 +653,32 @@ back to Estuary; nothing of Kozie's can run in there. So the main profile does i
 Normal backups still leave sign-ins out. Checked end to end on the test Kodi: a profile stuck in
 Estuary was fixed from the main profile and opened straight into Kozie, set up.
 
+## Kozie 2.6.0 and Kozie Helper 2.8.0 (6 Dec 2026)
+
+Jimmy: "speed up page switching" and "an easy way to get profile photos".
+
+Faster pages. Measured on the test Kodi: the page windows stay in memory and switching makes no
+TMDb Helper calls, so the cost on a Shield is fetching rows again. Two causes, both fixed:
+- After any video TMDb Helper changes TMDbHelper.Widgets.Reload, which was in every row's address,
+  so every row on every page fetched again (a Python start each). Rows now carry their own
+  Kozie.Reload.<page>.<n> (make_slots.py); the service passes TMDb Helper's value only to personal
+  rows (homerows.personal: anything not in PUBLIC_INFOS, published as Kozie.<page>.<n>.Personal).
+- Every start set Kozie.Rows.Retry after 10 s, so Home's rows all fetched twice. Now settle()
+  checks for an empty public row and only then schedules retry_empty 7 s later, which retries if
+  one is still empty and done loading (personal rows can be empty for real and don't count).
+
+Profile pictures (avatars.py). 24 original avatars drawn by next/tools/make_avatars.py from Font
+Awesome Free icons (CC BY 4.0, credited in LICENSE.txt) on gradients, plus "Use a photo from this
+box" (copied into the main profile's helper folder under a new name each time, so no stale cache).
+Chosen from Who's watching? (Change picture, for the profile in focus) or Kozie Settings >
+Accounts > Profile picture. Kodi can't set a profile's own picture from an add-on, so choices live
+in avatars.json by profile name; the picker reads Kozie.Avatar.<place> (main profile's skin
+settings, written directly when chosen from another profile) and the side menu Kozie.MyAvatar.
+
+Audio on the player controls. Jimmy: "the osd audio button is missing". It was left out with a
+single audio track (most streams). Now always there, with the language under it; its list ends
+with Audio settings (Kodi's osdaudiosettings: delay, volume boost), so it's never a dead button.
+
 ## Risk to watch
 
 On 2 Dec 2026 a custom-built Kozie theme was dropped in favour of building on Arctic Fuse 3. The

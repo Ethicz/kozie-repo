@@ -83,6 +83,14 @@
                 <onclick>Action(ContextMenu)</onclick>
                 <include>Kozie.Button.Outline</include>
             </control>
+            <!-- A picture for the profile in focus (Kozie Helper avatars.py). -->
+            <control type="button" id="9003">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[31851]</label>
+                <onclick>RunScript(script.streamline.helper,action=avatar,index=$INFO[Container(52).CurrentItem])</onclick>
+                <include>Kozie.Button.Outline</include>
+            </control>
             <control type="button" id="9002">
                 <include>Kozie.Dialog.ButtonSize</include>
                 <height>Kozie.Key.H</height>

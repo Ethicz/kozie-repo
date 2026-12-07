@@ -29,7 +29,7 @@ import sys
 
 ACTIONS = ("menu", "settings", "wizard", "traktlists", "trakt", "bigtext", "contrast", "motion",
            "export", "import", "traktlists_reapply", "rows",
-           "subs_size_next", "title", "season", "tracks", "addtolist", "views", "settle",
+           "subs_size_next", "title", "season", "tracks", "addtolist", "views", "settle", "retryempty", "avatar",
            "otherlists", "mylist", "updates", "playcheck", "noplayers", "newperson")
 MODES = ("toggle", "on", "off")
 
@@ -122,6 +122,14 @@ def main(argv=None):
         # Kozie 2.1: Home, Movies and TV Shows once their rows have arrived (homerows.settle).
         from resources.lib import homerows
         return homerows.settle()
+    if action == "avatar":
+        # Kozie 2.6: a profile picture, from the "Who's watching?" picker (index: the profile in
+        # focus) or Kozie Settings > Accounts (the one in use).
+        from resources.lib import avatars
+        return avatars.choose(params.get("index", ""))
+    if action == "retryempty":
+        from resources.lib import homerows
+        return homerows.retry_empty()
     if action == "views":
         # Kozie 2.1: the browse screen's View button (views.py).
         from resources.lib import views

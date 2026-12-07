@@ -21,7 +21,11 @@ PAGES = ("Home", "Movies", "TV", "MyList")
 SHAPES = ("Poster", "Wide", "Tile")
 FIRST_ID = 5101
 OUT = Path(__file__).resolve().parents[2] / "addons" / "skin.streamline" / "1080i" / "Includes_Slots.xml"
-TAIL = ("&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]"
+# reload: each row's own, which Kozie Helper moves along with TMDb Helper's reload signal only for
+# rows that change when something is watched (homerows.personal: Continue Watching, My List...).
+# Trending, Popular and the rest keep what they loaded, so pages don't fetch every row again
+# after each video (each fetch starts Python, slow on Android boxes).
+TAIL = ("&amp;widget=true&amp;reload=$INFO[Window(Home).Property(Kozie.Reload.%s.%d)]"
         "$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]")
 
 
@@ -33,7 +37,7 @@ def variable(page, n, shape):
             % (key, key)) if shape == "Wide" else ""
     return ('    <variable name="Kozie.Slot.%s.%d.%s">\n%s'
             '        <value condition="!String.IsEmpty(Skin.String(%s))">$INFO[Skin.String(%s)]%s</value>\n'
-            '    </variable>\n' % (page, n, shape, live, key, key, TAIL))
+            '    </variable>\n' % (page, n, shape, live, key, key, TAIL % (page, n)))
 
 
 def slots(page):

@@ -71,7 +71,7 @@ class HubTests(unittest.TestCase):
             self.assertTrue(_opts(key), key)
 
     def test_accounts_is_trakt_and_profiles(self):
-        self.assertEqual([o["key"] for o in _opts("accounts")], ["trakt", "profiles"])
+        self.assertEqual([o["key"] for o in _opts("accounts")], ["trakt", "profiles", "avatar"])
 
     def test_playing_offers_subtitles(self):
         keys = [o["key"] for o in _opts("playing")]

@@ -60,6 +60,7 @@ def options(section):
         out = [_opt("trakt", t("hub_15"), t("hub_16") if trakt_on else t("hub_17"),
                     t("hub_18"), "" if trakt_on else "warn")]
         out.append(_opt("profiles", t("prof_label"), kodi.info("System.ProfileName"), t("prof_desc")))
+        out.append(_opt("avatar", t("avatar_title"), "", t("avatar_desc")))
         return out
     if section == "playing":
         def player(kind):
@@ -197,6 +198,9 @@ def run(key):
     elif key == "log":
         from . import logview
         logview.show()
+    elif key == "avatar":
+        from . import avatars
+        avatars.choose()
     elif key == "logsend":
         from . import logview
         logview.send()

@@ -42,7 +42,8 @@ SUBS = [
 class AudioRows(unittest.TestCase):
     def setUp(self):
         props = {"audiostreams": AUDIO, "currentaudiostream": AUDIO[2]}
-        self.rows = tracks.rows("audio", props, LANG, WORDS)
+        self.all_rows = tracks.rows("audio", props, LANG, WORDS)
+        self.rows = [r for r in self.all_rows if r["action"] == "audio"]   # the tracks
 
     def test_names_and_notes(self):
         got = [(r["label"], r["label2"]) for r in self.rows]
@@ -53,6 +54,13 @@ class AudioRows(unittest.TestCase):
             ("Spanish (Latin America)", "Mono"),
             ("English", "Commentary  •  Mono"),          # what it is before how it sounds
         ])
+
+    def test_ends_with_kodis_audio_options(self):
+        # 2.6: Audio is always on screen; its list ends with Kodi's audio options.
+        last = self.all_rows[-1]
+        self.assertEqual((last["action"], last["label"]), ("audiosettings", "Audio settings"))
+        self.assertFalse(last["current"])
+        self.assertEqual(tracks.GLYPHS["audiosettings"], "\uf1de")
 
     def test_one_tick_on_the_playing_track(self):
         self.assertEqual([r["current"] for r in self.rows], [False, False, True, False, False])
