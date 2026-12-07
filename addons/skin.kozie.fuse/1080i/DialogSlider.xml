@@ -19,6 +19,23 @@
             <visible>!Window.IsVisible(DialogSeekBar.xml)</visible>
         </control>
 
+        <control type="image">
+            <right>16</right>
+            <width>848</width>
+            <top>592</top>
+            <height>284</height>
+            <texture border="16" colordiffuse="Kozie.Glass">kozie/fuse-glass-bottom.png</texture>
+            <visible>Window.IsVisible(DialogSettings.xml) | Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148)</visible>
+        </control>
+        <control type="image">
+            <right>16</right>
+            <width>848</width>
+            <top>576</top>
+            <height>300</height>
+            <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+            <visible>![Window.IsVisible(DialogSettings.xml) | Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148)]</visible>
+        </control>
+
         <control type="group">
             <include>DialogSlider_RulerAnimation</include>
             <include>DialogSlider_Ruler</include>

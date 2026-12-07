@@ -803,3 +803,14 @@ finishable. If a milestone runs long, we cut scope inside it rather than add scr
   (white on red/blue/green/purple/pink, dark on white/gold/teal). Choosing the default clears the
   string. The progress bar now uses `$VAR[ColorWatchedProgress]` (default Kozie red).
   Kozie's own screens keep Kozie's white focus.
+
+## Kozie 2.7.4: one panel
+
+- The glass now holds each whole player panel: the "N items" line, the list, the heading and its
+  "Select" hint (y 108-784; track previews start where their "N items" line does). While an
+  offset slider is open its heading and ruler draw in DialogSlider (zorder 0, under the panels),
+  so the panel splits at y 592: the top part (kozie/fuse-glass-top.png) stays in the panel's
+  window, DialogSlider draws the bottom part (fuse-glass-bottom.png) down to 876, pixel-exact.
+  A slider opened straight from the player gets its own whole panel (576-876).
+- Text on the default white highlight is always dark (ColorSelected also checks that
+  focuscolor.name is empty), so a leftover white-text setting can't hide it.

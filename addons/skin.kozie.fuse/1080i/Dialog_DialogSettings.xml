@@ -82,9 +82,18 @@
             <control type="image">
                 <left>-24</left>
                 <right>16</right>
-                <top>-24</top>
-                <bottom>-24</bottom>
+                <top>-72</top>
+                <bottom>-204</bottom>
                 <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+                <visible>!Window.IsVisible(DialogSlider.xml)</visible>
+            </control>
+            <control type="image">
+                <left>-24</left>
+                <right>16</right>
+                <top>-72</top>
+                <bottom>-12</bottom>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/fuse-glass-top.png</texture>
+                <visible>Window.IsVisible(DialogSlider.xml)</visible>
             </control>
             <control type="grouplist" id="5">
                 <right>40</right>

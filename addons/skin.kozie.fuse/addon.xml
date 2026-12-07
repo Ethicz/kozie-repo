@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.kozie.fuse" name="Kozie Fuse" version="1.0.4" provider-name="Ethicz, with Arctic Fuse 3 by jurialmunkey">
+<addon id="skin.kozie.fuse" name="Kozie Fuse" version="1.0.5" provider-name="Ethicz, with Arctic Fuse 3 by jurialmunkey">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="plugin.video.themoviedb.helper" version="6.22.2"/>

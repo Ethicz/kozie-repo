@@ -151,6 +151,19 @@ def kozie_player_colors(fuse):
     _swap(fuse / "1080i" / "Includes_Colors.xml",
           "        <value>ff03b585</value>\n    </variable>\n\n    <!-- Mouse Pointer -->",
           "        <value>ffe62e42</value>\n    </variable>\n\n    <!-- Mouse Pointer -->")
+    # Text on the highlight: white only with a colored highlight. With the default (white)
+    # highlight it is always dark, even if the white-text setting was left on, so a focused row
+    # or button can never turn white on white (Kozie 2.7.4).
+    _swap(fuse / "1080i" / "Includes_Colors.xml",
+          """    <variable name="ColorSelected">
+        <value condition="!Skin.HasSetting(RevertSelectedText)">ff272727</value>""",
+          """    <variable name="ColorSelected">
+        <value condition="!Skin.HasSetting(RevertSelectedText) | String.IsEmpty(Skin.String(focuscolor.name))">ff272727</value>""")
+    _swap(fuse / "1080i" / "Includes_Colors.xml",
+          """    <variable name="ColorSelectedInverted">
+        <value condition="!Skin.HasSetting(RevertSelectedText)">ffffffff</value>""",
+          """    <variable name="ColorSelectedInverted">
+        <value condition="!Skin.HasSetting(RevertSelectedText) | String.IsEmpty(Skin.String(focuscolor.name))">ffffffff</value>""")
     # The player clock shows the temperature only when there is weather (Kozie has none).
     _swap(fuse / "1080i" / "Includes_Furniture.xml",
           '<value condition="!Skin.HasSetting(Header.DisableWeather)">$INFO[Weather.Temperature]</value>',
@@ -320,8 +333,13 @@ def kozie_player_look(fuse):
         if "Inter-%s.ttf" % weight not in text:
             die("Fuse no longer uses Inter-%s.ttf; review kozie_player_look" % weight)
         font.write_text(text.replace("Inter-%s.ttf" % weight, "InterDisplay-%s.ttf" % weight), encoding="utf-8")
-    # 5. Audio, subtitle and video panels: the list sits on Kozie's smoked glass, and the heading
-    #    under it is a normal size instead of a poster title.
+    # 5. Audio, subtitle and video panels: one sheet of Kozie's smoked glass holds the whole
+    #    panel (the "6 items" line, the list, the heading and its "Select" hint: y 108 to 784),
+    #    and the heading is a normal size instead of a poster title. While an offset slider is
+    #    open, Fuse draws its heading and ruler in the slider's own window, which sits below the
+    #    panels: glass here would cover them. So the panel then splits at y 592: the top part
+    #    (rounded only at the top) stays here, and the slider window draws the rest down to 876
+    #    (rounded only at the bottom) under its ruler. Same color, edge to edge: one sheet.
     _swap(d / "Dialog_DialogSettings.xml",
           """            <top>180</top>
             <height>400</height>
@@ -331,28 +349,40 @@ def kozie_player_look(fuse):
             <control type="image">
                 <left>-24</left>
                 <right>16</right>
-                <top>-24</top>
-                <bottom>-24</bottom>
+                <top>-72</top>
+                <bottom>-204</bottom>
                 <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+                <visible>!Window.IsVisible(DialogSlider.xml)</visible>
+            </control>
+            <control type="image">
+                <left>-24</left>
+                <right>16</right>
+                <top>-72</top>
+                <bottom>-12</bottom>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/fuse-glass-top.png</texture>
+                <visible>Window.IsVisible(DialogSlider.xml)</visible>
             </control>
             <control type="grouplist" id="5">""")
     _swap(d / "Dialog_DialogSettings.xml", "<font>font_title_midi</font>", "<font>Kozie.Heading</font>")
     # The short track lists shown while the audio or subtitle button is highlighted get the same
-    # glass. Fuse lines their rows up at the bottom of a five-row box, so the glass is sized to
-    # the number of rows (1 to 5 or more), with the same 24 px edge as the settings panel.
+    # one-sheet panel. Fuse lines their rows (and the "2 items" line above them) up at the bottom
+    # of a five-row box, so the sheet starts where that line does for 1 to 5 or more rows and
+    # always ends under the heading's "Select" hint, like the settings panel.
     glass = ""
     for rows in (1, 2, 3, 4, 5):
         shown = ("Integer.IsGreater(Container($PARAM[id]).NumItems,4)" if rows == 5
                  else "Integer.IsEqual(Container($PARAM[id]).NumItems,%d)" % rows)
-        glass += """            <control type="image">
+        top = 108 + (5 - rows) * 80
+        for bottom, slider, texture in ((784, "!", "panel"), (592, "", "fuse-glass-top")):
+            glass += """            <control type="image">
                 <right>-64</right>
                 <width>848</width>
                 <top>%d</top>
                 <height>%d</height>
-                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
-                <visible>%s</visible>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/%s.png</texture>
+                <visible>%s + %sWindow.IsVisible(DialogSlider.xml)</visible>
             </control>
-""" % (156 + (5 - rows) * 80, 48 + rows * 80, shown)
+""" % (top, bottom - top, texture, shown, slider)
     _swap(d / "Includes_OSD.xml",
           """            <include content="List_Core">
                 <param name="orientation">vertical</param>
@@ -362,6 +392,33 @@ def kozie_player_look(fuse):
                 <param name="orientation">vertical</param>
                 <param name="id">$PARAM[id]</param>
                 <param name="item_w">osd_streamrow_w</param>""")
+    # The bottom part of the panel while an offset slider is open (see 5) when the slider was
+    # opened from one of the panels; a slider opened straight from the player (a remote's
+    # subtitle-delay button, say) gets a whole panel of its own around its heading and ruler.
+    _swap(d / "DialogSlider.xml",
+          """            <visible>!Window.IsVisible(DialogSeekBar.xml)</visible>
+        </control>
+""",
+          """            <visible>!Window.IsVisible(DialogSeekBar.xml)</visible>
+        </control>
+
+        <control type="image">
+            <right>16</right>
+            <width>848</width>
+            <top>592</top>
+            <height>284</height>
+            <texture border="16" colordiffuse="Kozie.Glass">kozie/fuse-glass-bottom.png</texture>
+            <visible>Window.IsVisible(DialogSettings.xml) | Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148)</visible>
+        </control>
+        <control type="image">
+            <right>16</right>
+            <width>848</width>
+            <top>576</top>
+            <height>300</height>
+            <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+            <visible>![Window.IsVisible(DialogSettings.xml) | Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148)]</visible>
+        </control>
+""")
     # 6. Hints: one quiet line, "Down for bookmarks and chapters", centered.
     _swap(d / "Includes_OSD.xml",
           """            <font>font_tiny_bold</font>
@@ -425,6 +482,19 @@ def kozie_player_look_files():
     w, h = box[2] - box[0], box[3] - box[1]
     dr.text(((128 * k - w) / 2 - box[0], (128 * k - h) / 2 - box[1]), "", font=fa_big, fill=(255, 255))
     big.resize((128, 128), Image.LANCZOS).save(OUT / "extras" / "icons" / "kozie-cc.png")
+    # Kozie's panel picture split in two: rounded at the top only, and at the bottom only.
+    with Image.open(OUT / "media" / "kozie" / "panel.png") as panel:
+        panel = panel.convert("RGBA")
+        w, h = panel.size
+        middle = panel.crop((0, h // 2, w, h // 2 + 1))
+        top = panel.copy()
+        bottom = panel.copy()
+        for y in range(h // 2, h):
+            top.paste(middle, (0, y))
+        for y in range(0, h // 2):
+            bottom.paste(middle, (0, y))
+        top.save(OUT / "media" / "kozie" / "fuse-glass-top.png")
+        bottom.save(OUT / "media" / "kozie" / "fuse-glass-bottom.png")
 
 
 def _parse(path):

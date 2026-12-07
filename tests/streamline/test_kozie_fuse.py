@@ -80,6 +80,13 @@ class BuiltSkin(unittest.TestCase):
         self.assertIn("InterDisplay-Regular.ttf", read(d, "Includes_Font.xml"))
         self.assertIn("Kozie_FusePlayerLook.xml", read(d, "Includes.xml"))
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "dist", "skin.streamline", "extras", "icons", "kozie-cc.png")))
+        # One glass panel round each player panel (2.7.4), split at y 592 while a slider is open
+        self.assertIn("fuse-glass-bottom.png", read(d, "DialogSlider.xml"))
+        self.assertIn("fuse-glass-top.png", read(d, "Dialog_DialogSettings.xml"))
+        self.assertEqual(read(d, "Includes_OSD.xml").count("kozie/panel.png"), 5)
+        self.assertEqual(read(d, "Includes_OSD.xml").count("kozie/fuse-glass-top.png"), 5)
+        for name in ("fuse-glass-top.png", "fuse-glass-bottom.png"):
+            self.assertTrue(os.path.isfile(os.path.join(ROOT, "dist", "skin.streamline", "media", "kozie", name)))
 
     def test_original_kozie_untouched(self):
         """The build copies Kozie; it never changes addons/skin.streamline."""

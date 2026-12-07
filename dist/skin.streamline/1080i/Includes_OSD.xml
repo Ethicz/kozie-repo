@@ -389,42 +389,82 @@
             <control type="image">
                 <right>-64</right>
                 <width>848</width>
-                <top>476</top>
-                <height>128</height>
+                <top>428</top>
+                <height>356</height>
                 <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
-                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,1)</visible>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,1) + !Window.IsVisible(DialogSlider.xml)</visible>
             </control>
             <control type="image">
                 <right>-64</right>
                 <width>848</width>
-                <top>396</top>
-                <height>208</height>
-                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
-                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,2)</visible>
+                <top>428</top>
+                <height>164</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/fuse-glass-top.png</texture>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,1) + Window.IsVisible(DialogSlider.xml)</visible>
             </control>
             <control type="image">
                 <right>-64</right>
                 <width>848</width>
-                <top>316</top>
-                <height>288</height>
+                <top>348</top>
+                <height>436</height>
                 <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
-                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,3)</visible>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,2) + !Window.IsVisible(DialogSlider.xml)</visible>
             </control>
             <control type="image">
                 <right>-64</right>
                 <width>848</width>
-                <top>236</top>
-                <height>368</height>
-                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
-                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,4)</visible>
+                <top>348</top>
+                <height>244</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/fuse-glass-top.png</texture>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,2) + Window.IsVisible(DialogSlider.xml)</visible>
             </control>
             <control type="image">
                 <right>-64</right>
                 <width>848</width>
-                <top>156</top>
-                <height>448</height>
+                <top>268</top>
+                <height>516</height>
                 <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
-                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,4)</visible>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,3) + !Window.IsVisible(DialogSlider.xml)</visible>
+            </control>
+            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>268</top>
+                <height>324</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/fuse-glass-top.png</texture>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,3) + Window.IsVisible(DialogSlider.xml)</visible>
+            </control>
+            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>188</top>
+                <height>596</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,4) + !Window.IsVisible(DialogSlider.xml)</visible>
+            </control>
+            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>188</top>
+                <height>404</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/fuse-glass-top.png</texture>
+                <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,4) + Window.IsVisible(DialogSlider.xml)</visible>
+            </control>
+            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>108</top>
+                <height>676</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/panel.png</texture>
+                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,4) + !Window.IsVisible(DialogSlider.xml)</visible>
+            </control>
+            <control type="image">
+                <right>-64</right>
+                <width>848</width>
+                <top>108</top>
+                <height>484</height>
+                <texture border="16" colordiffuse="Kozie.Glass">kozie/fuse-glass-top.png</texture>
+                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,4) + Window.IsVisible(DialogSlider.xml)</visible>
             </control>
             <include content="List_Core">
                 <param name="orientation">vertical</param>
