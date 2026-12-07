@@ -1,108 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The queue: what plays now and next (Kodi's music and video playlists). The track list in
+    Kozie's look, the playing one marked in red; Shuffle (a red dot while on), Repeat (Kodi
+    words it: off, one, all), Save and Clear at the top right. Up from the list reaches them.
+    Ids are Kodi's: 50 the list, 20 Shuffle, 26 Repeat, 21 Save, 22 Clear; 9300 the buttons'
+    row and 9000 the menu are ours.
+-->
 <window>
+    <defaultcontrol>50</defaultcontrol>
     <views>50</views>
-    <defaultcontrol always="true">50</defaultcontrol>
-    <menucontrol>8000</menucontrol>
-    <include>Action_Blur_Onload</include>
-    <include>Action_Media_Onload</include>
-    <onload>SetProperty(Background.HideArtwork,True)</onload>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <include>Info_Meta_Ratings_Counters</include>
-
-        <include>Background</include>
-
-        <control type="group">
-            <include>Animation_Group_Bumper</include>
-
-            <control type="group">
-                <include>Info_Panel_Dimensions</include>
-                <control type="group">
-                    <visible>!$EXP[Exp_InfoDialogs]</visible>
-                    <include content="Info_Panel">
-                        <param name="include_details">false</param>
-                    </include>
-                </control>
-            </control>
-
-            <control type="group">
-                <include>Animation_View_WindowChange</include>
-
-
-                <include content="Object_Hidden_Button">
-                    <param name="id">611</param>
-                    <onfocus>SetFocus(64)</onfocus>
-                </include>
-                <control type="group">
-                    <centerright>40</centerright>
-                    <width>scrollbar_w</width>
-                    <visible allowhiddenfocus="true">Control.HasFocus(64)</visible>
-                    <bottom>180</bottom>
-                    <height>612</height>
-                    <control type="image">
-                        <width>1</width>
-                        <centerleft>50%</centerleft>
-                        <texture colordiffuse="main_fg_12">common/white.png</texture>
-                    </control>
-                    <control type="scrollbar" id="64">
-                        <orientation>vertical</orientation>
-                        <texturesliderbackground />
-                        <include>Texture_Scrollbar_SliderBar_V</include>
-                        <include>Texture_Scrollbar_V</include>
-                        <onleft>50</onleft>
-                        <onright>50</onright>
-                        <onright>ActivateWindow(1171)</onright>
-                        <onback>50</onback>
-                        <showonepage>true</showonepage>
-                    </control>
-                </control>
-
-                <include content="View_Line">
-                    <param name="top">260</param>
-                    <param name="left">view_pad</param>
-                </include>
-
-                <include content="View_MediaList_Include" condition="Window.IsVisible(musicplaylist)">
-                    <param name="id">50</param>
-                    <param name="viewtype_label">$LOCALIZE[31479]</param>
-                    <param name="left">0</param>
-                    <param name="right">692</param>
-                    <param name="top">130</param>
-                    <param name="focusposition">1</param>
-                    <param name="movement">5</param>
-                    <param name="overlay">true</param>
-                    <param name="item_height">85</param>
-                    <include>View_Media_Square</include>
-                </include>
-                <include content="View_MediaList_Include" condition="Window.IsVisible(videoplaylist)">
-                    <param name="id">50</param>
-                    <param name="viewtype_label">$LOCALIZE[31479]</param>
-                    <param name="left">-40</param>
-                    <param name="right">470</param>
-                    <param name="top">130</param>
-                    <param name="bottom">0</param>
-                    <param name="focusposition">1</param>
-                    <param name="movement">1</param>
-                    <param name="overlay">true</param>
-                    <param name="itemlayout_include">Layout_MediaList_Detailed</param>
-                    <param name="item_height">205</param>
-                    <param name="misc">248.88</param>
-                    <param name="diffuse">diffuse/landscape_w249_h140.png</param>
-                    <include>View_Media_Poster</include>
-                </include>
-
-                <control type="group">
-                    <visible>!$EXP[View_Mode_Wall_Expression]</visible>
-                    <include>Furniture_Footer_Left</include>
-                </control>
-            </control>
-
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.TitleTop</top>
+            <width>Kozie.Music.QueueTitleW</width>
+            <height>Kozie.Grid.TitleH</height>
+            <font>Kozie.Display</font>
+            <textcolor>Kozie.Text</textcolor>
+            <label>$LOCALIZE[32842]</label>
+        </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.CountTop</top>
+            <width>Kozie.Music.QueueTitleW</width>
+            <height>Kozie.Grid.CountH</height>
+            <font>Kozie.Meta</font>
+            <textcolor>Kozie.TextMute</textcolor>
+            <label>$VAR[Kozie.Music.QueueCount]</label>
+            <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+        </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Grid.W</width>
+            <height>Kozie.Grid.TitleH</height>
+            <font>Kozie.Body</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <label>$LOCALIZE[32843]</label>
+            <visible>Integer.IsEqual(Container(50).NumItems,0)</visible>
         </control>
 
-        <control type="group">
-            <include>Furniture_Reposition</include>
-            <visible>!$EXP[Exp_InfoDialogs]</visible>
-            <include>Furniture_Footer_Right</include>
+        <control type="grouplist" id="9300">
+            <left>Kozie.Music.QueueButtonsLeft</left>
+            <top>Kozie.Browse.ViewTop</top>
+            <width>Kozie.Music.QueueButtonsW</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <ondown>50</ondown>
+            <onleft>9000</onleft>
+            <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+            <control type="radiobutton" id="20">
+                <width>Kozie.Music.QueueButtonW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32830]</label>
+                <include content="Kozie.Button.Toggle">
+                    <param name="dot" value="Kozie.Music.QueueDot"/>
+                </include>
+            </control>
+            <control type="button" id="26">
+                <height>Kozie.Key.H</height>
+                <include>Kozie.Dialog.ButtonSize</include>
+                <include>Kozie.Button.Look</include>
+            </control>
+            <control type="button" id="21">
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32844]</label>
+                <include>Kozie.Dialog.ButtonSize</include>
+                <include>Kozie.Button.Look</include>
+                <visible>Window.IsActive(musicplaylist)</visible>
+            </control>
+            <control type="button" id="22">
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32043]</label>
+                <include>Kozie.Dialog.ButtonSize</include>
+                <include>Kozie.Button.Look</include>
+            </control>
         </control>
 
+        <control type="list" id="50">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Music.RowW</width>
+            <height>Kozie.Grid.H</height>
+            <onleft>9000</onleft>
+            <onup>9300</onup>
+            <viewtype label="32842">list</viewtype>
+            <include>Kozie.Scroll</include>
+            <itemlayout condition="Window.IsActive(musicplaylist)" width="Kozie.Music.RowW" height="Kozie.Music.RowStep">
+                <include>Kozie.Music.Song</include>
+            </itemlayout>
+            <focusedlayout condition="Window.IsActive(musicplaylist)" width="Kozie.Music.RowW" height="Kozie.Music.RowStep">
+                <include content="Kozie.Music.Song">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+            <itemlayout width="Kozie.Music.RowW" height="Kozie.Item.Step">
+                <include>Kozie.Music.Row</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Music.RowW" height="Kozie.Item.Step">
+                <include content="Kozie.Music.Row">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+        </control>
+
+        <include content="Kozie.Rail">
+            <param name="current" value="music"/>
+            <param name="content" value="50"/>
+            <param name="back" value="SetFocus(50)"/>
+        </include>
     </controls>
 </window>

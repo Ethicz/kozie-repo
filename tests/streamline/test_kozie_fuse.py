@@ -1,0 +1,109 @@
+"""Kozie Fuse: the built skin (addons/skin.kozie.fuse) and the helper's skin checks.
+
+The skin is built by tools/fuse/make_fuse.py; these tests read what it built."""
+import os
+import re
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+FUSE = os.path.join(ROOT, "addons", "skin.kozie.fuse")
+KOZIE = os.path.join(ROOT, "addons", "skin.streamline")
+sys.path.insert(0, os.path.dirname(__file__))
+
+
+def read(*parts):
+    with open(os.path.join(*parts), encoding="utf-8") as f:
+        return f.read()
+
+
+@unittest.skipUnless(os.path.isdir(FUSE), "Kozie Fuse not built")
+class BuiltSkin(unittest.TestCase):
+    def test_every_window_and_include_file_parses(self):
+        for name in os.listdir(os.path.join(FUSE, "1080i")):
+            if name.endswith(".xml"):
+                ET.parse(os.path.join(FUSE, "1080i", name))   # raises on a broken file
+
+    def test_kozie_screens_are_kozies(self):
+        """Home, the title page, the rail and Kozie's own pop-ups come straight from Kozie."""
+        for name in ("Home.xml", "DialogVideoInfo.xml", "DialogSelect.xml", "Custom_1104_MyList.xml"):
+            self.assertIn("Kozie", read(FUSE, "1080i", name), name)
+
+    def test_player_screens_are_fuses(self):
+        for name in ("VideoOSD.xml", "VideoFullScreen.xml", "DialogSubtitles.xml", "DialogSettings.xml"):
+            self.assertNotEqual(read(FUSE, "1080i", name), read(KOZIE, "1080i", name), name)
+
+    def test_no_global_control_defaults(self):
+        """Arctic Fuse 3's control defaults would restyle Kozie's screens: none are left."""
+        for name in os.listdir(os.path.join(FUSE, "1080i")):
+            if name.endswith(".xml"):
+                self.assertNotIn("<default type=", read(FUSE, "1080i", name), name)
+
+    def test_kozie_text_numbers_moved(self):
+        po = read(FUSE, "language", "resource.language.en_gb", "strings.po")
+        ids = [int(x) for x in re.findall(r'msgctxt "#(\d+)"', po)]
+        self.assertEqual(len(ids), len(set(ids)), "a text number is used twice")
+        self.assertTrue(all(31000 <= i <= 32999 for i in ids))
+        kozie_home = read(KOZIE, "1080i", "Home.xml")
+        fuse_home = read(FUSE, "1080i", "Home.xml")
+        for n in re.findall(r"\$LOCALIZE\[(31\d\d\d)\]", kozie_home):
+            self.assertIn("$LOCALIZE[%d]" % (int(n) + 1000), fuse_home)
+
+    def test_includes_list_names_existing_files(self):
+        inc = read(FUSE, "1080i", "Includes.xml")
+        for name in re.findall(r'<include file="([^"]+)"', inc):
+            self.assertTrue(os.path.isfile(os.path.join(FUSE, "1080i", name)), name)
+        self.assertIn("Kozie_Includes_Rail.xml", inc)
+
+    def test_licence_and_credit(self):
+        addon = read(FUSE, "addon.xml")
+        self.assertIn('id="skin.kozie.fuse"', addon)
+        self.assertIn("CC BY-NC-SA 4.0", addon)
+        self.assertIn("jurialmunkey", addon)
+        self.assertIn("jurialmunkey", read(FUSE, "LICENSE.txt"))
+
+    def test_original_kozie_untouched(self):
+        """The build copies Kozie; it never changes addons/skin.streamline."""
+        self.assertFalse(os.path.exists(os.path.join(KOZIE, "1080i", "Kozie_Includes_Rail.xml")))
+        self.assertNotIn("FuseDefaults_", read(KOZIE, "1080i", "VideoOSD.xml"))
+
+
+class HelperSkinChecks(unittest.TestCase):
+    def setUp(self):
+        import kodistubs
+        if "xbmcaddon" not in sys.modules or not hasattr(sys.modules["xbmcaddon"], "Addon"):
+            kodistubs.install()
+        sys.path.insert(0, os.path.join(ROOT, "addons", "script.streamline.helper"))
+        from resources.lib import kodi
+        self.kodi = kodi
+        self.xbmc = kodi.xbmc
+        self._old = getattr(self.xbmc, "getSkinDir", None)
+
+    def tearDown(self):
+        if self._old is not None:
+            self.xbmc.getSkinDir = self._old
+
+    def use(self, skin):
+        self.xbmc.getSkinDir = lambda: skin
+
+    def test_kozie_runs_its_own_player(self):
+        self.use("skin.streamline")
+        self.assertTrue(self.kodi.on_kozie())
+        self.assertTrue(self.kodi.kozie_player())
+
+    def test_fuse_is_kozie_without_its_player(self):
+        self.use("skin.kozie.fuse")
+        self.assertTrue(self.kodi.on_kozie())
+        self.assertFalse(self.kodi.kozie_player())
+        self.assertEqual(self.kodi.skin_id(), "skin.kozie.fuse")
+
+    def test_other_skin(self):
+        self.use("skin.estuary")
+        self.assertFalse(self.kodi.on_kozie())
+        self.assertFalse(self.kodi.kozie_player())
+        self.assertEqual(self.kodi.skin_id(), "skin.streamline")
+
+
+if __name__ == "__main__":
+    unittest.main()

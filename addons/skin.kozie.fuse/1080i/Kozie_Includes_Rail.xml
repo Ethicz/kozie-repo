@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Kozie.Rail: the left menu, on every page.
+          current  which page this is: search, home, movies, tv (none on the browse grid)
+          content  id to return to with Right or Back on Home (the page's rows or grid)
+          back     what Back does on the rail: Home opens the power menu, other pages go Home
+          also     a condition marking one more item as the page you are on (the browse grid marks
+                   Movies, TV Shows or My List by what it shows)
+        A column of icons until it has focus (on the picture, no strip of its own); then the labels
+        slide in over a soft dark fade, so the page behind dims instead of being cut off (no
+        floating panel: Jimmy, 4 Dec). It stays a
+        strip while a pop-up is open over the page (Kozie.Rail.Open). Focus is a white tile; the page
+        you are on a raised tile with a red bar on its left edge (red's one job here).
+        Pages switch in place (ReplaceWindow), so Back never walks a trail of pages.
+    -->
+    <include name="Kozie.Rail">
+        <param name="current"/>
+        <param name="content">5000</param>
+        <param name="back">ReplaceWindow(home)</param>
+        <param name="also">false</param>
+        <definition>
+            <!-- No strip of its own (2.2): the icons sit on the page's picture, where the hero's grade
+                 is darkest, and on the plain ground on pages without one. -->
+            <!-- Open: the page dims a little and one dark fade runs from the strip just past the
+                 labels, so titles behind them melt away and the picture stays lit beyond. -->
+            <control type="group">
+                <visible>$EXP[Kozie.Rail.Open]</visible>
+                <animation effect="fade" time="Kozie.Time.Move" tween="sine" easing="out">VisibleChange</animation>
+                <control type="image">
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Dim">kozie/white.png</texture>
+                </control>
+                <control type="image">
+                    <width>Kozie.Rail.FadeW</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Rail">kozie/fade-left.png</texture>
+                </control>
+            </control>
+            <control type="image">
+                <left>Kozie.Rail.MarkLeft</left>
+                <top>Kozie.Rail.MarkTop</top>
+                <width>Kozie.Rail.Mark</width>
+                <height>Kozie.Rail.Mark</height>
+                <aspectratio>keep</aspectratio>
+                <texture>kozie/mark.png</texture>
+            </control>
+            <control type="list" id="9000">
+                <top>Kozie.Rail.Top</top>
+                <width>Kozie.Rail.OpenW</width>
+                <height>Kozie.Rail.ListH</height>
+                <!-- Touch and mouse: only the narrow strip answers, never the open menu's width,
+                     so a tap on the page next to it (a key, the first card) isn't taken. Kodi places a
+                     hit area in the parent's coordinates, hence y is the list's own top. -->
+                <hitrect x="0" y="Kozie.Rail.Top" w="Kozie.Rail.W" h="Kozie.Rail.ListH"/>
+                <orientation>vertical</orientation>
+                <onright>$PARAM[content]</onright>
+                <onback>$PARAM[back]</onback>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Rail.OpenW" height="Kozie.Rail.ItemH">
+                    <include content="Kozie.Rail.Item">
+                        <param name="current" value="$PARAM[current]"/>
+                        <param name="also" value="$PARAM[also]"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Rail.OpenW" height="Kozie.Rail.ItemH">
+                    <include content="Kozie.Rail.Item">
+                        <param name="current" value="$PARAM[current]"/>
+                        <param name="also" value="$PARAM[also]"/>
+                        <param name="focused" value="$EXP[Kozie.Rail.Open]"/>
+                    </include>
+                </focusedlayout>
+                <content>
+                    <item>
+                        <label>$LOCALIZE[32006]</label>
+                        <property name="glyph">&#xf002;</property>
+                        <property name="page">search</property>
+                        <onclick>ReplaceWindow(1103)</onclick>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32001]</label>
+                        <property name="glyph">&#xf015;</property>
+                        <property name="page">home</property>
+                        <onclick>ReplaceWindow(home)</onclick>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32003]</label>
+                        <property name="glyph">&#xf008;</property>
+                        <property name="page">movies</property>
+                        <onclick>ReplaceWindow(1101)</onclick>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32004]</label>
+                        <property name="glyph">&#xf26c;</property>
+                        <property name="page">tv</property>
+                        <onclick>ReplaceWindow(1102)</onclick>
+                    </item>
+                    <!-- Live TV: only when a TV source (IPTV and the like) has channels. -->
+                    <item>
+                        <label>$LOCALIZE[32760]</label>
+                        <property name="glyph">&#xf519;</property>
+                        <property name="page">livetv</property>
+                        <onclick>ReplaceWindow(TVChannels)</onclick>
+                        <visible>PVR.HasTVChannels</visible>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32005]</label>
+                        <property name="glyph">&#xf02e;</property>
+                        <property name="page">mylist</property>
+                        <!-- My List is its own rows page (Custom_1104_MyList.xml); not signed in yet,
+                             Kozie Helper signs her in and then opens it (action=mylist). -->
+                        <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">ReplaceWindow(1104)</onclick>
+                        <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">RunScript(script.streamline.helper,action=mylist)</onclick>
+                    </item>
+                    <!-- Who's watching: the profile in use; OK goes back to the "Who's watching?"
+                         picker (LoginScreen.xml). Only when there is more than one profile. -->
+                    <item>
+                        <label>$VAR[Kozie.Rail.Profile]</label>
+                        <property name="glyph">&#xf2bd;</property>
+                        <property name="page">profile</property>
+                        <onclick>System.LogOff</onclick>
+                        <visible>Integer.IsGreater(System.ProfileCount,1)</visible>
+                    </item>
+                    <item>
+                        <label>$LOCALIZE[32002]</label>
+                        <property name="glyph">&#xf013;</property>
+                        <property name="page">settings</property>
+                        <onclick>RunScript(script.streamline.helper,action=settings)</onclick>
+                    </item>
+                </content>
+            </control>
+        </definition>
+    </include>
+
+    <!-- One rail item: the icon (white on the page you are on, dim elsewhere), the red bar on the
+         page you are on; while the menu is open, a tile behind the page you are on, the white
+         focus tile, and the label beside the icon. -->
+    <include name="Kozie.Rail.Item">
+        <param name="current"/>
+        <param name="also">false</param>
+        <param name="focused">false</param>
+        <definition>
+            <control type="group">
+                <left>Kozie.Rail.TileLeft</left>
+                <top>Kozie.Rail.TileTop</top>
+                <control type="image">
+                    <width>Kozie.Rail.OpenTileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texture>
+                    <visible>$EXP[Kozie.Rail.Open] + !$PARAM[focused] + [String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
+                </control>
+                <control type="image">
+                    <width>Kozie.Rail.OpenTileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texture>
+                    <visible>$PARAM[focused]</visible>
+                </control>
+                <control type="image">
+                    <top>Kozie.Rail.MarkerTop</top>
+                    <width>Kozie.Rail.Marker</width>
+                    <height>Kozie.Rail.MarkerH</height>
+                    <texture colordiffuse="Kozie.Red">kozie/panel.png</texture>
+                    <visible>[String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
+                </control>
+                <!-- Icon: dark on the focus tile, white on the page you are on, dim elsewhere. -->
+                <control type="label">
+                    <width>Kozie.Rail.TileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>Kozie.Ground</textcolor>
+                    <label>$INFO[ListItem.Property(glyph)]</label>
+                    <visible>$PARAM[focused] + !$EXP[Kozie.Rail.HasPicture]</visible>
+                </control>
+                <control type="label">
+                    <width>Kozie.Rail.TileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[ListItem.Property(glyph)]</label>
+                    <visible>!$PARAM[focused] + [String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]] + !$EXP[Kozie.Rail.HasPicture]</visible>
+                </control>
+                <control type="label">
+                    <width>Kozie.Rail.TileW</width>
+                    <height>Kozie.Rail.TileH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$INFO[ListItem.Property(glyph)]</label>
+                    <visible>!$PARAM[focused] + ![String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]] + !$EXP[Kozie.Rail.HasPicture]</visible>
+                </control>
+                <!-- Who's watching: the profile's picture in place of the icon (avatars.py). -->
+                <control type="image">
+                    <left>Kozie.Rail.PictureLeft</left>
+                    <top>Kozie.Rail.PictureTop</top>
+                    <width>Kozie.Rail.Picture</width>
+                    <height>Kozie.Rail.Picture</height>
+                    <aspectratio>scale</aspectratio>
+                    <texture background="true" diffuse="kozie/mask-round.png">$INFO[Skin.String(Kozie.MyAvatar)]</texture>
+                    <visible>$EXP[Kozie.Rail.HasPicture]</visible>
+                </control>
+                <control type="group">
+                    <visible>$EXP[Kozie.Rail.Open]</visible>
+                    <animation effect="fade" start="0" end="100" time="Kozie.Time.Move" tween="cubic" easing="out">Visible</animation>
+                    <animation effect="slide" start="Kozie.Motion.MenuIn,0" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out" condition="$EXP[Kozie.Motion]">Visible</animation>
+                    <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" tween="cubic" easing="in">Hidden</animation>
+                    <control type="label">
+                        <left>Kozie.Rail.LabelLeft</left>
+                        <width>Kozie.Rail.LabelW</width>
+                        <height>Kozie.Rail.TileH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Body</font>
+                        <textcolor>Kozie.Ground</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>$PARAM[focused]</visible>
+                    </control>
+                    <control type="label">
+                        <left>Kozie.Rail.LabelLeft</left>
+                        <width>Kozie.Rail.LabelW</width>
+                        <height>Kozie.Rail.TileH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Body</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!$PARAM[focused] + [String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
+                    </control>
+                    <control type="label">
+                        <left>Kozie.Rail.LabelLeft</left>
+                        <width>Kozie.Rail.LabelW</width>
+                        <height>Kozie.Rail.TileH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Body</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!$PARAM[focused] + ![String.IsEqual(ListItem.Property(page),$PARAM[current]) | $PARAM[also]]</visible>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!-- The menu is open: it has focus and no pop-up sits over the page. -->
+    <expression name="Kozie.Rail.Open">Control.HasFocus(9000) + !System.HasActiveModalDialog + !System.HasVisibleModalDialog</expression>
+    <!-- The profile item: the profile's name, or "Switch profile" while it still has Kodi's
+         default name for the first profile. -->
+    <expression name="Kozie.Rail.HasPicture">String.IsEqual(ListItem.Property(page),profile) + !String.IsEmpty(Skin.String(Kozie.MyAvatar))</expression>
+    <variable name="Kozie.Rail.Profile">
+        <value condition="!String.IsEqual(System.ProfileName,Master user)">$INFO[System.ProfileName]</value>
+        <value>$LOCALIZE[32516]</value>
+    </variable>
+    <!-- The browse grid marks the page its folder belongs to. Read inside the rail's items, so
+         ListItem is the item and Container.Content the grid's folder. -->
+    <expression name="Kozie.Rail.BrowsePage">[String.IsEqual(ListItem.Property(page),mylist) + String.Contains(Container.FolderPath,sync_watchlist)] | [String.IsEqual(ListItem.Property(page),movies) + Container.Content(movies) + !String.Contains(Container.FolderPath,sync_watchlist)] | [String.IsEqual(ListItem.Property(page),tv) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !String.Contains(Container.FolderPath,sync_watchlist)]</expression>
+</includes>

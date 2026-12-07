@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="View_Line_Label">
@@ -12,7 +12,7 @@
             <font>font_main_bold</font>
             <width>auto</width>
             <height>80</height>
-        </control>
+        <include>FuseDefaults_label</include></control>
     </include>
 
     <include name="View_Line_SubLabel">
@@ -28,7 +28,7 @@
             <centertop>30</centertop>
             <height>40</height>
             <visible>$PARAM[visible]</visible>
-        </control>
+        <include>FuseDefaults_label</include></control>
     </include>
 
     <include name="View_Line_Divider_left">
@@ -56,7 +56,7 @@
 
     <include name="View_Line">
         <param name="label">$VAR[Label_Section_Main]$VAR[Label_Section_SortMethod, [COLOR=main_fg_30]&gt;[/COLOR] ,]</param>
-        <param name="label_fallback" />
+        <param name="label_fallback"/>
         <param name="haspath">false</param>
         <param name="textcolor">main_fg_90</param>
         <param name="subtextcolor">main_fg_70</param>
@@ -112,7 +112,7 @@
                     <include content="View_Line_Divider">
                         <param name="align">$PARAM[align]</param>
                     </include>
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
 
             </control>
         </definition>
@@ -130,7 +130,7 @@
                 <haspath>$PARAM[haspath]</haspath>
                 <font>font_main_bold</font>
                 <animation effect="fade" start="0" end="0" condition="true">Conditional</animation>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="image">
                 <width>32</width>
                 <height>32</height>
@@ -142,7 +142,7 @@
                 <include>Animation_Spinner_Delay</include>
                 <visible>$PARAM[visible]</visible>
             </control>
-        </control>
+        <include>FuseDefaults_grouplist</include></control>
     </include>
 
     <!-- Delays showing and hiding the busy spinner. Also used by anything that reserves room for the spinner so it changes at the same time -->
@@ -387,7 +387,7 @@
             <visible allowhiddenfocus="true">Control.HasFocus(60) | Control.HasFocus(610)</visible>
             <control type="scrollbar" id="60">
                 <orientation>horizontal</orientation>
-                <texturesliderbackground />
+                <texturesliderbackground/>
                 <include>Texture_Scrollbar_SliderBar_H</include>
                 <include>Texture_Scrollbar_H</include>
                 <onup>62</onup>
@@ -396,7 +396,7 @@
                 <onback>62</onback>
                 <left>130</left>
                 <showonepage>true</showonepage>
-            </control>
+            <include>FuseDefaults_scrollbar</include></control>
         </control>
 
         <!-- Vertical Scrollbar -->
@@ -429,7 +429,7 @@
             </control>
             <control type="scrollbar" id="64">
                 <orientation>vertical</orientation>
-                <texturesliderbackground />
+                <texturesliderbackground/>
                 <include>Texture_Scrollbar_SliderBar_V</include>
                 <include>Texture_Scrollbar_V</include>
                 <onleft>62</onleft>
@@ -437,7 +437,7 @@
                 <onright>ActivateWindow(1171)</onright>
                 <onback>62</onback>
                 <showonepage>true</showonepage>
-            </control>
+            <include>FuseDefaults_scrollbar</include></control>
         </control>
         <control type="group">
             <centerright>40</centerright>
@@ -452,7 +452,7 @@
             </control>
             <control type="scrollbar" id="65">
                 <orientation>vertical</orientation>
-                <texturesliderbackground />
+                <texturesliderbackground/>
                 <include>Texture_Scrollbar_SliderBar_V</include>
                 <include>Texture_Scrollbar_V</include>
                 <onleft>62</onleft>
@@ -460,7 +460,7 @@
                 <onright>ActivateWindow(1171)</onright>
                 <onback>62</onback>
                 <showonepage>true</showonepage>
-            </control>
+            <include>FuseDefaults_scrollbar</include></control>
         </control>
         <control type="group">
             <centerright>40</centerright>
@@ -475,7 +475,7 @@
             </control>
             <control type="scrollbar" id="66">
                 <orientation>vertical</orientation>
-                <texturesliderbackground />
+                <texturesliderbackground/>
                 <include>Texture_Scrollbar_SliderBar_V</include>
                 <include>Texture_Scrollbar_V</include>
                 <onleft>62</onleft>
@@ -483,7 +483,7 @@
                 <onright>ActivateWindow(1171)</onright>
                 <onback>62</onback>
                 <showonepage>true</showonepage>
-            </control>
+            <include>FuseDefaults_scrollbar</include></control>
         </control>
     </include>
 

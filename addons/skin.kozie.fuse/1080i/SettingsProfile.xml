@@ -1,109 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Profiles (Kodi settings menu): the people on this box, each with when they last used it, and
+    "Add profile" at the end; on the right, whether to ask "Who's watching?" at start and who
+    to start as otherwise. OK on a person opens their settings (Kodi's own dialog).
+    Ids are Kodi's (xbmc/profiles/windows/GUIWindowSettingsProfile.cpp): 2 the people,
+    4 ask at start (on or off), 5 start as.
+-->
 <window>
-    <include content="Action_SettingsCategories_Onload">
-        <param name="defaultcontrol">3</param>
-    </include>
+    <defaultcontrol>2</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-
-        <include>Background</include>
-
-        <include content="Settings_Dialog">
-            <include content="Settings_Main_Group">
-                <include content="Settings_Left_Group">
-                    <include content="Settings_Left_Grouplist">
-                        <param name="id">3</param>
-                        <onright>2</onright>
-
-                        <include content="Settings_Button">
-                            <param name="id">4</param>
-                            <param name="control">radiobutton</param>
-                            <param name="dialog">false</param>
-                            <include>Texture_Highlight_ToggleButton_Settings</include>
-                            <radiowidth>104</radiowidth>
-                            <focusedcolor>$VAR[ColorSettingsToggleButtonText]</focusedcolor>
-                            <width>settings_category_w</width>
-                            <description>Default Category Button</description>
-                            <label>$LOCALIZE[10029]</label>
-                        </include>
-                        <include content="Settings_Label">
-                            <param name="control">label</param>
-                            <param name="id">9003</param>
-                            <param name="dialog">false</param>
-                            <label>$LOCALIZE[33084]</label>
-                            <enable>!System.HasLoginScreen</enable>
-                            <disabledcolor>main_fg_12</disabledcolor>
-                        </include>
-                        <include content="Settings_Button">
-                            <param name="id">5</param>
-                            <param name="control">button</param>
-                            <param name="dialog">false</param>
-                            <include>Texture_Highlight_ToggleButton_Settings</include>
-                            <focusedcolor>$VAR[ColorSettingsToggleButtonText]</focusedcolor>
-                            <description>Default Category Button</description>
-                            <label>$INFO[System.ProfileAutoLogin]</label>
-                            <enable>!System.HasLoginScreen</enable>
-                            <disabledcolor>main_fg_12</disabledcolor>
-                            <right>40</right>
-                        </include>
-                    </include>
-                </include>
-
-                <include content="Settings_Right_Group">
-                    <include content="Settings_Right_Grouplist">
-                        <param name="id">8000</param>
-                        <onleft>3</onleft>
-                        <control type="panel" id="2">
-                            <height>720</height>
-                            <onleft>3</onleft>
-                            <onup>2</onup>
-                            <ondown>2</ondown>
-                            
-                            <itemlayout height="120">
-                                <control type="group">
-                                    <left>40</left>
-                                    <right>40</right>
-                                    <control type="group">
-                                        <left>80</left>
-                                        <include content="Object_ListItem_Iconic">
-                                            <param name="icon">$VAR[Image_ProfileIcon]</param>
-                                            <param name="color">main_fg_70</param>
-                                            <param name="icon_check">[[!String.IsEqual(ListItem.Icon,DefaultUser.png) + !String.IsEmpty(ListItem.Icon)] + [String.StartsWith(ListItem.Icon,Default) | String.StartsWith(ListItem.Icon,special://skin/extras/icons/)]]</param>
-                                        </include>
-                                    </control>
-                                    <include content="Object_IsSelected_Checkmark">
-                                        <param name="color_off">main_fg_30</param>
-                                        <param name="color_on">main_fg_70</param>
-                                        <param name="selected">String.IsEqual(ListItem.Label,System.ProfileName)</param>
-                                    </include>
-                                </control>
-                            </itemlayout>
-                            <focusedlayout height="120">
-                                <control type="image">
-                                    <include>Texture_Menu_Highlight_H</include>
-                                </control>
-                                <control type="group">
-                                    <left>40</left>
-                                    <right>40</right>
-                                    <control type="group">
-                                        <left>80</left>
-                                        <include content="Object_ListItem_Iconic">
-                                            <param name="color">$VAR[ColorSelected]</param>
-                                            <param name="icon">$VAR[Image_ProfileIcon]</param>
-                                            <param name="icon_check">[[!String.IsEqual(ListItem.Icon,DefaultUser.png) + !String.IsEmpty(ListItem.Icon)] + [String.StartsWith(ListItem.Icon,Default) | String.StartsWith(ListItem.Icon,special://skin/extras/icons/)]]</param>
-                                        </include>
-                                    </control>
-                                    <include content="Object_IsSelected_Checkmark_Focus">
-                                        <param name="selected">String.IsEqual(ListItem.Label,System.ProfileName)</param>
-                                    </include>
-                                </control>
-                            </focusedlayout>
-                        </control>
-                    </include>
-                </include>
-            </include>
+        <include content="Kozie.Page.Chrome">
+            <param name="title" value="$LOCALIZE[32132]"/>
         </include>
-
-
+        <control type="list" id="2">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Form.ListTop</top>
+            <width>Kozie.People.W</width>
+            <height>Kozie.Form.MenuH</height>
+            <onright>4</onright>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.People.W" height="Kozie.Item.Step">
+                <include content="Kozie.Item">
+                    <param name="w" value="Kozie.People.W"/>
+                    <param name="labelw" value="Kozie.People.LabelW"/>
+                    <param name="label2left" value="Kozie.People.Label2Left"/>
+                    <param name="label2w" value="Kozie.People.Label2W"/>
+                </include>
+            </itemlayout>
+            <focusedlayout width="Kozie.People.W" height="Kozie.Item.Step">
+                <include content="Kozie.Item">
+                    <param name="focused" value="Control.HasFocus(2)"/>
+                    <param name="w" value="Kozie.People.W"/>
+                    <param name="labelw" value="Kozie.People.LabelW"/>
+                    <param name="label2left" value="Kozie.People.Label2Left"/>
+                    <param name="label2w" value="Kozie.People.Label2W"/>
+                </include>
+            </focusedlayout>
+        </control>
+        <control type="grouplist">
+            <left>Kozie.People.OptionsLeft</left>
+            <top>Kozie.Form.ListTop</top>
+            <width>Kozie.People.OptionsW</width>
+            <height>Kozie.Form.MenuH</height>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <onleft>2</onleft>
+            <control type="radiobutton" id="4">
+                <width>Kozie.People.OptionsW</width>
+                <height>Kozie.Form.RowH</height>
+                <align>left</align>
+                <font>Kozie.Body</font>
+                <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
+                <label>$LOCALIZE[32177]</label>
+                <radioposx>Kozie.People.SwitchLeft</radioposx>
+                <radiowidth>Kozie.Form.SwitchW</radiowidth>
+                <radioheight>Kozie.Form.SwitchH</radioheight>
+                <textureradioonfocus>kozie/switch-on.png</textureradioonfocus>
+                <textureradioonnofocus>kozie/switch-on.png</textureradioonnofocus>
+                <textureradioofffocus>kozie/switch-off.png</textureradioofffocus>
+                <textureradiooffnofocus>kozie/switch-off.png</textureradiooffnofocus>
+                <include>Kozie.Form.RowLook</include>
+            </control>
+            <control type="button" id="5">
+                <width>Kozie.People.OptionsW</width>
+                <height>Kozie.Form.RowH</height>
+                <align>left</align>
+                <font>Kozie.Body</font>
+                <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
+                <label>$LOCALIZE[32178]</label>
+                <label2>$INFO[System.ProfileAutoLogin]</label2>
+                <include>Kozie.Form.RowLook</include>
+            </control>
+        </control>
     </controls>
-
 </window>

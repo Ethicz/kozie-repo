@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="View_Combined_Info">
@@ -96,7 +96,7 @@
             <include content="View_Combined_Selector_HiddenButton_OnFocus">
                 <param name="id">$PARAM[id]</param>
             </include>
-        </control>
+        <include>FuseDefaults_button</include></control>
     </include>
 
     <include name="View_Combined_List_HiddenButton_OnFocus">
@@ -173,7 +173,7 @@
                         </include>
 
                         <animation type="Conditional" reversible="false" condition="Container(53$PARAM[id]).IsUpdating">
-                            <effect type="fade" start="100" end="0" time="200" delay="600" />
+                            <effect type="fade" start="100" end="0" time="200" delay="600"/>
                         </animation>
 
                         <visible>Container(52$PARAM[id]).ListItem.IsFolder</visible>
@@ -350,7 +350,7 @@
                 <visible>Control.IsVisible(52$PARAM[id])</visible>
                 <include>Dimension_Info</include>
 
-                <nested />
+                <nested/>
 
                 <control type="group">
                     <width>$PARAM[width]</width>
@@ -413,10 +413,10 @@
                             <orientation>vertical</orientation>
 
                             <animation type="Conditional" reversible="false" condition="Container(53$PARAM[id]).IsUpdating">
-                                <effect type="fade" start="0" end="100" time="200" delay="600" />
+                                <effect type="fade" start="0" end="100" time="200" delay="600"/>
                             </animation>
                             <animation type="Conditional" reversible="false" condition="!Container(53$PARAM[id]).IsUpdating">
-                                <effect type="fade" start="100" end="0" time="0" delay="0" />
+                                <effect type="fade" start="100" end="0" time="0" delay="0"/>
                             </animation>
 
                             <itemgap>20</itemgap>
@@ -424,7 +424,7 @@
                             <include>View_ComboList_Loading_Item</include>
                             <include>View_ComboList_Loading_Item</include>
                             <include>View_ComboList_Loading_Item</include>
-                        </control>
+                        <include>FuseDefaults_grouplist</include></control>
                     </control>
 
 
@@ -460,12 +460,12 @@
                 </include>
 
                 <animation type="Conditional" reversible="false" condition="Container(53$PARAM[id]).IsUpdating">
-                    <effect type="fade" start="100" end="0" time="200" delay="600" />
+                    <effect type="fade" start="100" end="0" time="200" delay="600"/>
                 </animation>
 
                 <content sortby="$VAR[View_Combined_SortBy]" target="$VAR[Path_CollectionNode_Target]">$VAR[View_53$PARAM[id]_Content]</content>
 
-                <nested />
+                <nested/>
 
                 <focusposition>1</focusposition>
                 <movement>$PARAM[movement]</movement>
@@ -560,10 +560,10 @@
                 <orientation>vertical</orientation>
 
                 <animation type="Conditional" reversible="false" condition="Container(538).IsUpdating">
-                    <effect type="fade" start="0" end="100" time="200" delay="600" />
+                    <effect type="fade" start="0" end="100" time="200" delay="600"/>
                 </animation>
                 <animation type="Conditional" reversible="false" condition="!Container(538).IsUpdating">
-                    <effect type="fade" start="100" end="0" time="0" delay="0" />
+                    <effect type="fade" start="100" end="0" time="0" delay="0"/>
                 </animation>
 
                 <itemgap>25</itemgap>
@@ -580,7 +580,7 @@
                     <param name="height">140</param>
                     <param name="width">248.88</param>
                 </include>
-            </control>
+            <include>FuseDefaults_grouplist</include></control>
         </control>
         <control type="group">
             <bottom>180</bottom>
@@ -588,7 +588,7 @@
             <control type="group">
                 <visible>!Container(538).IsUpdating</visible>
                 <animation type="Hidden" reversible="false">
-                    <effect type="fade" start="100" end="0" time="200" delay="600" />
+                    <effect type="fade" start="100" end="0" time="200" delay="600"/>
                 </animation>
                 <control type="group">
                     <visible>!String.IsEmpty(Container(538).ListItem.Art(poster))</visible>
@@ -605,10 +605,10 @@
             </control>
             <control type="group">
                 <animation type="Conditional" reversible="false" condition="Container(538).IsUpdating">
-                    <effect type="fade" start="0" end="100" time="200" delay="600" />
+                    <effect type="fade" start="0" end="100" time="200" delay="600"/>
                 </animation>
                 <animation type="Conditional" reversible="false" condition="!Container(538).IsUpdating">
-                    <effect type="fade" start="100" end="0" time="0" delay="0" />
+                    <effect type="fade" start="100" end="0" time="0" delay="0"/>
                 </animation>
                 <include content="View_Media_Poster_Static">
                     <param name="image">noop</param>

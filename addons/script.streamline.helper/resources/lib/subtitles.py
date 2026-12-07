@@ -352,6 +352,35 @@ def one_searcher():
     return False
 
 
+def hand_back_to_a4k():
+    """Kozie Fuse: Kozie doesn't search for subtitles there, so a4kSubtitles' own automatic search
+    (which one_searcher turned off under Kozie) is turned back on while Kozie's automatic
+    subtitles setting is on. True when it changed."""
+    if not addon().getSettingBool("auto_subtitles") or not a4k_installed():
+        return False
+    try:
+        import xbmcaddon
+        a4k = xbmcaddon.Addon(A4K)
+        if not a4k.getSettingBool("general.auto_search"):
+            a4k.setSettingBool("general.auto_search", True)
+            return True
+    except (RuntimeError, TypeError):
+        pass
+    return False
+
+
+def set_a4k_auto_search(on):
+    """Kozie Fuse's "Find subtitles by themselves" switch: a4kSubtitles' own automatic search."""
+    if not a4k_installed():
+        return False
+    try:
+        import xbmcaddon
+        xbmcaddon.Addon(A4K).setSettingBool("general.auto_search", bool(on))
+        return True
+    except (RuntimeError, TypeError):
+        return False
+
+
 def use_a4k_by_default():
     """Make a4kSubtitles Kodi's default movie and TV subtitle service where none is set.
     None (try again later) while a4kSubtitles isn't installed; True once done."""

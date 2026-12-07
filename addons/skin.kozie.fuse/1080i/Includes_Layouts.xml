@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="Layout_BasicMeta">
@@ -28,7 +28,7 @@
                         <font>font_main_bold</font>
                         <label>$INFO[ListItem.Label]</label>
                         <textcolor>dialog_fg_90</textcolor>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                     <control type="label">
                         <bottom>0</bottom>
                         <height>20</height>
@@ -36,7 +36,7 @@
                         <textcolor>dialog_fg_70</textcolor>
                         <label>$INFO[$PARAM[label2]]</label>
                         <haspath>true</haspath>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                 </control>
                 <control type="group">
                     <left>-40</left>
@@ -98,7 +98,7 @@
                     <label>$INFO[ListItem.Label,| ,]</label>
                     <visible>!String.IsEmpty(ListItem.Property(segment_start))</visible>
                     <visible>Integer.IsOdd(ListItem.Property(segment_start))</visible>
-                </control>
+                <include>FuseDefaults_label</include></control>
                 <control type="label">
                     <bottom>-25</bottom>
                     <height>20</height>
@@ -108,7 +108,7 @@
                     <label>$INFO[ListItem.Label,| ,]</label>
                     <visible>!String.IsEmpty(ListItem.Property(segment_start))</visible>
                     <visible>!Integer.IsOdd(ListItem.Property(segment_start))</visible>
-                </control>
+                <include>FuseDefaults_label</include></control>
                 <control type="group">
                     <animation effect="fadediffuse" start="ffffffff" end="ffd33d54" condition="Integer.IsEqual($PARAM[rank],1)">Conditional</animation>
                     <animation effect="fadediffuse" start="ffffffff" end="ffe88945" condition="Integer.IsEqual($PARAM[rank],2)">Conditional</animation>
@@ -317,7 +317,7 @@
                 <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
                 <label>$INFO[ListItem.Label]</label>
                 <visible>$PARAM[detailed]</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label">
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
                 <align>right</align>
@@ -326,7 +326,7 @@
                 <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
                 <label>$INFO[ListItem.Label2]</label>
                 <visible>$PARAM[detailed]</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
 
 
             <control type="label">
@@ -337,7 +337,7 @@
                 <label>$INFO[ListItem.Label]</label>
                 <visible>!$PARAM[detailed]</visible>
                 <left>40</left>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </control>
     </include>
 
@@ -568,7 +568,7 @@
                 <label>$INFO[ListItem.Label]</label>
                 <textcolor>main_fg_70</textcolor>
                 <shadowcolor>main_bg_12</shadowcolor>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </control>
     </include>
 
@@ -587,7 +587,7 @@
                 <label>$INFO[ListItem.Label]</label>
                 <textcolor>main_fg_70</textcolor>
                 <shadowcolor>main_bg_12</shadowcolor>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </control>
     </include>
 
@@ -623,7 +623,7 @@
                                 <left>80</left>
                                 <textcolor>main_fg_70</textcolor>
                                 <visible>![$PARAM[include_detailed_labels]]</visible>
-                            </control>
+                            <include>FuseDefaults_label</include></control>
                             <include content="Object_InfoCircle_Image">
                                 <param name="colordiffuse">main_bg_90</param>
                                 <param name="icon">common/white.png</param>
@@ -648,7 +648,7 @@
                                 <left>80</left>
                                 <include>Color_SelectedText</include>
                                 <visible>![$PARAM[include_detailed_labels]]</visible>
-                            </control>
+                            <include>FuseDefaults_label</include></control>
                             <include content="Object_InfoCircle_Image">
                                 <param name="colordiffuse">main_bg_90</param>
                                 <param name="icon">common/white.png</param>
@@ -736,7 +736,7 @@
     <include name="Layout_PVRChannel_Programs">
         <param name="detailed">false</param>
         <param name="selected">false</param>
-        <param name="affix" />
+        <param name="affix"/>
         <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <definition>
 
@@ -772,7 +772,7 @@
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
                 <textcolor>main_fg_70</textcolor>
                 <visible>![$PARAM[include_detailed_labels]]</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </definition>
     </include>
 
@@ -850,7 +850,7 @@
                 <textcolor>main_fg_70</textcolor>
                 <visible>![$PARAM[include_detailed_labels]]</visible>
                 <visible>![ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
 
             <!-- Indicator Text -->
             <include content="Object_InfoCircle_Text_Top" condition="$PARAM[include_detailed_labels]">
@@ -883,7 +883,7 @@
                 <textcolor>main_fg_70</textcolor>
                 <visible>![$PARAM[include_detailed_labels]]</visible>
                 <visible>[ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
 
             <control type="group">
                 <left>$PARAM[left_text]</left>
@@ -969,7 +969,7 @@
                         <autoscroll>false</autoscroll>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>String.IsEmpty(ListItem.Property(path))</visible>
-                    </control>
+                    <include>FuseDefaults_textbox</include></control>
                     <control type="group">
                         <height>60</height>
                         <centertop>50%</centertop>
@@ -981,7 +981,7 @@
                             <selectedcolor>white</selectedcolor>
                             <font>font_main_bold</font>
                             <label>$INFO[ListItem.Label]</label>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <height>30</height>
                             <font>font_tiny</font>
@@ -989,7 +989,7 @@
                             <textcolor>white</textcolor>
                             <selectedcolor>white</selectedcolor>
                             <label>$VAR[Label_Shortcut_LabelTwo]</label>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                     </control>
                 </control>
                 <control type="group">
@@ -1007,7 +1007,7 @@
                         <autoscroll>false</autoscroll>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>String.IsEmpty(ListItem.Property(path))</visible>
-                    </control>
+                    <include>FuseDefaults_textbox</include></control>
                     <control type="group">
                         <height>60</height>
                         <centertop>50%</centertop>
@@ -1019,7 +1019,7 @@
                             <selectedcolor>white</selectedcolor>
                             <font>font_main_bold</font>
                             <label>$INFO[ListItem.Label]</label>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <height>30</height>
                             <font>font_tiny</font>
@@ -1027,7 +1027,7 @@
                             <textcolor>white</textcolor>
                             <selectedcolor>white</selectedcolor>
                             <label>$VAR[Label_Shortcut_LabelTwo]</label>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                     </control>
                 </control>
                 <control type="group">
@@ -1065,7 +1065,7 @@
                             <selectedcolor>white</selectedcolor>
                             <label fallback="Default">$INFO[ListItem.Property(widget_sortby),[CAPITALIZE],[/CAPITALIZE]]</label>
                             <align>center</align>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                     </control>
 
                     <!-- Style -->
@@ -1091,7 +1091,7 @@
                             <selectedcolor>white</selectedcolor>
                             <label>$VAR[Label_Widget_Style]</label>
                             <align>center</align>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                     </control>
                 </control>
             </control>
@@ -1164,7 +1164,7 @@
                     <include condition="$PARAM[selected]">Color_SelectedText</include>
                     <textcolor>main_fg_70</textcolor>
                     <visible>![[$PARAM[include_detailed_labels]] + $EXP[Exp_ListItem_HasMediaListDetails]]</visible>
-                </control>
+                <include>FuseDefaults_label</include></control>
             </control>
         </definition>
     </include>
@@ -1259,7 +1259,7 @@
                             <visible>![$PARAM[detailed]]</visible>
                             <visible>![$PARAM[variation]]</visible>
                             <visible>$EXP[Exp_ListItem_HasMediaListColumns]</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <left>80</left>
                             <right>0</right>
@@ -1269,7 +1269,7 @@
                             <label>$VAR[Label_MediaList_Rating,            ,]</label>
                             <align>right</align>
                             <visible>$EXP[Exp_ListItem_HasMediaListColumns]</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                     </control>
                     <include condition="$PARAM[indicator]" content="Object_Indicator_List">
                         <param name="affix">$PARAM[affix]</param>
@@ -1301,7 +1301,7 @@
         <param name="icon">$VAR[Image_Landscape]</param>
         <param name="textcolor">main_fg</param>
         <param name="progress">Progress</param>
-        <param name="affix" />
+        <param name="affix"/>
         <param name="diffuse">diffuse/landscape_w249_h140.png</param>
         <definition>
             <control type="group">
@@ -1359,7 +1359,7 @@
                                     <include condition="$PARAM[selected]">Color_SelectedText</include>
                                     <textcolor>main_fg_90</textcolor>
                                     <right>320</right>
-                                </control>
+                                <include>FuseDefaults_label</include></control>
 
                                 <control type="group">
                                     <visible>![$EXP[Exp_IsGenre] | $EXP[Exp_IsStudio] | $EXP[Exp_IsCountry]]</visible>
@@ -1373,7 +1373,7 @@
                                             <textcolor>main_fg_70</textcolor>
                                             <label>$VAR[Label_MediaList_Details_LeftLabel]</label>
                                             <align>right</align>
-                                        </control>
+                                        <include>FuseDefaults_label</include></control>
                                         <include content="Object_Indicator_List">
                                             <param name="affix">$PARAM[affix]</param>
                                             <param name="selected">$PARAM[selected]</param>
@@ -1388,7 +1388,7 @@
                                             <textcolor>main_fg_70</textcolor>
                                             <label fallback="— ——">$VAR[Label_MediaList_Details_RightLabel]</label>
                                             <align>left</align>
-                                        </control>
+                                        <include>FuseDefaults_label</include></control>
                                     </control>
 
                                     <control type="group">
@@ -1400,7 +1400,7 @@
                                             <textcolor>main_fg_70</textcolor>
                                             <label>$INFO[ListItem.Premiered]</label>
                                             <align>right</align>
-                                        </control>
+                                        <include>FuseDefaults_label</include></control>
                                         <include content="Object_Indicator_List">
                                             <param name="affix">$PARAM[affix]</param>
                                             <param name="selected">$PARAM[selected]</param>
@@ -1422,7 +1422,7 @@
                                 <right>40</right>
                                 <left>60</left>
                                 <autoscroll delay="6000" time="3000" repeat="10000">!Skin.HasSetting(Textboxes.DisableAutoscroll) + $PARAM[selected]</autoscroll>
-                            </control>
+                            <include>FuseDefaults_textbox</include></control>
                         </control>
                     </control>
                 </control>
@@ -1450,7 +1450,7 @@
                     <param name="align">left</param>
                 </include>
                 <align>center</align>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </definition>
     </include>
 
@@ -1482,7 +1482,7 @@
                         <textcolor>dialog_fg_70</textcolor>
                         <selectedcolor>dialog_fg_70</selectedcolor>
                         <label>$INFO[ListItem.Label]</label>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                     <control type="group">
                         <right>12</right>
                         <centertop>92</centertop>
@@ -1501,28 +1501,28 @@
                             <align>center</align>
                             <textcolor>$VAR[ColorSelected]</textcolor>
                             <visible>ListItem.property(hearing_imp) + ListItem.property(sync)</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <font>font_hint_bold</font>
                             <label>[COLOR=$VAR[ColorSelected_30]]SYNC • [/COLOR]CC</label>
                             <align>center</align>
                             <textcolor>$VAR[ColorSelected]</textcolor>
                             <visible>ListItem.property(hearing_imp) + !ListItem.property(sync)</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <font>font_hint_bold</font>
                             <label>SYNC [COLOR=$VAR[ColorSelected_30]]• CC[/COLOR]</label>
                             <align>center</align>
                             <textcolor>$VAR[ColorSelected]</textcolor>
                             <visible>!ListItem.property(hearing_imp) + ListItem.property(sync)</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <font>font_hint_bold</font>
                             <label>[COLOR=$VAR[ColorSelected_30]]SYNC • CC[/COLOR]</label>
                             <align>center</align>
                             <textcolor>$VAR[ColorSelected]</textcolor>
                             <visible>!ListItem.property(hearing_imp) + !ListItem.property(sync)</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                     </control>
                     <control type="group">
                         <centerbottom>24</centerbottom>
@@ -1534,28 +1534,28 @@
                             <align>center</align>
                             <textcolor>dialog_fg_70</textcolor>
                             <visible>ListItem.property(hearing_imp) + ListItem.property(sync)</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <font>font_hint_bold</font>
                             <label>[COLOR=dialog_fg_30]SYNC • [/COLOR]CC</label>
                             <align>center</align>
                             <textcolor>dialog_fg_70</textcolor>
                             <visible>ListItem.property(hearing_imp) + !ListItem.property(sync)</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <font>font_hint_bold</font>
                             <label>SYNC [COLOR=dialog_fg_30]• CC[/COLOR]</label>
                             <align>center</align>
                             <textcolor>dialog_fg_70</textcolor>
                             <visible>!ListItem.property(hearing_imp) + ListItem.property(sync)</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <font>font_hint_bold</font>
                             <label>[COLOR=dialog_fg_30]SYNC • CC[/COLOR]</label>
                             <align>center</align>
                             <textcolor>dialog_fg_70</textcolor>
                             <visible>!ListItem.property(hearing_imp) + !ListItem.property(sync)</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                     </control>
                 </control>
 
@@ -1610,7 +1610,7 @@
                         <textcolor>main_fg_70</textcolor>
                         <selectedcolor>main_fg_70</selectedcolor>
                         <label>$INFO[ListItem.Label]</label>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                 </control>
                 <include content="Object_Control">
                     <param name="control">textbox</param>
@@ -1627,14 +1627,14 @@
                     <label>$INFO[ListItem.Label2]</label>
                 </include>
                 <include content="Layout_DialogSubtitles_OSD_Tag">
-                    <param name="label">&#x2002;SYNC&#x2000;</param>
+                    <param name="label"> SYNC </param>
                     <param name="property">sync</param>
                     <param name="selected">$PARAM[selected]</param>
                     <param name="right">280</param>
                     <param name="width">100</param>
                 </include>
                 <include content="Layout_DialogSubtitles_OSD_Tag">
-                    <param name="label">&#x2002;CC&#x2000;</param>
+                    <param name="label"> CC </param>
                     <param name="property">hearing_imp</param>
                     <param name="selected">$PARAM[selected]</param>
                     <param name="right">220</param>
@@ -1848,7 +1848,7 @@
                             <selectedcolor>dialog_fg_70</selectedcolor>
                             <font>font_main_bold</font>
                             <label>$INFO[ListItem.Property(Name)]$INFO[ListItem.Property(Number), (,)]</label>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <bottom>5</bottom>
                             <font>font_hint_bold</font>
@@ -1857,7 +1857,7 @@
                             <textcolor>dialog_fg_30</textcolor>
                             <selectedcolor>dialog_fg_30</selectedcolor>
                             <label>$LOCALIZE[19210]: $INFO[ListItem.Property(ClientName)] </label>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="image">
                             <right>-20</right>
                             <width>64</width>
@@ -1924,7 +1924,7 @@
                         <height>20</height>
                         <font>font_tiny</font>
                         <aligny>center</aligny>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                 </control>
                 <include content="Object_SelectBox" condition="$PARAM[selected]">
                     <param name="indicator">false</param>
@@ -1995,7 +1995,7 @@
                             <right>40</right>
                             <align>left</align>
                             <font>font_main</font>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <include condition="$PARAM[detailed]">Layout_Iconic_Pad</include>
                             <include condition="$PARAM[selected]">Color_SelectedText</include>
@@ -2007,7 +2007,7 @@
                             <right>40</right>
                             <align>right</align>
                             <font>font_main</font>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                     </control>
                 </control>
                 <include content="Object_Control" condition="$PARAM[detailed] + !$PARAM[misc]">
@@ -2033,7 +2033,7 @@
         <param name="diffuse">diffuse/card_w731_h310.png</param>
         <param name="textcolor">main_fg</param>
         <param name="artwork">Layout_Card_Artwork</param>
-        <param name="affix" />
+        <param name="affix"/>
         <definition>
             <control type="group">
                 <width>$PARAM[item_w]</width>
@@ -2340,7 +2340,7 @@
     <include name="Layout_Shelf">
         <param name="indicator">true</param>
         <param name="diffuse">diffuse/shelf_w100_h310.png</param>
-        <param name="affix" />
+        <param name="affix"/>
         <definition>
             <control type="group">
                 <width>$PARAM[item_w]</width>
@@ -2373,7 +2373,7 @@
                     <font>font_tiny_bold</font>
                     <textcolor>main_fg_70</textcolor>
                     <label>$INFO[ListItem.Year]</label>
-                </control>
+                <include>FuseDefaults_label</include></control>
                 <!-- Spines centre the indicator as there is no room for the usual right indent -->
                 <include content="Object_Indicator" condition="$PARAM[indicator]">
                     <param name="affix">$PARAM[affix]</param>
@@ -2409,7 +2409,7 @@
                 <textcolor>main_fg_90</textcolor>
                 <label>$INFO[ListItem.Label]</label>
                 <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo)) + String.IsEmpty(ListItem.Art(artist.clearlogo))</visible>
-            </control>
+            <include>FuseDefaults_textbox</include></control>
         </definition>
     </include>
 
@@ -2479,7 +2479,7 @@
                         <font>font_head_bold</font>
                         <textcolor>$PARAM[year_textcolor]</textcolor>
                         <label>$INFO[ListItem.Year]</label>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                     <control type="image">
                         <centerleft>50%</centerleft>
                         <centertop>50%</centertop>
@@ -2497,7 +2497,7 @@
                         <font>font_tiny_bold</font>
                         <textcolor>$PARAM[date_textcolor]</textcolor>
                         <label>$INFO[ListItem.Premiered]</label>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                 </control>
             </control>
         </definition>
@@ -2544,7 +2544,7 @@
                     <aligny>top</aligny>
                     <top>90</top>
                     <bottom>-5</bottom>
-                </control>
+                <include>FuseDefaults_textbox</include></control>
             </control>
         </definition>
     </include>
@@ -2580,7 +2580,7 @@
                         <textcolor>main_fg_70</textcolor>
                         <selectedcolor>main_fg_70</selectedcolor>
                         <label>$INFO[ListItem.Label]</label>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
 
                     <control type="image">
                         <centerright>40</centerright>
@@ -2610,7 +2610,7 @@
         <param name="progress">Progress</param>
         <param name="textcolor">main_fg</param>
         <param name="misc">-20</param>
-        <param name="affix" />
+        <param name="affix"/>
         <definition>
             <control type="group">
                 <width>$PARAM[item_w]</width>
@@ -2667,7 +2667,7 @@
         <param name="progress">Progress</param>
         <param name="textcolor">main_fg</param>
         <param name="misc">-20</param>
-        <param name="affix" />
+        <param name="affix"/>
         <definition>
             <control type="group">
                 <width>$PARAM[item_w]</width>
@@ -2835,7 +2835,7 @@
                 <textcolor>main_fg_100</textcolor>
                 <label>$VAR[Label_StreamLanguage]</label>
                 <visible>$PARAM[visible]</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label">
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
                 <left>$PARAM[left]</left>
@@ -2847,7 +2847,7 @@
                 <textcolor>main_fg_70</textcolor>
                 <label>$VAR[Label_StreamRow_Detail]</label>
                 <visible>$PARAM[visible]</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </definition>
     </include>
 
@@ -2929,7 +2929,7 @@
                         <textcolor>main_fg_100</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>!String.IsEmpty(ListItem.Property(slider))</visible>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                 </include>
             </control>
         </definition>
@@ -2942,7 +2942,7 @@
         <param name="textcolor">main_fg</param>
         <param name="diffuse">diffuse/landscape_w410_h231.png</param>
         <param name="progress">Progress</param>
-        <param name="affix" />
+        <param name="affix"/>
         <param name="include_generic">true</param>
         <definition>
             <control type="group">

@@ -1,12 +1,204 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Music: Kodi's music library and folders, in Kozie's look (Includes_Music.xml).
+    One panel whose items take the shape of what the folder holds: square covers for albums,
+    round photos for artists, a track list for songs, plain rows for everything else (the
+    library's start, genres, years, folders). An album is a page of its own: the cover with Play
+    and Shuffle on the left, the tracks beside it. On an album or an artist the artist's picture
+    sits behind it all, dimmed. Left goes to the menu (from the tracks: to Play first).
+    Ids: 50 the panel (Kodi's view id), 9200 Play and Shuffle (9201, 9202), 9000 menu.
+-->
 <window>
-    <include>View_MediaWindows_ID</include>
-    <defaultcontrol always="true">500</defaultcontrol>
-    <menucontrol>67</menucontrol>
-    <include>Action_Blur_Onload</include>
-    <include>Action_Media_Onload</include>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <include>Info_Meta_Ratings_Counters</include>
-        <include>View_Main</include>
+        <!-- The artist's picture, dimmed so the words read over it. -->
+        <control type="group">
+            <visible>[$EXP[Kozie.Music.IsAlbumPage] + !String.IsEmpty(Container(50).ListItemAbsolute(0).Art(artist.fanart))] | [$EXP[Kozie.Music.IsArtistPage] + [!String.IsEmpty(Container.Art(artist.fanart)) | !String.IsEmpty(Container(50).ListItemAbsolute(1).Art(artist.fanart))]] | [Container.Content(artists) + !String.IsEmpty(ListItem.Art(fanart))]</visible>
+            <animation effect="fade" time="Kozie.Time.Scene">VisibleChange</animation>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Scene</fadetime>
+                <texture background="true">$VAR[Kozie.Music.Backdrop]</texture>
+            </control>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
+            </control>
+            <!-- The hero's grade on top: darkest behind the names on the left. -->
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture>kozie/grade.png</texture>
+            </control>
+        </control>
+
+        <!-- The page's name and the line under it. -->
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.TitleTop</top>
+            <width>Kozie.Grid.W</width>
+            <height>Kozie.Grid.TitleH</height>
+            <font>Kozie.Display</font>
+            <textcolor>Kozie.Text</textcolor>
+            <label>$VAR[Kozie.Music.Title]</label>
+        </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.CountTop</top>
+            <width>Kozie.Grid.W</width>
+            <height>Kozie.Grid.CountH</height>
+            <font>Kozie.Meta</font>
+            <textcolor>Kozie.TextMute</textcolor>
+            <label>$VAR[Kozie.Music.Count]</label>
+            <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+        </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Grid.W</width>
+            <height>Kozie.Grid.TitleH</height>
+            <font>Kozie.Body</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <label>$LOCALIZE[32031]</label>
+            <visible>Integer.IsEqual(Container(50).NumItems,0) + !Container.IsUpdating</visible>
+        </control>
+
+        <!-- An album's page: the cover, then Play and Shuffle. -->
+        <control type="group">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <visible>$EXP[Kozie.Music.IsAlbumPage]</visible>
+            <animation effect="fade" time="Kozie.Time.Move">VisibleChange</animation>
+            <control type="image">
+                <width>Kozie.Music.AlbumCover</width>
+                <height>Kozie.Music.AlbumCover</height>
+                <texture colordiffuse="Kozie.Surface" diffuse="kozie/mask-Square.png">kozie/white.png</texture>
+            </control>
+            <control type="label">
+                <width>Kozie.Music.AlbumCover</width>
+                <height>Kozie.Music.AlbumCover</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.IconLarge</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>&#xf51f;</label>
+            </control>
+            <control type="image">
+                <width>Kozie.Music.AlbumCover</width>
+                <height>Kozie.Music.AlbumCover</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Quick</fadetime>
+                <texture background="true" diffuse="kozie/mask-Square.png">$INFO[Container(50).ListItemAbsolute(0).Art(album.thumb)]</texture>
+            </control>
+        </control>
+        <control type="grouplist" id="9200">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Music.AlbumButtonsTop</top>
+            <width>Kozie.Music.AlbumButtonsW</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <visible>$EXP[Kozie.Music.IsAlbumPage]</visible>
+            <onleft>9000</onleft>
+            <onright>50</onright>
+            <control type="button" id="9201">
+                <width>Kozie.Music.AlbumButtonW</width>
+                <height>Kozie.Key.H</height>
+                <!-- The page's one solid action, as on a film's page. -->
+                <label>&#x25B6;  $LOCALIZE[32090]</label>
+                <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.TextDim">kozie/panel.png</texturenofocus>
+                <textcolor>Kozie.Ground</textcolor>
+                <include>Kozie.Button.Look</include>
+                <onclick>PlayMedia($ESCINFO[Container.FolderPath],isdir)</onclick>
+                <onclick>PlayerControl(RandomOff)</onclick>
+            </control>
+            <control type="button" id="9202">
+                <width>Kozie.Music.AlbumButtonW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32830]</label>
+                <include>Kozie.Button.Outline</include>
+                <onclick>PlayMedia($ESCINFO[Container.FolderPath],isdir)</onclick>
+                <onclick>PlayerControl(RandomOn)</onclick>
+            </control>
+        </control>
+
+        <control type="panel" id="50">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Grid.Top</top>
+            <width>Kozie.Music.GridW</width>
+            <height>Kozie.Grid.H</height>
+            <orientation>vertical</orientation>
+            <preloaditems>1</preloaditems>
+            <onleft condition="$EXP[Kozie.Music.IsAlbumPage]">9200</onleft>
+            <onleft condition="!$EXP[Kozie.Music.IsAlbumPage]">9000</onleft>
+            <viewtype label="32841">list</viewtype>
+            <!-- On an album the tracks sit to the right of its cover. -->
+            <animation effect="slide" end="Kozie.Music.AlbumShift,0" time="0" condition="$EXP[Kozie.Music.IsAlbumPage]">Conditional</animation>
+            <include>Kozie.Scroll</include>
+
+            <!-- An album's tracks. -->
+            <itemlayout condition="$EXP[Kozie.Music.IsAlbumPage]" width="Kozie.Music.TrackW" height="Kozie.Music.RowStep">
+                <include content="Kozie.Music.Song">
+                    <param name="w" value="Kozie.Music.TrackW"/>
+                    <param name="textw" value="Kozie.Music.TrackTextW"/>
+                    <param name="durleft" value="Kozie.Music.TrackDurLeft"/>
+                </include>
+            </itemlayout>
+            <focusedlayout condition="$EXP[Kozie.Music.IsAlbumPage]" width="Kozie.Music.TrackW" height="Kozie.Music.RowStep">
+                <include content="Kozie.Music.Song">
+                    <param name="w" value="Kozie.Music.TrackW"/>
+                    <param name="textw" value="Kozie.Music.TrackTextW"/>
+                    <param name="durleft" value="Kozie.Music.TrackDurLeft"/>
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+            <!-- Any other list of songs. -->
+            <itemlayout condition="Container.Content(songs)" width="Kozie.Music.RowW" height="Kozie.Music.RowStep">
+                <include>Kozie.Music.Song</include>
+            </itemlayout>
+            <focusedlayout condition="Container.Content(songs)" width="Kozie.Music.RowW" height="Kozie.Music.RowStep">
+                <include content="Kozie.Music.Song">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+            <!-- Albums: square covers. -->
+            <itemlayout condition="Container.Content(albums)" width="Kozie.Card.Square.Step" height="Kozie.Music.CoverStepV">
+                <include>Kozie.Music.Album</include>
+            </itemlayout>
+            <focusedlayout condition="Container.Content(albums)" width="Kozie.Card.Square.Step" height="Kozie.Music.CoverStepV">
+                <include content="Kozie.Music.Album">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+            <!-- Artists: round photos. -->
+            <itemlayout condition="Container.Content(artists)" width="Kozie.Music.FaceStep" height="Kozie.Music.FaceStepV">
+                <include>Kozie.Music.Face</include>
+            </itemlayout>
+            <focusedlayout condition="Container.Content(artists)" width="Kozie.Music.FaceStep" height="Kozie.Music.FaceStepV">
+                <include content="Kozie.Music.Face">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+            <!-- Everything else: plain rows. -->
+            <itemlayout width="Kozie.Music.RowW" height="Kozie.Item.Step">
+                <include>Kozie.Music.Row</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Music.RowW" height="Kozie.Item.Step">
+                <include content="Kozie.Music.Row">
+                    <param name="focused" value="Control.HasFocus(50)"/>
+                </include>
+            </focusedlayout>
+        </control>
+
+        <include content="Kozie.Rail">
+            <param name="current" value="music"/>
+            <param name="content" value="50"/>
+            <param name="back" value="SetFocus(50)"/>
+        </include>
     </controls>
 </window>

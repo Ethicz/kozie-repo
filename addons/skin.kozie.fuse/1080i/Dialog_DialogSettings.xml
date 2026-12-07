@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="DialogSettings">
@@ -68,7 +68,7 @@
                 <textcolor>main_fg_50</textcolor>
                 <label>$INFO[Container($PARAM[list]).NumItems,, $LOCALIZE[31022]]</label>
                 <visible>$PARAM[visible]</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </definition>
     </include>
 
@@ -83,7 +83,7 @@
                 <right>40</right>
                 <pagecontrol>61</pagecontrol>
                 <onright>61</onright>
-            </control>
+            <include>FuseDefaults_grouplist</include></control>
             <include content="DialogSettings_OSD_Scrollbar">
                 <top>0</top>
                 <bottom>0</bottom>
@@ -98,7 +98,7 @@
         <definition>
             <include content="Part_Scrollbar">
                 <param name="id">$PARAM[id]</param>
-                <nested />
+                <nested/>
                 <texturesliderbar colordiffuse="main_fg_30" border="4">scrollbar/scrollv_line.png</texturesliderbar>
             </include>
         </definition>
@@ -108,8 +108,8 @@
          Defaults to label 2, the heading Kodi fills in DialogSettings. DialogSlider passes id 10 for Kodi to fill, and custom windows pass id 0 with their own label -->
     <include name="DialogSettings_OSD_Spotlight">
         <param name="id">2</param>
-        <param name="label" />
-        <param name="hint">&#9650;&#9660;  $LOCALIZE[424]</param>
+        <param name="label"/>
+        <param name="hint">▲▼  $LOCALIZE[424]</param>
         <param name="bottom">300</param>
         <definition>
             <control type="group">
@@ -129,7 +129,7 @@
                     <font>font_title_midi</font>
                     <textcolor>main_fg_100</textcolor>
                     <label>$PARAM[label]</label>
-                </control>
+                <include>FuseDefaults_label</include></control>
                 <control type="label">
                     <top>120</top>
                     <height>40</height>
@@ -137,7 +137,7 @@
                     <font>font_mini</font>
                     <textcolor>main_fg_70</textcolor>
                     <label>$PARAM[hint]</label>
-                </control>
+                <include>FuseDefaults_label</include></control>
             </control>
         </definition>
     </include>
@@ -180,7 +180,7 @@
                                     <onright>61</onright>
                                     <pagecontrol>61</pagecontrol>
                                     <include>Size_Grouplist_Pad</include>
-                                </control>
+                                <include>FuseDefaults_grouplist</include></control>
                                 <include content="Part_Scrollbar_Max">
                                     <param name="id">61</param>
                                     <param name="inset">false</param>
@@ -249,7 +249,7 @@
                         <control type="grouplist" id="3">
                             <onright>5</onright>
                             <include>Size_Grouplist_Pad</include>
-                        </control>
+                        <include>FuseDefaults_grouplist</include></control>
                     </control>
                 </control>
 
@@ -276,7 +276,7 @@
                                 <onright>61</onright>
                                 <pagecontrol>61</pagecontrol>
                                 <include>Size_Grouplist_Pad</include>
-                            </control>
+                            <include>FuseDefaults_grouplist</include></control>
                             <include content="Part_Scrollbar_Max">
                                 <param name="id">61</param>
                                 <param name="inset">false</param>
@@ -358,7 +358,7 @@
 
             <control type="label" id="6">
                 <visible>false</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
 
             <include content="Settings_Button">
                 <param name="id">12</param>

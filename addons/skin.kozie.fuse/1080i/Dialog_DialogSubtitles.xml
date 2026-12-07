@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="DialogSubtitles">
@@ -18,10 +18,10 @@
         </control>
         <control type="label" id="130" description="Textbox">
             <visible>false</visible>
-        </control>
+        <include>FuseDefaults_label</include></control>
         <control type="label" id="140" description="Textbox">
             <visible>false</visible>
-        </control>
+        <include>FuseDefaults_label</include></control>
 
         <!-- Over fullscreen video the results float on the right instead of a panel -->
         <include condition="Window.IsVisible(fullscreenvideo)">DialogSubtitles_OSD</include>
@@ -214,8 +214,8 @@
             <align>right</align>
             <font>font_hint_bold</font>
             <textcolor>main_fg_70</textcolor>
-            <label>$INFO[Player.FileName]$INFO[Control.GetLabel(140),  &#8226;  ,]$INFO[Control.GetLabel(130),  &#8226;  ,]</label>
-        </control>
+            <label>$INFO[Player.FileName]$INFO[Control.GetLabel(140),  •  ,]$INFO[Control.GetLabel(130),  •  ,]</label>
+        <include>FuseDefaults_label</include></control>
     </include>
 
     <include name="DialogSubtitles_OSD_List">

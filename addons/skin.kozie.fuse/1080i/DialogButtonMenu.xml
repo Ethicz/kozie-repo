@@ -1,7 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<window type="dialog">
-    <onload>Close</onload>
-    <onload condition="!Window.IsActive(1170)">ActivateWindow(1170)</onload>
-    <onload condition="Window.IsActive(1170)">Dialog.Close(1170)</onload>
-    <controls />
+<!--
+    The power menu (Kozie Settings > More > Exit or power off, or Kodi's power key): a sheet like
+    the options menu. Exit Kodi and Cancel always; power off, restart, sleep and hibernate when this box
+    can. The window is Kodi's; the buttons are ours (9101-9105, in 9000).
+-->
+<window>
+    <defaultcontrol always="true">9100</defaultcontrol>
+    <include>Kozie.Modal.Motion</include>
+    <controls>
+        <include>Kozie.Modal.Scrim</include>
+        <include>Kozie.TapToClose</include>
+        <control type="group">
+            <left>Kozie.Modal.Left</left>
+            <top>Kozie.Modal.MenuTop</top>
+            <!-- Fits its rows: Exit, whichever of the other four this box can do, and Cancel. -->
+            <include content="Kozie.Fit.Menu.Slides">
+                <param name="c1" value="false"/>
+                <param name="c2" value="[!System.CanPowerDown + !System.CanReboot + !System.CanSuspend + !System.CanHibernate]"/>
+                <param name="c3" value="[!System.CanPowerDown + !System.CanReboot + !System.CanSuspend + System.CanHibernate] | [!System.CanPowerDown + !System.CanReboot + System.CanSuspend + !System.CanHibernate] | [!System.CanPowerDown + System.CanReboot + !System.CanSuspend + !System.CanHibernate] | [System.CanPowerDown + !System.CanReboot + !System.CanSuspend + !System.CanHibernate]"/>
+                <param name="c4" value="[!System.CanPowerDown + !System.CanReboot + System.CanSuspend + System.CanHibernate] | [!System.CanPowerDown + System.CanReboot + !System.CanSuspend + System.CanHibernate] | [!System.CanPowerDown + System.CanReboot + System.CanSuspend + !System.CanHibernate] | [System.CanPowerDown + !System.CanReboot + !System.CanSuspend + System.CanHibernate] | [System.CanPowerDown + !System.CanReboot + System.CanSuspend + !System.CanHibernate] | [System.CanPowerDown + System.CanReboot + !System.CanSuspend + !System.CanHibernate]"/>
+                <param name="c5" value="[!System.CanPowerDown + System.CanReboot + System.CanSuspend + System.CanHibernate] | [System.CanPowerDown + !System.CanReboot + System.CanSuspend + System.CanHibernate] | [System.CanPowerDown + System.CanReboot + !System.CanSuspend + System.CanHibernate] | [System.CanPowerDown + System.CanReboot + System.CanSuspend + !System.CanHibernate]"/>
+                <param name="c6" value="[System.CanPowerDown + System.CanReboot + System.CanSuspend + System.CanHibernate]"/>
+                <param name="c7" value="false"/>
+            </include>
+            <include content="Kozie.Fit.Menu.Panels">
+                <param name="c1" value="false"/>
+                <param name="c2" value="[!System.CanPowerDown + !System.CanReboot + !System.CanSuspend + !System.CanHibernate]"/>
+                <param name="c3" value="[!System.CanPowerDown + !System.CanReboot + !System.CanSuspend + System.CanHibernate] | [!System.CanPowerDown + !System.CanReboot + System.CanSuspend + !System.CanHibernate] | [!System.CanPowerDown + System.CanReboot + !System.CanSuspend + !System.CanHibernate] | [System.CanPowerDown + !System.CanReboot + !System.CanSuspend + !System.CanHibernate]"/>
+                <param name="c4" value="[!System.CanPowerDown + !System.CanReboot + System.CanSuspend + System.CanHibernate] | [!System.CanPowerDown + System.CanReboot + !System.CanSuspend + System.CanHibernate] | [!System.CanPowerDown + System.CanReboot + System.CanSuspend + !System.CanHibernate] | [System.CanPowerDown + !System.CanReboot + !System.CanSuspend + System.CanHibernate] | [System.CanPowerDown + !System.CanReboot + System.CanSuspend + !System.CanHibernate] | [System.CanPowerDown + System.CanReboot + !System.CanSuspend + !System.CanHibernate]"/>
+                <param name="c5" value="[!System.CanPowerDown + System.CanReboot + System.CanSuspend + System.CanHibernate] | [System.CanPowerDown + !System.CanReboot + System.CanSuspend + System.CanHibernate] | [System.CanPowerDown + System.CanReboot + !System.CanSuspend + System.CanHibernate] | [System.CanPowerDown + System.CanReboot + System.CanSuspend + !System.CanHibernate]"/>
+                <param name="c6" value="[System.CanPowerDown + System.CanReboot + System.CanSuspend + System.CanHibernate]"/>
+                <param name="c7" value="false"/>
+            </include>
+            <control type="label">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Modal.HeadingTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Modal.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$LOCALIZE[32180]</label>
+            </control>
+            <control type="grouplist" id="9000">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Modal.ListTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Modal.MenuListH</height>
+                <itemgap>Kozie.Item.Gap</itemgap>
+                <control type="button" id="9101">
+                    <width>Kozie.Sheet.InnerW</width>
+                    <height>Kozie.Item.H</height>
+                    <label>$LOCALIZE[32181]</label>
+                    <include>Kozie.Row.Look</include>
+                    <onclick>Quit</onclick>
+                </control>
+                <control type="button" id="9102">
+                    <width>Kozie.Sheet.InnerW</width>
+                    <height>Kozie.Item.H</height>
+                    <label>$LOCALIZE[32182]</label>
+                    <include>Kozie.Row.Look</include>
+                    <onclick>Powerdown</onclick>
+                    <visible>System.CanPowerDown</visible>
+                </control>
+                <control type="button" id="9103">
+                    <width>Kozie.Sheet.InnerW</width>
+                    <height>Kozie.Item.H</height>
+                    <label>$LOCALIZE[32183]</label>
+                    <include>Kozie.Row.Look</include>
+                    <onclick>Reboot</onclick>
+                    <visible>System.CanReboot</visible>
+                </control>
+                <control type="button" id="9104">
+                    <width>Kozie.Sheet.InnerW</width>
+                    <height>Kozie.Item.H</height>
+                    <label>$LOCALIZE[32184]</label>
+                    <include>Kozie.Row.Look</include>
+                    <onclick>Suspend</onclick>
+                    <visible>System.CanSuspend</visible>
+                </control>
+                <control type="button" id="9105">
+                    <width>Kozie.Sheet.InnerW</width>
+                    <height>Kozie.Item.H</height>
+                    <label>$LOCALIZE[32185]</label>
+                    <include>Kozie.Row.Look</include>
+                    <onclick>Hibernate</onclick>
+                    <visible>System.CanHibernate</visible>
+                </control>
+                <!-- Last, and where focus starts, so a stray OK never quits. -->
+                <control type="button" id="9100">
+                    <width>Kozie.Sheet.InnerW</width>
+                    <height>Kozie.Item.H</height>
+                    <label>$LOCALIZE[32112]</label>
+                    <include>Kozie.Row.Look</include>
+                    <onclick>Close</onclick>
+                </control>
+            </control>
+        </control>
+    </controls>
 </window>

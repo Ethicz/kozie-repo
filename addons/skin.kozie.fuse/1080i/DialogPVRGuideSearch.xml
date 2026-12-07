@@ -1,9 +1,196 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Searching the TV guide: what to look for, whether to look in the stories too, Search. Kodi's
+    other filters (dates, genres, channels, durations) stay at their defaults: they exist here,
+    unseen, because Kodi reads every one of them when it searches.
+    Ids are Kodi's (xbmc/pvr/dialogs/GUIDialogPVRGuideSearch.cpp): 9 the words, 10 include
+    descriptions, 26 search, 28 defaults, 25 cancel; the rest unseen. 9000 is ours.
+-->
 <window>
-
-    <defaultcontrol always="true">10</defaultcontrol>
-    <onload>SetProperty(TMDbHelper.ServicePause,True)</onload>
+    <defaultcontrol>9</defaultcontrol>
+    <include>Kozie.Modal.Motion</include>
     <controls>
-        <include>DialogPVRGuideSearch</include>
+        <include>Kozie.Modal.Scrim</include>
+        <include>Kozie.TapToClose</include>
+        <control type="group">
+            <left>Kozie.Dialog.Left</left>
+            <top>Kozie.LiveForm.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Dialog.W"/>
+                <param name="h" value="Kozie.LiveForm.H"/>
+            </include>
+            <control type="label">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.Modal.HeadingTop</top>
+                <width>Kozie.Dialog.InnerW</width>
+                <height>Kozie.Modal.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <selectedcolor>Kozie.Text</selectedcolor>
+                <label>$LOCALIZE[32785]</label>
+            </control>
+            <control type="edit" id="9">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.LiveForm.FieldTop</top>
+                <width>Kozie.Dialog.InnerW</width>
+                <height>Kozie.Form.RowH</height>
+                <font>Kozie.Body</font>
+                <align>left</align>
+                <aligny>center</aligny>
+                <textoffsetx>Kozie.Option.TextLeft</textoffsetx>
+                <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texturenofocus>
+                <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Text">kozie/panel.png</texturefocus>
+                <textcolor>Kozie.Text</textcolor>
+                <focusedcolor>Kozie.Ground</focusedcolor>
+                <ondown>10</ondown>
+            </control>
+            <control type="radiobutton" id="10">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.LiveForm.SwitchTop</top>
+                <width>Kozie.Dialog.InnerW</width>
+                <height>Kozie.Form.RowH</height>
+                <label>$LOCALIZE[32787]</label>
+                <include>Kozie.Row.Look</include>
+                <radioposx>Kozie.LiveForm.SwitchLeft</radioposx>
+                <radiowidth>Kozie.Form.SwitchW</radiowidth>
+                <radioheight>Kozie.Form.SwitchH</radioheight>
+                <textureradioonfocus>kozie/switch-on.png</textureradioonfocus>
+                <textureradioonnofocus>kozie/switch-on.png</textureradioonnofocus>
+                <textureradioofffocus>kozie/switch-off.png</textureradioofffocus>
+                <textureradiooffnofocus>kozie/switch-off.png</textureradiooffnofocus>
+                <onup>9</onup>
+                <ondown>9000</ondown>
+            </control>
+            <control type="grouplist" id="9000">
+                <left>Kozie.Dialog.Inset</left>
+                <top>Kozie.LiveForm.ButtonsTop</top>
+                <width>Kozie.Dialog.InnerW</width>
+                <height>Kozie.Key.H</height>
+                <orientation>horizontal</orientation>
+                <itemgap>Kozie.Item.Gap</itemgap>
+                <onup>10</onup>
+                <control type="button" id="26">
+                    <include>Kozie.Dialog.ButtonSize</include>
+                    <height>Kozie.Key.H</height>
+                    <label>$LOCALIZE[32786]</label>
+                    <include>Kozie.Button.Look</include>
+                </control>
+                <control type="button" id="28">
+                    <include>Kozie.Dialog.ButtonSize</include>
+                    <height>Kozie.Key.H</height>
+                    <label>$LOCALIZE[32813]</label>
+                    <include>Kozie.Button.Outline</include>
+                </control>
+                <control type="button" id="25">
+                    <include>Kozie.Dialog.ButtonSize</include>
+                    <height>Kozie.Key.H</height>
+                    <label>$LOCALIZE[32810]</label>
+                    <include>Kozie.Button.Outline</include>
+                </control>
+            </control>
+        </control>
+        <control type="spincontrolex" id="12">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="spincontrolex" id="13">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="spincontrolex" id="18">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="spincontrolex" id="21">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="spincontrolex" id="23">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="radiobutton" id="11">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="radiobutton" id="19">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="radiobutton" id="20">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="radiobutton" id="22">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="radiobutton" id="24">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="radiobutton" id="27">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="radiobutton" id="30">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="radiobutton" id="31">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="edit" id="14">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="edit" id="15">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="edit" id="16">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
+        <control type="edit" id="17">
+            <left>Kozie.Hidden</left>
+            <width>Kozie.Hidden.Size</width>
+            <height>Kozie.Hidden.Size</height>
+            <visible>false</visible>
+        </control>
     </controls>
 </window>

@@ -1,9 +1,140 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<window type="dialog">
-    <menucontrol>7000</menucontrol>
-    <defaultcontrol always="true">7000</defaultcontrol>
-    <onload>AlarmClock(refocus,SetFocus(7000),00:00,silent)</onload>
+<!--
+    An add-on's details (OK on an add-on in the add-on browser): its icon, name, who made it and
+    the version, the one-line summary, the full description, and Kodi's buttons along the bottom.
+    Ids are Kodi's (xbmc/addons/gui/GUIDialogAddonInfo.cpp); Kodi names, enables and hides the
+    buttons itself: 6 install or uninstall, 7 enable or disable, 8 update, 9 settings,
+    10 dependencies, 12 open or use, 13 auto-update (on or off). Kodi words 6, 7 and 12;
+    Kozie words the rest. Kodi switches a button off (rather than hiding it) when it can't do
+    anything for this add-on, so Kozie shows only the ones that work, each as wide as its words.
+-->
+<window>
+    <!-- The button row: a row focuses its first button that shows (12 can be switched off). -->
+    <defaultcontrol always="true">9300</defaultcontrol>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-        <include>DialogAddonInfo</include>
+        <control type="image">
+            <width>Kozie.Screen.W</width>
+            <height>Kozie.Screen.H</height>
+            <texture colordiffuse="Kozie.Ground">kozie/white.png</texture>
+        </control>
+        <control type="group">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.AddonInfo.Top</top>
+            <control type="image">
+                <width>Kozie.AddonInfo.Icon</width>
+                <height>Kozie.AddonInfo.Icon</height>
+                <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/glass.png</texture>
+            </control>
+            <control type="image">
+                <width>Kozie.AddonInfo.Icon</width>
+                <height>Kozie.AddonInfo.Icon</height>
+                <aspectratio>keep</aspectratio>
+                <texture background="true">$VAR[Kozie.Addon.Icon]</texture>
+            </control>
+        </control>
+        <control type="group">
+            <left>Kozie.AddonInfo.TextLeft</left>
+            <control type="label">
+                <top>Kozie.AddonInfo.Top</top>
+                <width>Kozie.AddonInfo.TextW</width>
+                <height>Kozie.AddonInfo.NameH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Display</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.AddonName]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.AddonInfo.ByTop</top>
+                <width>Kozie.AddonInfo.TextW</width>
+                <height>Kozie.AddonInfo.ByH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.AddonCreator]$INFO[ListItem.AddonVersion,  •  ,]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.AddonInfo.SummaryTop</top>
+                <width>Kozie.AddonInfo.TextW</width>
+                <height>Kozie.AddonInfo.SummaryH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.AddonSummary]</label>
+            </control>
+        </control>
+        <control type="textbox">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.AddonInfo.TextTop</top>
+            <width>Kozie.AddonInfo.ButtonsW</width>
+            <height>Kozie.AddonInfo.TextH</height>
+            <font>Kozie.Body</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">true</autoscroll>
+            <label>$INFO[ListItem.AddonDescription]</label>
+        </control>
+        <control type="grouplist" id="9300">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.AddonInfo.ButtonsTop</top>
+            <width>Kozie.AddonInfo.ButtonsW</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <control type="button" id="12">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <include>Kozie.Button.Look</include>
+                <visible>Control.IsEnabled(12) + !String.IsEmpty(Control.GetLabel(12))</visible>
+            </control>
+            <control type="button" id="9">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32142]</label>
+                <include>Kozie.Button.Look</include>
+                <visible>!String.IsEmpty(Control.GetLabel(9)) + Control.IsEnabled(9)</visible>
+            </control>
+            <control type="button" id="8">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32143]</label>
+                <include>Kozie.Button.Look</include>
+                <visible>!String.IsEmpty(Control.GetLabel(8)) + Control.IsEnabled(8)</visible>
+            </control>
+            <control type="button" id="7">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <include>Kozie.Button.Look</include>
+                <visible>!String.IsEmpty(Control.GetLabel(7)) + Control.IsEnabled(7)</visible>
+            </control>
+            <control type="button" id="6">
+                <visible>!String.IsEmpty(Control.GetLabel(6)) + Control.IsEnabled(6)</visible>
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <include>Kozie.Button.Look</include>
+            </control>
+            <control type="button" id="10">
+                <include>Kozie.Dialog.ButtonSize</include>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32144]</label>
+                <include>Kozie.Button.Look</include>
+                <visible>!String.IsEmpty(Control.GetLabel(10)) + Control.IsEnabled(10)</visible>
+            </control>
+            <control type="radiobutton" id="13">
+                <width>Kozie.AddonInfo.AutoW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32140]</label>
+                <align>left</align>
+                <textoffsetx>Kozie.Item.TextLeft</textoffsetx>
+                <radiowidth>Kozie.Form.SwitchW</radiowidth>
+                <radioheight>Kozie.Form.SwitchH</radioheight>
+                <textureradioonfocus>kozie/switch-on.png</textureradioonfocus>
+                <textureradioonnofocus>kozie/switch-on.png</textureradioonnofocus>
+                <textureradioofffocus>kozie/switch-off.png</textureradioofffocus>
+                <textureradiooffnofocus>kozie/switch-off.png</textureradiooffnofocus>
+                <include>Kozie.Button.Look</include>
+                <visible>!String.IsEmpty(Control.GetLabel(13)) + Control.IsEnabled(13)</visible>
+            </control>
+        </control>
     </controls>
 </window>

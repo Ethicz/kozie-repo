@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Search: keys on the left, results on the right, live as you type (next/screens/search.md).
+    Each key sends NotifyAll(Kozie,SearchKey_<key>); Kozie Helper (search.py) keeps the query in
+    Window(Home).Property(Kozie.Search.Query) and a URL-safe copy in Kozie.Search.QueryUrl.
+    Digit keys are labelled $NUMBER[n]: a bare number would be read as a Kodi string id.
+    Before anything is typed the rows show what's trending; then Movies, TV Shows and People.
+    Ids: 7000 keys (QWERTY, ten columns), 7001 Space/Delete/Clear/Done, 7002 the box (a tap opens
+    the device's own keyboard: NotifyAll(Kozie,SearchType); the remote never lands on it, so there
+    is only ever one keyboard on screen), 7100 results column, 7101-7103 rows (71010-71030 their
+    headings), 7111-7113 their unseen loaders (a row shows once its loader has results, so empty
+    rows leave no gaps), 9000 rail.
+-->
+<window type="window" id="1103">
+    <defaultcontrol>7000</defaultcontrol>
+    <onload>Control.Move(9000,0)</onload>
+    <!-- Always start on the keys: Kodi would otherwise bring back the menu she left from. -->
+    <onload>SetFocus(7000)</onload>
+    <!-- Coming back to a search: straight to the results, so one OK opens one. -->
+    <onload condition="!String.IsEmpty(Window(Home).Property(Kozie.Search.Query))">SetFocus(7100)</onload>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
+    <controls>
+        <!-- The focused result's art fills the screen, dimmed under the keys (as in the concept);
+             not drawn under a title page opened from here. -->
+        <control type="group">
+            <include>Kozie.Page.Covered</include>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Scene</fadetime>
+                <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+            </control>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Screen.H</height>
+                <texture colordiffuse="Kozie.Shade">kozie/white.png</texture>
+                <visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+            </control>
+        </control>
+        <control type="label">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Search.TitleTop</top>
+            <width>Kozie.Search.BoxW</width>
+            <height>Kozie.Search.TitleH</height>
+            <aligny>center</aligny>
+            <font>Kozie.Display</font>
+            <textcolor>Kozie.Text</textcolor>
+            <label>$LOCALIZE[32006]</label>
+        </control>
+        <control type="group">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Search.BoxTop</top>
+            <!-- The box itself: OK or a tap opens Kodi's full keyboard with what is typed so far. -->
+            <control type="button" id="7002">
+                <width>Kozie.Search.BoxW</width>
+                <height>Kozie.Search.BoxH</height>
+                <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texturenofocus>
+                <texturefocus border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/glass.png</texturefocus>
+                <label></label>
+                <onclick>NotifyAll(Kozie,SearchType)</onclick>
+                <ondown>7000</ondown>
+                <onleft>9000</onleft>
+                <onright>7100</onright>
+                <onback>SetFocus(9000)</onback>
+            </control>
+            <control type="image">
+                <width>Kozie.Search.BoxW</width>
+                <height>Kozie.Search.BoxH</height>
+                <texture border="Kozie.Ring.Slice" colordiffuse="Kozie.Text">kozie/ring.png</texture>
+                <visible>Control.HasFocus(7002)</visible>
+            </control>
+            <control type="label">
+                <width>Kozie.Search.BoxIconW</width>
+                <height>Kozie.Search.BoxH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Icon</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>&#xf002;</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Search.TextLeft</left>
+                <width>Kozie.Search.TextW</width>
+                <height>Kozie.Search.BoxH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[Window(Home).Property(Kozie.Search.Query)]</label>
+                <visible>!String.IsEmpty(Window(Home).Property(Kozie.Search.Query))</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Search.TextLeft</left>
+                <width>Kozie.Search.TextW</width>
+                <height>Kozie.Search.BoxH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Title</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$LOCALIZE[32040]</label>
+                <visible>String.IsEmpty(Window(Home).Property(Kozie.Search.Query))</visible>
+            </control>
+        </control>
+        <control type="panel" id="7000">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Search.KeysTop</top>
+            <width>Kozie.Search.KeysW</width>
+            <height>Kozie.Search.KeysH</height>
+            <orientation>vertical</orientation>
+            <onleft>9000</onleft>
+            <onright>7100</onright>
+            <onup>7000</onup>
+            <ondown>7001</ondown>
+            <onback>SetFocus(9000)</onback>
+            <itemlayout width="Kozie.Key.Step" height="Kozie.Key.StepV">
+                <include>Kozie.Key</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Key.Step" height="Kozie.Key.StepV">
+                <include content="Kozie.Key">
+                    <param name="focused" value="Control.HasFocus(7000)"/>
+                </include>
+            </focusedlayout>
+            <content>
+                <item><label>$NUMBER[1]</label><onclick>NotifyAll(Kozie,SearchKey_1)</onclick></item>
+                <item><label>$NUMBER[2]</label><onclick>NotifyAll(Kozie,SearchKey_2)</onclick></item>
+                <item><label>$NUMBER[3]</label><onclick>NotifyAll(Kozie,SearchKey_3)</onclick></item>
+                <item><label>$NUMBER[4]</label><onclick>NotifyAll(Kozie,SearchKey_4)</onclick></item>
+                <item><label>$NUMBER[5]</label><onclick>NotifyAll(Kozie,SearchKey_5)</onclick></item>
+                <item><label>$NUMBER[6]</label><onclick>NotifyAll(Kozie,SearchKey_6)</onclick></item>
+                <item><label>$NUMBER[7]</label><onclick>NotifyAll(Kozie,SearchKey_7)</onclick></item>
+                <item><label>$NUMBER[8]</label><onclick>NotifyAll(Kozie,SearchKey_8)</onclick></item>
+                <item><label>$NUMBER[9]</label><onclick>NotifyAll(Kozie,SearchKey_9)</onclick></item>
+                <item><label>$NUMBER[0]</label><onclick>NotifyAll(Kozie,SearchKey_0)</onclick></item>
+                <item><label>Q</label><onclick>NotifyAll(Kozie,SearchKey_q)</onclick></item>
+                <item><label>W</label><onclick>NotifyAll(Kozie,SearchKey_w)</onclick></item>
+                <item><label>E</label><onclick>NotifyAll(Kozie,SearchKey_e)</onclick></item>
+                <item><label>R</label><onclick>NotifyAll(Kozie,SearchKey_r)</onclick></item>
+                <item><label>T</label><onclick>NotifyAll(Kozie,SearchKey_t)</onclick></item>
+                <item><label>Y</label><onclick>NotifyAll(Kozie,SearchKey_y)</onclick></item>
+                <item><label>U</label><onclick>NotifyAll(Kozie,SearchKey_u)</onclick></item>
+                <item><label>I</label><onclick>NotifyAll(Kozie,SearchKey_i)</onclick></item>
+                <item><label>O</label><onclick>NotifyAll(Kozie,SearchKey_o)</onclick></item>
+                <item><label>P</label><onclick>NotifyAll(Kozie,SearchKey_p)</onclick></item>
+                <item><label>A</label><onclick>NotifyAll(Kozie,SearchKey_a)</onclick></item>
+                <item><label>S</label><onclick>NotifyAll(Kozie,SearchKey_s)</onclick></item>
+                <item><label>D</label><onclick>NotifyAll(Kozie,SearchKey_d)</onclick></item>
+                <item><label>F</label><onclick>NotifyAll(Kozie,SearchKey_f)</onclick></item>
+                <item><label>G</label><onclick>NotifyAll(Kozie,SearchKey_g)</onclick></item>
+                <item><label>H</label><onclick>NotifyAll(Kozie,SearchKey_h)</onclick></item>
+                <item><label>J</label><onclick>NotifyAll(Kozie,SearchKey_j)</onclick></item>
+                <item><label>K</label><onclick>NotifyAll(Kozie,SearchKey_k)</onclick></item>
+                <item><label>L</label><onclick>NotifyAll(Kozie,SearchKey_l)</onclick></item>
+                <item><label>'</label><onclick>NotifyAll(Kozie,SearchKey_apos)</onclick></item>
+                <item><label>Z</label><onclick>NotifyAll(Kozie,SearchKey_z)</onclick></item>
+                <item><label>X</label><onclick>NotifyAll(Kozie,SearchKey_x)</onclick></item>
+                <item><label>C</label><onclick>NotifyAll(Kozie,SearchKey_c)</onclick></item>
+                <item><label>V</label><onclick>NotifyAll(Kozie,SearchKey_v)</onclick></item>
+                <item><label>B</label><onclick>NotifyAll(Kozie,SearchKey_b)</onclick></item>
+                <item><label>N</label><onclick>NotifyAll(Kozie,SearchKey_n)</onclick></item>
+                <item><label>M</label><onclick>NotifyAll(Kozie,SearchKey_m)</onclick></item>
+                <item><label>-</label><onclick>NotifyAll(Kozie,SearchKey_dash)</onclick></item>
+                <item><label>&amp;</label><onclick>NotifyAll(Kozie,SearchKey_amp)</onclick></item>
+            </content>
+        </control>
+        <control type="panel" id="7001">
+            <left>Kozie.Page.Left</left>
+            <top>Kozie.Search.ActionsTop</top>
+            <width>Kozie.Search.KeysW</width>
+            <height>Kozie.Search.ActionsH</height>
+            <orientation>horizontal</orientation>
+            <onup>7000</onup>
+            <onleft>9000</onleft>
+            <onright>7100</onright>
+            <onback>SetFocus(9000)</onback>
+            <itemlayout width="Kozie.Key.WideStep" height="Kozie.Key.StepV">
+                <include content="Kozie.Key">
+                    <param name="w" value="Kozie.Key.WideW"/>
+                </include>
+            </itemlayout>
+            <focusedlayout width="Kozie.Key.WideStep" height="Kozie.Key.StepV">
+                <include content="Kozie.Key">
+                    <param name="w" value="Kozie.Key.WideW"/>
+                    <param name="focused" value="Control.HasFocus(7001)"/>
+                </include>
+            </focusedlayout>
+            <content>
+                <item><label>$LOCALIZE[32041]</label><onclick>NotifyAll(Kozie,SearchKey_space)</onclick></item>
+                <item><label>$LOCALIZE[32042]</label><onclick>NotifyAll(Kozie,SearchKey_del)</onclick></item>
+                <item><label>$LOCALIZE[32043]</label><onclick>NotifyAll(Kozie,SearchKey_clear)</onclick></item>
+                <!-- Done: off the keys and onto the results (or what's trending, before typing). -->
+                <item><label>$LOCALIZE[32060]</label><onclick condition="$EXP[Kozie.Search.Any]">SetFocus(7100)</onclick></item>
+            </content>
+        </control>
+        <control type="label">
+            <left>Kozie.Search.ResultsLeft</left>
+            <top>Kozie.Search.ResultsTop</top>
+            <width>Kozie.Search.ResultsW</width>
+            <height>Kozie.Row.LabelH</height>
+            <font>Kozie.Title</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <label>$LOCALIZE[32046]</label>
+            <visible>$EXP[Kozie.Search.Nothing]</visible>
+        </control>
+        <control type="group">
+            <left>Kozie.Search.ResultsLeft</left>
+            <top>Kozie.Search.ResultsTop</top>
+            <visible>$EXP[Kozie.Search.Busy]</visible>
+            <animation effect="fade" time="Kozie.Time.Quick">VisibleChange</animation>
+            <include content="Kozie.Rows.Spinner">
+                <param name="label" value="$LOCALIZE[32515]"/>
+            </include>
+        </control>
+        <include content="Kozie.Row.Loader">
+            <param name="loader" value="7111"/>
+            <param name="path" value="$VAR[Kozie.Search.Movies]"/>
+        </include>
+        <include content="Kozie.Row.Loader">
+            <param name="loader" value="7112"/>
+            <param name="path" value="$VAR[Kozie.Search.Shows]"/>
+        </include>
+        <include content="Kozie.Row.Loader">
+            <param name="loader" value="7113"/>
+            <param name="path" value="$VAR[Kozie.Search.People]"/>
+        </include>
+        <control type="grouplist" id="7100">
+            <left>Kozie.Search.ResultsLeft</left>
+            <top>Kozie.Search.ResultsTop</top>
+            <width>Kozie.Search.ResultsW</width>
+            <height>Kozie.Search.ResultsFitH</height>
+            <orientation>vertical</orientation>
+            <include>Kozie.Scroll</include>
+            <include content="Kozie.Row">
+                <param name="id" value="7101"/>
+                <param name="label" value="$VAR[Kozie.Search.MoviesLabel]"/>
+                <param name="path" value="$VAR[Kozie.Search.Movies]"/>
+                <param name="last" value="7199"/>
+                <param name="left" value="7000"/>
+                <param name="back" value="SetFocus(7000)"/>
+                <param name="keep" value="Integer.IsGreater(Container(7111).NumItems,0)"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="7102"/>
+                <param name="label" value="$VAR[Kozie.Search.ShowsLabel]"/>
+                <param name="path" value="$VAR[Kozie.Search.Shows]"/>
+                <param name="last" value="7199"/>
+                <param name="left" value="7000"/>
+                <param name="back" value="SetFocus(7000)"/>
+                <param name="keep" value="Integer.IsGreater(Container(7112).NumItems,0)"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="7103"/>
+                <param name="label" value="$VAR[Kozie.Search.PeopleLabel]"/>
+                <param name="path" value="$VAR[Kozie.Search.People]"/>
+                <param name="card" value="Person"/>
+                <param name="names" value="true"/>
+                <param name="click" value="ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)"/>
+                <param name="last" value="7199"/>
+                <param name="left" value="7000"/>
+                <param name="back" value="SetFocus(7000)"/>
+                <param name="keep" value="Integer.IsGreater(Container(7113).NumItems,0)"/>
+            </include>
+        </control>
+        <include content="Kozie.Rail">
+            <param name="current" value="search"/>
+            <param name="content" value="7000"/>
+        </include>
+    </controls>
+</window>

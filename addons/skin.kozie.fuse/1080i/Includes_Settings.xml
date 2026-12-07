@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="Settings_Main_Group">
@@ -9,21 +9,21 @@
                 <param name="label">$PARAM[label]</param>
             </include>
             <control type="group">
-                <nested />
+                <nested/>
             </control>
         </definition>
     </include>
 
     <include name="Settings_Left_Group">
         <control type="group">
-            <nested />
+            <nested/>
             <width>380</width>
         </control>
     </include>
 
     <include name="Settings_Left_Content">
         <control type="group">
-            <nested />
+            <nested/>
             <top>180</top>
             <bottom>100</bottom>
             <left>40</left>
@@ -116,13 +116,13 @@
         <param name="control">list</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
-                <nested />
+                <nested/>
                 <itemlayout height="80">
                     <control type="label">
                         <textoffsetx>40</textoffsetx>
                         <textcolor>main_fg_70</textcolor>
                         <label>$INFO[ListItem.Label]</label>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                 </itemlayout>
                 <focusedlayout height="80">
                     <control type="group">
@@ -134,10 +134,10 @@
                             <textcolor>main_fg_70</textcolor>
                             <textoffsetx>40</textoffsetx>
                             <label>$INFO[ListItem.Label]</label>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                     </control>
                 </focusedlayout>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
         </definition>
     </include>
 
@@ -156,19 +156,19 @@
                 <usealttexture>String.IsEqual(Window(Home).Property($PARAM[property]),$PARAM[category])</usealttexture>
                 <onfocus>SetProperty($PARAM[property],$PARAM[category],Home)</onfocus>
                 <onclick>$PARAM[onclick]</onclick>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
 
     <include name="Settings_Left_Grouplist">
         <control type="grouplist" id="$PARAM[id]">
-            <nested />
+            <nested/>
             <top>180</top>
             <bottom>100</bottom>
             <left>40</left>
             <right>-100</right>
-        </control>
+        <include>FuseDefaults_grouplist</include></control>
     </include>
 
     <include name="Settings_Box">
@@ -208,7 +208,7 @@
                     </control>
                 </control>
 
-                <nested />
+                <nested/>
                 <left>460</left>
                 <right>80</right>
                 <bottom>160</bottom>
@@ -218,7 +218,7 @@
     </include>
 
     <include name="Settings_Right_InfoText">
-        <param name="id" />
+        <param name="id"/>
         <definition>
             <include content="Part_InfoText">
                 <param name="id">$PARAM[id]</param>
@@ -242,35 +242,35 @@
                 <centertop>60</centertop>
                 <left>40</left>
                 <right>40</right>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </definition>
     </include>
 
     <include name="Settings_Right_Scrollbar">
         <control type="scrollbar" id="60">
-            <nested />
+            <nested/>
             <centerright>0</centerright>
             <top>140</top>
             <bottom>140</bottom>
             <width>scrollbar_w</width>
             <orientation>vertical</orientation>
-            <texturesliderbackground />
+            <texturesliderbackground/>
             <texturesliderbar colordiffuse="main_logo" border="4">scrollbar/scrollv_line.png</texturesliderbar>
             <include>Texture_Scrollbar_V</include>
             <showonepage>false</showonepage>
-        </control>
+        <include>FuseDefaults_scrollbar</include></control>
     </include>
 
     <include name="Settings_Right_Grouplist">
         <control type="grouplist" id="$PARAM[id]">
-            <nested />
+            <nested/>
             <onright>60</onright>
             <pagecontrol>60</pagecontrol>
             <top>140</top>
             <left>20</left>
             <right>20</right>
             <bottom>140</bottom>
-        </control>
+        <include>FuseDefaults_grouplist</include></control>
     </include>
 
     <include name="Settings_Dialog">
@@ -278,7 +278,7 @@
             <control type="group">
                 <include>Animation_Group_Bumper</include>
                 <include>Animation_View_WindowChange</include>
-                <nested />
+                <nested/>
                 <include>Furniture_Footer_Left</include>
             </control>
             <include content="Furniture_Footer_Right">
@@ -288,7 +288,7 @@
     </include>
 
     <include name="Settings_Button_shortcuts">
-        <param name="help" />
+        <param name="help"/>
         <definition>
             <include content="Settings_Button_Help">
                 <param name="help">$PARAM[help]</param>
@@ -298,7 +298,7 @@
 
     <!-- Stores the focused setting's help text for Settings_Right_InfoText -->
     <include name="Settings_Button_Help">
-        <param name="help" />
+        <param name="help"/>
         <definition>
             <onfocus>SetProperty(InfoText.Message,"$PARAM[help]")</onfocus>
         </definition>
@@ -313,18 +313,18 @@
         <param name="dialog">false</param>
         <param name="fg">dialog_fg</param>
         <param name="fill">dialog_fg_06</param>
-        <param name="window" />
+        <param name="window"/>
         <param name="reload">false</param>
-        <param name="help" />
+        <param name="help"/>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[baseid]$PARAM[id]">
-                <nested />
+                <nested/>
                 <align>left</align>
                 <font>font_main</font>
                 <height>80</height>
                 <textoffsetx>40</textoffsetx>
-                <texturenofocus />
-                <alttexturenofocus />
+                <texturenofocus/>
+                <alttexturenofocus/>
                 <include content="defs_dialog_$PARAM[control]" condition="$PARAM[dialog]">
                     <param name="fg">$PARAM[fg]</param>
                     <param name="fill">$PARAM[fill]</param>
@@ -335,7 +335,7 @@
                     <param name="reload">$PARAM[reload]</param>
                     <param name="help">$PARAM[help]</param>
                 </include>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
         </definition>
     </include>
 
@@ -349,7 +349,7 @@
                 <width>$PARAM[width]</width>
                 <height>80</height>
                 <centertop>60</centertop>
-                <nested />
+                <nested/>
                 <include content="Button_Image">
                     <param name="buttonid">$PARAM[buttonid]</param>
                     <param name="icon">$PARAM[icon]</param>
@@ -368,7 +368,7 @@
             <include content="Settings_Button">
                 <param name="id">$PARAM[id]</param>
                 <param name="control">$PARAM[control]</param>
-                <nested />
+                <nested/>
                 <textoffsetx>80</textoffsetx>
                 <texturenofocus colordiffuse="main_fg_06" border="40">common/menu.png</texturenofocus>
                 <onup condition="!String.IsEmpty(Window.Property(SkinVariables.SkinSettings.BottomControlID))">SetFocus($INFO[Window.Property(SkinVariables.SkinSettings.BottomControlID)])</onup>
@@ -386,13 +386,13 @@
                 <width>64</width>
                 <height>64</height>
                 <centertop>50%</centertop>
-                <texturenofocus />
-                <texturefocus />
-                <font />
+                <texturenofocus/>
+                <texturefocus/>
+                <font/>
                 <textcolor>00ffffff</textcolor>
                 <selectedcolor>00ffffff</selectedcolor>
                 <focusedcolor>00ffffff</focusedcolor>
-                <nested />
+                <nested/>
             </include>
             <control type="group" id="$PARAM[groupid]">
                 <include content="Object_Left" condition="$PARAM[hasbutton]">
@@ -424,13 +424,13 @@
         <param name="control">label</param>
         <param name="dialog">false</param>
         <param name="fg">dialog_fg</param>
-        <param name="window" />
+        <param name="window"/>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[baseid]$PARAM[id]">
                 <include content="Object_TextColor" condition="$PARAM[dialog]">
                     <param name="textcolor">$PARAM[fg]_30</param>
                 </include>
-                <nested />
+                <nested/>
                 <align>left</align>
                 <font>font_hint_bold</font>
                 <top>20</top>
@@ -441,7 +441,7 @@
                     <param name="id">$PARAM[id]</param>
                     <param name="baseid">$PARAM[baseid]</param>
                 </include>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
         </definition>
     </include>
 
@@ -454,19 +454,19 @@
         <param name="sublabel_textcolor">dialog_fg_70</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
-                <nested />
+                <nested/>
                 <align>left</align>
-                <font />
+                <font/>
                 <height>80</height>
                 <textoffsetx>40</textoffsetx>
-                <texturenofocus />
-                <alttexturenofocus />
+                <texturenofocus/>
+                <alttexturenofocus/>
                 <include condition="$PARAM[dialog]">defs_dialog_$PARAM[control]</include>
                 <enable>$PARAM[enable]</enable>
                 <label>$PARAM[sublabel]</label>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
             <control type="group" id="$PARAM[groupid]">
-                <nested />
+                <nested/>
                 <height>80</height>
                 <top>-80</top>
                 <animation effect="fade" start="100" end="40" condition="![$PARAM[enable]]">Conditional</animation>
@@ -478,7 +478,7 @@
                         <textoffsetx>40</textoffsetx>
                         <textcolor>$PARAM[toplabel_textcolor]</textcolor>
                         <animation effect="slide" start="0" end="0,-16" condition="$PARAM[sublabel_visible]">Conditional</animation>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                     <control type="label">
                         <font>font_tiny</font>
                         <top>24</top>
@@ -486,7 +486,7 @@
                         <textoffsetx>40</textoffsetx>
                         <textcolor>$PARAM[sublabel_textcolor]</textcolor>
                         <visible>$PARAM[sublabel_visible]</visible>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                 </control>
                 <control type="group">
                     <visible>Control.HasFocus($PARAM[id])</visible>
@@ -496,7 +496,7 @@
                         <include>Color_SelectedText</include>
                         <textoffsetx>40</textoffsetx>
                         <animation effect="slide" start="0" end="0,-16" condition="$PARAM[sublabel_visible]">Conditional</animation>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                     <control type="label">
                         <font>font_tiny</font>
                         <top>24</top>
@@ -504,7 +504,7 @@
                         <include>Color_SelectedText</include>
                         <textoffsetx>40</textoffsetx>
                         <visible>$PARAM[sublabel_visible]</visible>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                 </control>
             </control>
         </definition>
@@ -514,8 +514,8 @@
         <param name="control">button</param>
         <param name="dialog">false</param>
         <param name="left">30</param>
-        <param name="window" />
-        <param name="help" />
+        <param name="window"/>
+        <param name="help"/>
         <param name="radioposx">0</param>
         <param name="getlabel">true</param>
         <definition>
@@ -535,8 +535,8 @@
                 <param name="left">$PARAM[left]</param>
                 <param name="has_label2">$PARAM[has_label2]</param>
                 <param name="label2">$PARAM[label2]</param>
-                <texturenofocus />
-                <nested />
+                <texturenofocus/>
+                <nested/>
             </include>
         </definition>
     </include>
@@ -557,7 +557,7 @@
             <height>40</height>
             <label>$PARAM[label]: $PARAM[label2]</label>
             <visible>$PARAM[visible]</visible>
-        </control>
+        <include>FuseDefaults_label</include></control>
     </include>
 
     <include name="Settings_Statistics_WatchedOn">
@@ -585,7 +585,7 @@
                 <param name="itemlayout_h">200</param>
                 <onleft>36</onleft>
                 <onback>36</onback>
-                <include content="Action_View_Movement_OnUp" condition="Integer.IsEqual($PARAM[id],$PARAM[onup])" />
+                <include content="Action_View_Movement_OnUp" condition="Integer.IsEqual($PARAM[id],$PARAM[onup])"/>
                 <onup condition="!Integer.IsEqual($PARAM[id],$PARAM[onup])">SetFocus($PARAM[onup],$INFO[Container($PARAM[id]).Position])</onup>
                 <ondown condition="!Integer.IsEqual($PARAM[id],$PARAM[ondown])">SetFocus($PARAM[ondown],$INFO[Container($PARAM[id]).Position])</ondown>
                 <ondown condition="Integer.IsEqual($PARAM[id],$PARAM[ondown])">SetProperty(Bumper.Direction,Down,Home)</ondown>
@@ -770,7 +770,7 @@
                 <param name="id">$PARAM[id]</param>
                 <param name="pos">286</param>
             </include>
-        </control>
+        <include>FuseDefaults_grouplist</include></control>
 
         <control type="grouplist">
             <width>40</width>
@@ -782,50 +782,50 @@
                 <textcolor>main_fg_90</textcolor>
                 <label>$INFO[Container($PARAM[id]).ListItemAbsolute(0).Property(day_letter)]</label>
                 <height>30</height>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label">
                 <align>center</align>
                 <font>font_hint_bold</font>
                 <textcolor>main_fg_90</textcolor>
                 <label>$INFO[Container($PARAM[id]).ListItemAbsolute(1).Property(day_letter)]</label>
                 <height>30</height>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label">
                 <align>center</align>
                 <font>font_hint_bold</font>
                 <textcolor>main_fg_90</textcolor>
                 <label>$INFO[Container($PARAM[id]).ListItemAbsolute(2).Property(day_letter)]</label>
                 <height>30</height>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label">
                 <align>center</align>
                 <font>font_hint_bold</font>
                 <textcolor>main_fg_90</textcolor>
                 <label>$INFO[Container($PARAM[id]).ListItemAbsolute(3).Property(day_letter)]</label>
                 <height>30</height>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label">
                 <align>center</align>
                 <font>font_hint_bold</font>
                 <textcolor>main_fg_90</textcolor>
                 <label>$INFO[Container($PARAM[id]).ListItemAbsolute(4).Property(day_letter)]</label>
                 <height>30</height>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label">
                 <align>center</align>
                 <font>font_hint_bold</font>
                 <textcolor>main_fg_90</textcolor>
                 <label>$INFO[Container($PARAM[id]).ListItemAbsolute(5).Property(day_letter)]</label>
                 <height>30</height>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label">
                 <align>center</align>
                 <font>font_hint_bold</font>
                 <textcolor>main_fg_90</textcolor>
                 <label>$INFO[Container($PARAM[id]).ListItemAbsolute(6).Property(day_letter)]</label>
                 <height>30</height>
-            </control>
-        </control>
+            <include>FuseDefaults_label</include></control>
+        <include>FuseDefaults_grouplist</include></control>
         <control type="panel" id="$PARAM[id]">
             <left>40</left>
             <top>40</top>

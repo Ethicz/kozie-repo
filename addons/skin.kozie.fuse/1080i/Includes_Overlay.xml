@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
     <include name="Vert_Line">
         <param name="colordiffuse">44ff0000</param>
@@ -58,7 +58,7 @@
     <include name="Overlay_InfoLabel">
         <definition>
             <control type="button" id="$PARAM[id]">
-                <nested />
+                <nested/>
                 <texturenofocus colordiffuse="shadow_full">common/white.png</texturenofocus>
                 <textoffsetx>0</textoffsetx>
                 <aligny>center</aligny>
@@ -67,7 +67,7 @@
                 <align>left</align>
                 <textcolor>magenta</textcolor>
                 <width>auto</width>
-            </control>
+            <include>FuseDefaults_button</include></control>
         </definition>
     </include>
 
@@ -85,7 +85,7 @@
                 <include>Vert_Line_5</include>
                 <include>Vert_Line</include>
                 <include>Vert_Line</include>
-            </control>
+            <include>FuseDefaults_grouplist</include></control>
 
             <!-- Horizontal 40 px lines -->
             <control type="grouplist">
@@ -103,7 +103,7 @@
                 <include>Horz_Red_Line</include>
                 <include>Horz_Red_Line</include>
                 <include>Horz_Red_Line</include>
-            </control>
+            <include>FuseDefaults_grouplist</include></control>
 
             <!-- Screen Padding Lines -->
             <control type="image">
@@ -267,7 +267,7 @@
                         <label>$INFO[Window(Home).Property(TMDbHelper.ListItem.base_title),title: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.base_year),year: , ]</label>
                         <textcolor>magenta</textcolor>
                     </include>
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
                 <control type="grouplist">
                     <height>40</height>
                     <align>right</align>
@@ -276,7 +276,7 @@
                         <label>$INFO[Window(Home).Property(TMDbHelper.ListItem.Title),title: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Year),year: , ]</label>
                         <textcolor>cyan</textcolor>
                     </include>
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
                 <control type="grouplist">
                     <height>40</height>
                     <align>right</align>
@@ -285,7 +285,7 @@
                         <label>$INFO[Window(Home).Property(TMDbHelper.ListItem.base_tmdb_id),tmdb_id: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.base_imdb_id),imdb_id: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.base_tvdb_id),tvdb_id: , ]</label>
                         <textcolor>magenta</textcolor>
                     </include>
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
                 <control type="grouplist">
                     <height>40</height>
                     <align>right</align>
@@ -294,8 +294,8 @@
                         <label>$INFO[System.CurrentControl, , ]</label>
                         <textcolor>blueviolet</textcolor>
                     </include>
-                </control>
-            </control>
+                <include>FuseDefaults_grouplist</include></control>
+            <include>FuseDefaults_grouplist</include></control>
             <control type="grouplist">
                 <align>top</align>
                 <orientation>vertical</orientation>
@@ -311,7 +311,7 @@
                     <label> -tmdbhelper.isupdating: $INFO[Window(Home).Property(TMDBHelper.CurrentWindow),window: , ]$VAR[Overlay_WidgetContainer,widget: , ]$VAR[Overlay_IsUpdating,service: , ]</label>
                     <textcolor>yellowgreen</textcolor>
                 </include>
-            </control>
+            <include>FuseDefaults_grouplist</include></control>
             <control type="grouplist">
                 <align>bottom</align>
                 <orientation>vertical</orientation>
@@ -327,7 +327,7 @@
                     <label> -listitem.folderpath: $INFO[ListItem.FolderPath] </label>
                     <textcolor>blueviolet</textcolor>
                 </include>
-            </control>
+            <include>FuseDefaults_grouplist</include></control>
         </control>
     </include>
 

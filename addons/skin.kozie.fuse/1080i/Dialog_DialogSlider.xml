@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
     <!-- Sync ruler for DialogSlider. The ruler matches the OSD settings list width, under the spotlight, with its baseline 140 from the top of DialogSlider_Ruler
          on the same line as the OSD header divider. Steps are 9px apart with step 0 at the left end. Minor ticks fall on every second step, major ticks every ten steps (90px scales) or eight (72px scales). -->
@@ -91,7 +91,7 @@
             <textcolor>$PARAM[textcolor]</textcolor>
             <label>$PARAM[tick]</label>
             <visible>$PARAM[visible]</visible>
-        </control>
+        <include>FuseDefaults_label</include></control>
     </include>
 
     <!-- The fill from the origin to the nib: the straight slice spanning the step between the ends, and a rounded cap at each end that runs from its slice edge into the neighbouring slice -->
@@ -120,7 +120,7 @@
     <include name="DialogSlider_RulerStep_FillBar">
         <definition>
         <control type="image">
-            <nested />
+            <nested/>
             <centertop>50%</centertop>
             <height>12</height>
             <include content="Texture_FocusStyle">
@@ -253,7 +253,7 @@
             <include content="DialogSlider_RulerSteps">
                 <param name="front">$PARAM[front]</param>
             </include>
-        </control>
+        <include>FuseDefaults_grouplist</include></control>
     </include>
 
     <!-- Ruler for one known scale: ticks, labels and fill behind, nib in front so later steps do not draw over it.
@@ -304,7 +304,7 @@
             <control type="image">
                 <texture colordiffuse="main_fg_12">common/white.png</texture>
             </control>
-            <nested />
+            <nested/>
         </control>
     </include>
 
@@ -315,7 +315,7 @@
             <width>720</width>
             <bottom>180</bottom>
             <height>200</height>
-            <nested />
+            <nested/>
         </control>
     </include>
 
@@ -341,7 +341,7 @@
                 <animation effect="fade" start="0" end="0" time="0" condition="$EXP[Exp_DialogSlider_Ruler]">Conditional</animation>
                 <ondown>Close</ondown>
                 <onup>Close</onup>
-            </control>
+            <include>FuseDefaults_slider</include></control>
             </include>
         </include>
     </include>
@@ -350,7 +350,7 @@
          Opened from the OSD settings or stream lists it appears without animating, so it reads as the same element -->
     <include name="DialogSlider_Spotlight">
         <param name="id">10</param>
-        <param name="label" />
+        <param name="label"/>
         <param name="value">$VAR[Label_DialogSlider_Display]</param>
         <param name="hint">$VAR[Label_DialogSlider_Hint]</param>
         <definition>

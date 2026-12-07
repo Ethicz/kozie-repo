@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        The player's shared parts (VideoOSD.xml, DialogSeekBar.xml). Layout: next/screens/player.md.
+    -->
+
+    <!-- Darkening behind the text: down from the top, up from the bottom. -->
+    <include name="Kozie.Player.Shade">
+        <param name="top">true</param>
+        <definition>
+            <control type="image">
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Player.TopShadeH</height>
+                <texture colordiffuse="Kozie.Scrim" flipy="true">kozie/fade-bottom.png</texture>
+                <visible>$PARAM[top]</visible>
+            </control>
+            <control type="image">
+                <top>Kozie.Player.ShadeTop</top>
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Player.ShadeH</height>
+                <texture colordiffuse="Kozie.Scrim">kozie/fade-bottom.png</texture>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Top left: what is playing; top right: the time and when it will end. -->
+    <include name="Kozie.Player.Header">
+        <control type="group">
+            <left>Kozie.Player.Edge</left>
+            <control type="label">
+                <top>Kozie.Player.TitleTop</top>
+                <width>Kozie.Player.W</width>
+                <height>Kozie.Player.TitleH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$VAR[Kozie.Player.Title]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Player.SubTop</top>
+                <width>Kozie.Player.W</width>
+                <height>Kozie.Player.SubH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Player.Sub]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Player.TitleTop</top>
+                <width>Kozie.Player.W</width>
+                <height>Kozie.Player.TitleH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[System.Time]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Player.SubTop</top>
+                <width>Kozie.Player.W</width>
+                <height>Kozie.Player.SubH</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$VAR[Kozie.Player.EndsAt]</label>
+            </control>
+        </control>
+    </include>
+
+    <!--
+        Kozie.Player.Bar: the progress bar and the times under it.
+          top  where the bar sits (full controls or the bar alone)
+        Grey for what has loaded ahead, red for how far in, a small mark where each chapter starts.
+    -->
+    <include name="Kozie.Player.Bar">
+        <param name="top"/>
+        <definition>
+            <control type="group">
+                <left>Kozie.Player.Edge</left>
+                <top>$PARAM[top]</top>
+                <!-- A dark rim round the bar: the red reads even over a red picture. -->
+                <control type="image">
+                    <left>Kozie.Player.BarRim</left>
+                    <top>Kozie.Player.BarRim</top>
+                    <width>Kozie.Player.BarRimW</width>
+                    <height>Kozie.Player.BarRimH</height>
+                    <texture colordiffuse="Kozie.Scrim">kozie/white.png</texture>
+                </control>
+                <control type="group">
+                    <visible>!PVR.IsPlayingTV</visible>
+                    <control type="progress">
+                        <width>Kozie.Player.W</width>
+                        <height>Kozie.Player.BarH</height>
+                        <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                        <midtexture colordiffuse="Kozie.Cache">kozie/white.png</midtexture>
+                        <info>Player.ProgressCache</info>
+                    </control>
+                    <control type="progress">
+                        <width>Kozie.Player.W</width>
+                        <height>Kozie.Player.BarH</height>
+                        <texturebg colordiffuse="Kozie.Clear">kozie/white.png</texturebg>
+                        <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                        <info>Player.Progress</info>
+                    </control>
+                </control>
+                <!-- Live TV: how far into the show on now (a live stream has no timeline of its own). -->
+                <control type="progress">
+                    <width>Kozie.Player.W</width>
+                    <height>Kozie.Player.BarH</height>
+                    <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                    <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                    <info>PVR.EpgEventProgress</info>
+                    <visible>PVR.IsPlayingTV</visible>
+                </control>
+                <control type="ranges">
+                    <top>Kozie.Player.MarkTop</top>
+                    <width>Kozie.Player.W</width>
+                    <height>Kozie.Player.MarkH</height>
+                    <lefttexture colordiffuse="Kozie.Text">kozie/tick.png</lefttexture>
+                    <info>Player.Chapters</info>
+                    <visible>Integer.IsGreater(Player.ChapterCount,1)</visible>
+                </control>
+                <control type="label">
+                    <top>Kozie.Player.TimesTop</top>
+                    <width>Kozie.Player.W</width>
+                    <height>Kozie.Player.TimesH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$VAR[Kozie.Player.TimeLeft]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Player.TimesTop</top>
+                    <width>Kozie.Player.W</width>
+                    <height>Kozie.Player.TimesH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$VAR[Kozie.Player.State]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Player.TimesTop</top>
+                    <width>Kozie.Player.W</width>
+                    <height>Kozie.Player.TimesH</height>
+                    <align>right</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$VAR[Kozie.Player.TimeRight]</label>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Player.Button: a round-cornered icon button (Font Awesome glyph), the same shape as
+        every Kozie button.
+          id, glyph   the button's id and icon
+          show        when the button is there at all (the row closes up when it isn't)
+        Kozie.Player.Tag: the short words under a button in the row below ("ENG", "OFF"), with the
+        button's own show, so the two rows stay in step. Grouplists only walk their own children,
+        so the tags can't sit inside the buttons' row.
+    -->
+    <include name="Kozie.Player.Button">
+        <param name="id"/>
+        <param name="glyph"/>
+        <param name="show">true</param>
+        <definition>
+            <control type="button" id="$PARAM[id]">
+                <width>Kozie.Key.H</width>
+                <height>Kozie.Key.H</height>
+                <font>Kozie.Icon</font>
+                <label>$PARAM[glyph]</label>
+                <visible>$PARAM[show]</visible>
+                <!-- A thin ring at rest, a solid white circle with a dark sign under focus. -->
+                <include>Kozie.Button.Round</include>
+                <nested/>
+            </control>
+        </definition>
+    </include>
+    <include name="Kozie.Player.Tag">
+        <param name="tag"></param>
+        <param name="show">true</param>
+        <definition>
+            <control type="label">
+                <width>Kozie.Key.H</width>
+                <height>Kozie.Player.TagH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$PARAM[tag]</label>
+                <visible>$PARAM[show]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <expression name="Kozie.Chapters.NoStills">String.StartsWith(Player.FilenameAndPath,http) | String.StartsWith(Player.FilenameAndPath,plugin) | String.StartsWith(Player.FilenameAndPath,rtmp) | String.StartsWith(Player.FilenameAndPath,rtsp)</expression>
+
+    <!-- One chapter: the still, then its start time and name under it. -->
+    <include name="Kozie.Chapter">
+        <param name="focused">false</param>
+        <definition>
+            <include content="Kozie.Card">
+                <param name="card" value="Wide"/>
+                <param name="art" value="$INFO[ListItem.Art(thumb)]"/>
+                <param name="focused" value="$PARAM[focused]"/>
+            </include>
+            <!-- Kodi only makes stills for a file on the box. A stream (everything an add-on
+                 plays) gets the chapter's number on the tile instead of an empty picture. -->
+            <control type="label">
+                <width>Kozie.Card.Wide.W</width>
+                <height>Kozie.Card.Wide.H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Display</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.CurrentItem]</label>
+                <visible>$EXP[Kozie.Chapters.NoStills]</visible>
+            </control>
+            <control type="label">
+                <top>Kozie.Chapters.TimeTop</top>
+                <width>Kozie.Card.Wide.W</width>
+                <height>Kozie.Chapters.TimeH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+            </control>
+            <control type="label">
+                <top>Kozie.Chapters.NameTop</top>
+                <width>Kozie.Card.Wide.W</width>
+                <height>Kozie.Chapters.NameH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Button</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.UpNext: the Up Next add-on's windows (script-upnext-*.xml). A panel in the
+        bottom-right corner: the next episode's still, a red line with the countdown, its name,
+        the episode and when it would end; a bar running down; two buttons.
+          kicker   the red line ("Next episode", "Still watching?")
+          play     the main button's words (3012)
+          close    the other button's words (3013; Up Next may put its own)
+          count    what follows the red line (default Up Next's time left)
+          still, name, meta  the picture, the name and the line under it (default Up Next's)
+          barid, playid, closeid  the add-on's ids (default Up Next's: 3014, 3012, 3013)
+          buttonw  a button's width (narrower with a third button)
+          third, thirdid, thirdshow  a third button's words, id and when it shows (default never)
+        Up Next's side: 3012, 3013, 3014 the countdown bar; window properties thumb, title,
+        seasonepisode, endtime, remaining_time. Also POV's next-episode window (episodes.xml).
+    -->
+    <include name="Kozie.UpNext">
+        <param name="kicker"/>
+        <param name="play"/>
+        <param name="close"/>
+        <param name="count">$INFO[Window.Property(remaining_time),  •  ,]</param>
+        <param name="still">$INFO[Window.Property(thumb)]</param>
+        <param name="name">$VAR[Kozie.UpNext.Name]</param>
+        <param name="meta">$INFO[Window.Property(seasonepisode)]$INFO[Window.Property(endtime),  •  $LOCALIZE[32100] ,]</param>
+        <param name="barid">3014</param>
+        <param name="playid">3012</param>
+        <param name="closeid">3013</param>
+        <param name="buttonw">Kozie.UpNext.ButtonW</param>
+        <param name="thirdid">3099</param>
+        <param name="third"></param>
+        <param name="thirdshow">false</param>
+        <definition>
+            <control type="group">
+                <left>Kozie.UpNext.Left</left>
+                <top>Kozie.UpNext.Top</top>
+                <include content="Kozie.Panel">
+                    <param name="w" value="Kozie.UpNext.W"/>
+                    <param name="h" value="Kozie.UpNext.H"/>
+                </include>
+                <control type="image">
+                    <left>Kozie.UpNext.Inset</left>
+                    <top>Kozie.UpNext.Inset</top>
+                    <width>Kozie.UpNext.StillW</width>
+                    <height>Kozie.UpNext.StillH</height>
+                    <texture colordiffuse="Kozie.Button" diffuse="kozie/mask-Wide.png">kozie/white.png</texture>
+                </control>
+                <control type="image">
+                    <left>Kozie.UpNext.Inset</left>
+                    <top>Kozie.UpNext.Inset</top>
+                    <width>Kozie.UpNext.StillW</width>
+                    <height>Kozie.UpNext.StillH</height>
+                    <aspectratio>scale</aspectratio>
+                    <texture background="true" diffuse="kozie/mask-Wide.png">$PARAM[still]</texture>
+                </control>
+                <control type="group">
+                    <left>Kozie.UpNext.TextLeft</left>
+                    <top>Kozie.UpNext.Inset</top>
+                    <control type="label">
+                        <width>Kozie.UpNext.TextW</width>
+                        <height>Kozie.UpNext.KickerH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Kicker</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <label>[UPPERCASE]$PARAM[kicker][/UPPERCASE]$PARAM[count]</label>
+                    </control>
+                    <control type="label">
+                        <top>Kozie.UpNext.TitleTop</top>
+                        <width>Kozie.UpNext.TextW</width>
+                        <height>Kozie.UpNext.TitleH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Title</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <label>$PARAM[name]</label>
+                        <scroll>true</scroll>
+                    </control>
+                    <control type="label">
+                        <top>Kozie.UpNext.MetaTop</top>
+                        <width>Kozie.UpNext.TextW</width>
+                        <height>Kozie.UpNext.MetaH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Small</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <label>$PARAM[meta]</label>
+                    </control>
+                </control>
+                <control type="progress" id="$PARAM[barid]">
+                    <left>Kozie.UpNext.Inset</left>
+                    <top>Kozie.UpNext.BarTop</top>
+                    <width>Kozie.UpNext.InnerW</width>
+                    <height>Kozie.UpNext.BarH</height>
+                    <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                    <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                </control>
+                <control type="grouplist">
+                    <left>Kozie.UpNext.Inset</left>
+                    <top>Kozie.UpNext.ButtonsTop</top>
+                    <width>Kozie.UpNext.InnerW</width>
+                    <height>Kozie.Key.H</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>Kozie.Item.Gap</itemgap>
+                    <control type="button" id="$PARAM[playid]">
+                        <width>$PARAM[buttonw]</width>
+                        <height>Kozie.Key.H</height>
+                        <label>$PARAM[play]</label>
+                        <texturenofocus border="Kozie.Panel.Slice" colordiffuse="Kozie.ButtonMain">kozie/glass.png</texturenofocus>
+                        <include>Kozie.Button.Look</include>
+                    </control>
+                    <control type="button" id="$PARAM[closeid]">
+                        <width>$PARAM[buttonw]</width>
+                        <height>Kozie.Key.H</height>
+                        <label>$PARAM[close]</label>
+                        <include>Kozie.Button.Look</include>
+                    </control>
+                    <control type="button" id="$PARAM[thirdid]">
+                        <width>$PARAM[buttonw]</width>
+                        <height>Kozie.Key.H</height>
+                        <label>$PARAM[third]</label>
+                        <include>Kozie.Button.Look</include>
+                        <visible>$PARAM[thirdshow]</visible>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!-- POV's next-episode window (episodes.xml): Up Next's words, or POV's question. -->
+    <variable name="Kozie.Next.Kicker">
+        <value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)">$LOCALIZE[32105]</value>
+        <value>$INFO[Window.Property(tikiskins.nextep_prompt)]</value>
+    </variable>
+    <variable name="Kozie.Next.Count">
+        <value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)">$INFO[Player.TimeRemaining,  •  ,]</value>
+    </variable>
+    <variable name="Kozie.Next.Play">
+        <value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)">$LOCALIZE[32106]</value>
+        <value>$LOCALIZE[32403]</value>
+    </variable>
+    <variable name="Kozie.Next.Close">
+        <value condition="String.IsEqual(Window.Property(tikiskins.nextep_function),next_ep)">$LOCALIZE[32405]</value>
+        <value>$LOCALIZE[32404]</value>
+    </variable>
+
+    <!-- The next episode's name, or its show's when the episode has none yet. -->
+    <variable name="Kozie.UpNext.Name">
+        <value condition="!String.IsEmpty(Window.Property(title))">$INFO[Window.Property(title)]</value>
+        <value>$INFO[Window.Property(tvshowtitle)]</value>
+    </variable>
+
+    <!-- The start card's picture and logo: an episode with none of its own borrows its show's. -->
+    <variable name="Kozie.Start.Picture">
+        <value condition="String.IsEmpty(Player.Art(fanart))">$INFO[Player.Art(tvshow.fanart)]</value>
+        <value>$INFO[Player.Art(fanart)]</value>
+    </variable>
+    <variable name="Kozie.Start.Logo">
+        <value condition="String.IsEmpty(Player.Art(clearlogo))">$INFO[Player.Art(tvshow.clearlogo)]</value>
+        <value>$INFO[Player.Art(clearlogo)]</value>
+    </variable>
+    <!-- An episode reads as its show; then the episode, or the year for a film; then the chapter. -->
+    <variable name="Kozie.Player.Title">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.ChannelNumberLabel,,  ]$INFO[VideoPlayer.ChannelName]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(Kozie.Player.Name))">$INFO[Window(Home).Property(Kozie.Player.Name)]</value>
+        <value>$INFO[VideoPlayer.Title]</value>
+    </variable>
+    <!-- The paused screen's second line: the episode, or the film's year. -->
+    <variable name="Kozie.Player.Episode">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.Title]$INFO[VideoPlayer.EpisodeName,  •  ]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, E,]$INFO[VideoPlayer.Title,  •  ,]</value>
+        <value>$INFO[VideoPlayer.Year]</value>
+    </variable>
+
+    <!-- The name of the focused player button, under the bar in the middle. -->
+    <variable name="Kozie.Player.FocusName">
+        <value condition="Control.HasFocus(9101) + [Player.Paused | Player.Forwarding | Player.Rewinding]">$LOCALIZE[32090]</value>
+        <value condition="Control.HasFocus(9101)">$LOCALIZE[32550]</value>
+        <value condition="Control.HasFocus(9104)">$LOCALIZE[32110]</value>
+        <value condition="Control.HasFocus(9102)">$LOCALIZE[32551]</value>
+        <value condition="Control.HasFocus(9103)">$LOCALIZE[32552]</value>
+        <value condition="Control.HasFocus(9201)">$LOCALIZE[32553]</value>
+        <value condition="Control.HasFocus(9202)">$LOCALIZE[32554]</value>
+        <value condition="Control.HasFocus(9203)">$LOCALIZE[32105]</value>
+        <value condition="Control.HasFocus(9105)">$LOCALIZE[32778]</value>
+        <value condition="Control.HasFocus(9106)">$LOCALIZE[32779]</value>
+    </variable>
+
+    <!-- The language tags under Audio and Subtitles ("ENG", "OFF"). Nothing when Kodi doesn't
+         know the language ("und" is "undetermined"). -->
+    <variable name="Kozie.Player.AudioTag">
+        <value condition="!String.IsEmpty(VideoPlayer.AudioLanguage) + !String.IsEqual(VideoPlayer.AudioLanguage,und)">[UPPERCASE]$INFO[VideoPlayer.AudioLanguage][/UPPERCASE]</value>
+    </variable>
+    <variable name="Kozie.Player.SubtitleTag">
+        <value condition="!VideoPlayer.SubtitlesEnabled">[UPPERCASE]$LOCALIZE[32555][/UPPERCASE]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.SubtitlesLanguage) + !String.IsEqual(VideoPlayer.SubtitlesLanguage,und)">[UPPERCASE]$INFO[VideoPlayer.SubtitlesLanguage][/UPPERCASE]</value>
+    </variable>
+    <variable name="Kozie.Player.Sub">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.Title]$INFO[VideoPlayer.EpisodeName,  •  ]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.Season,S,]$INFO[VideoPlayer.Episode, E,]$INFO[VideoPlayer.Title,  •  ,]$VAR[Kozie.Player.Chapter]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Year)">$INFO[VideoPlayer.Year]$VAR[Kozie.Player.Chapter]</value>
+        <value condition="Integer.IsGreater(Player.ChapterCount,1)">$INFO[Player.ChapterName]</value>
+    </variable>
+    <variable name="Kozie.Player.Chapter">
+        <value condition="Integer.IsGreater(Player.ChapterCount,1)">$INFO[Player.ChapterName,  •  ,]</value>
+    </variable>
+    <variable name="Kozie.Player.State">
+        <value condition="Player.Paused">$LOCALIZE[32101]</value>
+        <value condition="PVR.IsPlayingTV + !String.IsEmpty(VideoPlayer.NextTitle)">$LOCALIZE[32776]  $INFO[VideoPlayer.NextStartTime]  $INFO[VideoPlayer.NextTitle]</value>
+    </variable>
+    <!-- The bar's ends: elapsed and time left, or for live TV when the show started and ends. -->
+    <variable name="Kozie.Player.TimeLeft">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.StartTime]</value>
+        <value>$INFO[Player.Time]</value>
+    </variable>
+    <variable name="Kozie.Player.TimeRight">
+        <value condition="PVR.IsPlayingTV">$INFO[VideoPlayer.EndTime]</value>
+        <value>$INFO[Player.TimeRemaining,-,]</value>
+    </variable>
+    <variable name="Kozie.Player.PlayGlyph">
+        <value condition="Player.Paused | Player.Forwarding | Player.Rewinding">&#xf04b;</value>
+        <value>&#xf04c;</value>
+    </variable>
+</includes>

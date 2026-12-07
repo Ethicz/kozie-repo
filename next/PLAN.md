@@ -741,3 +741,22 @@ finishable. If a milestone runs long, we cut scope inside it rather than add scr
 - Kozie Repository 1.5.0 adds jurialmunkey's resource folder (splash scenes, Inter font).
 - Next: stage 2 (Kozie colors and branding in Fuse), stage 3 (Kozie Settings, setup, help tools,
   profiles, rows and My List under Fuse).
+
+## Kozie Fuse 1.0.0, Kozie Helper 2.11.0, Kozie Backup 1.2.0
+
+- Kozie Fuse is now Kozie's screens with Arctic Fuse 3's player (Jimmy: "look as much like
+  regular Kozie as possible while taking the best functional parts of fuse ... to fix subtitles").
+  `tools/fuse/make_fuse.py` copies `addons/skin.streamline`, renames Kozie's include files to
+  `Kozie_*.xml`, moves Kozie's skin text numbers up by 1000, and brings in Fuse's player windows
+  (VideoFullScreen, VideoOSD, seek bar, OSD panels 1140-1153 and 1193, DialogSubtitles,
+  DialogSettings, DialogSlider, DialogPlayerProcessInfo) plus only the Fuse include files they
+  reach. Fuse's global control defaults become `FuseDefaults_<type>` includes appended to Fuse's
+  own controls, so Kozie's screens are untouched. Fuse's color names use Kozie's palette
+  (`tools/fuse/fuse-colors.xml`); watched progress is Kozie red.
+- Kozie Helper 2.11.0: `kodi.on_kozie()` covers both skins (rows, pages, profiles, settings);
+  `kodi.kozie_player()` (Kozie only) gates subtitle tidying, search, lift, track info and the
+  live banner. Under Kozie Fuse, "Find subtitles by themselves" is a4kSubtitles' own automatic
+  search (`subtitles.hand_back_to_a4k`, `set_a4k_auto_search`).
+- Kozie Backup 1.2.0: backs up Kozie Fuse, records the Kozie skin in use, and sets up new
+  profiles and restores with that skin.
+- Tests: `tests/streamline/test_kozie_fuse.py` checks the built skin and the helper's skin checks.

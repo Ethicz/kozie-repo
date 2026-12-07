@@ -98,7 +98,7 @@ def _make(addons, include_secrets, keep_out=None):
         [(a, v) for a, _, v in addons], _path(DATA), _kodi_settings(),
         favourites_path=os.path.join(_path(USERDATA), "favourites.xml"),
         include_secrets=include_secrets, kodi_version=xbmc.getInfoLabel("System.BuildVersion"),
-        keep_out=keep_out)
+        keep_out=keep_out, skin=xbmc.getSkinDir() if _on_kozie() else "")
 
 
 # ------------------------------------------------------------------ back up
@@ -201,6 +201,22 @@ def _restore_kodi(manifest, files):
 
 
 KOZIE = "skin.streamline"
+FUSE = "skin.kozie.fuse"
+KOZIE_SKINS = (KOZIE, FUSE)   # Kozie Fuse: Kozie's screens with Arctic Fuse 3's player
+
+
+def _on_kozie():
+    return xbmc.getSkinDir() in KOZIE_SKINS
+
+
+def _target_skin(manifest):
+    """The Kozie skin a restored setup should use: the one it was saved under, if installed here,
+    otherwise Kozie. None when neither is installed."""
+    for skin in (manifest.get("skin"), KOZIE):
+        if skin in KOZIE_SKINS and skin in manifest.get("addons", {}) and \
+                xbmc.getCondVisibility("System.HasAddon(%s)" % skin):
+            return skin
+    return None
 
 
 def _apply(manifest, files):
@@ -221,9 +237,9 @@ def _apply(manifest, files):
     return failed
 
 
-def _use_kozie():
+def _use_kozie(skin=KOZIE):
     try:
-        _rpc("Settings.SetSettingValue", {"setting": "lookandfeel.skin", "value": KOZIE})
+        _rpc("Settings.SetSettingValue", {"setting": "lookandfeel.skin", "value": skin})
     except (RuntimeError, ValueError) as exc:
         xbmc.log("[Kozie Backup] couldn't switch to Kozie: %s" % exc, xbmc.LOGDEBUG)
         return False
@@ -234,13 +250,12 @@ def _offer_kozie(d, manifest):
     """A new Kodi profile starts in Estuary even when it copies the main one's settings. After
     restoring a Kozie backup there, offer to switch this profile to Kozie (Kodi then asks to keep
     it). True when switched: the skin loads fresh, so no restart question."""
-    if KOZIE not in manifest.get("addons", {}) or not xbmc.getCondVisibility("System.HasAddon(%s)" % KOZIE):
-        return False
-    if xbmc.getSkinDir() == KOZIE:
+    skin = _target_skin(manifest)
+    if not skin or xbmc.getSkinDir() == skin:
         return False
     if not d.yesno(t("title"), t("restored") + "[CR]" + t("use_kozie"), nolabel=t("later"), yeslabel=t("switch")):
         return False
-    return _use_kozie()
+    return _use_kozie(skin)
 
 
 def restore():
@@ -310,7 +325,7 @@ def refresh_template():
     """Main profile: save the setup file. Sign-ins come along (Jimmy: "this is just for us"),
     except Trakt's, so each person keeps their own lists and history. It never leaves this
     device: it's in the main profile's own data folder. Only when Kozie is the look here."""
-    if not is_main_profile() or xbmc.getSkinDir() != KOZIE:
+    if not is_main_profile() or not _on_kozie():
         return False
     installed = _installed()
     if not installed:
@@ -334,7 +349,7 @@ def offer_setup(force=False):
         if force:
             d.ok(t("title"), t("setup_main"))
         return False
-    if not force and (_asked() or xbmc.getSkinDir() == KOZIE):
+    if not force and (_asked() or _on_kozie()):
         return False
     path = TEMPLATE_DIR + TEMPLATE
     if not xbmcvfs.exists(path):
@@ -356,8 +371,9 @@ def offer_setup(force=False):
     # This person's own Trakt lists, not the main profile's (Kozie Helper 2.7.1).
     if xbmc.getCondVisibility("System.HasAddon(script.streamline.helper)"):
         xbmc.executebuiltin("RunScript(script.streamline.helper,action=newperson)", True)
-    if xbmc.getSkinDir() != KOZIE:
-        _use_kozie()
+    skin = _target_skin(manifest)
+    if skin and xbmc.getSkinDir() != skin:
+        _use_kozie(skin)
     return True
 
 
@@ -367,7 +383,7 @@ WATCH = 10           # how often the main profile looks for new profiles (only r
 
 def prepare_profiles():
     """Main profile: set up every other profile that isn't yet (profiles.py). Returns names."""
-    if not is_main_profile() or xbmc.getSkinDir() != KOZIE:
+    if not is_main_profile() or not _on_kozie():
         return []
     master = _path("special://masterprofile")
     try:
@@ -387,7 +403,7 @@ def prepare_profiles():
     done = []
     for name, folder in todo:
         try:
-            if profiles.prepare(folder, master_db, manifest, files, KOZIE):
+            if profiles.prepare(folder, master_db, manifest, files, xbmc.getSkinDir()):
                 done.append(name)
         except (OSError, ET.ParseError, archive.BadBackup, ValueError) as exc:
             xbmc.log("[Kozie Backup] profile %s not set up: %s" % (name, exc), xbmc.LOGWARNING)

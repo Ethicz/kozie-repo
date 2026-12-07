@@ -1,28 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Foundation -->
-<window id="105">
-
-
+<!--
+    The mouse pointer. Kodi shows the control whose id is the mouse's state (normal, over
+    something, dragging, clicking...); Kozie draws the same arrow for each.
+    (xbmc/windows/GUIWindowPointer.cpp)
+-->
+<window>
     <controls>
-
-        <include content="Object_MousePointer" condition="Skin.String(Mouse.PointerSize,32px) | String.IsEmpty(Skin.String(Mouse.PointerSize))">
-            <param name="size">32</param>
-            <param name="texture">mouse.png</param>
-            <param name="colordiffuse">$VAR[ColorMousePointer]</param>
-        </include>
-
-        <include content="Object_MousePointer" condition="Skin.String(Mouse.PointerSize,48px)">
-            <param name="size">48</param>
-            <param name="texture">mouse-48.png</param>
-            <param name="colordiffuse">$VAR[ColorMousePointer]</param>
-        </include>
-
-        <include content="Object_MousePointer" condition="Skin.String(Mouse.PointerSize,64px)">
-            <param name="size">64</param>
-            <param name="texture">mouse-64.png</param>
-            <param name="colordiffuse">$VAR[ColorMousePointer]</param>
-        </include>
-
+        <control type="image" id="1">
+            <width>Kozie.Pointer</width>
+            <height>Kozie.Pointer</height>
+            <texture>kozie/pointer.png</texture>
+            <visible>false</visible>
+        </control>
+        <control type="image" id="2">
+            <width>Kozie.Pointer</width>
+            <height>Kozie.Pointer</height>
+            <texture>kozie/pointer.png</texture>
+            <visible>false</visible>
+        </control>
+        <control type="image" id="3">
+            <width>Kozie.Pointer</width>
+            <height>Kozie.Pointer</height>
+            <texture>kozie/pointer.png</texture>
+            <visible>false</visible>
+        </control>
+        <control type="image" id="4">
+            <width>Kozie.Pointer</width>
+            <height>Kozie.Pointer</height>
+            <texture>kozie/pointer.png</texture>
+            <visible>false</visible>
+        </control>
+        <control type="image" id="5">
+            <width>Kozie.Pointer</width>
+            <height>Kozie.Pointer</height>
+            <texture>kozie/pointer.png</texture>
+            <visible>false</visible>
+        </control>
+        <control type="image" id="6">
+            <width>Kozie.Pointer</width>
+            <height>Kozie.Pointer</height>
+            <texture>kozie/pointer.png</texture>
+            <visible>false</visible>
+        </control>
     </controls>
-
 </window>

@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    2.5: Pictures, and the tile grids Programs and Favourites share with it.
+
+    Kozie.Tile.Grid: the page around a grid of square tiles: Kozie's mark, the folder's name and
+    how many things are in it, an optional button top right, the grid (id 50, the window's view),
+    and a quiet line when the folder is empty. Left at the grid's first column does nothing (these
+    pages have no side menu); Back goes up a folder, as Kodi does.
+      title     the page's name (default the folder's)
+      tile      Kozie.Photo.Tile (pictures) or Kozie.App.Tile (programs, favourites)
+      glyph     the mark on a tile with no picture of its own (Kozie.App.Tile)
+      empty     the words when the folder is empty
+      button    the id of the button above the grid (Up from the grid goes there)
+      stepv     a row's height (Kozie.Apps.StepV when names go under the tiles)
+-->
+<includes>
+    <include name="Kozie.Tile.Grid">
+        <param name="title">$INFO[Container.FolderName]</param>
+        <param name="tile">Kozie.App.Tile</param>
+        <param name="glyph">&#xf12e;</param>
+        <param name="empty">$LOCALIZE[32902]</param>
+        <param name="button">50</param>
+        <param name="stepv">Kozie.Photos.StepV</param>
+        <definition>
+            <control type="image">
+                <left>Kozie.Rail.MarkLeft</left>
+                <top>Kozie.Rail.MarkTop</top>
+                <width>Kozie.Rail.Mark</width>
+                <height>Kozie.Rail.Mark</height>
+                <aspectratio>keep</aspectratio>
+                <texture>kozie/mark.png</texture>
+            </control>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.TitleTop</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.TitleH</height>
+                <font>Kozie.Display</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$PARAM[title]</label>
+            </control>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.CountTop</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.CountH</height>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextMute</textcolor>
+                <label>$INFO[Container(50).NumItems,, $LOCALIZE[32152]]</label>
+                <visible>Integer.IsGreater(Container(50).NumItems,1)</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.CountTop</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.CountH</height>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextMute</textcolor>
+                <label>$INFO[Container(50).NumItems,, $LOCALIZE[32191]]</label>
+                <visible>Integer.IsEqual(Container(50).NumItems,1)</visible>
+            </control>
+            <control type="label">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Photos.EmptyTop</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Photos.EmptyH</height>
+                <font>Kozie.Body</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$PARAM[empty]</label>
+                <visible>!Integer.IsGreater(Container(50).NumItems,0) + !Container(50).IsUpdating</visible>
+            </control>
+            <control type="panel" id="50">
+                <preloaditems>1</preloaditems>
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.Top</top>
+                <width>Kozie.Photos.W</width>
+                <height>Kozie.Photos.H</height>
+                <orientation>vertical</orientation>
+                <onup>$PARAM[button]</onup>
+                <viewtype label="32419">wrap</viewtype>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Card.Square.Step" height="$PARAM[stepv]">
+                    <include content="$PARAM[tile]">
+                        <param name="glyph" value="$PARAM[glyph]"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Card.Square.Step" height="$PARAM[stepv]">
+                    <include content="$PARAM[tile]">
+                        <param name="glyph" value="$PARAM[glyph]"/>
+                        <param name="focused" value="Control.HasFocus(50)"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Photo.Tile: a photo, square-cropped, no words (the picture is the point); an album
+        (a folder) shows its cover with its name at the foot over a soft fade, and two thin
+        prints behind it.
+        The way up a folder is an arrow. Focus lifts the tile with a white ring (Kozie.Card).
+    -->
+    <include name="Kozie.Photo.Tile">
+        <param name="focused">false</param>
+        <param name="glyph"/>
+        <definition>
+            <control type="group">
+                <visible>ListItem.IsFolder + !ListItem.IsParentFolder + !String.Contains(ListItem.Icon,AddSource)</visible>
+                <control type="image">
+                    <left>Kozie.Photos.Stack2Left</left>
+                    <top>Kozie.Photos.Stack2Top</top>
+                    <width>Kozie.Photos.Stack2W</width>
+                    <height>Kozie.Card.Square.H</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Surface">kozie/panel.png</texture>
+                </control>
+                <control type="image">
+                    <left>Kozie.Photos.Stack1Left</left>
+                    <top>Kozie.Photos.Stack1Top</top>
+                    <width>Kozie.Photos.Stack1W</width>
+                    <height>Kozie.Card.Square.H</height>
+                    <texture border="Kozie.Panel.Slice" colordiffuse="Kozie.Button">kozie/panel.png</texture>
+                </control>
+            </control>
+            <control type="group">
+                <top>Kozie.Photos.CardTop</top>
+                <include content="Kozie.Card">
+                    <param name="card" value="Square"/>
+                    <param name="art" value="$VAR[Kozie.Tile.Art]"/>
+                    <param name="focused" value="$PARAM[focused]"/>
+                </include>
+                <control type="group">
+                    <visible>ListItem.IsFolder + !ListItem.IsParentFolder</visible>
+                    <animation effect="zoom" start="100" end="Kozie.Card.Lift" center="auto" time="Kozie.Time.Quick" tween="sine" easing="out" condition="$PARAM[focused] + $EXP[Kozie.Motion]">Conditional</animation>
+                    <control type="image">
+                        <width>Kozie.Card.Square.W</width>
+                        <height>Kozie.Card.Square.H</height>
+                        <texture colordiffuse="Kozie.Scrim" diffuse="kozie/mask-Square.png">kozie/fade-bottom.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>Kozie.Photos.CaptionLeft</left>
+                        <top>Kozie.Photos.CaptionTop</top>
+                        <width>Kozie.Photos.CaptionW</width>
+                        <height>Kozie.Photos.CaptionH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Button</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <shadowcolor>Kozie.TextShadow</shadowcolor>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </control>
+                <control type="label">
+                    <width>Kozie.Card.Square.W</width>
+                    <height>Kozie.Card.Square.H</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.IconLarge</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$VAR[Kozie.Photo.Glyph]</label>
+                    <visible>!$EXP[Kozie.Tile.HasArt]</visible>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.App.Tile: an add-on or a favorite: its icon on a square tile, its name under it
+        (white and scrolling when focused), focus lifts the tile. With no picture of its own: the glyph param in the middle.
+    -->
+    <include name="Kozie.App.Tile">
+        <param name="focused">false</param>
+        <param name="glyph">&#xf12e;</param>
+        <definition>
+            <control type="group">
+                <top>Kozie.Photos.CardTop</top>
+                <include content="Kozie.Card">
+                    <param name="card" value="Square"/>
+                    <param name="art" value="$VAR[Kozie.Tile.Art]"/>
+                    <param name="focused" value="$PARAM[focused]"/>
+                </include>
+                <control type="label">
+                    <width>Kozie.Card.Square.W</width>
+                    <height>Kozie.Card.Square.H</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.IconLarge</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$PARAM[glyph]</label>
+                    <visible>!$EXP[Kozie.Tile.HasArt] + !ListItem.IsParentFolder</visible>
+                </control>
+                <control type="label">
+                    <width>Kozie.Card.Square.W</width>
+                    <height>Kozie.Card.Square.H</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.IconLarge</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>&#xf062;</label>
+                    <visible>ListItem.IsParentFolder</visible>
+                </control>
+            </control>
+            <control type="label">
+                <top>Kozie.Apps.NameTop</top>
+                <width>Kozie.Card.Square.W</width>
+                <height>Kozie.Apps.NameH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>!$PARAM[focused]</visible>
+            </control>
+            <control type="label">
+                <top>Kozie.Apps.NameTop</top>
+                <width>Kozie.Card.Square.W</width>
+                <height>Kozie.Apps.NameH</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.Text</textcolor>
+                <scroll>true</scroll>
+                <label>$INFO[ListItem.Label]</label>
+                <visible>$PARAM[focused]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!-- A tile's own picture: its thumb, else its icon. Kodi's stand-in pictures (Default*.png,
+         which Kozie doesn't draw) count as none, so the tile shows its glyph instead of a hole. -->
+    <variable name="Kozie.Tile.Art">
+        <value condition="!String.StartsWith(ListItem.Art(thumb),Default) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.StartsWith(ListItem.Icon,Default) + !String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
+    </variable>
+    <expression name="Kozie.Tile.HasArt">[!String.IsEmpty(ListItem.Art(thumb)) + !String.StartsWith(ListItem.Art(thumb),Default)] | [!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)]</expression>
+    <!-- Programs' title: "Apps" at the list of program add-ons, else the folder an add-on opened. -->
+    <variable name="Kozie.Apps.Title">
+        <value condition="String.StartsWith(Container.FolderPath,addons://)">$LOCALIZE[32901]</value>
+        <value>$INFO[Container.FolderName]</value>
+    </variable>
+    <!-- Pictures' title: "Pictures" at the top (the list of picture sources), else the folder's name. -->
+    <variable name="Kozie.Photos.Title">
+        <value condition="String.IsEmpty(Container.FolderPath) | String.StartsWith(Container.FolderPath,sources://)">$LOCALIZE[32870]</value>
+        <value>$INFO[Container.FolderName]</value>
+    </variable>
+    <!-- A picture tile with nothing to show: up a folder, an album, a video, or a photo. -->
+    <variable name="Kozie.Photo.Glyph">
+        <value condition="ListItem.IsParentFolder">&#xf062;</value>
+        <value condition="String.Contains(ListItem.Icon,AddSource)">&#xf067;</value>
+        <value condition="ListItem.IsFolder">&#xf07b;</value>
+        <value condition="String.Contains(ListItem.Icon,Video)">&#xf03d;</value>
+        <value>&#xf03e;</value>
+    </variable>
+
+    <!-- One fact in Photo info: its name dim on the left, the value on the right; a faint rule
+         under each. Rows don't take a white focus: the list only scrolls. -->
+    <include name="Kozie.PhotoInfo.Row">
+        <control type="label">
+            <width>Kozie.PhotoInfo.LabelW</width>
+            <height>Kozie.PhotoInfo.RowH</height>
+            <aligny>center</aligny>
+            <font>Kozie.Meta</font>
+            <textcolor>Kozie.TextDim</textcolor>
+            <label>$INFO[ListItem.Label]</label>
+        </control>
+        <control type="label">
+            <left>Kozie.PhotoInfo.ValueLeft</left>
+            <width>Kozie.PhotoInfo.ValueW</width>
+            <height>Kozie.PhotoInfo.RowH</height>
+            <align>right</align>
+            <aligny>center</aligny>
+            <font>Kozie.Meta</font>
+            <textcolor>Kozie.Text</textcolor>
+            <label>$INFO[ListItem.Label2]</label>
+        </control>
+        <control type="image">
+            <top>Kozie.PhotoInfo.RuleTop</top>
+            <width>Kozie.PhotoInfo.InnerW</width>
+            <height>Kozie.Settings.Rule</height>
+            <texture colordiffuse="Kozie.Edge">kozie/white.png</texture>
+        </control>
+    </include>
+
+    <!--
+        Kozie.Slide.Bar: the slideshow while paused: the picture darkens toward the foot and the
+        photo's name, its date, size and camera, and where it is in the set rise into view.
+        Playing again, it all fades away and the picture has the screen.
+    -->
+    <include name="Kozie.Slide.Bar">
+        <control type="group">
+            <!-- Not under Photo info, which says it all again. -->
+            <visible>Slideshow.IsPaused + !Window.IsVisible(pictureinfo)</visible>
+            <animation effect="fade" time="Kozie.Time.Move" tween="sine" easing="out">VisibleChange</animation>
+            <control type="image">
+                <top>Kozie.Slideshow.FadeTop</top>
+                <width>Kozie.Screen.W</width>
+                <height>Kozie.Slideshow.FadeH</height>
+                <texture colordiffuse="Kozie.Scrim">kozie/fade-bottom.png</texture>
+            </control>
+            <control type="group">
+                <left>Kozie.Slideshow.Left</left>
+                <animation effect="slide" start="0,Kozie.Slideshow.Rise" end="0,0" time="Kozie.Time.Move" tween="cubic" easing="out" condition="$EXP[Kozie.Motion]">Visible</animation>
+                <control type="label">
+                    <top>Kozie.Slideshow.NameTop</top>
+                    <width>Kozie.Slideshow.W</width>
+                    <height>Kozie.Slideshow.NameH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Title</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[Slideshow.FileName]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Slideshow.NameTop</top>
+                    <width>Kozie.Slideshow.W</width>
+                    <height>Kozie.Slideshow.NameH</height>
+                    <align>right</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>[UPPERCASE]$LOCALIZE[32874][/UPPERCASE]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Slideshow.MetaTop</top>
+                    <width>Kozie.Slideshow.W</width>
+                    <height>Kozie.Slideshow.MetaH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$VAR[Kozie.Slide.Meta]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Slideshow.MetaTop</top>
+                    <width>Kozie.Slideshow.W</width>
+                    <height>Kozie.Slideshow.MetaH</height>
+                    <align>right</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextMute</textcolor>
+                    <label>$INFO[Slideshow.SlideIndex,,]</label>
+                </control>
+            </control>
+        </control>
+    </include>
+    <!-- "12 March 2025, 3:20 PM  •  1600 x 1200  •  Pixel 8": when it was taken (or the file's date),
+         its size, the camera; each only when the photo says, bullets only between two. -->
+    <variable name="Kozie.Slide.Meta">
+        <value condition="!String.IsEmpty(Slideshow.EXIFTime)">$INFO[Slideshow.EXIFTime]$INFO[Slideshow.Resolution,  •  ]$INFO[Slideshow.CameraModel,  •  ]</value>
+        <value condition="!String.IsEmpty(Slideshow.FileDate)">$INFO[Slideshow.FileDate]$INFO[Slideshow.Resolution,  •  ]$INFO[Slideshow.CameraModel,  •  ]</value>
+        <value condition="!String.IsEmpty(Slideshow.Resolution)">$INFO[Slideshow.Resolution]$INFO[Slideshow.CameraModel,  •  ]</value>
+        <value>$INFO[Slideshow.CameraModel]</value>
+    </variable>
+</includes>

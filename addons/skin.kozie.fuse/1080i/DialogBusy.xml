@@ -1,21 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Loading spinner: Kodi shows this while an add-on works (opening a list, finding sources).
+    A small dark disc mid-screen with a turning white ring; no dimming, no words. Kodi uses this
+    file for both the cancellable and the plain spinner.
+-->
 <window>
-    <zorder>1000</zorder>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowOpen</animation>
+    <animation effect="fade" time="Kozie.Time.Quick">WindowClose</animation>
     <controls>
-
-        <include content="Furniture_Busy">
-            <param name="hasspinner">true</param>
-            <param name="spinspinner">true</param>
-            <param name="icon">special://skin/extras/icons/kodi.png</param>
-            <param name="haslabel">false</param>
-            <param name="visible">[!Window.IsActive(DialogExtendedProgressBar.xml) | [Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)]] + [!Window.IsActive(DialogVolumeBar.xml) | Player.Muted]</param>
-            <param name="visible_condition">!$EXP[Exp_FurnitureBusy_AnimationCond_DialogBusy]</param>
-            <param name="windowopen_condition">!$EXP[Exp_FurnitureBusy_AnimationCond_DialogBusy]</param>
-        </include>
-
-        <control type="progress" id="10">
-            <include>Object_Hidden_Button_Definition</include>
+        <control type="group">
+            <left>Kozie.Busy.Left</left>
+            <top>Kozie.Busy.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Busy.Size"/>
+                <param name="h" value="Kozie.Busy.Size"/>
+            </include>
+            <control type="image">
+                <left>Kozie.Busy.Inset</left>
+                <top>Kozie.Busy.Inset</top>
+                <width>Kozie.Busy.SpinSize</width>
+                <height>Kozie.Busy.SpinSize</height>
+                <texture colordiffuse="Kozie.Text">kozie/spinner.png</texture>
+                <animation effect="rotate" end="-360" center="auto" time="Kozie.Time.Spin" loop="true" condition="true">Conditional</animation>
+            </control>
         </control>
-
     </controls>
 </window>

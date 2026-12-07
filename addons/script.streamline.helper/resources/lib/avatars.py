@@ -31,7 +31,7 @@ BUILT_IN = "special://skin/media/kozie/avatars/"
 STORE = "special://masterprofile/addon_data/script.streamline.helper/avatars/"
 CHOICES = "avatars.json"
 PROFILES = "special://masterprofile/profiles.xml"
-MASTER_SKIN = "special://masterprofile/addon_data/skin.streamline/settings.xml"
+MASTER_SKIN = "special://masterprofile/addon_data/%s/settings.xml"   # % the Kozie skin in use
 MAX_PICKER = 10            # profiles the picker can show pictures for (Includes_Form.xml)
 MAX_PHOTO = 15 * 1024 * 1024
 PHOTO_TYPES = (".jpg", ".jpeg", ".png")
@@ -119,7 +119,7 @@ def publish():
         return True
     # Another profile: the picker runs as the main profile and reads its skin settings file when
     # it opens. The main profile isn't open now, so its file can be written directly.
-    path = _path(MASTER_SKIN)
+    path = _path(MASTER_SKIN % kodi.skin_id())
     try:
         text = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
         new = write_master_skin(text, pictures)

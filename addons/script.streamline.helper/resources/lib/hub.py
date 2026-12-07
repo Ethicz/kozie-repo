@@ -74,7 +74,8 @@ def options(section):
         else:
             out.append(_opt("subs_service", t("hub_25"), t("hub_27"), t("hub_28"), "warn"))
         out.append(_toggle("auto_subs", t("hub_29"),
-                           xbmcaddon.Addon(HELPER).getSettingBool("auto_subtitles"), t("hub_30")))
+                           xbmcaddon.Addon(HELPER).getSettingBool("auto_subtitles"),
+                           t("hub_30") if kodi.kozie_player() else t("auto_subs_fuse")))
         return out
     if section == "rows":
         from . import mylists
@@ -102,7 +103,7 @@ def options(section):
             out.append(_toggle("alllang", t("hub_51"), appearance.all_languages_on(), t("hub_52")))
         return out
     if section == "more":
-        return [_opt("updates", t("suite_updates"), "Kozie %s" % _version("skin.streamline"), t("upd_desc")),
+        return [_opt("updates", t("suite_updates"), "%s %s" % ("Kozie Fuse" if kodi.on_fuse() else "Kozie", _version(kodi.skin_id())), t("upd_desc")),
                 _opt("wizard", t("hub_53"), "", t("hub_54")),
                 _opt("backup", t("hub_61"), "", t("hub_62")),
                 _opt("pictures", t("pictures_clear"), "", t("pictures_clear_desc")),
@@ -149,7 +150,10 @@ def run(key):
     elif key == "auto_subs":
         a = xbmcaddon.Addon(HELPER)
         a.setSettingBool("auto_subtitles", not a.getSettingBool("auto_subtitles"))
-        subtitles.one_searcher()
+        if kodi.kozie_player():
+            subtitles.one_searcher()
+        else:   # Kozie Fuse: the switch is a4kSubtitles' own automatic search
+            subtitles.set_a4k_auto_search(a.getSettingBool("auto_subtitles"))
     elif key == "player_movie":
         tmdbh.choose_default_player("movie")
     elif key == "player_tv":

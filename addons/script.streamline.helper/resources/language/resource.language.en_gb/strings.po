@@ -952,3 +952,7 @@ msgstr ""
 msgctxt "#32711"
 msgid "Delay, volume"
 msgstr ""
+
+msgctxt "#32712"
+msgid "a4kSubtitles looks for them as each video starts."
+msgstr ""

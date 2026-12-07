@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <window>
     <zorder>0</zorder>
     <defaultcontrol always="true">2</defaultcontrol>
@@ -93,7 +93,7 @@
                         <param name="label">$LOCALIZE[39123]</param>
                         <param name="include_hintlabel">true</param>
                     </include>
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
 
             </control>
         </control>

@@ -75,20 +75,25 @@ def _once(flag, step):
 def first_run_steps():
     if kodi.has_addon(tmdbh.TMDB_HELPER):
         _once("threads_done", tmdbh.set_thread_limit)
+    if kodi.kozie_player():
+        _once("subs_style_done", appearance.apply_subtitle_style)
+        _once("subs_plain_done", appearance.apply_plain_subtitles)
+        _once("subs_size17_done", appearance.smaller_default_subtitles)
+        _once("subs_size2_done", appearance.smaller_subtitles_2)
+        _once("subs_a4k_done", subtitles.use_a4k_by_default)
+        try:
+            subtitles.one_searcher()   # every start: Kozie alone searches, only when needed
+        except (RuntimeError, ValueError, TypeError):
+            pass
+        _once("subs_font_done", appearance.apply_subtitle_font)
+    elif kodi.on_fuse():
+        # Kozie Fuse: none of Kozie's subtitle handling. a4kSubtitles searches on its own again.
+        try:
+            subtitles.hand_back_to_a4k()
+        except (RuntimeError, ValueError, TypeError):
+            pass
     if not kodi.on_kozie():
-        # Kozie Fuse keeps Arctic Fuse 3's own subtitles and screens: none of Kozie's subtitle
-        # handling or look settings. Steps not done yet wait for the Kozie skin.
         return
-    _once("subs_style_done", appearance.apply_subtitle_style)
-    _once("subs_plain_done", appearance.apply_plain_subtitles)
-    _once("subs_size17_done", appearance.smaller_default_subtitles)
-    _once("subs_size2_done", appearance.smaller_subtitles_2)
-    _once("subs_a4k_done", subtitles.use_a4k_by_default)
-    try:
-        subtitles.one_searcher()   # every start: Kozie alone searches, only when needed
-    except (RuntimeError, ValueError, TypeError):
-        pass
-    _once("subs_font_done", appearance.apply_subtitle_font)
     _once("parent_item_done", appearance.hide_parent_folder_item)
     _once("ok_info_done", appearance.ok_opens_title_page)
     _once("contrast_lower_done", appearance.lowercase_contrast_file)
@@ -99,7 +104,7 @@ def first_run_steps():
         rowcopy.remember_once()
     except OSError:
         pass
-    if xbmc.getSkinDir() == SKIN:
+    if kodi.on_kozie():
         _once("rows2_done", homerows.start_fresh)
         # 2.5.3: once, every row string set again: earlier quick saves could leave an old
         # address in a row (two rows under one title).
@@ -121,13 +126,13 @@ def first_run_steps():
 def voice_hint():
     """Kozie.VoiceHint: Android TV boxes (Shield) can hold OK in the keyboard to talk; the skin shows
     "Hold OK to talk" only there (not on phones, tablets or PCs)."""
-    if xbmc.getSkinDir() == SKIN:
+    if kodi.on_kozie():
         kodi.set_skin_bool("Kozie.VoiceHint", kodi.is_android_tv())
 
 
 def look_from_kodi():
     """Show Kodi's current Bigger text / High contrast state in Kozie Helper's settings."""
-    if xbmc.getSkinDir() != SKIN:
+    if not kodi.on_kozie():
         return
     for key, on in (("big_text", appearance.big_text_on()), ("high_contrast", appearance.high_contrast_on()),
                     ("reduce_motion", appearance.reduce_motion_on())):
@@ -137,7 +142,7 @@ def look_from_kodi():
 
 def look_to_kodi():
     """Kozie Helper settings changed: switch Kodi's font set / colours to match the toggles."""
-    if xbmc.getSkinDir() != SKIN:
+    if not kodi.on_kozie():
         return
     a = addon()
     want_big, want_contrast = a.getSettingBool("big_text"), a.getSettingBool("high_contrast")
@@ -187,7 +192,7 @@ class Player(xbmc.Player):
     def onPlayBackStarted(self):
         self._asked_at = time.time()   # subtitles saved from here on belong to this video
         if not kodi.on_kozie():
-            return   # Kozie Fuse: Arctic Fuse 3's own player handles all of this
+            return
         # Before the pages close: a video started from the title page or the season page will
         # bring her back there when she stops it. Anything else (Home, Up Next) won't.
         # (Kodi can report one start more than once; only a fresh Kozie.Return changes it.)
@@ -204,10 +209,12 @@ class Player(xbmc.Player):
             return
         if xbmc.getCondVisibility("Player.HasVideo"):
             self._close_pages()
+        threading.Thread(target=self._cover_fallback, name="kozie-cover", daemon=True).start()
+        if not kodi.kozie_player():
+            return   # Kozie Fuse: Arctic Fuse 3's player and Kodi handle the rest
         self._publish_player_info()
         self._live_banner()
         subtitles.on_playback_started(self.monitor)
-        threading.Thread(target=self._cover_fallback, name="kozie-cover", daemon=True).start()
         # Subtitles picked in Kodi's own list get the same tidying as Kozie's (subtitles.py).
         threading.Thread(target=subtitles.watch_downloads,
                          args=(self, self.monitor, getattr(self, "_asked_at", None)),
@@ -217,7 +224,7 @@ class Player(xbmc.Player):
             threading.Thread(target=self._follow_for_lift, name="kozie-subtitle-lift", daemon=True).start()
 
     def onAVChange(self):
-        if not kodi.on_kozie():
+        if not kodi.kozie_player():
             return
         self._publish_player_info()
         self._live_banner()
@@ -360,12 +367,13 @@ def run():
     except (RuntimeError, ValueError, TypeError):
         pass
     try:
-        if kodi.on_kozie():
+        if kodi.kozie_player():
             appearance.publish_subtitle_size()
     except (RuntimeError, ValueError, TypeError):
         pass
     try:
-        subtitlelift.restore()  # in case Kodi stopped while subtitles were lifted
+        if kodi.kozie_player():
+            subtitlelift.restore()  # in case Kodi stopped while subtitles were lifted
     except (RuntimeError, ValueError, TypeError):
         pass
     try:
@@ -390,8 +398,7 @@ def run():
             break
         tick += 1
         if not kodi.on_kozie():
-            # Kozie Fuse: Arctic Fuse 3 runs its own Home rows, player and subtitles; only what
-            # every skin shares (update checks, picture tidying) runs here.
+            # Another skin: only what every skin shares (update checks, picture tidying).
             if tick % 3600 == 60:
                 _tidy_pictures_if_due(monitor)
                 try:
@@ -442,7 +449,7 @@ def run():
             try:
                 from . import pvrlive
                 pvrlive.publish()
-                if not addon().getSettingBool("live_setup_done") and xbmc.getSkinDir() == SKIN:
+                if not addon().getSettingBool("live_setup_done") and kodi.on_kozie():
                     if pvrlive.setup_once():
                         addon().setSettingBool("live_setup_done", True)
             except Exception as exc:
@@ -461,7 +468,7 @@ def run():
                     seed_tries = 6
             except Exception as exc:
                 xbmc.log("[Kozie] My List lists skipped: %s" % exc, xbmc.LOGDEBUG)
-        if addon().getSettingBool("wizard2_done") or xbmc.getSkinDir() != SKIN:
+        if addon().getSettingBool("wizard2_done") or not kodi.on_kozie():
             continue
         # Kozie 2's setup wizard, once (also after the update from Kozie 1), when Home has
         # settled with nothing else open and nothing playing.

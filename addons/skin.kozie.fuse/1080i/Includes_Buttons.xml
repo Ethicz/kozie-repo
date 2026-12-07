@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="Button_Divider_Label">
         <definition>
             <control type="label" id="$PARAM[id]">
-                <nested />
+                <nested/>
                 <align>left</align>
                 <font>font_hint_bold</font>
                 <top>40</top>
                 <height>40</height>
                 <textoffsetx>20</textoffsetx>
                 <textcolor>dialog_fg_30</textcolor>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </definition>
     </include>
 
@@ -37,8 +37,8 @@
                 <param name="label2">$PARAM[label2]</param>
                 <label>$PARAM[label]</label>
                 <label2>$PARAM[label2]</label2>
-                <texturenofocus />
-                <nested />
+                <texturenofocus/>
+                <nested/>
             </include>
         </definition>
     </include>
@@ -59,8 +59,8 @@
                 <param name="window">$PARAM[window]</param>
                 <param name="help">$PARAM[help]</param>
                 <radioposx>$PARAM[radioposx]</radioposx>
-                <font />
-                <nested />
+                <font/>
+                <nested/>
             </include>
             <include content="Button_Image" condition="![$PARAM[istext]]">
                 <param name="id">$PARAM[groupid]</param>
@@ -90,12 +90,12 @@
     <include name="Button_Control">
         <param name="control">button</param>
         <param name="dialog">false</param>
-        <param name="window" />
+        <param name="window"/>
         <param name="reload">false</param>
-        <param name="help" />
+        <param name="help"/>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[baseid]$PARAM[id]">
-                <nested />
+                <nested/>
                 <align>left</align>
                 <font>font_main</font>
                 <height>80</height>
@@ -107,7 +107,7 @@
                     <param name="reload">$PARAM[reload]</param>
                     <param name="help">$PARAM[help]</param>
                 </include>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
         </definition>
     </include>
 
@@ -121,7 +121,7 @@
             <textcolor>dialog_fg_70</textcolor>
             <label>$PARAM[label]</label>
             <visible>!Control.HasFocus($PARAM[buttonid])</visible>
-        </control>
+        <include>FuseDefaults_$PARAM[control]</include></control>
         <control type="$PARAM[control]">
             <left>$PARAM[left]</left>
             <aligny>center</aligny>
@@ -130,7 +130,7 @@
             <textcolor>$VAR[ColorSelected]</textcolor>
             <label>$PARAM[label]</label>
             <visible>Control.HasFocus($PARAM[buttonid])</visible>
-        </control>
+        <include>FuseDefaults_$PARAM[control]</include></control>
     </include>
 
     <include name="Button_Label_Controls">
@@ -244,7 +244,7 @@
         <param name="control">togglebutton</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
-                <nested />
+                <nested/>
                 <width>auto</width>
                 <aligny>top</aligny>
                 <textoffsetx>0</textoffsetx>
@@ -252,7 +252,7 @@
                 <textcolor>dialog_fg_30</textcolor>
                 <focusedcolor>dialog_fg_100</focusedcolor>
                 <include>Texture_Highlight_Underline_H</include>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
         </definition>
     </include>
 

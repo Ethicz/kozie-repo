@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <window>
     <!-- Same layer as DialogSeekBar, so the fade and ruler draw under the OSD buttons -->
     <zorder>0</zorder>
@@ -25,7 +25,7 @@
             <!-- Kodi still sets the value in label 12; the spotlight shows it instead -->
             <control type="label" id="12">
                 <visible>false</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </control>
 
         <include>DialogSlider_Spotlight</include>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <window>
     <defaultcontrol always="true">6001</defaultcontrol>
     <animation effect="fade" start="0" end="100" time="300" delay="200" condition="Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)">WindowOpen</animation>
@@ -41,7 +41,7 @@
                             <onfocus condition="Player.Forwarding | Player.Rewinding">PlayerControl(Play)</onfocus>
                             <onunfocus condition="Player.Forwarding | Player.Rewinding">PlayerControl(Play)</onunfocus>
                             <onup>8200</onup>
-                        </control>
+                        <include>FuseDefaults_button</include></control>
                         <include content="OSD_Button_Icon_Overlay">
                             <param name="icon">$VAR[Image_OSD_PlayPause]</param>
                             <param name="id">6001</param>
@@ -56,7 +56,7 @@
                             <onclick condition="VideoPlayer.Content(livetv)">ActivateWindow(TVGuide)</onclick>
                             <onclick condition="!VideoPlayer.Content(livetv)">$VAR[Action_OSD_SkipPrev]</onclick>
                             <onup>8200</onup>
-                        </control>
+                        <include>FuseDefaults_button</include></control>
                         <include content="OSD_Button_Icon_Overlay" condition="!VideoPlayer.Content(livetv)">
                             <param name="icon">$VAR[Image_OSD_SkipPrev]</param>
                             <param name="id">6002</param>
@@ -78,7 +78,7 @@
                             <onfocus condition="!VideoPlayer.Content(livetv)">ActivateWindow(1143)</onfocus>
                             <enable>PVR.CanRecordPlayingChannel | !VideoPlayer.Content(livetv)</enable>
                             <label>$VAR[Label_OSD_PVR_Recording]</label>
-                        </control>
+                        <include>FuseDefaults_button</include></control>
                         <include content="OSD_Button_Icon_Overlay" condition="!VideoPlayer.Content(livetv)">
                             <param name="icon">$VAR[Image_OSD_SkipNext]</param>
                             <param name="id">6003</param>
@@ -98,14 +98,14 @@
                             <include>Defs_OSD_Button</include>
                             <onclick>PlayerControl(Stop)</onclick>
                             <onup>8200</onup>
-                        </control>
+                        <include>FuseDefaults_button</include></control>
                         <include content="OSD_Button_Icon_Overlay">
                             <param name="icon">special://skin/extras/icons/stop.png</param>
                             <param name="id">6004</param>
                             <param name="groupid">6104</param>
                             <param name="itemgap">osd_itemgap</param>
                         </include>
-                    </control>
+                    <include>FuseDefaults_grouplist</include></control>
 
                     <!-- Right Side Buttons -->
                     <control type="grouplist" id="6092">
@@ -125,7 +125,7 @@
                             <onup>ActivateWindow(1145)</onup>
                             <onfocus>ActivateWindow(1145)</onfocus>
                             <onclick>$VAR[Action_OSD_WikiInfo]</onclick>
-                        </control>
+                        <include>FuseDefaults_button</include></control>
                         <include content="OSD_Button_Icon_Overlay">
                             <param name="icon">special://skin/extras/icons/info2.png</param>
                             <param name="id">6005</param>
@@ -140,7 +140,7 @@
                             <onup>ActivateWindow(1146)</onup>
                             <onfocus>ActivateWindow(1146)</onfocus>
                             <onclick>ActivateWindow(osdaudiosettings)</onclick>
-                        </control>
+                        <include>FuseDefaults_button</include></control>
                         <include content="OSD_Button_Icon_Overlay">
                             <param name="icon">special://skin/extras/icons/volume.png</param>
                             <param name="id">6006</param>
@@ -156,7 +156,7 @@
                             <onup>ActivateWindow(1147)</onup>
                             <onfocus>ActivateWindow(1147)</onfocus>
                             <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
-                        </control>
+                        <include>FuseDefaults_button</include></control>
                         <include content="OSD_Button_Icon_Overlay">
                             <param name="icon">special://skin/extras/icons/quote.png</param>
                             <param name="id">6007</param>
@@ -171,14 +171,14 @@
                             <onclick>ActivateWindow(osdvideosettings)</onclick>
                             <onup>ActivateWindow(1148)</onup>
                             <onfocus>ActivateWindow(1148)</onfocus>
-                        </control>
+                        <include>FuseDefaults_button</include></control>
                         <include content="OSD_Button_Icon_Overlay">
                             <param name="icon">special://skin/extras/icons/video.png</param>
                             <param name="id">6008</param>
                             <param name="groupid">6108</param>
                             <param name="itemgap">osd_itemgap</param>
                         </include>
-                    </control>
+                    <include>FuseDefaults_grouplist</include></control>
                 </control>
 
             </control>
@@ -197,23 +197,23 @@
                         <visible>Control.HasFocus(8200)</visible>
                         <visible>!$EXP[Exp_OSD_SliderVisible]</visible>
                         <visible>!Pvr.IsPlayingTv</visible>
-                    </control>
+                    <include>FuseDefaults_progress</include></control>
                     <control type="progress">
                         <include>OSD_Progress_SeekNib_Textures</include>
                         <info>PVR.EpgEventProgress</info>
                         <visible>Control.HasFocus(8200)</visible>
                         <visible>!$EXP[Exp_OSD_SliderVisible]</visible>
                         <visible>Pvr.IsPlayingTv</visible>
-                    </control>
+                    <include>FuseDefaults_progress</include></control>
                     <control type="slider" id="8200">
                         <info>Player.Progress</info>
                         <action>seek</action>
-                        <texturesliderbar />
-                        <textureslidernib />
-                        <textureslidernibfocus />
+                        <texturesliderbar/>
+                        <textureslidernib/>
+                        <textureslidernibfocus/>
                         <onup>ActivateWindow(1149)</onup>
                         <ondown>6091</ondown>
-                    </control>
+                    <include>FuseDefaults_slider</include></control>
                 </control>
             </control>
         </control>

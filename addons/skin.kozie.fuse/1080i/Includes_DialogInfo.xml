@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="DialogInfo_Animation_Delay">
@@ -129,7 +129,7 @@
     <include name="DialogInfo_ArtworkLandscape">
         <definition>
             <control type="image">
-                <nested />
+                <nested/>
                 <top>40</top>
                 <bottom>40</bottom>
                 <aspectratio>keep</aspectratio>
@@ -334,7 +334,7 @@
                 <include>DialogInfo_Animation_Left</include>
                 <include condition="!$EXP[Exp_ListItem_IsPerson]">$PARAM[extended_include]</include>
                 <include condition="$PARAM[person_details] + $EXP[Exp_ListItem_IsPerson]">DialogInfo_PersonDetails</include>
-            </control>
+            <include>FuseDefaults_grouplist</include></control>
         </definition>
     </include>
 
@@ -494,14 +494,14 @@
             <height>view_poster_itemlayout_h</height>
             <visible>$EXP[Exp_InfoDialogs_Related_IsVideos]</visible>
             <include>Widget_Busy_BlankItems__List_Landscape_Row</include>
-        </control>
+        <include>FuseDefaults_grouplist</include></control>
         <control type="grouplist">
             <orientation>horizontal</orientation>
             <width>1920</width>
             <height>view_poster_itemlayout_h</height>
             <visible>!$EXP[Exp_InfoDialogs_Related_IsVideos]</visible>
             <include>Widget_Busy_BlankItems__List_Poster_Row</include>
-        </control>
+        <include>FuseDefaults_grouplist</include></control>
     </include>
 
     <!-- Each instance owns a fixed content path and preserves its own list state. -->
@@ -529,7 +529,7 @@
                 <onup>5013</onup>
                 <onfocus>SetProperty(CurrentID,$INFO[Window.Property(BaseID)])</onfocus>
                 <content>$PARAM[path]</content>
-                <include content="$PARAM[action]" />
+                <include content="$PARAM[action]"/>
             </include>
         </definition>
     </include>
@@ -537,7 +537,7 @@
     <include name="DialogInfo_Related_Videos_Action">
         <include content="Action_PlayTrailer_OnClick">
             <param name="trailer">Container(5014).ListItem.FileNameAndPath</param>
-            <param name="trailer_fallback" />
+            <param name="trailer_fallback"/>
             <param name="title">$INFO[Container(5014).ListItem.Label]</param>
         </include>
     </include>
@@ -737,7 +737,7 @@
 
         <include content="Widget_Info_Row" condition="!$EXP[Exp_InfoDialogs_UseOnlineCast]">
             <param name="id">50</param>
-            <param name="baseid" />
+            <param name="baseid"/>
             <param name="basegroupid">51</param>
             <param name="label">$LOCALIZE[206]</param>
             <param name="labelinclude">Object_Null</param>
@@ -842,7 +842,7 @@
     </include>
 
     <variable name="DialogInfo_Combined_5018_Path">
-        <value condition="Integer.IsEqual(Container(5018).NumItems,0)" />
+        <value condition="Integer.IsEqual(Container(5018).NumItems,0)"/>
         <value condition="!String.IsEmpty(Window.Property(WidgetCombined.5018.Path))">$INFO[Window.Property(WidgetCombined.5018.Path)]</value>
         <value>$INFO[Container(5018).ListItem.FolderPath]</value>
     </variable>
@@ -851,7 +851,7 @@
     <variable name="DialogInfo_Starring_Path">
         <value condition="$EXP[Exp_InfoDialogs_CastCrew_IsCast]">$INFO[Container(5050).ListItem.Property(tmdb_id),plugin://plugin.video.themoviedb.helper/?info=stars_in_both&amp;tmdb_type=person&amp;sort_by=premiered&amp;tmdb_id=,&amp;nextpage=false&amp;cacheonly=true&amp;length=1]</value>
         <value condition="!String.IsEmpty(Container(5021).ListItem.Property(tmdb_id)) + !String.IsEmpty(Container(5021).ListItem.Property(department))">plugin://plugin.video.themoviedb.helper/?info=crew_in_both&amp;tmdb_type=person&amp;sort_by=premiered&amp;tmdb_id=$INFO[Container(5021).ListItem.Property(tmdb_id)]&amp;filter_key=department&amp;filter_value=$ESCINFO[Container(5021).ListItem.Property(department)]&amp;nextpage=false&amp;cacheonly=true&amp;length=1</value>
-        <value />
+        <value/>
     </variable>
 
     <!-- Like combined selectors, use the selected item until a delayed path has been committed. -->
@@ -870,7 +870,7 @@
         <control type="button">
             <visible allowhiddenfocus="true">false</visible>
             <include>DialogInfo_Starring_Category_HiddenButton_OnFocus</include>
-        </control>
+        <include>FuseDefaults_button</include></control>
     </include>
 
     <include name="DialogInfo_Starring_Category_HiddenButton_OnFocus">
@@ -890,7 +890,7 @@
                 <param name="id">$PARAM[id]</param>
                 <param name="container">Container($PARAM[id]).</param>
             </include>
-        </control>
+        <include>FuseDefaults_button</include></control>
     </include>
 
     <include name="DialogInfo_Starring_Source_HiddenButton_OnFocus">
@@ -1339,7 +1339,7 @@
         </include>
         <include content="Widget_Info_Row" condition="String.IsEqual(ListItem.DBType,album)">
             <param name="id">50</param>
-            <param name="baseid" />
+            <param name="baseid"/>
             <param name="basegroupid">51</param>
             <param name="label">$LOCALIZE[134]</param>
             <param name="include">List_Square_Row</param>
@@ -1370,7 +1370,7 @@
             <onfocus>SetProperty(CurrentID,$INFO[Window.Property(BaseID)])</onfocus>
             <include content="Action_PlayTrailer_OnClick">
                 <param name="trailer">Container(5002).ListItem.FileNameAndPath</param>
-                <param name="trailer_fallback" />
+                <param name="trailer_fallback"/>
                 <param name="title">$INFO[Container(5002).ListItem.Label]</param>
             </include>
 
@@ -1495,7 +1495,7 @@
 
                 <width>$PARAM[back_size]</width>
                 <include>Texture_CircleButtonDialog_Highlight_Focus_V</include>
-                <texturenofocus />
+                <texturenofocus/>
                 <visible>$PARAM[visible]</visible>
                 <textcolor>00ffffff</textcolor>
                 <selectedcolor>00ffffff</selectedcolor>
@@ -1528,12 +1528,12 @@
                 <textureradioofffocus colordiffuse="00ffffff">buttons/check-off.png</textureradioofffocus>
                 <textureradiooffnofocus colordiffuse="00ffffff">buttons/check-off.png</textureradiooffnofocus>
 
-                <nested />
+                <nested/>
 
                 <include content="DialogInfo_Button_HintLabel" condition="$PARAM[include_hintlabel]">
                     <param name="label">$PARAM[label]</param>
                 </include>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
             <control type="group" id="$PARAM[groupid]">
 
                 <include content="Animation_DialogInfoButton_ZoomIn" condition="$PARAM[zoom_in_include]">
@@ -1827,7 +1827,7 @@
                     <param name="label">39025</param>
                     <param name="icon">venus-mars</param>
                 </include>
-            </control>
+            <include>FuseDefaults_grouplist</include></control>
             <control type="grouplist">
                 <orientation>vertical</orientation>
                 <itemgap>0</itemgap>
@@ -1855,7 +1855,7 @@
                     <param name="name">$VAR[DialogInfo_PersonCrewCredits]</param>
                     <visible>!String.IsEmpty(ListItem.Property(numitems.tmdb.movies.crew)) | !String.IsEmpty(ListItem.Property(numitems.tmdb.tvshows.crew))</visible>
                 </include>
-            </control>
+            <include>FuseDefaults_grouplist</include></control>
         </control>
     </include>
 
@@ -1872,7 +1872,7 @@
                     <param name="top">20</param>
                     <param name="use_spinner">false</param>
                     <param name="left">20</param>
-                    <param name="label" />
+                    <param name="label"/>
                 </include>
                 <control type="grouplist" id="9000">
                     <orientation>horizontal</orientation>
@@ -1936,7 +1936,7 @@
                         <onclick>ActivateWindow(1172)</onclick>
                     </include>
 
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
             </control>
 
             <control type="group">
@@ -2040,7 +2040,7 @@
                         <visible>String.IsEmpty(ListItem.VideoCodec)</visible>
                         <visible>String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,tvshow)</visible>
                     </include>
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
 
                 <control type="grouplist" id="9200">
                     <orientation>vertical</orientation>
@@ -2109,7 +2109,7 @@
                         <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Tagline)]</param>
                         <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Tagline))</visible>
                     </include>
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
 
 
             </control>
@@ -2192,7 +2192,7 @@
                         <onclick>SendClick(6)</onclick>
                         <visible>Control.IsEnabled(6)</visible>
                     </include>
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
 
             </control>
 
@@ -2233,7 +2233,7 @@
                     </include>
 
 
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
 
 
                 <!-- Right Details -->
@@ -2278,15 +2278,15 @@
                         <param name="name">$INFO[ListItem.Property(Album_Label)]</param>
                         <visible>!String.IsEmpty(ListItem.Property(Album_Label))</visible>
                     </include>
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
             </control>
         </definition>
     </include>
 
     <!-- Online fanart arrives sorted by rating, so ascending rating reverses it. -->
     <include name="DialogInfo_VideoFanartContent">
-        <param name="sortby" />
-        <param name="sortorder" />
+        <param name="sortby"/>
+        <param name="sortorder"/>
         <definition>
             <include content="Object_ContentDynamic" condition="![Skin.HasSetting(VideoInfo.Widgets.DisableOnlineGallery) | !$EXP[Exp_TMDbHelper_IsData]]">
                 <param name="target">images</param>

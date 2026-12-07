@@ -34,6 +34,7 @@ FAVOURITES = "userdata/favourites.xml"
 KNOWN_ADDONS = (
     ("script.streamline.helper", "Kozie Helper"),
     ("skin.streamline", "Kozie"),
+    ("skin.kozie.fuse", "Kozie Fuse"),
     ("plugin.video.themoviedb.helper", "TMDb Helper"),
     ("script.module.tmdbhelper.sync.trakt", "TMDb Helper Trakt sync"),
     ("script.module.tmdbhelper.sync.kodi", "TMDb Helper Kodi sync"),
@@ -159,18 +160,21 @@ def addon_files(folder):
 # ------------------------------------------------------------------ writing
 
 def build(addons, data_root, kodi_settings, favourites_path=None, include_secrets=False,
-          kodi_version="", now=None, keep_out=None):
+          kodi_version="", now=None, keep_out=None, skin=""):
     """The backup as zip bytes, and its manifest.
         addons          [(id, version)] to save
         data_root       Kodi's addon_data folder
         kodi_settings   {setting: value} from Kodi
         keep_out        with include_secrets: keep_out(addon_id, name) picks sign-ins to leave
                         out all the same (a new profile's setup leaves out Trakt's)
+        skin            the Kozie skin in use (Kozie or Kozie Fuse), so a restore can switch to it
     """
     manifest = {"format": FORMAT, "kind": "kozie-backup",
                 "created": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(now)),
                 "kodi": kodi_version, "secrets_included": bool(include_secrets),
                 "addons": {}, "kodi_settings": dict(kodi_settings), "favourites": False}
+    if skin:
+        manifest["skin"] = skin
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for addon_id, version in addons:

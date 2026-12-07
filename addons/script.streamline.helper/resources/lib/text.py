@@ -215,6 +215,7 @@ STRINGS = {
     "tracks_size": (32173, "Subtitle size"),
     "tracks_audio_settings": (32710, "Audio settings"),
     "tracks_audio_settings_note": (32711, "Delay, volume"),
+    "auto_subs_fuse": (32712, "a4kSubtitles looks for them as each video starts."),
     "tracks_commentary": (32174, "Commentary"),
     "tracks_described": (32175, "Described"),
     "tracks_sdh": (32176, "SDH"),

@@ -233,7 +233,7 @@ def apply_subtitle_font():
 
 # ---------------------------------------------------------------- bigger text / high contrast
 
-KOZIE_SKINS = (SKIN,)
+KOZIE_SKINS = kodi.KOZIE_SKINS
 
 
 def _skin_file(*parts):
@@ -357,7 +357,7 @@ def reduce_motion_on():
 
 def set_reduce_motion(on):
     """A skin bool, so Kodi needs no reload. Only meaningful while Kozie is the skin."""
-    if xbmc.getSkinDir() != SKIN:
+    if not kodi.on_kozie():
         return False
     kodi.set_skin_bool(REDUCE_MOTION, on)
     # Kodi's own slow pan and zoom in a photo slideshow follows the same choice (2.5).
@@ -377,7 +377,7 @@ def cinematic_motion_on():
 
 def set_cinematic_motion(on):
     """Off by default; a skin bool like Reduce motion, so Kodi needs no reload."""
-    if xbmc.getSkinDir() != SKIN:
+    if not kodi.on_kozie():
         return False
     kodi.set_skin_bool(CINEMATIC_MOTION, on)
     return True

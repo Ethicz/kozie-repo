@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="Hub_Onload_Window">
@@ -96,7 +96,7 @@
                     <param name="sortorder">$PARAM[sortorder]</param>
                     <param name="target">$PARAM[target]</param>
                 </include>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
@@ -118,7 +118,7 @@
                 <param name="widget_showoverlay">true</param>
                 <param name="widget_hideartwork">true</param>
                 <onfocus>SetProperty(InfoPanel.FullSwitch,Full,Home)</onfocus>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
@@ -399,8 +399,8 @@
                 </control>
                 <top>widget_grouplist_t$PARAM[widgetconstants_affix]</top>
                 <bottom>widget_grouplist_b$PARAM[widgetconstants_affix]</bottom>
-                <nested />
-            </control>
+                <nested/>
+            <include>FuseDefaults_grouplist</include></control>
         </definition>
     </include>
 
@@ -412,8 +412,8 @@
             <onup condition="Control.IsVisible(301)">301</onup>
             <ondown>ActivateWindow(1180)</ondown>
             <orientation>vertical</orientation>
-            <nested />
-        </control>
+            <nested/>
+        <include>FuseDefaults_grouplist</include></control>
     </include>
 
     <include name="Hub_Spotlight_Info">
@@ -505,9 +505,9 @@
                 <textcolor>main_fg_90</textcolor>
                 <focusedcolor>main_fg_100</focusedcolor>
                 <label>$PARAM[label]</label>
-                <nested />
+                <nested/>
                 <left>20</left>
-            </control>
+            <include>FuseDefaults_button</include></control>
         </definition>
     </include>
 
@@ -634,7 +634,7 @@
                         </include>
                     </control>
 
-                </control>
+                <include>FuseDefaults_grouplist</include></control>
             </control>
         </definition>
     </include>
@@ -686,7 +686,7 @@
 
                 <orientation>horizontal</orientation>
                 <scrolltime tween="quadratic">400</scrolltime>
-                <hitrect x="0" y="0" w="0" h="0" />
+                <hitrect x="0" y="0" w="0" h="0"/>
 
                 <width>1</width>
                 <height>1</height>
@@ -696,8 +696,8 @@
                     <param name="condition">[!ControlGroup(310).HasFocus() | System.IdleTime(3)]</param>
                 </include>
 
-                <itemlayout />
-                <focusedlayout />
+                <itemlayout/>
+                <focusedlayout/>
 
                 <include content="Object_ContentDynamic">
                     <param name="sortby">$PARAM[sortby]</param>
@@ -708,7 +708,7 @@
                     <param name="content">$PARAM[content]</param>
                 </include>
 
-                <nested />
+                <nested/>
 
             </control>
         </definition>
@@ -723,10 +723,10 @@
             <animation effect="slide" tween="cubic" start="100" end="0" time="400" condition="![$PARAM[visible]]" reversible="false">Conditional</animation>
 
             <animation type="WindowClose" condition="[$PARAM[visible]] + $PARAM[windowclose]" reversible="false">
-                <effect type="slide" tween="cubic" start="0" end="-100" time="400" />
+                <effect type="slide" tween="cubic" start="0" end="-100" time="400"/>
             </animation>
             <animation type="WindowOpen" condition="[$PARAM[visible]] + $PARAM[windowopen]" reversible="false">
-                <effect type="slide" tween="cubic" start="-100" end="0" time="400" />
+                <effect type="slide" tween="cubic" start="-100" end="0" time="400"/>
             </animation>
 
         </definition>
@@ -1041,7 +1041,7 @@
             <control type="group">
                 <visible>$PARAM[condition]</visible>
                 <include>Background_StartUp</include>
-                <control type="videowindow" />
+                <control type="videowindow"/>
                 <include>Object_StartUp_Weather</include>
                 <control type="group">
                     <include>Animation_StartUp_Offset</include>
@@ -1053,7 +1053,7 @@
                         <align>center</align>
                         <textcolor>main_logo</textcolor>
                         <label>$PARAM[label]...</label>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                 </control>
                 <include content="Furniture_Busy" condition="$PARAM[busyspinner]">
                     <param name="hasspinner">true</param>

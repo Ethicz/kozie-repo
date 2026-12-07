@@ -1,87 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Event log (Kodi settings menu): what Kodi has been doing, newest first, each with its kind's
+    icon, the message and when. Kodi's buttons top right: clear, which level, and whether to show
+    higher levels too. The plain list layout (Kozie.Plain.Browse).
+    Ids are Kodi's (xbmc/events/windows/GUIWindowEventLog.cpp): 50 the list, 20 clear,
+    21 level (Kodi words it), 22 higher levels too (on or off; Kodi words it).
+-->
 <window>
-    <include content="Action_SettingsCategories_Onload">
-        <param name="defaultcontrol">8000</param>
-    </include>
-
+    <defaultcontrol>50</defaultcontrol>
     <views>50</views>
-
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <include>Background</include>
-
-
-        <include content="Settings_Dialog">
-            <include content="Settings_Main_Group">
-                <include content="Settings_Left_Group">
-                    <include content="Settings_Left_Grouplist">
-                        <param name="id">8000</param>
-
-                        <onright>50</onright>
-
-                        <include content="Settings_Button">
-                            <param name="id">21</param>
-                            <param name="control">button</param>
-                            <param name="dialog">false</param>
-                            <width>settings_category_w</width>
-                            <description>Level</description>
-                        </include>
-
-                        <include content="Settings_Button">
-                            <param name="id">4</param>
-                            <param name="control">togglebutton</param>
-                            <param name="dialog">false</param>
-                            <width>settings_category_w</width>
-                            <label>$LOCALIZE[31015]: $LOCALIZE[584]</label>
-                            <altlabel>$LOCALIZE[31015]: $LOCALIZE[585]</altlabel>
-                            <description>Order</description>
-                        </include>
-
-                        <include content="Settings_Button">
-                            <param name="id">22</param>
-                            <param name="control">radiobutton</param>
-                            <param name="dialog">false</param>
-                            <radiowidth>104</radiowidth>
-                            <width>settings_category_w</width>
-                            <description>Higher Levels</description>
-                        </include>
-
-                        <include content="Settings_Button">
-                            <param name="id">20</param>
-                            <param name="control">togglebutton</param>
-                            <param name="dialog">false</param>
-                            <width>settings_category_w</width>
-                            <label>$LOCALIZE[192]</label>
-                            <description>Clear</description>
-                        </include>
-                    </include>
-                </include>
-                <include content="Settings_Right_Group">
-                    <control type="scrollbar" id="60">
-                        <centerright>-60</centerright>
-                        <width>scrollbar_w</width>
-                        <orientation>vertical</orientation>
-                        <texturesliderbackground colordiffuse="main_fg_12" border="4">scrollbar/scrollv_line.png</texturesliderbackground>
-                        <texturesliderbar colordiffuse="main_logo" border="4">scrollbar/scrollv.png</texturesliderbar>
-                        <showonepage>false</showonepage>
-                        <include>Texture_Scrollbar_V</include>
-                        <onleft>50</onleft>
-                    </control>
-                    <include content="List_DialogSelect">
-                        <param name="id">50</param>
-                        <param name="detailed">True</param>
-                        <param name="item_height">100</param>
-                        <param name="textcolor">main_fg</param>
-                        <top>140</top>
-                        <left>20</left>
-                        <right>20</right>
-                        <bottom>20</bottom>
-                        <pagecontrol>60</pagecontrol>
-                        <onleft>8000</onleft>
-                        <onright>60</onright>
-                        <height>720</height>
-                    </include>
-                </include>
-            </include>
+        <include content="Kozie.Plain.Browse">
+            <param name="title" value="$LOCALIZE[32138]"/>
+            <param name="count" value="$LOCALIZE[32152]"/>
+            <param name="one" value="$LOCALIZE[32191]"/>
         </include>
+        <control type="grouplist">
+            <left>Kozie.Form.ButtonsLeft</left>
+            <top>Kozie.Form.ButtonsTop</top>
+            <width>Kozie.Form.ButtonsW</width>
+            <height>Kozie.Key.H</height>
+            <orientation>horizontal</orientation>
+            <align>right</align>
+            <itemgap>Kozie.Item.Gap</itemgap>
+            <ondown>50</ondown>
+            <control type="button" id="20">
+                <width>Kozie.Form.ButtonW</width>
+                <height>Kozie.Key.H</height>
+                <label>$LOCALIZE[32179]</label>
+                <include>Kozie.Button.Look</include>
+            </control>
+            <control type="button" id="21">
+                <width>Kozie.Events.LevelW</width>
+                <height>Kozie.Key.H</height>
+                <include>Kozie.Button.Look</include>
+            </control>
+            <control type="radiobutton" id="22">
+                <width>Kozie.Events.HigherW</width>
+                <height>Kozie.Key.H</height>
+                <align>left</align>
+                <textoffsetx>Kozie.Item.TextLeft</textoffsetx>
+                <radioposx>Kozie.Events.SwitchLeft</radioposx>
+                <radiowidth>Kozie.Form.SwitchW</radiowidth>
+                <radioheight>Kozie.Form.SwitchH</radioheight>
+                <textureradioonfocus>kozie/switch-on.png</textureradioonfocus>
+                <textureradioonnofocus>kozie/switch-on.png</textureradioonnofocus>
+                <textureradioofffocus>kozie/switch-off.png</textureradioofffocus>
+                <textureradiooffnofocus>kozie/switch-off.png</textureradiooffnofocus>
+                <include>Kozie.Button.Look</include>
+            </control>
+        </control>
     </controls>
 </window>

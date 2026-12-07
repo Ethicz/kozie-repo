@@ -1,12 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<window type="dialog">
+<!--
+    The options menu (hold OK, or the menu key): the same sheet as pick-from-a-list, headed
+    "Options", or "Add to list" when the title page's Add to list button opened it (from inside the menu Kodi can't see the title it was opened on). Layout notes: next/screens/lists-and-menus.md.
 
+    Ids are Kodi's (xbmc/dialogs/GUIDialogContextMenu.cpp): 996 the list Kodi fills with copies
+    of button 1000 (ids 1001 and up). No 999 on purpose: with that background image Kodi moves the
+    menu next to whatever had focus; without it the menu stays in the middle where it belongs.
+    The panel fits the rows (Kozie.Fit.Menu.*), counted from the buttons Kodi made: 1001 to 1007.
+-->
+<window>
     <defaultcontrol>996</defaultcontrol>
-    <coordinates>
-        <origin x="0" y="0" />
-    </coordinates>
-    <onload>AlarmClock(Refocus,SetFocus(1001),00:00,silent)</onload>
+    <!-- A heading asked for just this once (Add to list) is cleared as the menu closes. -->
+    <onunload>ClearProperty(Kozie.MenuHeading,home)</onunload>
+    <include>Kozie.Modal.Motion</include>
     <controls>
-        <include>DialogContextMenu</include>
+        <include>Kozie.Modal.Scrim</include>
+        <include>Kozie.TapToClose</include>
+        <control type="group">
+            <left>Kozie.Modal.Left</left>
+            <top>Kozie.Modal.MenuTop</top>
+            <include content="Kozie.Fit.Menu.Slides">
+                <param name="c1" value="!Control.IsVisible(1002)"/>
+                <param name="c2" value="Control.IsVisible(1002) + !Control.IsVisible(1003)"/>
+                <param name="c3" value="Control.IsVisible(1003) + !Control.IsVisible(1004)"/>
+                <param name="c4" value="Control.IsVisible(1004) + !Control.IsVisible(1005)"/>
+                <param name="c5" value="Control.IsVisible(1005) + !Control.IsVisible(1006)"/>
+                <param name="c6" value="Control.IsVisible(1006) + !Control.IsVisible(1007)"/>
+                <param name="c7" value="Control.IsVisible(1007)"/>
+            </include>
+            <include content="Kozie.Fit.Menu.Panels">
+                <param name="c1" value="!Control.IsVisible(1002)"/>
+                <param name="c2" value="Control.IsVisible(1002) + !Control.IsVisible(1003)"/>
+                <param name="c3" value="Control.IsVisible(1003) + !Control.IsVisible(1004)"/>
+                <param name="c4" value="Control.IsVisible(1004) + !Control.IsVisible(1005)"/>
+                <param name="c5" value="Control.IsVisible(1005) + !Control.IsVisible(1006)"/>
+                <param name="c6" value="Control.IsVisible(1006) + !Control.IsVisible(1007)"/>
+                <param name="c7" value="Control.IsVisible(1007)"/>
+            </include>
+            <control type="label">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Modal.HeadingTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Modal.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$VAR[Kozie.Menu.Heading]</label>
+            </control>
+            <control type="button" id="1000">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Modal.ListTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Item.H</height>
+                <include>Kozie.Row.Look</include>
+            </control>
+            <control type="grouplist" id="996">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Modal.ListTop</top>
+                <width>Kozie.Sheet.InnerW</width>
+                <height>Kozie.Modal.MenuListH</height>
+                <itemgap>Kozie.Item.Gap</itemgap>
+                <include>Kozie.Scroll</include>
+            </control>
+        </control>
     </controls>
 </window>

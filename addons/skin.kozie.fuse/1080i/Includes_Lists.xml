@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <!-- ============= -->
@@ -60,7 +60,7 @@
                 <param name="variation">$PARAM[variation]</param>
                 <param name="indicator">$PARAM[indicator]</param>
                 <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
@@ -87,7 +87,7 @@
                 <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
-                <nested />
+                <nested/>
                 <include>List_Board_Row_Movement</include>
             </include>
         </definition>
@@ -112,11 +112,11 @@
         <param name="programs_left_text_slide">70</param>
         <definition>
             <control type="epggrid" id="$PARAM[id]">
-                <nested />
+                <nested/>
                 <scrolltime tween="quadratic">300</scrolltime>
                 <timeblocks>$PARAM[timeblocks]</timeblocks>
                 <rulerunit>$PARAM[rulerunit]</rulerunit>
-                <rulerdatelayout height="$PARAM[rulerdateheight]"  width="$PARAM[rulerdatewidth]" />
+                <rulerdatelayout height="$PARAM[rulerdateheight]" width="$PARAM[rulerdatewidth]"/>
                 <rulerlayout height="$PARAM[rulerheight]" width="$PARAM[rulerwidth]">
                     <include>$PARAM[include_ruler]</include>
                 </rulerlayout>
@@ -209,7 +209,7 @@
                 <param name="hidden_button">$PARAM[hidden_button]</param>
                 <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                 <param name="diffuse">$PARAM[diffuse]</param>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
@@ -232,7 +232,7 @@
                 <param name="detailed">$PARAM[detailed]</param>
                 <param name="offset_y">40</param>
                 <param name="offset_x">40</param>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
@@ -260,7 +260,7 @@
                 <param name="detailed">$PARAM[detailed]</param>
                 <param name="misc">$PARAM[misc]</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
@@ -298,7 +298,7 @@
 
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
-                <nested />
+                <nested/>
                 <include>List_Card_Row_Movement</include>
                 <focusedlayout width="$PARAM[itemlayout_w]" height="$PARAM[itemlayout_h]">
                     <include condition="$PARAM[hidden_button_enabled]" content="$PARAM[hidden_button]">
@@ -364,7 +364,7 @@
                 <param name="detailed">$PARAM[detailed]</param>
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
-                <nested />
+                <nested/>
                 <include>List_Banner_Row_Movement</include>
             </include>
         </definition>
@@ -395,7 +395,7 @@
                 <param name="detailed">$PARAM[detailed]</param>
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
-                <nested />
+                <nested/>
                 <include>List_Poster_Row_Movement</include>
             </include>
         </definition>
@@ -418,7 +418,7 @@
                 <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
@@ -450,7 +450,7 @@
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
                 <param name="use_label2">$PARAM[use_label2]</param>
-                <nested />
+                <nested/>
                 <include>$PARAM[include_movement]</include>
             </include>
         </definition>
@@ -474,7 +474,7 @@
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
                 <param name="use_label2">$PARAM[use_label2]</param>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
@@ -507,7 +507,7 @@
                 <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
-                <nested />
+                <nested/>
                 <include>List_Board_Row_Movement</include>
             </include>
         </definition>
@@ -537,7 +537,7 @@
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
                 <include condition="$PARAM[use_movement]">List_Card_Row_Movement</include>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
@@ -568,7 +568,7 @@
                 <param name="poster_left">$PARAM[poster_left]</param>
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
-                <nested />
+                <nested/>
                 <include>List_Card_Row_Movement</include>
             </include>
         </definition>
@@ -584,7 +584,7 @@
             <param name="poster_left">102.86</param>
             <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
             <param name="hidden_button">$PARAM[hidden_button]</param>
-            <nested />
+            <nested/>
         </include>
     </include>
 
@@ -597,7 +597,7 @@
             <param name="behind">Layout_PosterWide_Stack</param>
             <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
             <param name="hidden_button">$PARAM[hidden_button]</param>
-            <nested />
+            <nested/>
         </include>
     </include>
 
@@ -610,7 +610,7 @@
             <param name="behind">Layout_PosterWide_Disc</param>
             <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
             <param name="hidden_button">$PARAM[hidden_button]</param>
-            <nested />
+            <nested/>
         </include>
     </include>
     
@@ -637,7 +637,7 @@
                 <param name="icon">$PARAM[icon]</param>
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
-                <nested />
+                <nested/>
                 <include>List_Shelf_Row_Movement</include>
             </include>
         </definition>
@@ -665,7 +665,7 @@
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
                 <param name="use_label2">$PARAM[use_label2]</param>
-                <nested />
+                <nested/>
                 <include>List_Board_Row_Movement</include>
             </include>
         </definition>
@@ -691,7 +691,7 @@
                 <param name="icon">$PARAM[icon]</param>
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
-                <nested />
+                <nested/>
                 <include>List_Gatefold_Row_Movement</include>
             </include>
         </definition>
@@ -721,14 +721,14 @@
                 <param name="hidden_button_enabled">$PARAM[hidden_button_enabled]</param>
                 <param name="hidden_button">$PARAM[hidden_button]</param>
                 <include condition="$PARAM[use_movement]">List_Poster_Row_Movement</include>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
 
     <include name="List_ButtonMenu_Row_HiddenButton_ERow_OnFocus">
         <param name="condition">true</param>
-        <param name="prefix" />
+        <param name="prefix"/>
         <definition>
             <onfocus condition="$PARAM[condition]">SetProperty(TMDbHelper.WidgetContainer,$INFO[$PARAM[container]ListItem.Property(widget_id)])</onfocus>
             <onfocus condition="$PARAM[condition] + !String.IsEmpty($PARAM[container]ListItem.Property(hide_artwork))">SetProperty(Background.HideArtwork,True)</onfocus>
@@ -741,7 +741,7 @@
         <control type="button">
             <visible allowhiddenfocus="true">false</visible>
             <include>List_ButtonMenu_Row_HiddenButton_ERow_OnFocus</include>
-        </control>
+        <include>FuseDefaults_button</include></control>
     </include>
 
     <include name="List_Widget_Row_HiddenButton">
@@ -751,7 +751,7 @@
             <include content="List_Widget_Row_HiddenButton_OnFocus">
                 <param name="id">$PARAM[id]</param>
             </include>
-        </control>
+        <include>FuseDefaults_button</include></control>
     </include>
 
     <include name="List_Widget_Row_HiddenButton_OnFocus">
@@ -775,18 +775,18 @@
     <include name="List_Core">
         <param name="orientation">horizontal</param>
         <param name="control">list</param>
-        <param name="id" />
+        <param name="id"/>
         <param name="preloaditems">2</param>
         <param name="tween">quadratic</param>
         <param name="scrolltime">400</param>
         <param name="viewtype">list</param>
         <param name="offset_x">view_offx</param>
         <param name="offset_y">80</param>
-        <param name="itemlayout_w" />
-        <param name="itemlayout_h" />
-        <param name="item_w" />
-        <param name="item_h" />
-        <param name="itemlayout_include" />
+        <param name="itemlayout_w"/>
+        <param name="itemlayout_h"/>
+        <param name="item_w"/>
+        <param name="item_h"/>
+        <param name="itemlayout_include"/>
         <param name="focusedlayout_special">false</param>
         <param name="focusedlayout_custom">false</param>
         <param name="altfocus">false</param>
@@ -796,7 +796,7 @@
         <param name="hidden_button">List_Widget_Row_HiddenButton</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
-                <nested />
+                <nested/>
                 <include content="$PARAM[hidden_button]_OnFocus" condition="$PARAM[hidden_button_enabled]">
                     <param name="prefix">$PARAM[hidden_button_prefix]</param>
                     <param name="container">Container($PARAM[id]).</param>
@@ -893,7 +893,7 @@
                     <param name="artwork">$PARAM[artwork]</param>
                     <param name="generic_size">$PARAM[generic_size]</param>
                 </include>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
         </definition>
     </include>
 

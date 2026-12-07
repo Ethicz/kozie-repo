@@ -138,17 +138,30 @@ def is_touch_device():
     return cond("System.Platform.IOS") or (cond("System.Platform.Android") and not is_android_tv())
 
 
+
 KOZIE_SKIN = "skin.streamline"
 FUSE_SKIN = "skin.kozie.fuse"
+KOZIE_SKINS = (KOZIE_SKIN, FUSE_SKIN)
 
 
 def on_kozie():
-    """True while the Kozie skin is the one in use. Kozie Fuse (Arctic Fuse 3 with Kozie's look)
-    keeps Arctic Fuse 3's own subtitles, player and Home rows, so Kozie's versions of those only
-    run under Kozie (Kozie Helper 2.10)."""
+    """True while one of Kozie's skins is in use: Kozie, or Kozie Fuse (Kozie's screens with
+    Arctic Fuse 3's player). Rows, pages, profiles and settings work the same in both."""
+    return xbmc.getSkinDir() in KOZIE_SKINS
+
+
+def kozie_player():
+    """True while Kozie's own player is in use (the Kozie skin). Under Kozie Fuse, Arctic Fuse 3's
+    player and Kodi handle subtitles, audio and the player screens, so none of Kozie's subtitle
+    handling, lift or player info runs (Kozie Helper 2.11)."""
     return xbmc.getSkinDir() == KOZIE_SKIN
 
 
 def on_fuse():
     return xbmc.getSkinDir() == FUSE_SKIN
 
+
+def skin_id():
+    """The Kozie skin in use, or Kozie when another skin is."""
+    current = xbmc.getSkinDir()
+    return current if current in KOZIE_SKINS else KOZIE_SKIN

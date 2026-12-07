@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Kozie.Card: the only card. Every row uses it.
+          card     Poster | Wide | Tile | Person (picks the size tokens and corner mask)
+          art      picture to show
+          focused  condition for the white ring; a list's focusedlayout passes "this list
+                   has focus", since Kodi draws the selected card even in a list without it
+          caption  true to print the title over the picture (genre tiles, which have no other)
+          names    true to print the name and, under it, the character (cast photos)
+        The focused card lifts: it grows to Kozie.Card.Lift (off with Reduce motion) over a soft
+        shadow, and its white ring fades in. A watched title carries a tick in the top-right corner. Cards print no titles of their
+        own: the focused card's title is in the hero, under the logo (Kozie.Hero).
+    -->
+    <include name="Kozie.Card">
+        <param name="card"/>
+        <param name="art"/>
+        <param name="focused">false</param>
+        <param name="caption">false</param>
+        <param name="names">false</param>
+        <definition>
+            <!-- A soft shadow under the focused card, so it lifts off the page. -->
+            <control type="image">
+                <left>Kozie.Card.ShadowLeft</left>
+                <top>Kozie.Card.ShadowTop</top>
+                <width>Kozie.Card.$PARAM[card].ShadowW</width>
+                <height>Kozie.Card.$PARAM[card].ShadowH</height>
+                <texture border="Kozie.Shadow.Slice" colordiffuse="Kozie.Glow">kozie/shadow.png</texture>
+                <visible>$PARAM[focused]</visible>
+                <animation effect="fade" start="0" end="100" time="Kozie.Time.Quick" tween="sine" easing="out">Visible</animation>
+            </control>
+            <!-- The card itself. The focused one grows a little (off with Reduce motion). -->
+            <control type="group">
+                <width>Kozie.Card.$PARAM[card].W</width>
+                <height>Kozie.Card.$PARAM[card].H</height>
+                <animation effect="zoom" start="100" end="Kozie.Card.Lift" center="auto" time="Kozie.Time.Quick" tween="sine" easing="out" condition="$PARAM[focused] + $EXP[Kozie.Motion]">Conditional</animation>
+            <!-- Shown until the picture loads, and for titles that have none. -->
+            <control type="image">
+                <width>Kozie.Card.$PARAM[card].W</width>
+                <height>Kozie.Card.$PARAM[card].H</height>
+                <texture colordiffuse="Kozie.Surface" diffuse="kozie/mask-$PARAM[card].png">kozie/white.png</texture>
+            </control>
+            <control type="label">
+                <width>Kozie.Card.$PARAM[card].W</width>
+                <height>Kozie.Card.$PARAM[card].H</height>
+                <textoffsetx>Kozie.Card.Inset</textoffsetx>
+                <align>center</align>
+                <aligny>center</aligny>
+                <wrapmultiline>true</wrapmultiline>
+                <font>Kozie.CardTitle</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+                <!-- Only for a title with no picture at all (not while one loads), and not on cast
+                     photos, which print the name under the picture already. -->
+                <visible>!$PARAM[caption] + !$PARAM[names] + !$EXP[Kozie.Card.IsNextPage] + !$EXP[Kozie.Art.Has.$PARAM[card]]</visible>
+            </control>
+            <!-- A Live TV channel (2.5): its logo whole, the show on now under it, how far in along
+                 the foot. -->
+            <control type="group">
+                <visible>$EXP[Kozie.Live.IsChannel]</visible>
+                <control type="image">
+                    <left>Kozie.Card.Live.LogoLeft</left>
+                    <top>Kozie.Card.Live.LogoTop</top>
+                    <width>Kozie.Card.Live.LogoW</width>
+                    <height>Kozie.Card.Live.LogoH</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture background="true">$VAR[Kozie.Card.Live.Logo]</texture>
+                </control>
+                <control type="label">
+                    <left>Kozie.Card.Inset</left>
+                    <top>Kozie.Card.Live.ShowTop</top>
+                    <width>Kozie.Card.Live.ShowW</width>
+                    <height>Kozie.Card.Live.ShowH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.CardTitle</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$VAR[Kozie.Card.Live.Show]</label>
+                </control>
+                <control type="progress">
+                    <top>Kozie.Card.Live.BarTop</top>
+                    <width>Kozie.Card.Wide.W</width>
+                    <height>Kozie.Live.BarH</height>
+                    <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                    <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                    <info>ListItem.Progress</info>
+                    <visible>$EXP[Kozie.Live.HasShow]</visible>
+                </control>
+            </control>
+            <!-- A person with no photo: a quiet outline of a person instead of an empty tile. -->
+            <control type="label">
+                <width>Kozie.Card.$PARAM[card].W</width>
+                <height>Kozie.Card.$PARAM[card].H</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.IconLarge</font>
+                <textcolor>Kozie.TextFaint</textcolor>
+                <label>&#xf007;</label>
+                <visible>$EXP[Kozie.Card.NoPhoto.$PARAM[card]]</visible>
+            </control>
+            <control type="group">
+                <visible>$EXP[Kozie.Card.IsNextPage]</visible>
+                <control type="label">
+                    <top>Kozie.Card.$PARAM[card].NextTop</top>
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.NextArrowH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.IconLarge</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>&#xf061;</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Card.$PARAM[card].NextTextTop</top>
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.NextTextH</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Title</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </control>
+            <control type="image">
+                <width>Kozie.Card.$PARAM[card].W</width>
+                <height>Kozie.Card.$PARAM[card].H</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>Kozie.Time.Quick</fadetime>
+                <texture background="true" diffuse="kozie/mask-$PARAM[card].png">$PARAM[art]</texture>
+            </control>
+            <!-- An episode with no still of its own shows the show's picture, dimmed, with a play
+                 sign, so it reads as "an episode" rather than a repeat of the show. -->
+            <control type="group">
+                <visible>String.IsEqual(ListItem.DBType,episode) + !$EXP[Kozie.Art.HasStill] + $EXP[Kozie.Art.Has.Wide]</visible>
+                <control type="image">
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.$PARAM[card].H</height>
+                    <texture colordiffuse="Kozie.Dim" diffuse="kozie/mask-$PARAM[card].png">kozie/white.png</texture>
+                </control>
+                <control type="label">
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.$PARAM[card].H</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.IconLarge</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>&#xf04b;</label>
+                </control>
+            </control>
+            <control type="group">
+                <visible>$PARAM[caption]</visible>
+                <control type="image">
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.$PARAM[card].H</height>
+                    <texture colordiffuse="Kozie.Scrim" diffuse="kozie/mask-$PARAM[card].png">kozie/fade-bottom.png</texture>
+                </control>
+                <control type="label">
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.$PARAM[card].H</height>
+                    <textoffsetx>Kozie.Card.Inset</textoffsetx>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.CardTitle</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <shadowcolor>Kozie.TextShadow</shadowcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </control>
+            <!-- How far into a title she is. Hidden until it has been started. -->
+            <control type="progress">
+                <left>Kozie.Card.Inset</left>
+                <top>Kozie.Card.$PARAM[card].BarTop</top>
+                <width>Kozie.Card.$PARAM[card].BarW</width>
+                <height>Kozie.Card.Progress</height>
+                <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                <info>ListItem.PercentPlayed</info>
+                <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+            </control>
+            <control type="group">
+                <left>Kozie.Card.$PARAM[card].TickLeft</left>
+                <top>Kozie.Card.TickTop</top>
+                <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+                <control type="image">
+                    <width>Kozie.Card.Tick</width>
+                    <height>Kozie.Card.Tick</height>
+                    <texture colordiffuse="Kozie.Shade">kozie/knob.png</texture>
+                </control>
+                <control type="label">
+                    <width>Kozie.Card.Tick</width>
+                    <height>Kozie.Card.Tick</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Icon</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>&#xf00c;</label>
+                </control>
+            </control>
+            </control>
+            <control type="group">
+                <visible>$PARAM[names]</visible>
+                <control type="label">
+                    <top>Kozie.Card.NameTop</top>
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.NameH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Button</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+                <control type="label">
+                    <top>Kozie.Card.RoleTop</top>
+                    <width>Kozie.Card.$PARAM[card].W</width>
+                    <height>Kozie.Card.RoleH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Small</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$INFO[ListItem.Label2]</label>
+                </control>
+            </control>
+            <!-- The white ring, growing with the card. -->
+            <control type="image">
+                <width>Kozie.Card.$PARAM[card].W</width>
+                <height>Kozie.Card.$PARAM[card].H</height>
+                <texture border="Kozie.Ring.Slice" colordiffuse="Kozie.Text">kozie/ring.png</texture>
+                <visible>$PARAM[focused]</visible>
+                <animation effect="fade" start="0" end="100" time="Kozie.Time.Quick" tween="sine" easing="out">Visible</animation>
+                <animation effect="zoom" start="100" end="Kozie.Card.Lift" center="auto" time="Kozie.Time.Quick" tween="sine" easing="out" condition="$PARAM[focused] + $EXP[Kozie.Motion]">Conditional</animation>
+            </control>
+        </definition>
+    </include>
+
+    <!-- TMDb Helper's "Next page" item, the last card of a long list. -->
+    <expression name="Kozie.Card.IsNextPage">String.EndsWith(ListItem.Art(icon),nextpage.png)</expression>
+
+    <!-- Which picture each card shape prefers, best first. TMDb Helper's own stand-in pictures
+         (its logo, a calendar, "next page") are never used: a title without a picture of its own
+         gets Kozie's plain tile with its name instead. Kozie.Art.Has.<shape> says whether there is
+         a real picture, so the name only shows on titles that have none. -->
+    <expression name="Kozie.Art.HasPosterArt">!String.IsEmpty(ListItem.Art(poster)) + !String.Contains(ListItem.Art(poster),themoviedb.helper/resources/icons)</expression>
+    <expression name="Kozie.Art.HasThumb">!String.IsEmpty(ListItem.Art(thumb)) + !String.Contains(ListItem.Art(thumb),themoviedb.helper/resources/icons)</expression>
+    <expression name="Kozie.Art.HasIcon">!String.IsEmpty(ListItem.Art(icon)) + !String.Contains(ListItem.Art(icon),themoviedb.helper/resources/icons)</expression>
+    <expression name="Kozie.Art.HasLandscape">!String.IsEmpty(ListItem.Art(landscape)) + !String.Contains(ListItem.Art(landscape),themoviedb.helper/resources/icons)</expression>
+    <expression name="Kozie.Art.HasFanart">!String.IsEmpty(ListItem.Art(fanart)) + !String.Contains(ListItem.Art(fanart),themoviedb.helper/resources/icons)</expression>
+    <expression name="Kozie.Art.HasShowFanart">!String.IsEmpty(ListItem.Art(tvshow.fanart)) + !String.Contains(ListItem.Art(tvshow.fanart),themoviedb.helper/resources/icons)</expression>
+    <!-- An episode's own still. -->
+    <expression name="Kozie.Art.HasStill">String.IsEqual(ListItem.DBType,episode) + $EXP[Kozie.Art.HasThumb]</expression>
+    <expression name="Kozie.Art.Has.Poster">$EXP[Kozie.Art.HasPosterArt] | $EXP[Kozie.Art.HasThumb]</expression>
+    <expression name="Kozie.Art.Has.Square">$EXP[Kozie.Art.HasIcon] | $EXP[Kozie.Art.HasThumb] | $EXP[Kozie.Art.HasPosterArt]</expression>
+    <expression name="Kozie.Art.Has.Person">$EXP[Kozie.Art.HasThumb]</expression>
+    <expression name="Kozie.Art.Has.Wide">$EXP[Kozie.Art.HasLandscape] | $EXP[Kozie.Art.HasFanart] | $EXP[Kozie.Art.HasShowFanart] | $EXP[Kozie.Art.HasThumb]</expression>
+    <expression name="Kozie.Art.Has.Tile">$EXP[Kozie.Art.HasFanart]</expression>
+    <!-- Only people get the outline; other cards print their title instead. -->
+    <expression name="Kozie.Card.NoPhoto.Person">!$EXP[Kozie.Art.HasThumb]</expression>
+    <expression name="Kozie.Card.NoPhoto.Poster">false</expression>
+    <expression name="Kozie.Card.NoPhoto.Square">false</expression>
+    <expression name="Kozie.Card.NoPhoto.Wide">false</expression>
+    <expression name="Kozie.Card.NoPhoto.Tile">false</expression>
+
+    <variable name="Kozie.Art.Poster">
+        <value condition="$EXP[Kozie.Art.HasPosterArt]">$INFO[ListItem.Art(poster)]</value>
+        <value condition="$EXP[Kozie.Art.HasThumb]">$INFO[ListItem.Art(thumb)]</value>
+    </variable>
+    <!-- Square tiles (browse "Squares"): an add-on's or folder's own icon, else its thumb. -->
+    <variable name="Kozie.Art.Square">
+        <value condition="$EXP[Kozie.Art.HasIcon]">$INFO[ListItem.Art(icon)]</value>
+        <value condition="$EXP[Kozie.Art.HasThumb]">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="$EXP[Kozie.Art.HasPosterArt]">$INFO[ListItem.Art(poster)]</value>
+    </variable>
+    <variable name="Kozie.Art.Person">
+        <value condition="$EXP[Kozie.Art.HasThumb]">$INFO[ListItem.Art(thumb)]</value>
+    </variable>
+    <!-- Wide: an episode's still; else the title's landscape or fan art (an episode without a
+         still: the show's, dimmed under a play sign by Kozie.Card). -->
+    <variable name="Kozie.Card.Live.Logo">
+        <value condition="$EXP[Kozie.Live.IsChannel]">$INFO[ListItem.Icon]</value>
+    </variable>
+    <variable name="Kozie.Card.Live.Show">
+        <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.Title]</value>
+        <value>$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.ChannelName]</value>
+    </variable>
+    <variable name="Kozie.Art.Wide">
+        <!-- A Live TV channel (Home's "On now" row) draws its own card: no picture stretched. -->
+        <value condition="$EXP[Kozie.Live.IsChannel]"></value>
+        <value condition="$EXP[Kozie.Art.HasStill]">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="$EXP[Kozie.Art.HasLandscape]">$INFO[ListItem.Art(landscape)]</value>
+        <value condition="$EXP[Kozie.Art.HasFanart]">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="$EXP[Kozie.Art.HasShowFanart]">$INFO[ListItem.Art(tvshow.fanart)]</value>
+        <value condition="$EXP[Kozie.Art.HasThumb]">$INFO[ListItem.Art(thumb)]</value>
+    </variable>
+    <variable name="Kozie.Art.Tile">
+        <value condition="$EXP[Kozie.Art.HasFanart]">$INFO[ListItem.Art(fanart)]</value>
+    </variable>
+</includes>

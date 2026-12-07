@@ -1,14 +1,28 @@
 #!/usr/bin/env python3
-"""Build Kozie Fuse (addons/skin.kozie.fuse) from the published Arctic Fuse 3 release.
+"""Build Kozie Fuse (addons/skin.kozie.fuse): Kozie's screens with Arctic Fuse 3's player.
 
-Kozie Fuse is Arctic Fuse 3 by jurialmunkey with Kozie's name, look and features. Arctic Fuse 3
-is licensed CC BY-NC-SA 4.0, so Kozie Fuse is too: it credits jurialmunkey, says what changed,
-stays non-commercial and uses the same licence.
+Kozie Fuse looks like Kozie: Home, the menu rail, rows, title pages, settings and every pop-up are
+Kozie's own (addons/skin.streamline). What happens while a video plays comes from Arctic Fuse 3 by
+jurialmunkey: the player screen, its controls and info panels, the seek bar, and its audio,
+subtitle and video menus and subtitle search. Kozie Helper leaves subtitles and the player alone
+under this skin (kodi.kozie_player()).
 
-This script is the source of truth for Kozie Fuse. It never edits a copy by hand: it downloads
-the exact upstream release (UPSTREAM, checked against its SHA-256), unpacks it and applies Kozie's
-changes (CHANGES below, and the files in tools/fuse/overlay/). To move to a newer Arctic Fuse 3,
-change UPSTREAM and run it again; Kozie's changes come along.
+Arctic Fuse 3 is licensed CC BY-NC-SA 4.0, so Kozie Fuse is too: it credits jurialmunkey, says
+what changed, stays non-commercial and uses the same licence.
+
+This script is the source of truth for Kozie Fuse; never edit the built skin by hand. It takes:
+  - Kozie from addons/skin.streamline (as it is in this checkout), and
+  - Arctic Fuse 3 from the exact published release (UPSTREAM, checked against its SHA-256),
+and joins them. To move to a newer Arctic Fuse 3, change UPSTREAM and run it again.
+
+How the two fit together without touching each other:
+  - Their include, variable and expression names never overlap (checked; the build stops if they
+    ever do). Kozie's include files are renamed Kozie_*.xml so file names can't clash either.
+  - Arctic Fuse 3 sets control defaults for every control type, which would restyle Kozie's
+    screens. Its defaults become named includes (FuseDefaults_<type>) appended to Fuse's own
+    controls only, the same place Kodi would have put them.
+  - Kozie's text numbers move up by 1000 (31xxx to 32xxx) so they don't collide with Fuse's.
+  - Only the Fuse include files the player screens actually use are copied.
 
     python3 tools/fuse/make_fuse.py            # build addons/skin.kozie.fuse
 """
@@ -18,12 +32,16 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
 
+from lxml import etree
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "addons" / "skin.kozie.fuse"
+KOZIE = ROOT / "addons" / "skin.streamline"
 CACHE = Path(os.environ.get("KOZIE_FUSE_CACHE", "/tmp/kozie-fuse-cache"))
 HERE = Path(__file__).resolve().parent
 OVERLAY = HERE / "overlay"
@@ -40,125 +58,376 @@ UPSTREAM = {
 ID = "skin.kozie.fuse"
 NAME = "Kozie Fuse"
 VERSION = (HERE / "VERSION").read_text(encoding="utf-8").strip()
-HELPER = ("script.streamline.helper", "2.10.0")   # Kozie Helper: Kozie's features in this skin
+HELPER = ("script.streamline.helper", "2.11.0")   # knows to leave the player to Fuse here
 
+# Arctic Fuse 3's screens Kozie Fuse uses: everything shown while a video plays, and the
+# settings panels and slider the player opens (audio, subtitle and video settings sit beside the
+# video instead of covering it; Kozie Settings has its own window and isn't affected).
+PLAYER_WINDOWS = [
+    "DialogSettings.xml", "DialogSlider.xml",
+    "VideoFullScreen.xml", "VideoOSD.xml", "VideoOSDBookmarks.xml", "DialogSeekBar.xml",
+    "DialogFullScreenInfo.xml", "DialogSubtitles.xml", "DialogPlayerProcessInfo.xml",
+    "Custom_1140_OSD_Playlist.xml", "Custom_1141_OSD_Cast.xml", "Custom_1143_OSD_NextOverlay.xml",
+    "Custom_1145_OSD_InfoPanel.xml", "Custom_1146_OSD_AudioStreams.xml",
+    "Custom_1147_OSD_SubtitleStreams.xml", "Custom_1148_OSD_VideoStreams.xml",
+    "Custom_1149_OSD_PlaybackSpeed.xml", "Custom_1152_OSD_VideoInfoOverlay.xml",
+    "Custom_1153_OSD_VideoInfoOverlayTop.xml", "Custom_1193_VideoOSDInfo.xml",
+]
+# Fuse's add-on dependencies Kozie Fuse doesn't need (no Fuse start screen or weather).
+DROP_IMPORTS = {"resource.images.arctic.splash", "resource.images.weathericons.white"}
+KODI_TYPES = ["button", "colorbutton", "edit", "epggrid", "fadelabel", "fixedlist",
+              "gamecontroller", "gamecontrollerlist", "gamewindow", "group", "grouplist", "image",
+              "label", "list", "mover", "multiimage", "panel", "progress", "radiobutton", "ranges",
+              "renderaddon", "resize", "rss", "scrollbar", "slider", "sliderex", "spincontrol",
+              "spincontrolex", "textbox", "togglebutton", "videowindow", "visualisation",
+              "wraplist"]
+STRING_SHIFT = 1000
+
+
+def die(msg):
+    sys.exit("make_fuse: " + msg)
+
+
+# ----- Arctic Fuse 3 ---------------------------------------------------------------------------
 
 def fetch():
     CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / os.path.basename(UPSTREAM["url"])
-    if not path.exists():
+    cached = CACHE / os.path.basename(UPSTREAM["url"])
+    if cached.exists():
+        data = cached.read_bytes()
+    else:
         with urllib.request.urlopen(UPSTREAM["url"], timeout=120) as r:
-            path.write_bytes(r.read())
-    data = path.read_bytes()
-    digest = hashlib.sha256(data).hexdigest()
-    if digest != UPSTREAM["sha256"]:
-        path.unlink()
-        sys.exit("upstream zip checksum mismatch: %s" % digest)
+            data = r.read()
+    if hashlib.sha256(data).hexdigest() != UPSTREAM["sha256"]:
+        die("downloaded Arctic Fuse 3 does not match its pinned SHA-256; refusing to build")
+    cached.write_bytes(data)
     return data
 
 
-def unpack(data):
-    if OUT.exists():
-        shutil.rmtree(OUT)
+def unpack(data, into):
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         prefix = UPSTREAM["id"] + "/"
         for info in z.infolist():
-            if not info.filename.startswith(prefix) or info.is_dir():
+            name = info.filename
+            if not name.startswith(prefix) or ".." in name.split("/") or name.startswith("/"):
+                die("unexpected path in upstream zip: %s" % name)
+            rel = name[len(prefix):]
+            if not rel or name.endswith("/"):
                 continue
-            rel = info.filename[len(prefix):]
-            if ".." in Path(rel).parts:
-                sys.exit("unsafe path in upstream zip: %s" % info.filename)
-            target = OUT / rel
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(z.read(info))
+            dst = into / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(z.read(info))
 
 
-def addon_xml():
-    """Kozie Fuse's identity, credit and requirements, on top of upstream's requirements."""
-    p = OUT / "addon.xml"
-    s = p.read_text(encoding="utf-8")
-    s = re.sub(r'<addon id="[^"]+" name="[^"]+" provider-name="[^"]+" version="[^"]+">',
-               '<addon id="%s" name="%s" provider-name="Ethicz, based on Arctic Fuse 3 by jurialmunkey" version="%s">'
-               % (ID, NAME, VERSION), s, count=1)
-    helper = '        <import addon="%s" version="%s" />\n' % HELPER
-    s = s.replace("    </requires>", helper + "    </requires>", 1)
-    s = re.sub(r"\s*<summary lang=\"(?!en\")[^\"]+\">.*?</summary>", "", s)
-    s = re.sub(r"\s*<description lang=\"(?!en\")[^\"]+\">.*?</description>", "", s, flags=re.S)
-    s = re.sub(r'<summary lang="en">.*?</summary>',
-               '<summary lang="en">Kozie\'s look and features on Arctic Fuse 3</summary>', s, count=1)
-    s = re.sub(r'<description lang="en">.*?</description>',
-               '<description lang="en">Kozie Fuse is Arctic Fuse 3 by jurialmunkey '
-               '(https://github.com/jurialmunkey/skin.arctic.fuse.3) with Kozie\'s colors, name and '
-               'features added by Ethicz. Licensed CC BY-NC-SA 4.0, like Arctic Fuse 3. '
-               'Based on Arctic Fuse 3 %s.</description>' % UPSTREAM["version"], s, count=1, flags=re.S)
-    s = re.sub(r"<forum ?/>|<forum>.*?</forum>", "<forum>https://github.com/Ethicz/kozie-repo</forum>", s)
-    s = re.sub(r"<source ?/>|<source>.*?</source>", "<source>https://github.com/Ethicz/kozie-repo</source>", s)
-    p.write_text(s, encoding="utf-8")
-
-
-def rename():
-    """Upstream refers to its own add-on id in paths and settings; Kozie Fuse has its own id, so
-    its settings and Home rows never mix with Arctic Fuse 3's or Kozie's."""
-    for path in list(OUT.rglob("*.xml")) + list(OUT.rglob("*.json")):
-        if path.name == "addon.xml":
-            continue
+def rename_upstream(fuse):
+    """Upstream names its own add-on id in paths; Kozie Fuse keeps its own settings."""
+    for path in list(fuse.rglob("*.xml")) + list(fuse.rglob("*.json")):
         s = path.read_text(encoding="utf-8")
         if UPSTREAM["id"] in s:
             path.write_text(s.replace(UPSTREAM["id"], ID), encoding="utf-8")
-    po = OUT / "language" / "resource.language.en_gb" / "strings.po"
-    s = po.read_text(encoding="utf-8")
-    s = s.replace("# Addon Name: Arctic Fuse 3", "# Addon Name: Kozie Fuse")
-    s = s.replace('msgid "Welcome to Arctic Fuse 3"', 'msgid "Welcome to Kozie Fuse"')
-    po.write_text(s, encoding="utf-8")
 
 
-def _swap(rel, old, new):
-    """Replace one exact piece of an upstream file; stop loudly if upstream changed it."""
-    path = OUT / rel
+def _swap(path, old, new):
     s = path.read_text(encoding="utf-8")
     if s.count(old) != 1:
-        sys.exit("make_fuse: %s no longer has the expected text; review this change: %r" % (rel, old[:80]))
+        die("%s no longer has the expected text; review this change: %r" % (path.name, old[:80]))
     path.write_text(s.replace(old, new), encoding="utf-8")
 
 
-KEEP_SKIN_TIMER = """    <timer>
-        <name>kozie_home_build</name>
-        <description>Kozie Fuse: Home's first builds wait until Kodi's "Keep this skin?" question is answered, so the reload they cause can't cancel the question and undo the switch.</description>
-        <start reset="true">!String.IsEmpty(Window(home).Property(Kozie.Build)) + !Window.IsVisible(yesnodialog)</start>
-        <stop>Window.IsVisible(yesnodialog) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(kozie_home_build),1)</stop>
-        <onstop condition="!Window.IsVisible(yesnodialog) + String.IsEqual(Window(home).Property(Kozie.Build),views)">RunScript(script.skinvariables,action=buildviews)</onstop>
-        <onstop condition="!Window.IsVisible(yesnodialog) + String.IsEqual(Window(home).Property(Kozie.Build),views)">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/skinvariables-migrate-ratings.json,use_rules=True)</onstop>
-        <onstop condition="!Window.IsVisible(yesnodialog) + String.IsEqual(Window(home).Property(Kozie.Build),shortcuts)">runscript(script.skinvariables,"run_executebuiltin=special://skin/shortcuts/skinvariables-build-templates.json",use_rules)</onstop>
-        <onstop condition="!Window.IsVisible(yesnodialog) + !String.IsEmpty(Window(home).Property(Kozie.FirstReload))">AlarmClock(reloadskin,ReloadSkin(),00:00,silent)</onstop>
-        <onstop condition="!Window.IsVisible(yesnodialog)">ClearProperty(Kozie.FirstReload,home)</onstop>
-        <onstop condition="!Window.IsVisible(yesnodialog)">ClearProperty(Kozie.Build,home)</onstop>
-    </timer>
-"""
+def kozie_player_colors(fuse):
+    """Fuse's player in Kozie's colors: Midnight ground, smoked glass panels, red progress."""
+    _swap(fuse / "1080i" / "Includes_Colors.xml",
+          "        <value>ff03b585</value>\n    </variable>\n\n    <!-- Mouse Pointer -->",
+          "        <value>ffe62e42</value>\n    </variable>\n\n    <!-- Mouse Pointer -->")
+    # The player clock shows the temperature only when there is weather (Kozie has none).
+    _swap(fuse / "1080i" / "Includes_Furniture.xml",
+          '<value condition="!Skin.HasSetting(Header.DisableWeather)">$INFO[Weather.Temperature]</value>',
+          '<value condition="!Skin.HasSetting(Header.DisableWeather) + Weather.IsFetched">$INFO[Weather.Temperature]</value>')
 
 
-def keep_skin_question():
-    """Switching to Kozie Fuse: Kodi asks "Keep this skin?" for a few seconds and undoes the
-    switch unless it's answered. Upstream (1) reloads the skin as Home opens the first time, which
-    cancels the question, and (2) shows its loading splash on top of the question, hiding it. So
-    the first switch always went back. Home's builds now wait for the question (a timer), and the
-    splash steps aside while it is up."""
-    _swap("1080i/Home.xml",
-          "    <include>Action_BuildViews</include>\n    <include>Action_MigrateSettings</include>\n",
-          "    <onload condition=\"$EXP[Exp_ViewTypes_RebuildPending]\">SetProperty(Kozie.Build,views,home)</onload>\n")
-    _swap("1080i/Home.xml",
-          "    <include condition=\"!$EXP[Exp_ViewTypes_RebuildPending]\">Action_BuildShortcuts_OnLoad</include>\n",
-          "    <onload condition=\"!$EXP[Exp_ViewTypes_RebuildPending]\">SetProperty(Kozie.Build,shortcuts,home)</onload>\n")
-    _swap("1080i/Home.xml",
-          "<onload condition=\"!Skin.HasSetting(Home.FirstRun)\">AlarmClock(reloadskin,ReloadSkin(),00:00,silent)</onload>",
-          "<onload condition=\"!Skin.HasSetting(Home.FirstRun)\">SetProperty(Kozie.FirstReload,1,home)</onload>")
-    _swap("1080i/Timers.xml", "<timers>\n", "<timers>\n" + KEEP_SKIN_TIMER)
-    _swap("1080i/Custom_1198_Dialog_Startup.xml",
-          "    <controls>\n",
-          "    <visible>!Window.IsVisible(yesnodialog)</visible>\n    <controls>\n")
+def _parse(path):
+    parser = etree.XMLParser(remove_blank_text=False, strip_cdata=False, resolve_entities=False)
+    return etree.parse(str(path), parser)
+
+
+def _write(tree, path):
+    tree.write(str(path), xml_declaration=True, encoding="UTF-8")
+
+
+def defaults_to_includes(fuse):
+    """Fuse's <default type="x"> blocks would apply to Kozie's controls too. Turn each into a
+    named include and append it to Fuse's own controls only (where Kodi would have appended the
+    default), including controls whose type comes from an include parameter."""
+    d1080 = fuse / "1080i"
+    dpath = d1080 / "Includes_Defaults.xml"
+    tree = _parse(dpath)
+    root = tree.getroot()
+    found = set()
+    for el in list(root):
+        if el.tag == "default":
+            t = el.get("type")
+            found.add(t)
+            el.tag = "include"
+            del el.attrib["type"]
+            el.set("name", "FuseDefaults_" + t)
+    for t in KODI_TYPES:
+        if t not in found:   # for controls whose type comes from a parameter; changes nothing
+            empty = etree.SubElement(root, "include")
+            empty.set("name", "FuseDefaults_" + t)
+            etree.SubElement(empty, "visible").text = "true"
+            empty.tail = "\n"
+    _write(tree, dpath)
+    for path in d1080.glob("*.xml"):
+        if path.name in ("Font.xml",):
+            continue
+        tree = _parse(path)
+        changed = False
+        for ctl in tree.getroot().iter("control"):
+            t = ctl.get("type")
+            if not t or ("$" not in t and t not in found):
+                continue
+            inc = etree.SubElement(ctl, "include")
+            inc.text = "FuseDefaults_" + t
+            changed = True
+        if changed:
+            _write(tree, path)
+
+
+def _defs(path):
+    s = path.read_text(encoding="utf-8")
+    return s, re.findall(r'<(include|variable|expression)\s+name="([^"]+)"', s)
+
+
+def _refs(text):
+    """Names a piece of skin uses. A name built from a parameter (Texture_Progress_$PARAM[size])
+    comes back as a pattern ("include~", regex) matching every name it could be."""
+    r = set()
+    names = [c or p.strip() for c, p in re.findall(r'<include(?:\s+content="([^"]+)")?[^>/]*>([^<]*)</include>', text)]
+    names += re.findall(r'<include content="([^"]+)"', text)
+    for name in names:
+        if not name:
+            continue
+        if "$" in name:
+            pattern = re.sub(r"\\\$(PARAM|INFO|VAR|EXP)\\\[[^\]]*\\\]", ".*", re.escape(name))
+            if pattern.replace(".*", ""):
+                r.add(("include~", pattern))
+        else:
+            r.add(("include", name))
+    r.update(("param", v.strip()) for v in re.findall(r'<param name="[^"]+">([^<]+)</param>', text))
+    r.update(("param", v.strip()) for v in re.findall(r'<param name="[^"]+" value="([^"]+)"', text))
+    r.update(("variable", n.split(",")[0]) for n in re.findall(r"\$VAR\[([^\]]+)\]", text))
+    r.update(("expression", n) for n in re.findall(r"\$EXP\[([^\]]+)\]", text))
+    return r
+
+
+def needed_include_files(fuse):
+    """The Fuse include files the player screens reach, following includes, variables and
+    expressions (and the FuseDefaults includes they now use)."""
+    d1080 = fuse / "1080i"
+    where, bodies = {}, {}
+    for path in d1080.glob("*.xml"):
+        if path.name in PLAYER_WINDOWS:
+            continue
+        root = _parse(path).getroot()
+        for el in root:
+            if not isinstance(el.tag, str) or el.tag not in ("include", "variable", "expression"):
+                continue
+            name = el.get("name")
+            if name:
+                where[(el.tag, name)] = path.name
+                bodies[(el.tag, name)] = etree.tostring(el, encoding="unicode")
+    todo = set()
+    for w in PLAYER_WINDOWS:
+        todo |= _refs((d1080 / w).read_text(encoding="utf-8"))
+    # control types reached through parameters: every FuseDefaults include may be used
+    todo |= {("include", "FuseDefaults_" + t) for t in KODI_TYPES}
+    seen, files = set(), {"Includes_Font.xml"}
+    while todo:
+        key = todo.pop()
+        if key in seen:
+            continue
+        seen.add(key)
+        if key[0] == "include~":
+            rx = re.compile(key[1] + "$")
+            todo |= {k for k in where if k[0] == "include" and rx.match(k[1])}
+            continue
+        if key[0] == "param":   # a parameter value that names an include
+            if ("include", key[1]) in where:
+                todo.add(("include", key[1]))
+            continue
+        if key in where:
+            files.add(where[key])
+            todo |= _refs(bodies[key])
+    return files
+
+
+# ----- Kozie -----------------------------------------------------------------------------------
+
+def kozie_include_files():
+    s = (KOZIE / "1080i" / "Includes.xml").read_text(encoding="utf-8")
+    return re.findall(r'<include file="([^"]+)"\s*/>', s)
+
+
+def renumber_kozie_strings(out):
+    """Kozie's 31xxx text numbers move to 32xxx; Fuse keeps 31xxx."""
+    po = out / "language" / "resource.language.en_gb" / "strings.po"
+    s = po.read_text(encoding="utf-8")
+    ids = set(int(x) for x in re.findall(r'msgctxt "#(\d+)"', s))
+    if not ids or max(ids) + STRING_SHIFT > 32999:
+        die("Kozie's text numbers no longer fit the shift")
+    po.write_text(re.sub(r'msgctxt "#(\d+)"', lambda m: 'msgctxt "#%d"' % (int(m.group(1)) + STRING_SHIFT), s),
+                  encoding="utf-8")
+    pat = re.compile(r'(\$LOCALIZE\[|idloc="|label="|value="|<label>|<label2>|<hinttext>)(3[12]\d\d\d)(\]|"|<)')
+    for path in (out / "1080i").glob("*.xml"):
+        text = path.read_text(encoding="utf-8")
+        new = pat.sub(lambda m: m.group(1) + (str(int(m.group(2)) + STRING_SHIFT)
+                                              if int(m.group(2)) in ids else m.group(2)) + m.group(3), text)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+    return ids
+
+
+def check_no_overlap(fuse_files, fuse):
+    kozie = set()
+    for path in (OUT / "1080i").glob("*.xml"):
+        kozie |= set(_defs(path)[1])
+    fuse_defs = set()
+    for name in fuse_files:
+        fuse_defs |= set(_defs(fuse / "1080i" / name)[1])
+    clash = kozie & fuse_defs
+    if clash:
+        die("Kozie and Arctic Fuse 3 both define: %s" % sorted(clash)[:10])
+
+
+# ----- Joining ---------------------------------------------------------------------------------
+
+def join(fuse):
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(KOZIE, OUT, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    d = OUT / "1080i"
+
+    # 1. Kozie's include files get their own names.
+    kozie_files = kozie_include_files()
+    for name in kozie_files:
+        (d / name).rename(d / ("Kozie_" + name))
+    renumber_kozie_strings(OUT)
+
+    # 2. Fuse's player screens and the include files they use.
+    needed = needed_include_files(fuse)
+    check_no_overlap(needed, fuse)
+    for name in sorted(needed) + PLAYER_WINDOWS:
+        if (d / name).exists() and name not in PLAYER_WINDOWS:
+            die("file name clash: %s" % name)
+        shutil.copyfile(fuse / "1080i" / name, d / name)
+    fuse_inc = (fuse / "1080i" / "Includes.xml").read_text(encoding="utf-8")
+    lines = []
+    for m in re.finditer(r'<include file="([^"]+)"([^>]*)/>', fuse_inc):
+        name, rest = m.group(1), m.group(2)
+        if name in needed or name.startswith("Includes_Constants"):
+            lines.append('    <include file="%s"%s/>' % (name, rest.rstrip() + " " if rest.strip() else ""))
+            if name.startswith("Includes_Constants") and name not in needed:
+                shutil.copyfile(fuse / "1080i" / name, d / name)
+    lines += ['    <include file="Kozie_%s"/>' % n for n in kozie_files]
+    (d / "Includes.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        "<!-- Kozie Fuse: Arctic Fuse 3's player includes, then Kozie's (built by tools/fuse/make_fuse.py). -->\n"
+        "<includes>\n" + "\n".join(lines) + "\n</includes>\n", encoding="utf-8")
+
+    # 3. Fonts: Kozie's sets also carry Fuse's player fonts (Kozie's font13 wins).
+    finc = d / "Includes_Font.xml"
+    s = finc.read_text(encoding="utf-8")
+    s2 = re.sub(r"\s*<font>\s*<name>font13</name>.*?</font>", "", s, count=1, flags=re.S)
+    if s2 == s:
+        die("Fuse's font13 not found")
+    finc.write_text(s2, encoding="utf-8")
+    fuse_font = (fuse / "1080i" / "Font.xml").read_text(encoding="utf-8")
+    unicode_block = re.search(r'<fontset id="Default \(Unicode\)"[^>]*>(.*?)</fontset>', fuse_font, re.S).group(1)
+    font = d / "Font.xml"
+    s = font.read_text(encoding="utf-8")
+    parts = re.split(r"(</fontset>)", s)
+    out = []
+    for i, part in enumerate(parts):
+        if part == "</fontset>":
+            opening = re.findall(r"<fontset [^>]*>", parts[i - 1])[-1]
+            extra = unicode_block if 'unicode="true"' in opening else "\n        <include>Font_Default</include>\n"
+            out.append("        <!-- Arctic Fuse 3's player fonts -->" + extra + "    ")
+        out.append(part)
+    font.write_text("".join(out), encoding="utf-8")
+    for f in (fuse / "fonts").iterdir():
+        if not (OUT / "fonts" / f.name).exists():
+            shutil.copyfile(f, OUT / "fonts" / f.name)
+
+    # 4. Colors: Fuse's names, in Kozie's palette, next to Kozie's own.
+    col = OUT / "colors" / "defaults.xml"
+    s = col.read_text(encoding="utf-8")
+    fuse_colors = (HERE / "fuse-colors.xml").read_text(encoding="utf-8")
+    body = re.search(r"<colors>(.*)</colors>", fuse_colors, re.S).group(1)
+    col.write_text(s.replace("</colors>", "    <!-- Arctic Fuse 3's player colors in Kozie's palette -->" + body + "</colors>"),
+                   encoding="utf-8")
+
+    # 5. Text: Fuse's English strings join Kozie's (renumbered) ones.
+    po = OUT / "language" / "resource.language.en_gb" / "strings.po"
+    fpo = (fuse / "language" / "resource.language.en_gb" / "strings.po").read_text(encoding="utf-8")
+    entries = fpo[fpo.find('msgctxt "#'):]
+    po.write_text(po.read_text(encoding="utf-8").rstrip() + "\n\n# Arctic Fuse 3 (player)\n\n" + entries,
+                  encoding="utf-8")
+
+    # 6. Pictures and helper files the player uses.
+    for f in (fuse / "media").rglob("*"):
+        if f.is_dir():
+            continue
+        rel = f.relative_to(fuse / "media")
+        dst = OUT / "media" / rel
+        if dst.exists():
+            continue
+        if len(rel.parts) == 1 and f.name.startswith("Default"):
+            continue   # Kodi's own icons stay Kozie's
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(f, dst)
+    used = "\n".join((d / n).read_text(encoding="utf-8") for n in list(needed) + PLAYER_WINDOWS)
+    for sub in sorted(set(re.findall(r"special://skin/extras/([A-Za-z0-9_]+)/", used))):
+        if not (fuse / "extras" / sub).is_dir():
+            continue
+        if sub in ("backgrounds", "profiles"):   # big picture sets: only the ones the player uses
+            for child in sorted(set(re.findall(r"special://skin/extras/%s/([A-Za-z0-9_]+)" % sub, used))):
+                src = fuse / "extras" / sub / child
+                if src.is_dir():
+                    shutil.copytree(src, OUT / "extras" / sub / child, dirs_exist_ok=True)
+                elif src.with_suffix(".jpg").exists() or src.with_suffix(".png").exists():
+                    for f in src.parent.glob(child + ".*"):
+                        (OUT / "extras" / sub).mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(f, OUT / "extras" / sub / f.name)
+        else:
+            shutil.copytree(fuse / "extras" / sub, OUT / "extras" / sub, dirs_exist_ok=True)
+    if "special://skin/shortcuts/" in used:
+        shutil.copytree(fuse / "shortcuts", OUT / "shortcuts", dirs_exist_ok=True)
+
+
+def addon_xml(fuse):
+    p = OUT / "addon.xml"
+    s = p.read_text(encoding="utf-8")
+    s = re.sub(r'<addon id="[^"]+" name="[^"]+" version="[^"]+" provider-name="[^"]+">',
+               '<addon id="%s" name="%s" version="%s" provider-name="Ethicz, with Arctic Fuse 3 by jurialmunkey">'
+               % (ID, NAME, VERSION), s, count=1)
+    have = set(re.findall(r'<import addon="([^"]+)"', s))
+    fuse_imports = re.findall(r'(<import addon="([^"]+)" version="[^"]+"\s*/>)',
+                              (fuse / "addon.xml").read_text(encoding="utf-8"))
+    add = [line for line, a in fuse_imports if a not in have and a not in DROP_IMPORTS]
+    s = s.replace("    </requires>", "".join("        %s\n" % l for l in add) + "    </requires>")
+    s = re.sub(r'(<import addon="%s" version=")[^"]+(")' % HELPER[0], r"\g<1>%s\g<2>" % HELPER[1], s)
+    s = re.sub(r"<summary[^>]*>.*?</summary>",
+               '<summary lang="en_GB">Kozie with Arctic Fuse 3\'s player</summary>', s, flags=re.S)
+    s = re.sub(r"<description[^>]*>.*?</description>",
+               '<description lang="en_GB">Kozie Fuse looks and works like Kozie, with the player, '
+               "subtitle and audio menus from Arctic Fuse 3 by jurialmunkey. Licensed CC BY-NC-SA 4.0 "
+               "like Arctic Fuse 3; see LICENSE.txt for credits and changes.</description>", s, flags=re.S)
+    s = re.sub(r"<license>.*?</license>", "<license>CC BY-NC-SA 4.0</license>", s)
+    s = re.sub(r"\s*<news>.*?</news>", "", s, flags=re.S)
+    p.write_text(s, encoding="utf-8")
 
 
 def overlay():
-    """Kozie's own files: name, artwork, colors, credits. Copied over upstream's."""
     for src in OVERLAY.rglob("*"):
         if src.is_file():
             dst = OUT / src.relative_to(OVERLAY)
@@ -166,33 +435,42 @@ def overlay():
             shutil.copyfile(src, dst)
 
 
-def credits():
+def credits(fuse):
     lic = OUT / "LICENSE.txt"
-    upstream = lic.read_text(encoding="utf-8").strip()
+    kozie = lic.read_text(encoding="utf-8").strip()
+    upstream = (fuse / "LICENSE.txt").read_text(encoding="utf-8").strip()
     lic.write_text(
         "Kozie Fuse\n"
-        "Based on Arctic Fuse 3 (version %s) by jurialmunkey:\n"
+        "Kozie's screens with the player from Arctic Fuse 3 (version %s) by jurialmunkey:\n"
         "https://github.com/jurialmunkey/skin.arctic.fuse.3\n\n"
-        "Changes by Ethicz: the add-on id and name, Kozie's colors and artwork, and Kozie Helper\n"
-        "features (Kozie Settings, setup, Home rows from Trakt lists, profiles, help tools).\n"
-        "The full list of changes is tools/fuse/make_fuse.py and tools/fuse/overlay/ in\n"
-        "https://github.com/Ethicz/kozie-repo (branch source).\n\n"
-        "Like Arctic Fuse 3, Kozie Fuse is licensed under the Creative Commons\n"
+        "Changes by Ethicz to Arctic Fuse 3's parts: only its player screens and the files they\n"
+        "use are included; its control defaults became named includes; its colors use Kozie's\n"
+        "palette. Everything else (Home, menus, pages, pop-ups) is Kozie by Ethicz.\n"
+        "How it is built: tools/fuse/make_fuse.py in https://github.com/Ethicz/kozie-repo\n"
+        "(branch source).\n\n"
+        "Like Arctic Fuse 3, Kozie Fuse as a whole is licensed under the Creative Commons\n"
         "Attribution-NonCommercial-ShareAlike 4.0 International License:\n"
         "http://creativecommons.org/licenses/by-nc-sa/4.0/\n\n"
-        "Arctic Fuse 3's own licence notice:\n%s\n" % (UPSTREAM["version"], upstream),
+        "Arctic Fuse 3's own licence notice:\n%s\n\n"
+        "Kozie's own notices:\n%s\n" % (UPSTREAM["version"], upstream, kozie),
         encoding="utf-8")
 
 
 def main():
     data = fetch()
-    unpack(data)
-    addon_xml()
-    rename()
-    keep_skin_question()
-    overlay()
-    credits()
-    print("built %s %s from %s %s" % (ID, VERSION, UPSTREAM["id"], UPSTREAM["version"]))
+    with tempfile.TemporaryDirectory() as tmp:
+        fuse = Path(tmp) / "fuse"
+        unpack(data, fuse)
+        rename_upstream(fuse)
+        kozie_player_colors(fuse)
+        defaults_to_includes(fuse)
+        join(fuse)
+        addon_xml(fuse)
+        overlay()
+        credits(fuse)
+    kozie_version = re.search(r'<addon\b[^>]*\bversion="([^"]+)"', (KOZIE / "addon.xml").read_text()).group(1)
+    print("built %s %s: Kozie %s with the player from %s %s"
+          % (ID, VERSION, kozie_version, UPSTREAM["id"], UPSTREAM["version"]))
 
 
 if __name__ == "__main__":

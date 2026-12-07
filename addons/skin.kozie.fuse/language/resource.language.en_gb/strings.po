@@ -1,20 +1,1074 @@
-# Kodi Media Center language file
-# Addon Name: Kozie Fuse
-# Addon Name: skin.arctic.fuse.3
-# Addon Provider: jurialmunkey
+# Kozie, English. Skin strings use ids 31000-31999.
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: en\n"
+"Language: en_GB\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.1\n"
+
+# Rail
+msgctxt "#32001"
+msgid "Home"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Kozie Settings"
+msgstr ""
+
+msgctxt "#32003"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#32004"
+msgid "TV Shows"
+msgstr ""
+
+msgctxt "#32005"
+msgid "My List"
+msgstr ""
+
+msgctxt "#32006"
+msgid "Search"
+msgstr ""
+
+# Home rows
+msgctxt "#32010"
+msgid "Continue Watching"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Top 10 TV Shows Today"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Trending Now"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Top 10 Movies Today"
+msgstr ""
+
+msgctxt "#32014"
+msgid "New Episodes"
+msgstr ""
+
+msgctxt "#32015"
+msgid "K-Dramas"
+msgstr ""
+
+msgctxt "#32016"
+msgid "Movie Genres"
+msgstr ""
+
+# Movies and TV Shows rows
+msgctxt "#32020"
+msgid "Trending Now"
+msgstr ""
+
+msgctxt "#32021"
+msgid "Popular"
+msgstr ""
+
+msgctxt "#32022"
+msgid "In Theaters"
+msgstr ""
+
+msgctxt "#32023"
+msgid "Coming Soon"
+msgstr ""
+
+msgctxt "#32024"
+msgid "Critically Acclaimed"
+msgstr ""
+
+msgctxt "#32025"
+msgid "Genres"
+msgstr ""
+
+msgctxt "#32026"
+msgid "New Today"
+msgstr ""
+
+msgctxt "#32027"
+msgid "On This Week"
+msgstr ""
+
+# Browse grid
+msgctxt "#32030"
+msgid "titles"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Nothing here yet."
+msgstr ""
+
+# Search page
+msgctxt "#32040"
+msgid "Movies, shows and people"
+msgstr ""
+
+msgctxt "#32041"
+msgid "Space"
+msgstr ""
+
+msgctxt "#32042"
+msgid "Backspace"
+msgstr ""
+
+msgctxt "#32043"
+msgid "Clear"
+msgstr ""
+
+
+
+msgctxt "#32046"
+msgid "No results. Try fewer letters."
+msgstr ""
+
+
+msgctxt "#32048"
+msgid "Trending movies"
+msgstr ""
+
+msgctxt "#32049"
+msgid "Trending shows"
+msgstr ""
+
+msgctxt "#32050"
+msgid "People"
+msgstr ""
+
+msgctxt "#32060"
+msgid "Done"
+msgstr ""
+
+msgctxt "#32062"
+msgid "Shift"
+msgstr ""
+
+msgctxt "#32063"
+msgid "Caps"
+msgstr ""
+
+msgctxt "#32064"
+msgid "Symbols"
+msgstr ""
+
+msgctxt "#32070"
+msgid "Options"
+msgstr ""
+
+msgctxt "#32071"
+msgid "Settings"
+msgstr ""
+
+msgctxt "#32080"
+msgid "Movie"
+msgstr ""
+
+msgctxt "#32081"
+msgid "Series"
+msgstr ""
+
+msgctxt "#32082"
+msgid "Episode"
+msgstr ""
+
+msgctxt "#32090"
+msgid "Play"
+msgstr ""
+
+msgctxt "#32092"
+msgid "Cast"
+msgstr ""
+
+msgctxt "#32093"
+msgid "More like this"
+msgstr ""
+
+msgctxt "#32094"
+msgid "Seasons"
+msgstr ""
+
+msgctxt "#32095"
+msgid "Season"
+msgstr ""
+
+msgctxt "#32096"
+msgid "season"
+msgstr ""
+
+msgctxt "#32097"
+msgid "seasons"
+msgstr ""
+
+msgctxt "#32100"
+msgid "Ends at"
+msgstr ""
+
+msgctxt "#32101"
+msgid "Paused"
+msgstr ""
+
+msgctxt "#32102"
+msgid "Chapters"
+msgstr ""
+
+msgctxt "#32103"
+msgid "Down for chapters"
+msgstr ""
+
+msgctxt "#32104"
+msgid "Starting"
+msgstr ""
+
+msgctxt "#32105"
+msgid "Next episode"
+msgstr ""
+
+msgctxt "#32106"
+msgid "Play now"
+msgstr ""
+
+msgctxt "#32107"
+msgid "Watch credits"
+msgstr ""
+
+msgctxt "#32108"
+msgid "Still watching?"
+msgstr ""
+
+msgctxt "#32109"
+msgid "Keep watching"
+msgstr ""
+
+msgctxt "#32110"
+msgid "Stop"
+msgstr ""
+
+msgctxt "#32111"
+msgid "OK"
+msgstr ""
+
+msgctxt "#32112"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#32113"
+msgid "Defaults"
+msgstr ""
+
+msgctxt "#32119"
+msgid "Kodi settings"
+msgstr ""
+
+msgctxt "#32120"
+msgid "Player"
+msgstr ""
+
+msgctxt "#32121"
+msgid "Playing videos, subtitles and languages"
+msgstr ""
+
+msgctxt "#32122"
+msgid "Media"
+msgstr ""
+
+msgctxt "#32123"
+msgid "Libraries, video lists and sources"
+msgstr ""
+
+msgctxt "#32124"
+msgid "Interface"
+msgstr ""
+
+msgctxt "#32125"
+msgid "Skin, language and region, screensaver"
+msgstr ""
+
+msgctxt "#32126"
+msgid "System"
+msgstr ""
+
+msgctxt "#32127"
+msgid "Screen, sound, remote and power"
+msgstr ""
+
+msgctxt "#32128"
+msgid "Services"
+msgstr ""
+
+msgctxt "#32129"
+msgid "Network, web control, sharing"
+msgstr ""
+
+msgctxt "#32130"
+msgid "Add-ons"
+msgstr ""
+
+msgctxt "#32131"
+msgid "Install, update or set up add-ons"
+msgstr ""
+
+msgctxt "#32132"
+msgid "Profiles"
+msgstr ""
+
+msgctxt "#32133"
+msgid "Who's watching, and each person's own setup"
+msgstr ""
+
+msgctxt "#32134"
+msgid "File manager"
+msgstr ""
+
+msgctxt "#32135"
+msgid "Copy, move and delete files and folders"
+msgstr ""
+
+msgctxt "#32136"
+msgid "System information"
+msgstr ""
+
+msgctxt "#32137"
+msgid "Version, storage, network and hardware"
+msgstr ""
+
+msgctxt "#32138"
+msgid "Event log"
+msgstr ""
+
+msgctxt "#32140"
+msgid "Auto-update"
+msgstr ""
+
+msgctxt "#32141"
+msgid "add-ons"
+msgstr ""
+
+msgctxt "#32142"
+msgid "Settings"
+msgstr ""
+
+msgctxt "#32143"
+msgid "Update"
+msgstr ""
+
+msgctxt "#32144"
+msgid "Needs"
+msgstr ""
+
+msgctxt "#32150"
+msgid "Who's watching?"
+msgstr ""
+
+msgctxt "#32151"
+msgid "File manager"
+msgstr ""
+
+msgctxt "#32152"
+msgid "items"
+msgstr ""
+
+msgctxt "#32170"
+msgid "Summary"
+msgstr ""
+
+msgctxt "#32171"
+msgid "Storage"
+msgstr ""
+
+msgctxt "#32172"
+msgid "Network"
+msgstr ""
+
+msgctxt "#32173"
+msgid "Video"
+msgstr ""
+
+msgctxt "#32174"
+msgid "Hardware"
+msgstr ""
+
+msgctxt "#32175"
+msgid "Live TV"
+msgstr ""
+
+msgctxt "#32176"
+msgid "Privacy policy"
+msgstr ""
+
+msgctxt "#32177"
+msgid "Ask who's watching at start"
+msgstr ""
+
+msgctxt "#32178"
+msgid "Start as"
+msgstr ""
+
+msgctxt "#32179"
+msgid "Clear"
+msgstr ""
+
+msgctxt "#32180"
+msgid "Power"
+msgstr ""
+
+msgctxt "#32181"
+msgid "Exit Kodi"
+msgstr ""
+
+msgctxt "#32182"
+msgid "Power off"
+msgstr ""
+
+msgctxt "#32183"
+msgid "Restart"
+msgstr ""
+
+msgctxt "#32184"
+msgid "Sleep"
+msgstr ""
+
+msgctxt "#32185"
+msgid "Hibernate"
+msgstr ""
+
+msgctxt "#32186"
+msgid "Search by name"
+msgstr ""
+
+msgctxt "#32187"
+msgid "This video already has subtitles"
+msgstr ""
+
+msgctxt "#32188"
+msgid "Favorites"
+msgstr ""
+
+msgctxt "#32189"
+msgid "Muted"
+msgstr ""
+
+msgctxt "#32190"
+msgid "add-on"
+msgstr ""
+
+msgctxt "#32191"
+msgid "item"
+msgstr ""
+
+msgctxt "#32390"
+msgid "Kozie"
+msgstr ""
+
+msgctxt "#32391"
+msgid "Kozie, all languages"
+msgstr ""
+
+msgctxt "#32400"
+msgid "Choose a source"
+msgstr ""
+
+msgctxt "#32401"
+msgid "sources"
+msgstr ""
+
+msgctxt "#32402"
+msgid "Search all sources"
+msgstr ""
+
+msgctxt "#32403"
+msgid "Yes"
+msgstr ""
+
+msgctxt "#32404"
+msgid "No"
+msgstr ""
+
+msgctxt "#32405"
+msgid "Hide"
+msgstr ""
+
+msgctxt "#32406"
+msgid "Quality"
+msgstr ""
+
+msgctxt "#32407"
+msgid "Type"
+msgstr ""
+
+msgctxt "#32408"
+msgid "From"
+msgstr ""
+
+msgctxt "#32409"
+msgid "Service"
+msgstr ""
+
+msgctxt "#32410"
+msgid "Size"
+msgstr ""
+
+msgctxt "#32411"
+msgid "Details"
+msgstr ""
+
+msgctxt "#32412"
+msgid "Back to cancel"
+msgstr ""
+
+msgctxt "#32413"
+msgid "Up next in "
+msgstr ""
+
+msgctxt "#32415"
+msgid " of "
+msgstr ""
+
+msgctxt "#32416"
+msgid "Hold OK for options and details"
+msgstr ""
+
+msgctxt "#32417"
+msgid "Posters"
+msgstr ""
+
+msgctxt "#32418"
+msgid "Wide"
+msgstr ""
+
+msgctxt "#32419"
+msgid "Squares"
+msgstr ""
+
+msgctxt "#32420"
+msgid "Faces"
+msgstr ""
+
+msgctxt "#32421"
+msgid "Spotlight"
+msgstr ""
+
+msgctxt "#32422"
+msgid "Spotlight wide"
+msgstr ""
+
+msgctxt "#32423"
+msgid "Details"
+msgstr ""
+
+msgctxt "#32424"
+msgid "List"
+msgstr ""
+
+msgctxt "#32425"
+msgid "Showcase"
+msgstr ""
+
+msgctxt "#32426"
+msgid "View"
+msgstr ""
+
+msgctxt "#32392"
+msgid "Kozie, bigger text"
+msgstr ""
+
+msgctxt "#32550"
+msgid "Pause"
+msgstr ""
+
+msgctxt "#32551"
+msgid "Back 10 seconds"
+msgstr ""
+
+msgctxt "#32552"
+msgid "Forward 10 seconds"
+msgstr ""
+
+msgctxt "#32553"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#32554"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#32555"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32556"
+msgid "You're watching"
+msgstr ""
+
+msgctxt "#32557"
+msgid "Manage profiles"
+msgstr ""
+
+msgctxt "#32510"
+msgid "Nothing to show right now."
+msgstr ""
+
+msgctxt "#32511"
+msgid "Check the internet connection, then try again."
+msgstr ""
+
+msgctxt "#32512"
+msgid "Part of Kozie is turned off. Kozie Settings can repair it."
+msgstr ""
+
+msgctxt "#32513"
+msgid "Try again"
+msgstr ""
+
+msgctxt "#32514"
+msgid "Loading your rows"
+msgstr ""
+
+msgctxt "#32515"
+msgid "Searching"
+msgstr ""
+
+msgctxt "#32516"
+msgid "Switch profile"
+msgstr ""
+
+msgctxt "#32517"
+msgid "Now playing"
+msgstr ""
+
+msgctxt "#32470"
+msgid "Resume"
+msgstr ""
+
+msgctxt "#32471"
+msgid "Start over"
+msgstr ""
+
+msgctxt "#32472"
+msgid "Trailer"
+msgstr ""
+
+msgctxt "#32473"
+msgid "Open"
+msgstr ""
+
+# 2.1 E
+msgctxt "#32590"
+msgid "Name"
+msgstr ""
+
+msgctxt "#32593"
+msgid "Video"
+msgstr ""
+
+msgctxt "#32594"
+msgid "Sound"
+msgstr ""
+
+msgctxt "#32596"
+msgid "Picture"
+msgstr ""
+
+msgctxt "#32597"
+msgid "Frame rate"
+msgstr ""
+
+msgctxt "#32600"
+msgid "Processor"
+msgstr ""
+
+msgctxt "#32601"
+msgid "Memory"
+msgstr ""
+
+msgctxt "#32602"
+msgid "Cache"
+msgstr ""
+
+msgctxt "#32603"
+msgid "New folder"
+msgstr ""
+
+msgctxt "#32604"
+msgid "Flip"
+msgstr ""
+
+msgctxt "#32605"
+msgid "Browse"
+msgstr ""
+
+msgctxt "#32606"
+msgid "Add"
+msgstr ""
+
+msgctxt "#32607"
+msgid "Remove"
+msgstr ""
+
+# 2.3 I: My List page
+msgctxt "#32720"
+msgid "Your list is empty."
+msgstr ""
+
+msgctxt "#32721"
+msgid "Choose My List on any title to add it here."
+msgstr ""
+
+msgctxt "#32722"
+msgid "Sign in to Trakt in Kozie Settings to see your lists."
+msgstr ""
+
+# 2.5 X: pictures, programs, favorites
+msgctxt "#32870"
+msgid "Pictures"
+msgstr ""
+
+msgctxt "#32871"
+msgid "Slideshow"
+msgstr ""
+
+msgctxt "#32872"
+msgid "No photos here yet."
+msgstr ""
+
+msgctxt "#32873"
+msgid "Photo info"
+msgstr ""
+
+msgctxt "#32874"
+msgid "Paused"
+msgstr ""
+
+msgctxt "#32901"
+msgid "Apps"
+msgstr ""
+
+msgctxt "#32902"
+msgid "Nothing here yet."
+msgstr ""
+
+# 2.5 P: Live TV
+
+msgctxt "#32760"
+msgid "Live TV"
+msgstr ""
+
+msgctxt "#32761"
+msgid "Channels"
+msgstr ""
+
+msgctxt "#32762"
+msgid "Guide"
+msgstr ""
+
+msgctxt "#32763"
+msgid "Recordings"
+msgstr ""
+
+msgctxt "#32764"
+msgid "Scheduled"
+msgstr ""
+
+msgctxt "#32765"
+msgid "On now"
+msgstr ""
+
+msgctxt "#32766"
+msgid "Up next"
+msgstr ""
+
+msgctxt "#32767"
+msgid "channels"
+msgstr ""
+
+msgctxt "#32768"
+msgid "No channels in this group."
+msgstr ""
+
+msgctxt "#32769"
+msgid "Watch"
+msgstr ""
+
+msgctxt "#32770"
+msgid "Watch from the start"
+msgstr ""
+
+msgctxt "#32771"
+msgid "Remind me"
+msgstr ""
+
+msgctxt "#32772"
+msgid "Record"
+msgstr ""
+
+msgctxt "#32773"
+msgid "Set up a recording"
+msgstr ""
+
+msgctxt "#32774"
+msgid "Play recording"
+msgstr ""
+
+msgctxt "#32775"
+msgid "Close"
+msgstr ""
+
+msgctxt "#32776"
+msgid "Next"
+msgstr ""
+
+msgctxt "#32777"
+msgid "Live"
+msgstr ""
+
+msgctxt "#32778"
+msgid "Channel list"
+msgstr ""
+
+msgctxt "#32779"
+msgid "Channel guide"
+msgstr ""
+
+msgctxt "#32780"
+msgid "No show information for this channel."
+msgstr ""
+
+msgctxt "#32781"
+msgid "All channels"
+msgstr ""
+
+msgctxt "#32782"
+msgid "Nothing recorded yet."
+msgstr ""
+
+msgctxt "#32783"
+msgid "Nothing scheduled to record."
+msgstr ""
+
+msgctxt "#32784"
+msgid "Now"
+msgstr ""
+
+msgctxt "#32785"
+msgid "Search the guide"
+msgstr ""
+
+msgctxt "#32786"
+msgid "Search"
+msgstr ""
+
+msgctxt "#32787"
+msgid "Include descriptions"
+msgstr ""
+
+msgctxt "#32788"
+msgid "Nothing found."
+msgstr ""
+
+msgctxt "#32789"
+msgid "Recording"
+msgstr ""
+
+msgctxt "#32790"
+msgid "Group"
+msgstr ""
+
+msgctxt "#32791"
+msgid "Channel manager"
+msgstr ""
+
+msgctxt "#32792"
+msgid "Group manager"
+msgstr ""
+
+msgctxt "#32793"
+msgid "Not in this group"
+msgstr ""
+
+msgctxt "#32794"
+msgid "In this group"
+msgstr ""
+
+msgctxt "#32795"
+msgid "Groups"
+msgstr ""
+
+msgctxt "#32796"
+msgid "New group"
+msgstr ""
+
+msgctxt "#32797"
+msgid "Rename"
+msgstr ""
+
+msgctxt "#32798"
+msgid "Delete"
+msgstr ""
+
+msgctxt "#32799"
+msgid "Hide this group"
+msgstr ""
+
+msgctxt "#32800"
+msgid "Done"
+msgstr ""
+
+msgctxt "#32801"
+msgid "On"
+msgstr ""
+
+msgctxt "#32802"
+msgid "Use the guide"
+msgstr ""
+
+msgctxt "#32803"
+msgid "Lock"
+msgstr ""
+
+msgctxt "#32804"
+msgid "Name"
+msgstr ""
+
+msgctxt "#32805"
+msgid "Logo"
+msgstr ""
+
+msgctxt "#32806"
+msgid "New channel"
+msgstr ""
+
+msgctxt "#32807"
+msgid "Radio"
+msgstr ""
+
+msgctxt "#32808"
+msgid "TV"
+msgstr ""
+
+msgctxt "#32809"
+msgid "Apply"
+msgstr ""
+
+msgctxt "#32810"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "#32811"
+msgid "Get logos again"
+msgstr ""
+
+msgctxt "#32812"
+msgid "Now playing on the radio"
+msgstr ""
+
+msgctxt "#32813"
+msgid "Defaults"
+msgstr ""
+
+msgctxt "#32814"
+msgid "Back to live"
+msgstr ""
+
+msgctxt "#32815"
+msgid "Live TV channels: a row of what's on now."
+msgstr ""
+
+# 2.5 M: music
+msgctxt "#32830"
+msgid "Shuffle"
+msgstr ""
+
+msgctxt "#32831"
+msgid "Repeat"
+msgstr ""
+
+msgctxt "#32832"
+msgid "Previous"
+msgstr ""
+
+msgctxt "#32833"
+msgid "Next"
+msgstr ""
+
+msgctxt "#32834"
+msgid "Up next"
+msgstr ""
+
+msgctxt "#32835"
+msgid "songs"
+msgstr ""
+
+msgctxt "#32836"
+msgid "song"
+msgstr ""
+
+msgctxt "#32837"
+msgid "albums"
+msgstr ""
+
+msgctxt "#32838"
+msgid "album"
+msgstr ""
+
+msgctxt "#32839"
+msgid "artists"
+msgstr ""
+
+msgctxt "#32840"
+msgid "artist"
+msgstr ""
+
+msgctxt "#32841"
+msgid "Music"
+msgstr ""
+
+msgctxt "#32903"
+msgid "Favorites"
+msgstr ""
+
+msgctxt "#32842"
+msgid "Queue"
+msgstr ""
+
+msgctxt "#32843"
+msgid "Nothing in the queue yet."
+msgstr ""
+
+msgctxt "#32844"
+msgid "Save"
+msgstr ""
+
+msgctxt "#32845"
+msgid "New playlist"
+msgstr ""
+
+msgctxt "#32846"
+msgid "Load"
+msgstr ""
+
+msgctxt "#32847"
+msgid "Playlist"
+msgstr ""
+
+msgctxt "#32848"
+msgid "Choose songs on the left to add them."
+msgstr ""
+
+msgctxt "#32849"
+msgid "Refresh info"
+msgstr ""
+
+msgctxt "#32850"
+msgid "Choose picture"
+msgstr ""
+
+msgctxt "#32851"
+msgid "Change picture"
+msgstr ""
+
+# Arctic Fuse 3 (player)
 
 msgctxt "#31000"
 msgid "Live TV / PVR"
@@ -2985,7 +4039,7 @@ msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
 msgctxt "#31754"
-msgid "Welcome to Kozie Fuse"
+msgid "Welcome to Arctic Fuse 3"
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml

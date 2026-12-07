@@ -1,79 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The channel list over live TV (Channels in the player controls). A glass panel on the left,
+    the picture keeps playing beside it: number, logo, name, what's on now and how far in. The
+    channel playing has a red mark. OK switches, Info opens the show, Back closes.
+    Ids are Kodi's (xbmc/pvr/dialogs/GUIDialogPVRChannelsOSD.cpp): 11 the list.
+-->
 <window>
-    <zorder>0</zorder>
-    <defaultcontrol always="true">11</defaultcontrol>
-    <include>Animation_OSD_Dialog_WindowChange</include>
-    <onload>SetProperty(TMDbHelper.WidgetContainer,11)</onload>
+    <defaultcontrol>11</defaultcontrol>
+    <include>Kozie.Sheet.Motion</include>
     <controls>
-        <control type="group">
-            <include>OSD_Info_Dimensions</include>
-
-            <control type="group">
-                <left>view_pad</left>
-                <right>view_pad</right>
-                <width>view_landscape_item_w</width>
-                <height>view_landscape_item_h</height>
-                <visible>Integer.IsEqual(Container(11).NumItems,0)</visible>
-                <include>Object_ItemBack</include>
-                <control type="image">
-                    <width>128</width>
-                    <height>128</height>
-                    <centerleft>50%</centerleft>
-                    <centertop>50%</centertop>
-                    <texture colordiffuse="main_fg_70">special://skin/extras/icons/image.png</texture>
-                </control>
-            </control>
-
-            <!-- Episodes List -->
-            <include content="List_Landscape_Row">
-                <param name="orientation">horizontal</param>
-                <param name="control">fixedlist</param>
-                <param name="id">11</param>
-                <include>OSD_List_Dimensions</include>
-                <onup>PreviousMenu</onup>
-                <ondown>4000</ondown>
-            </include>
-
-            <control type="button" id="4000">
-                <top>340</top>
-                <left>60</left>
-                <height>80</height>
-                <width>440</width>
-                <onup>11</onup>
-                <texturenofocus />
-                <onclick>NextChannelGroup</onclick>
-                <onclick>SetFocus(4000)</onclick>
-                <onright>NextChannelGroup</onright>
-                <onright>SetFocus(4000)</onright>
-                <onleft>PreviousChannelGroup</onleft>
-                <onleft>SetFocus(4000)</onleft>
-            </control>
-
-            <!-- Playing Icon and Details -->
-            <include content="OSD_Info_Tray">
-                <param name="icon">$INFO[Container(11).ListItem.Icon]</param>
-                <param name="role">$INFO[Container(11).ListItem.ChannelName]</param>
-                <param name="name">$INFO[VideoPlayer.ChannelGroup,$LOCALIZE[19141]: ,]</param>
-                <param name="text">$VAR[Label_Plot_C11]</param>
-                <param name="fallback_icon">-</param>
-                <param name="textcolor_top">main_fg_90</param>
-                <param name="textcolor_sub">main_fg_70</param>
-                <param name="visible">!Control.HasFocus(4000)</param>
-            </include>
-            <include content="OSD_Info_Tray">
-                <param name="icon">$INFO[Container(11).ListItem.Icon]</param>
-                <param name="role">$INFO[Container(11).ListItem.ChannelName]</param>
-                <param name="name">$INFO[VideoPlayer.ChannelGroup,$LOCALIZE[19141]: ,]</param>
-                <param name="text">$VAR[Label_Plot_C11]</param>
-                <param name="fallback_icon">-</param>
-                <param name="textcolor_top">$VAR[ColorSelected]</param>
-                <param name="textcolor_sub">$VAR[ColorSelected]</param>
-                <param name="visible">Control.HasFocus(4000)</param>
-            </include>
-
-            <include content="OSD_View_Line">
-                <param name="label">$LOCALIZE[31244]</param>
-            </include>
+        <include>Kozie.TapToClose</include>
+        <include content="Kozie.LiveOsd.Panel">
+            <param name="heading" value="32761"/>
+        </include>
+        <control type="list" id="11">
+            <left>Kozie.LiveOsd.RowLeft</left>
+            <top>Kozie.LiveOsd.ListAbs</top>
+            <width>Kozie.LiveOsd.InnerW</width>
+            <height>Kozie.LiveOsd.ListH</height>
+            <include>Kozie.Scroll</include>
+            <itemlayout width="Kozie.LiveOsd.InnerW" height="Kozie.LiveOsd.RowStep">
+                <include>Kozie.LiveOsd.ChannelRow</include>
+            </itemlayout>
+            <focusedlayout width="Kozie.LiveOsd.InnerW" height="Kozie.LiveOsd.RowStep">
+                <include content="Kozie.LiveOsd.ChannelRow">
+                    <param name="focused" value="Control.HasFocus(11)"/>
+                    <param name="text" value="$VAR[Kozie.LiveOsd.FocusText]"/>
+                    <param name="dim" value="$VAR[Kozie.LiveOsd.FocusDim]"/>
+                </include>
+            </focusedlayout>
         </control>
     </controls>
 </window>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <expression name="DialogSelect_Conditional_Buttons_Expression">[[Control.IsEnabled(5) + Control.IsVisible(5)] | [Control.IsEnabled(6) + Control.IsVisible(6)] | [Control.IsEnabled(7) + Control.IsVisible(7)] | [Control.IsEnabled(8) + Control.IsVisible(8)]]</expression>
@@ -173,8 +173,8 @@
                 <orientation>vertical</orientation>
                 <visible allowhiddenfocus="true">ControlGroup(9000).HasFocus()</visible>
                 <animation effect="fade" start="0" end="100" delay="240" time="1" reversible="false">Visible</animation>
-                <nested />
-            </control>
+                <nested/>
+            <include>FuseDefaults_grouplist</include></control>
             <include content="Dialog_OSD_MenuIcon">
                 <param name="stretch">$PARAM[stretch]</param>
                 <param name="available">$PARAM[available]</param>
@@ -234,7 +234,7 @@
                     <param name="border">0</param>
                 </include>
                 <visible>ControlGroup(9000).HasFocus()</visible>
-                <nested />
+                <nested/>
             </control>
         </definition>
     </include>
@@ -248,7 +248,7 @@
                 <param name="dialog">true</param>
                 <param name="fg">main_fg</param>
                 <param name="fill">main_fg_12</param>
-                <nested />
+                <nested/>
             </include>
         </definition>
     </include>
@@ -260,13 +260,13 @@
         <definition>
             <control type="group">
                 <control type="button" id="99003">
-                    <texturenofocus />
-                    <texturefocus />
+                    <texturenofocus/>
+                    <texturefocus/>
                     <onclick>SetFocus($PARAM[listid])</onclick>
                     <oninfo>SetFocus($PARAM[listid])</oninfo>
                     <onback>$PARAM[listid]</onback>
                     <visible>$PARAM[visible]</visible>
-                </control>
+                <include>FuseDefaults_button</include></control>
                 <include content="Part_Dim_Overlay">
                     <param name="visible">$PARAM[visible]</param>
                 </include>
@@ -327,7 +327,7 @@
                     <param name="current">$PARAM[current]</param>
                 </include>
             </control>
-        </control>
+        <include>FuseDefaults_grouplist</include></control>
     </include>
 
     <include name="DialogSelect_Viewtype">
@@ -383,12 +383,12 @@
                                     <animation effect="fade" start="100" end="0" condition="![$PARAM[focus_in_list]] + !Integer.IsGreater(Container($PARAM[id]).NumItems,1)">Conditional</animation>
                                     <!-- Kodi says which way the filters moved to another category -->
                                     <animation type="Conditional" condition="String.IsEqual(Window.Property(categorymove),next)" reversible="false">
-                                        <effect type="slide" start="240,0" end="0,0" time="200" tween="cubic" easing="out" />
-                                        <effect type="fade" start="0" end="100" time="200" />
+                                        <effect type="slide" start="240,0" end="0,0" time="200" tween="cubic" easing="out"/>
+                                        <effect type="fade" start="0" end="100" time="200"/>
                                     </animation>
                                     <animation type="Conditional" condition="String.IsEqual(Window.Property(categorymove),previous)" reversible="false">
-                                        <effect type="slide" start="-240,0" end="0,0" time="200" tween="cubic" easing="out" />
-                                        <effect type="fade" start="0" end="100" time="200" />
+                                        <effect type="slide" start="-240,0" end="0,0" time="200" tween="cubic" easing="out"/>
+                                        <effect type="fade" start="0" end="100" time="200"/>
                                     </animation>
                                     <orientation>horizontal</orientation>
                                     <focusposition>1</focusposition>
@@ -425,12 +425,12 @@
                                 <right>40</right>
 
                                 <control type="button">
-                                    <texturenofocus />
-                                    <texturefocus />
+                                    <texturenofocus/>
+                                    <texturefocus/>
                                     <width>400</width>
                                     <onclick>Control.Move($PARAM[id],-1)</onclick>
                                     <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,1)</visible>
-                                </control>
+                                <include>FuseDefaults_button</include></control>
                                 <control type="label">
                                     <left>40</left>
                                     <textcolor>dialog_fg_70</textcolor>
@@ -438,7 +438,7 @@
                                     <font>font_mini</font>
                                     <label>$INFO[Container($PARAM[id]).ListItem(-1).Label]</label>
                                     <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,1)</visible>
-                                </control>
+                                <include>FuseDefaults_label</include></control>
                                 <control type="image">
                                     <centerleft>0</centerleft>
                                     <centertop>50%</centertop>
@@ -456,19 +456,19 @@
                                     <align>center</align>
                                     <font>font_main_bold</font>
                                     <label>$INFO[Container($PARAM[id]).ListItem.Label]</label>
-                                </control>
+                                <include>FuseDefaults_label</include></control>
                                 <include content="DialogSelect_GamePreview_Position" condition="$PARAM[categories]">
                                     <param name="id">$PARAM[id]</param>
                                 </include>
 
                                 <control type="button">
-                                    <texturenofocus />
-                                    <texturefocus />
+                                    <texturenofocus/>
+                                    <texturefocus/>
                                     <right>0</right>
                                     <width>400</width>
                                     <onclick>Control.Move($PARAM[id],1)</onclick>
                                     <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,1)</visible>
-                                </control>
+                                <include>FuseDefaults_button</include></control>
                                 <control type="label">
                                     <right>40</right>
                                     <textcolor>dialog_fg_70</textcolor>
@@ -476,7 +476,7 @@
                                     <font>font_mini</font>
                                     <label>$INFO[Container($PARAM[id]).ListItem(1).Label]</label>
                                     <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,1)</visible>
-                                </control>
+                                <include>FuseDefaults_label</include></control>
                                 <control type="image">
                                     <centerright>0</centerright>
                                     <centertop>50%</centertop>
@@ -557,7 +557,7 @@
             <include>Size_Group_Head</include>
             <control type="label" id="1">
                 <visible>false</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <include content="Part_HeadText">
                 <param name="id">0</param>
                 <param name="label">$INFO[Container(3).ListItem.Label]</param>
@@ -621,7 +621,7 @@
                     <font>font_hint_bold</font>
                     <textcolor>dialog_fg_70</textcolor>
                     <label>$INFO[ListItem.Label]</label>
-                </control>
+                <include>FuseDefaults_label</include></control>
             </control>
         </definition>
     </include>
@@ -710,7 +710,7 @@
                 <textcolor>dialog_fg_30</textcolor>
                 <label>$INFO[Container($PARAM[id]).CurrentItem]$INFO[Container($PARAM[id]).NumItems, $LOCALIZE[20163] ,]</label>
                 <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,1)</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </definition>
     </include>
 
@@ -718,8 +718,8 @@
     <!-- The filters move down and shrink to fit below the categories, when Kodi lists them -->
     <include name="DialogSelect_GamePreview_CategoryRoom">
         <animation type="Conditional" condition="Integer.IsGreater(Container(10813).NumItems,1)">
-            <effect type="zoom" end="86" center="auto" time="0" />
-            <effect type="slide" end="0,36" time="0" />
+            <effect type="zoom" end="86" center="auto" time="0"/>
+            <effect type="slide" end="0,36" time="0"/>
         </animation>
     </include>
 
@@ -845,18 +845,18 @@
                 <height>40</height>
                 <font>font_main_bold</font>
                 <textcolor>dialog_fg_90</textcolor>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label" id="10828">
                 <height>40</height>
                 <font>font_tiny</font>
                 <textcolor>dialog_fg_70</textcolor>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="textbox" id="10822">
                 <height min="40" max="240">auto</height>
                 <font>font_tiny_plot</font>
                 <textcolor>dialog_fg_70</textcolor>
-            </control>
-        </control>
+            <include>FuseDefaults_textbox</include></control>
+        <include>FuseDefaults_grouplist</include></control>
     </include>
 
 
@@ -981,7 +981,7 @@
                         <control type="grouplist" id="9000">
                             <include>Size_Grouplist_Pad</include>
                             <include>DialogSelect_Versions_Items</include>
-                        </control>
+                        <include>FuseDefaults_grouplist</include></control>
                     </control>
                 </control>
             </control>
@@ -1190,7 +1190,7 @@
     </include>
 
     <include name="DialogSelect_BackgroundStyle_Item">
-        <param name="style" />
+        <param name="style"/>
         <definition>
             <item>
                 <label>$PARAM[label]</label>

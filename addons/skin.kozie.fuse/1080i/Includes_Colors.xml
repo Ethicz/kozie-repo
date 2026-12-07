@@ -44,7 +44,7 @@
     <!-- Watched / Progress Color -->
     <variable name="ColorWatchedProgress">
         <value condition="!String.IsEmpty(Skin.String(watchedprogresscolor.name))">$INFO[Skin.String(watchedprogresscolor.name)]</value>
-        <value>ff03b585</value>
+        <value>ffe62e42</value>
     </variable>
 
     <!-- Mouse Pointer -->

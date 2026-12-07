@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="OSD_Info_Dimensions">
@@ -69,7 +69,7 @@
                     <label>$PARAM[text]</label>
                     <font>font_mini</font>
                     <textcolor>main_fg_70</textcolor>
-                </control>
+                <include>FuseDefaults_label</include></control>
             </control>
         </definition>
     </include>

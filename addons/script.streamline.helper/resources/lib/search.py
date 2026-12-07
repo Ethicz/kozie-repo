@@ -30,6 +30,7 @@ NAMED = {"apos": "'", "dash": "-", "amp": "&"}
 VOICE = "SearchVoice"
 TYPE = "SearchType"      # the search box: Kodi's full keyboard, no voice
 NEXT_SKIN = "skin.streamline"  # Kozie 2
+KOZIE_SKINS = (NEXT_SKIN, "skin.kozie.fuse")   # Kozie Fuse has the same Search page
 VOICE_KEYMAP = "kozie_next_voice.xml"
 KEYBOARD_WAIT = 40          # tenths of a second to wait for the keyboard to open
 
@@ -84,7 +85,7 @@ def _listen_when_open():
 def voice_search(heading, listen=True):
     """Kodi's keyboard over the Search page, starting with what is typed so far; Done puts its
     text back on the page. listen: start speech-to-text as it opens (hold OK)."""
-    if xbmc.getSkinDir() != NEXT_SKIN:
+    if xbmc.getSkinDir() not in KOZIE_SKINS:
         return
     keyboard = xbmc.Keyboard(xbmcgui.Window(10000).getProperty(QUERY), heading)
     if listen:
@@ -99,7 +100,7 @@ def sync_voice_keymap(addon_path):
     Returns True when the file changed (the caller reloads Kodi's keymaps)."""
     target_dir = xbmcvfs.translatePath("special://profile/keymaps/")
     target = os.path.join(target_dir, VOICE_KEYMAP)
-    if xbmc.getSkinDir() != NEXT_SKIN:
+    if xbmc.getSkinDir() not in KOZIE_SKINS:
         if os.path.exists(target):
             os.remove(target)
             return True

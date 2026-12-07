@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!--
+        Kozie.Row: a heading and a sideways list of cards, filled by TMDb Helper.
+        Both go straight into Home's rows column, which stacks them, scrolls, and links
+        Up/Down from each control to the next. Their tops and the column's gap (Rows.Reach,
+        Rows.Gap) make the column bring a row's heading and soft edge along when it scrolls
+        to its cards. The heading's id is the row id with a 0
+        on the end: it can't take focus, but with an id Kodi passes through it (and
+        through hidden rows) to the next list.
+          id       list id, unique in the window
+          label    heading text
+          path     TMDb Helper address, without the widget/reload parts
+          tail     what follows the address (default those parts; "" when path brings its own,
+                   as Kozie.Slot's does)
+          card     Poster | Wide | Tile
+          caption  true to print titles over the pictures
+          names    true to print names and characters under the pictures (cast)
+          play     condition under which OK plays the card instead (Kozie.Slot: Continue
+                   Watching and other rows Kozie Helper marks as playing)
+          click    what OK on a card does. Films and shows open their title page (default);
+                   rows that play (Continue Watching, episodes) or open a folder (genres, people)
+                   say so. Kozie spells it out on every row rather than leaving it to the add-on.
+          close    true to close the title page first (Kodi opens no page underneath it)
+          left     where Left from the first card goes (default the rail; Search uses its keys)
+          back     what Back does (default open the rail)
+          keep     true to keep the row in place (faded out) when empty, instead of hiding it.
+                   Kodi only re-reads a list's address while it is on screen, so a row whose
+                   address changes (Search) must never be hidden.
+          drop     how far the cards sit below the start of their slot in the column (default
+                   Rows.Reach; Kozie.Slot passes Rows.PageDrop, see Kozie.Page.Column)
+          fit      which of the card's list heights: ListH (default), or PageListH (Kozie.Slot: one
+                   height for every card shape, see Kozie.Page.Column). A param's default can't
+                   name another param (Kodi leaves it unread), hence the name built here.
+          last     highest row id on the page. Rows use consecutive ids from 5101; a row fades
+                   out while a later row (an id above its own, up to last) has focus, so the
+                   focused row always reads as the top of the page. It fades at the column's own
+                   scroll pace (Kozie.Time.Move), so the top of the page never pops.
+          remember, track  Home property that keeps the focused row's id, and true to keep it
+                   (Kozie.Slot: one per page), so rows above it stay hidden while the menu or a
+                   pop-up has focus. Other rows (the title page, Search) keep nothing, so the rule
+                   never hides them.
+        The row hides itself once it has loaded with nothing in it.
+        Kozie.Rows.Retry changes when a page's rows came back empty (Kozie Helper
+        homerows.retry_empty) or on Try again, which makes every row ask TMDb Helper again.
+    -->
+    <include name="Kozie.Row">
+        <param name="id"/>
+        <param name="label"/>
+        <param name="path"/>
+        <param name="card">Poster</param>
+        <param name="caption">false</param>
+        <param name="names">false</param>
+        <param name="click">Action(Info)</param>
+        <param name="play">false</param>
+        <param name="tail">&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</param>
+        <param name="close">false</param>
+        <param name="last">5199</param>
+        <param name="keep">false</param>
+        <param name="left">9000</param>
+        <param name="back">SetFocus(9000)</param>
+        <param name="drop">Kozie.Rows.Reach</param>
+        <param name="fit">ListH</param>
+        <param name="remember">Kozie.Rows.LastRow.None</param>
+        <param name="track">false</param>
+        <definition>
+            <control type="label" id="$PARAM[id]0">
+                <top>Kozie.Rows.Reach</top>
+                <width>Kozie.Rows.W</width>
+                <height>Kozie.Row.LabelH</height>
+                <aligny>top</aligny>
+                <font>Kozie.RowTitle</font>
+                <textcolor>Kozie.Text</textcolor>
+                <label>$PARAM[label]</label>
+                <animation effect="fade" start="100" end="0" time="Kozie.Time.Move" tween="sine" easing="out" condition="[Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])] | [[Control.HasFocus(9000) | System.HasActiveModalDialog | System.HasVisibleModalDialog] + Integer.IsGreater(Window(Home).Property($PARAM[remember]),$PARAM[id])]">Conditional</animation>
+                <visible>$PARAM[keep] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+                <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="$PARAM[keep] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating">Conditional</animation>
+            </control>
+            <control type="list" id="$PARAM[id]">
+                <top>$PARAM[drop]</top>
+                <width>Kozie.Rows.W</width>
+                <height>Kozie.Card.$PARAM[card].$PARAM[fit]</height>
+                <orientation>horizontal</orientation>
+                <!-- One screen of cards ahead is already loading, so a quick scroll never pops. -->
+                <preloaditems>1</preloaditems>
+                <visible>$PARAM[keep] | Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+                <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" condition="$PARAM[keep] + Integer.IsEqual(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating">Conditional</animation>
+                <onleft>$PARAM[left]</onleft>
+                <onback>$PARAM[back]</onback>
+                <!-- Which row she is on, so rows above it stay hidden while the menu or a pop-up
+                     has focus (then Kodi's current control is the menu's or the pop-up's). -->
+                <onfocus condition="$PARAM[track]">SetProperty($PARAM[remember],$PARAM[id],Home)</onfocus>
+                <!-- Leaving the row (for the menu, say): remember its card, so the page's big
+                     picture can keep showing it while the menu is open (Kozie.Hero). -->
+                <onunfocus>SetProperty(Kozie.Hero.Last.Fanart,$ESCINFO[Container($PARAM[id]).ListItem.Art(fanart)],Home)</onunfocus>
+                <onunfocus>SetProperty(Kozie.Hero.Last.Logo,$ESCINFO[Container($PARAM[id]).ListItem.Art(clearlogo)],Home)</onunfocus>
+                <onunfocus>SetProperty(Kozie.Hero.Last.Title,$ESCINFO[Container($PARAM[id]).ListItem.Title],Home)</onunfocus>
+                <onunfocus>SetProperty(Kozie.Hero.Last.Plot,$ESCINFO[Container($PARAM[id]).ListItem.Plot],Home)</onunfocus>
+                <include>Kozie.Scroll</include>
+                <animation effect="fade" start="100" end="0" time="Kozie.Time.Move" tween="sine" easing="out" condition="[Integer.IsGreater(System.CurrentControlID,$PARAM[id]) + !Integer.IsGreater(System.CurrentControlID,$PARAM[last])] | [[Control.HasFocus(9000) | System.HasActiveModalDialog | System.HasVisibleModalDialog] + Integer.IsGreater(Window(Home).Property($PARAM[remember]),$PARAM[id])]">Conditional</animation>
+                <itemlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].H">
+                    <include content="Kozie.Card">
+                        <param name="card" value="$PARAM[card]"/>
+                        <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
+                        <param name="caption" value="$PARAM[caption]"/>
+                        <param name="names" value="$PARAM[names]"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Card.$PARAM[card].Step" height="Kozie.Card.$PARAM[card].H">
+                    <include content="Kozie.Card">
+                        <param name="card" value="$PARAM[card]"/>
+                        <param name="art" value="$VAR[Kozie.Art.$PARAM[card]]"/>
+                        <param name="caption" value="$PARAM[caption]"/>
+                        <param name="names" value="$PARAM[names]"/>
+                        <param name="focused" value="Control.HasFocus($PARAM[id])"/>
+                    </include>
+                </focusedlayout>
+                <onclick condition="$PARAM[close]">Dialog.Close(12003)</onclick>
+                <onclick condition="$PARAM[play]">PlayMedia($ESCINFO[ListItem.FileNameAndPath])</onclick>
+                <onclick condition="!$PARAM[play]">$PARAM[click]</onclick>
+                <content target="videos">$PARAM[path]$PARAM[tail]</content>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Slot: one row of a page as Kozie Helper set it (see next/tools/make_slots.py and
+        Kozie Helper homerows.py): the same heading over three lists, one per card shape, of
+        which only the one with an address shows and loads. Kodi only re-reads a list's address
+        while it is on screen: while Kozie Helper sets Kozie.Rows.Wake after changing rows, rows
+        with an address stay on screen so they load (homerows.publish_all).
+          page    Home | Movies | TV
+          n       the row's number on the page
+          poster, wide, tile  the three lists' ids (consecutive with the other rows')
+    -->
+    <include name="Kozie.Slot">
+        <param name="page"/>
+        <param name="n"/>
+        <param name="poster"/>
+        <param name="wide"/>
+        <param name="tile"/>
+        <definition>
+            <include content="Kozie.Row">
+                <param name="id" value="$PARAM[poster]"/>
+                <param name="label" value="$INFO[Skin.String(Kozie.$PARAM[page].$PARAM[n].Label)]"/>
+                <param name="path" value="$VAR[Kozie.Slot.$PARAM[page].$PARAM[n].Poster]"/>
+                <param name="tail" value=""/>
+                <param name="drop" value="Kozie.Rows.PageDrop"/>
+                <param name="fit" value="PageListH"/>
+                <param name="remember" value="Kozie.Rows.LastRow.$PARAM[page]"/>
+                <param name="track" value="true"/>
+                <param name="keep" value="[!String.IsEmpty(Skin.String(Kozie.$PARAM[page].$PARAM[n].Poster)) + !String.IsEmpty(Window(Home).Property(Kozie.Rows.Wake))]"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="$PARAM[wide]"/>
+                <param name="label" value="$INFO[Skin.String(Kozie.$PARAM[page].$PARAM[n].Label)]"/>
+                <param name="path" value="$VAR[Kozie.Slot.$PARAM[page].$PARAM[n].Wide]"/>
+                <param name="tail" value=""/>
+                <param name="drop" value="Kozie.Rows.PageDrop"/>
+                <param name="fit" value="PageListH"/>
+                <param name="remember" value="Kozie.Rows.LastRow.$PARAM[page]"/>
+                <param name="track" value="true"/>
+                <param name="keep" value="[!String.IsEmpty(Skin.String(Kozie.$PARAM[page].$PARAM[n].Wide)) + !String.IsEmpty(Window(Home).Property(Kozie.Rows.Wake))]"/>
+                <param name="card" value="Wide"/>
+                <param name="play" value="String.IsEqual(Skin.String(Kozie.$PARAM[page].$PARAM[n].Plays),true)"/>
+            </include>
+            <include content="Kozie.Row">
+                <param name="id" value="$PARAM[tile]"/>
+                <param name="label" value="$INFO[Skin.String(Kozie.$PARAM[page].$PARAM[n].Label)]"/>
+                <param name="path" value="$VAR[Kozie.Slot.$PARAM[page].$PARAM[n].Tile]"/>
+                <param name="tail" value=""/>
+                <param name="drop" value="Kozie.Rows.PageDrop"/>
+                <param name="fit" value="PageListH"/>
+                <param name="remember" value="Kozie.Rows.LastRow.$PARAM[page]"/>
+                <param name="track" value="true"/>
+                <param name="keep" value="[!String.IsEmpty(Skin.String(Kozie.$PARAM[page].$PARAM[n].Tile)) + !String.IsEmpty(Window(Home).Property(Kozie.Rows.Wake))]"/>
+                <param name="card" value="Tile"/>
+                <param name="caption" value="true"/>
+                <param name="click" value="ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)"/>
+            </include>
+        </definition>
+    </include>
+
+    <!--
+        Kozie.Row.Loader: an unseen list with a row's address, so a row can hide while it has
+        nothing and still know when it would have something. Kodi only reads a list's address
+        while the list is on screen; this one always is (one pixel, off the edge), and the row
+        it belongs to shows once the loader has items (Search: Kozie.Row keep=loader has items).
+        Same address and tail as the row, so TMDb Helper answers the row from its own copy.
+          loader  list id (the row's id plus 10 by convention)
+          path    the row's address, without the widget/reload parts
+    -->
+    <include name="Kozie.Row.Loader">
+        <param name="loader"/>
+        <param name="path"/>
+        <param name="tail">&amp;widget=true&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]$INFO[Window(Home).Property(Kozie.Rows.Retry),&amp;retry=]</param>
+        <definition>
+            <control type="list" id="$PARAM[loader]">
+                <left>Kozie.Hidden</left>
+                <width>Kozie.Hidden.Size</width>
+                <height>Kozie.Hidden.Size</height>
+                <itemlayout width="Kozie.Hidden.Size" height="Kozie.Hidden.Size"/>
+                <focusedlayout width="Kozie.Hidden.Size" height="Kozie.Hidden.Size"/>
+                <content target="videos">$PARAM[path]$PARAM[tail]</content>
+            </control>
+        </definition>
+    </include>
+</includes>

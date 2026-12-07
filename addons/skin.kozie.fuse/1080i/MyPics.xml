@@ -1,16 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Pictures: a photo grid. Photos are square tiles with no words; albums (folders) show their
+    cover with the name over it and a stack of prints behind. Slideshow (top right, Kodi's own
+    button 6) plays the folder. Layout: Kozie.Tile.Grid and Kozie.Photo.Tile (Includes_Pictures.xml).
+-->
 <window>
-    <include>View_MediaWindows_ID</include>
-    <defaultcontrol always="true">500</defaultcontrol>
-    <menucontrol>8000</menucontrol>
-    <include content="_Action_Blur_Onload">
-        <param name="sourceimage">Art(fanart)|Property(fanart)|PicturePath|Art(thumb)</param>
-    </include>
-    <include>Action_Media_Onload</include>
+    <defaultcontrol>50</defaultcontrol>
+    <views>50</views>
+    <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
-        <include>Info_Meta_Ratings_Counters</include>
-
-
-        <include>View_Main</include>
+        <include content="Kozie.Tile.Grid">
+            <param name="title" value="$VAR[Kozie.Photos.Title]"/>
+            <param name="tile" value="Kozie.Photo.Tile"/>
+            <param name="empty" value="$LOCALIZE[32872]"/>
+            <param name="button" value="6"/>
+        </include>
+        <control type="button" id="6">
+            <left>Kozie.Browse.ViewLeft</left>
+            <top>Kozie.Browse.ViewTop</top>
+            <width>Kozie.Browse.ViewW</width>
+            <height>Kozie.Key.H</height>
+            <label>$LOCALIZE[32871]</label>
+            <include>Kozie.Button.Outline</include>
+            <ondown>50</ondown>
+            <!-- Only inside a folder with something to show (not the list of picture sources). -->
+            <visible>Integer.IsGreater(Container(50).NumItems,0) + !String.IsEmpty(Container.FolderPath) + !String.StartsWith(Container.FolderPath,sources://)</visible>
+        </control>
     </controls>
 </window>

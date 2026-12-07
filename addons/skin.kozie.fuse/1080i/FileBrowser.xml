@@ -1,7 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Kodi's file and folder picker: "Install from zip file", Add source > Browse, and every
+    setting that asks for a folder or a file (Kozie Backup's location, TMDb Helper's paths).
+    A centred panel over the dimmed page: the question, the folder you are in, its folders and
+    files, and OK, Cancel, New folder (and Flip for pictures) along the bottom.
+    Ids are Kodi's (xbmc/dialogs/GUIDialogFileBrowser.cpp): 411 heading, 412 path, 450 the list,
+    413 OK, 414 Cancel, 415 New folder, 416 Flip. Kodi shows and hides 415 itself; Flip only
+    shows when Kodi lets it work (pictures).
+-->
 <window>
     <defaultcontrol>450</defaultcontrol>
+    <include>Kozie.Modal.Motion</include>
     <controls>
-        <include>FileBrowser</include>
+        <include>Kozie.Modal.Scrim</include>
+        <control type="group">
+            <left>Kozie.Browser.Left</left>
+            <top>Kozie.Browser.Top</top>
+            <include content="Kozie.Panel">
+                <param name="w" value="Kozie.Browser.W"/>
+                <param name="h" value="Kozie.Browser.H"/>
+            </include>
+            <control type="label" id="411">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Sheet.Inset</top>
+                <width>Kozie.Browser.InnerW</width>
+                <height>Kozie.Dialog.HeadingH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Heading</font>
+                <textcolor>Kozie.Text</textcolor>
+            </control>
+            <control type="label" id="412">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Browser.PathTop</top>
+                <width>Kozie.Browser.InnerW</width>
+                <height>Kozie.Browser.PathH</height>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <textcolor>Kozie.TextDim</textcolor>
+            </control>
+            <control type="list" id="450">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Browser.ListTop</top>
+                <width>Kozie.Browser.InnerW</width>
+                <height>Kozie.Browser.ListH</height>
+                <ondown>9000</ondown>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Browser.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="w" value="Kozie.Browser.InnerW"/>
+                        <param name="labelw" value="Kozie.Browser.LabelW"/>
+                        <param name="label2left" value="Kozie.Browser.Label2Left"/>
+                        <param name="label2w" value="Kozie.Browser.Label2W"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Browser.InnerW" height="Kozie.Item.Step">
+                    <include content="Kozie.Item">
+                        <param name="focused" value="Control.HasFocus(450)"/>
+                        <param name="w" value="Kozie.Browser.InnerW"/>
+                        <param name="labelw" value="Kozie.Browser.LabelW"/>
+                        <param name="label2left" value="Kozie.Browser.Label2Left"/>
+                        <param name="label2w" value="Kozie.Browser.Label2W"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <control type="grouplist" id="9000">
+                <left>Kozie.Sheet.Inset</left>
+                <top>Kozie.Browser.ButtonsTop</top>
+                <width>Kozie.Browser.InnerW</width>
+                <height>Kozie.Key.H</height>
+                <orientation>horizontal</orientation>
+                <align>right</align>
+                <itemgap>Kozie.Item.Gap</itemgap>
+                <onup>450</onup>
+                <include content="Kozie.Form.Button">
+                    <param name="id" value="415"/>
+                    <param name="label" value="$LOCALIZE[32603]"/>
+                </include>
+                <include content="Kozie.Form.Button">
+                    <param name="id" value="416"/>
+                    <param name="show" value="Control.IsEnabled(416)"/>
+                    <param name="label" value="$LOCALIZE[32604]"/>
+                </include>
+                <include content="Kozie.Form.Button">
+                    <param name="id" value="414"/>
+                    <param name="label" value="$LOCALIZE[32112]"/>
+                </include>
+                <include content="Kozie.Form.Button">
+                    <param name="id" value="413"/>
+                    <param name="label" value="$LOCALIZE[32111]"/>
+                </include>
+            </control>
+        </control>
     </controls>
 </window>

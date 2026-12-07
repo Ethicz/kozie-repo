@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 
     <include name="Object_Left"><left>$PARAM[left]</left></include>
@@ -27,7 +27,7 @@
     <include name="Object_Label"><label fallback="$PARAM[fallback]">$PARAM[label]</label></include>
     <include name="Object_OnLeft"><onleft>$PARAM[onleft]</onleft></include>
     <include name="Object_OnRight"><onright>$PARAM[onright]</onright></include>
-    <include name="Object_HitRect"><hitrect x="$PARAM[x]" y="$PARAM[y]" w="$PARAM[w]" h="$PARAM[h]" /></include>
+    <include name="Object_HitRect"><hitrect x="$PARAM[x]" y="$PARAM[y]" w="$PARAM[w]" h="$PARAM[h]"/></include>
     <include name="Object_MenuControl"><menucontrol>$PARAM[menucontrol]</menucontrol></include>
     <include name="Object_DefaultControl"><defaultcontrol always="$PARAM[always]">$PARAM[defaultcontrol]</defaultcontrol></include>
     <include name="Object_Property"><property name="$PARAM[name]">$PARAM[property]</property></include>
@@ -94,14 +94,14 @@
 
     <include name="Object_FocusedLayout">
         <focusedlayout width="$PARAM[width]" height="$PARAM[height]">
-            <nested />
+            <nested/>
         </focusedlayout>
     </include>
 
     <include name="Object_Control">
         <control type="$PARAM[control]" id="$PARAM[id]">
-            <nested />
-        </control>
+            <nested/>
+        <include>FuseDefaults_$PARAM[control]</include></control>
     </include>
 
     <include name="Object_Hidden_Item_Definition">
@@ -113,25 +113,25 @@
 
     <include name="Object_Hidden_Button_Definition">
         <include>Object_Hidden_Item_Definition</include>
-        <texturefocus />
-        <texturenofocus />
-        <font />
+        <texturefocus/>
+        <texturenofocus/>
+        <font/>
     </include>
 
     <include name="Object_Hidden_Button">
         <param name="control">button</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
-                <nested />
+                <nested/>
                 <include>Object_Hidden_Button_Definition</include>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
         </definition>
     </include>
 
     <include name="Object_Hidden_List_Definition">
         <include>Object_Hidden_Item_Definition</include>
-        <itemlayout width="1" height="1" />
-        <focusedlayout width="1" height="1" />
+        <itemlayout width="1" height="1"/>
+        <focusedlayout width="1" height="1"/>
         <orientation>vertical</orientation>
     </include>
 
@@ -139,9 +139,9 @@
         <param name="control">list</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
-                <nested />
+                <nested/>
                 <include>Object_Hidden_List_Definition</include>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
         </definition>
     </include>
 
@@ -152,7 +152,7 @@
             <control type="image">
                 <include content="Dimension_Padding"><param name="pad">$PARAM[pad]</param></include>
                 <texture border="60" colordiffuse="$PARAM[colordiffuse]">shadows/shadow-40.png</texture>
-                <nested />
+                <nested/>
             </control>
         </definition>
     </include>
@@ -161,7 +161,7 @@
         <param name="icon">$VAR[Image_Clearlogo]</param>
         <definition>
             <control type="group">
-                <nested />
+                <nested/>
                 <top>50%</top>
                 <left>50%</left>
                 <control type="group">
@@ -214,7 +214,7 @@
         <param name="align">left</param>
         <definition>
             <control type="group">
-                <nested />
+                <nested/>
                 <control type="label">
                     <include condition="$PARAM[selected]">Color_SelectedText</include>
                     <align>$PARAM[align]</align>
@@ -222,7 +222,7 @@
                     <font>$PARAM[font]</font>
                     <textcolor>$PARAM[textcolor]</textcolor>
                     <label>$PARAM[label]</label>
-                </control>
+                <include>FuseDefaults_label</include></control>
                 <control type="label">
                     <include condition="$PARAM[selected]">Color_SelectedText</include>
                     <align>$PARAM[align]</align>
@@ -230,7 +230,7 @@
                     <font>$PARAM[font]_lines</font>
                     <textcolor>$PARAM[textcolor]</textcolor>
                     <label>$PARAM[label]</label>
-                </control>
+                <include>FuseDefaults_label</include></control>
             </control>
         </definition>
     </include>
@@ -269,7 +269,7 @@
         <param name="selected">false</param>
         <definition>
             <control type="image">
-                <nested />
+                <nested/>
                 <include content="Object_ColorDiffuse" condition="$PARAM[selected]">
                     <param name="colordiffuse">$VAR[ColorSelected]</param>
                 </include>
@@ -353,7 +353,7 @@
         <param name="spinspinner">true</param>
         <definition>
             <control type="group">
-                <nested />
+                <nested/>
                 <centerleft>50%</centerleft>
                 <centertop>50%</centertop>
                 <width>$PARAM[size]</width>
@@ -418,7 +418,7 @@
                     </include>
                     <texture colordiffuse="$PARAM[posterback_colordiffuse]" border="20">common/box.png</texture>
                 </include>
-                <nested />
+                <nested/>
                 <include content="Object_Control">
                     <param name="control">image</param>
                     <aspectratio scalediffuse="false">$PARAM[aspectratio]</aspectratio>
@@ -496,7 +496,7 @@
         <param name="other_bordersize">20</param>
         <param name="include_discart">false</param>
         <param name="discart_diffuse">diffuse/circle/discart.png</param>
-        <param name="overlay_diffuse" />
+        <param name="overlay_diffuse"/>
         <param name="selected">false</param>
         <param name="main_artwork">Art(poster)</param>
         <param name="include_generic">true</param>
@@ -619,7 +619,7 @@
         <param name="height">40%</param>
         <param name="country_size">140%</param>
         <param name="flipy">false</param>
-        <param name="mask" />
+        <param name="mask"/>
         <param name="aligny">center</param>
         <definition>
             <control type="group">
@@ -1015,7 +1015,7 @@
         <param name="country_size">100%</param>
         <param name="fg">main_fg</param>
         <param name="flipy">false</param>
-        <param name="mask" />
+        <param name="mask"/>
         <param name="align">center</param>
         <param name="aligny">center</param>
         <definition>
@@ -1078,21 +1078,21 @@
     <include name="Object_InfoCircle_Text_Top">
         <control type="label" id="$PARAM[id]">
             <include>Dimension_Object_InfoCircle_Text_Top</include>
-            <nested />
+            <nested/>
             <font>font_mini_bold</font>
             <textcolor>main_fg_90</textcolor>
             <selectedcolor>main_fg_90</selectedcolor>
-        </control>
+        <include>FuseDefaults_label</include></control>
     </include>
 
     <include name="Object_InfoCircle_Text_Sub">
         <control type="label" id="$PARAM[id]">
             <include>Dimension_Object_InfoCircle_Text_Sub</include>
-            <nested />
+            <nested/>
             <font>font_tiny</font>
             <textcolor>main_fg_70</textcolor>
             <selectedcolor>main_fg_70</selectedcolor>
-        </control>
+        <include>FuseDefaults_label</include></control>
     </include>
 
     <include name="Object_InfoCircle_Button">
@@ -1102,9 +1102,9 @@
             <control type="button" id="$PARAM[baseid]0$PARAM[id]">
                 <height>80</height>
                 <left>25</left>
-                <texturenofocus />
-                <nested />
-            </control>
+                <texturenofocus/>
+                <nested/>
+            <include>FuseDefaults_button</include></control>
             <control type="group" id="$PARAM[baseid]1$PARAM[id]">
                 <top>-80</top>
                 <height>80</height>
@@ -1171,7 +1171,7 @@
             <control type="group" id="$PARAM[baseid]1$PARAM[id]">
                 <height>80</height>
                 <right>20</right>
-                <nested />
+                <nested/>
 
                 <include content="Object_InfoCircle">
                     <param name="name">$PARAM[name]</param>
@@ -1236,7 +1236,7 @@
                         <param name="fallback">$PARAM[fallback]</param>
                     </include>
                 </control>
-                <nested />
+                <nested/>
                 <left>40</left>
                 <include content="Object_InfoCircle_Text_Top" condition="$PARAM[include_labels]">
                     <left>80</left>
@@ -1262,7 +1262,7 @@
         <param name="onup">ActivateWindow(shutdownmenu)</param>
         <param name="ondown">ActivateWindow(shutdownmenu)</param>
         <param name="static_content">false</param>
-        <param name="content_include"></param>
+        <param name="content_include"/>
         <definition>
             <control type="group">
                 <top>570</top>
@@ -1276,7 +1276,7 @@
                         <font>font_main_bold</font>
                         <textcolor>main_fg_100</textcolor>
                         <label>$INFO[Container(52).ListItem.Label]</label>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                     <control type="label">
                         <top>50</top>
                         <align>center</align>
@@ -1285,7 +1285,7 @@
                         <label>$INFO[Container(52).ListItem.Label2]</label>
                         <animation effect="fade" reversible="false" start="0" end="100" time="300" delay="200">Visible</animation>
                         <visible>!Container(52).OnNext + !Container(52).OnPrevious</visible>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                 </control>
                 <control type="image">
                     <left>240</left>
@@ -1400,8 +1400,8 @@
                     <label>KODI</label>
                     <font>font_logo_large</font>
                     <align>center</align>
-                </control>
-            </control>
+                <include>FuseDefaults_label</include></control>
+            <include>FuseDefaults_grouplist</include></control>
             <control type="grouplist">
                 <height>80</height>
                 <centertop>540</centertop>
@@ -1416,7 +1416,7 @@
                     <textcolor>main_fg_90</textcolor>
                     <shadowcolor>main_bg_30</shadowcolor>
                     <label>Arctic</label>
-                </control>
+                <include>FuseDefaults_label</include></control>
                 <control type="label">
                     <aligny>center</aligny>
                     <align>center</align>
@@ -1425,7 +1425,7 @@
                     <textcolor>$VAR[ColorHighlight]</textcolor>
                     <shadowcolor>main_bg_30</shadowcolor>
                     <label>Fuse</label>
-                </control>
+                <include>FuseDefaults_label</include></control>
                 <control type="label">
                     <aligny>center</aligny>
                     <height>50</height>
@@ -1435,8 +1435,8 @@
                     <textcolor>$VAR[ColorHighlight]</textcolor>
                     <shadowcolor>main_bg_30</shadowcolor>
                     <label>$NUMBER[3]</label>
-                </control>
-            </control>
+                <include>FuseDefaults_label</include></control>
+            <include>FuseDefaults_grouplist</include></control>
         </definition>
     </include>
 
@@ -1480,8 +1480,8 @@
                         <textcolor>main_fg_90</textcolor>
                         <shadowcolor>main_bg_30</shadowcolor>
                         <visible>$PARAM[weather_label_visible]</visible>
-                    </control>
-                </control>
+                    <include>FuseDefaults_label</include></control>
+                <include>FuseDefaults_grouplist</include></control>
                 <control type="label">
                     <label>$PARAM[weather_description]</label>
                     <height>20</height>
@@ -1492,7 +1492,7 @@
                     <textcolor>main_fg_90</textcolor>
                     <shadowcolor>main_bg_30</shadowcolor>
                     <visible>$PARAM[weather_description_visible]</visible>
-                </control>
+                <include>FuseDefaults_label</include></control>
             </control>
         </definition>
     </include>
@@ -1511,7 +1511,7 @@
                 </include>
                 <info>$PARAM[progress]</info>
                 <visible>!Integer.IsEqual($PARAM[progress],0)</visible>
-            </control>
+            <include>FuseDefaults_progress</include></control>
         </definition>
     </include>
 
@@ -1529,7 +1529,7 @@
                 <label>$PARAM[label]</label>
                 <align>center</align>
                 <aligny>center</aligny>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </control>
     </include>
 
@@ -1685,11 +1685,11 @@
     </include>
 
     <include name="Object_Indicator_Selected">
-        <param name="variant" />
+        <param name="variant"/>
         <param name="shadow">true</param>
         <definition>
             <control type="group">
-                <nested />
+                <nested/>
                 <include content="Dimension_Padding">
                     <param name="pad">4</param>
                 </include>
@@ -1708,15 +1708,15 @@
     </include>
 
     <include name="Object_Indicator">
-        <param name="affix" />
+        <param name="affix"/>
         <param name="selected">false</param>
-        <param name="variant" />
+        <param name="variant"/>
         <param name="shadow">true</param>
         <param name="backing">true</param>
         <param name="right">25</param>
         <definition>
             <control type="group">
-                <nested />
+                <nested/>
                 <centerbottom>0</centerbottom>
                 <right>$PARAM[right]</right>
                 <width>64</width>
@@ -1842,11 +1842,11 @@
     </include>
 
     <include name="Object_Indicator_List">
-        <param name="affix" />
+        <param name="affix"/>
         <param name="selected">false</param>
         <definition>
             <control type="group">
-                <nested />
+                <nested/>
                 <width>64</width>
                 <height>64</height>
                 <control type="image">
@@ -1883,13 +1883,13 @@
                 <font>font_hint_bold</font>
                 <textcolor>dialog_fg_30</textcolor>
                 <label>$PARAM[label]: $INFO[Control.GetLabel(800$PARAM[id])]</label>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label">
                 <font>font_hint_bold</font>
                 <textcolor>dialog_fg_30</textcolor>
                 <align>right</align>
                 <label>$VAR[Color_PC_to_Hex_$PARAM[color]]</label>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </control>
         <control type="group">
             <height>10</height>
@@ -1907,18 +1907,18 @@
                 <onback>$PARAM[onback]</onback>
                 <onback>$PARAM[onback_01]</onback>
                 <onback>$PARAM[onback_02]</onback>
-            </control>
+            <include>FuseDefaults_slider</include></control>
         </control>
     </include>
 
     <include name="Object_Indicator_Preview">
-        <param name="affix" />
+        <param name="affix"/>
         <param name="selected">false</param>
         <param name="shadow">true</param>
         <param name="checkmark">true</param>
         <definition>
             <control type="group">
-                <nested />
+                <nested/>
                 <width>70</width>
                 <height>70</height>
                 <include content="Object_Control" condition="$PARAM[selected]">
@@ -1998,7 +1998,7 @@
                     <font>$PARAM[font]</font>
                     <aligny>center</aligny>
                     <textcolor>$PARAM[textcolor]_90</textcolor>
-                </control>
+                <include>FuseDefaults_label</include></control>
                 <include content="Object_Control" condition="$PARAM[has_icon]">
                     <param name="control">group</param>
                     <right>40</right>
@@ -2026,20 +2026,20 @@
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
                 <include>defs_dialog_$PARAM[control]</include>
-                <nested />
+                <nested/>
                 <width>80</width>
                 <font>font_midi</font>
                 <textoffsetx>0</textoffsetx>
                 <textcolor>dialog_fg_70</textcolor>
                 <selectedcolor>dialog_fg_70</selectedcolor>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
         </definition>
     </include>
     <include name="Object_Numeric_Button">
         <param name="control">button</param>
         <definition>
             <control type="$PARAM[control]" id="$PARAM[id]">
-                <nested />
+                <nested/>
                 <height>keyboard_numeric_height</height>
                 <width>keyboard_numeric</width>
                 <font>font_midi</font>
@@ -2048,7 +2048,7 @@
                 <selectedcolor>dialog_fg_70</selectedcolor>
                 <include>Texture_KeyboardButton</include>
                 <texturenofocus colordiffuse="dialog_fg_06">common/circle.png</texturenofocus>
-            </control>
+            <include>FuseDefaults_$PARAM[control]</include></control>
         </definition>
     </include>
 
@@ -2061,7 +2061,7 @@
                 <label>$PARAM[label]</label>
                 <textcolor>dialog_fg_30</textcolor>
                 <visible>$PARAM[visible_label]</visible>
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="group">
                 <top>40</top>
                 <control type="image">
@@ -2092,7 +2092,7 @@
         <param name="indicator_reposition">false</param>
         <definition>
             <control type="group">
-                <nested />
+                <nested/>
                 <include condition="$PARAM[focusbounce]">Animation_FocusBounce</include>
                 <include content="Object_Control">
                     <param name="control">group</param>
@@ -2199,7 +2199,7 @@
                     <autoscroll>false</autoscroll>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>String.IsEmpty(ListItem.Label2) + String.IsEmpty(ListItem.Property(Event.Description))</visible>
-                </control>
+                <include>FuseDefaults_textbox</include></control>
                 <control type="group">
                     <height>60</height>
                     <centertop>50%</centertop>
@@ -2211,7 +2211,7 @@
                         <selectedcolor>$PARAM[color]</selectedcolor>
                         <font>font_main_bold</font>
                         <label>$INFO[ListItem.Label]</label>
-                    </control>
+                    <include>FuseDefaults_label</include></control>
                     <control type="group">
                         <animation effect="fade" end="75" condition="true">Conditional</animation>
                         <control type="label">
@@ -2222,7 +2222,7 @@
                             <selectedcolor>$PARAM[color]</selectedcolor>
                             <label>$INFO[ListItem.Label2]</label>
                             <visible>String.IsEmpty(ListItem.Property(Event.Description))</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <height>30</height>
                             <font>font_tiny</font>
@@ -2231,7 +2231,7 @@
                             <selectedcolor>$PARAM[color]</selectedcolor>
                             <label>$INFO[ListItem.Property(Event.Description)]</label>
                             <visible>!String.IsEmpty(ListItem.Property(Event.Description))</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                         <control type="label">
                             <height>80</height>
                             <font>font_tiny</font>
@@ -2241,7 +2241,7 @@
                             <selectedcolor>$PARAM[color]</selectedcolor>
                             <label>$INFO[ListItem.Label2]</label>
                             <visible>!String.IsEmpty(ListItem.Property(Event.Description))</visible>
-                        </control>
+                        <include>FuseDefaults_label</include></control>
                     </control>
                 </control>
             </control>
@@ -2267,7 +2267,7 @@
                 <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Property(month_short),| ,]</label>
                 <height>40</height>
                 <!-- <animation effect="fade" start="100" end="0" condition="!Integer.IsEqual(Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Property(week_number),1)">Conditional</animation> -->
-            </control>
+            <include>FuseDefaults_label</include></control>
             <control type="label">
                 <top>250</top>
                 <align>left</align>
@@ -2276,7 +2276,7 @@
                 <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Property(month_count),| ,]</label>
                 <!-- <label>$INFO[Container($PARAM[id]).ListItemAbsolute($PARAM[pos]).Property(week_count)]</label> -->
                 <height>40</height>
-            </control>
+            <include>FuseDefaults_label</include></control>
         </control>
     </include>
 
