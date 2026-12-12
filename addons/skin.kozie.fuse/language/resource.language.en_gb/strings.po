@@ -1068,6 +1068,10 @@ msgctxt "#32851"
 msgid "Change picture"
 msgstr ""
 
+msgctxt "#32904"
+msgid "Files"
+msgstr ""
+
 # Arctic Fuse 3 (player)
 
 msgctxt "#31000"

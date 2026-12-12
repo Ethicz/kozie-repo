@@ -319,6 +319,10 @@
     </include>
     <variable name="Kozie.Browse.Mark">
         <value condition="ListItem.IsParentFolder">&#xf060;</value>
+        <!-- The list of sources (the menu's Files): drives, shares and "Add videos...". -->
+        <value condition="String.Contains(ListItem.Icon,AddSource)">&#xf067;</value>
+        <value condition="String.Contains(ListItem.Icon,RemovableDisk) | String.Contains(ListItem.Icon,HardDisk)">&#xf0a0;</value>
+        <value condition="String.Contains(ListItem.Icon,DefaultNetwork)">&#xf6ff;</value>
         <value condition="ListItem.IsFolder">&#xf07b;</value>
         <value>&#xf008;</value>
     </variable>

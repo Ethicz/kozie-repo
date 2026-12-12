@@ -831,9 +831,9 @@ def as_kozie():
                "TMDb Helper, title pages, My List and profiles. Since Kozie 2.7 the player, its subtitle and "
                "audio menus and subtitle search come from Arctic Fuse 3 by jurialmunkey. Licensed CC BY-NC-SA "
                "4.0 like Arctic Fuse 3; see LICENSE.txt for credits and changes.</description>", s, flags=re.S)
-    s = s.replace("</description>", "</description>\n        <news>Kozie %s: the player, subtitles and "
-                  "subtitle search now come from Arctic Fuse 3. Everything else looks and works as "
-                  "before.</news>" % KOZIE_RELEASE, 1)
+    s = s.replace("</description>", "</description>\n        <news>Kozie %s: Files in the menu, for a "
+                  "USB drive, hard drive or network share plugged into or added to the box. Since 2.7 the "
+                  "player, subtitles and subtitle search come from Arctic Fuse 3.</news>" % KOZIE_RELEASE, 1)
     p.write_text(s, encoding="utf-8")
     lic = RELEASE / "LICENSE.txt"
     lic.write_text(lic.read_text(encoding="utf-8").replace("Kozie Fuse\n", "Kozie (skin.streamline) %s\n" % KOZIE_RELEASE, 1),

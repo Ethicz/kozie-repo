@@ -1,4 +1,4 @@
-Kozie (skin.streamline) 2.7.4
+Kozie (skin.streamline) 2.7.5
 Kozie's screens with the player from Arctic Fuse 3 (version 3.6.3) by jurialmunkey:
 https://github.com/jurialmunkey/skin.arctic.fuse.3
 

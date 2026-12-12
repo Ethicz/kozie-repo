@@ -87,6 +87,7 @@
 
     <!-- Browse grid (MyVideoNav.xml) title: what was opened, never an add-on's name. -->
     <variable name="Kozie.Browse.Title">
+        <value condition="String.StartsWith(Container.FolderPath,sources://)">$LOCALIZE[32904]</value>
         <value condition="!String.IsEmpty(Container.PluginCategory)">$INFO[Container.PluginCategory]</value>
         <value condition="!String.IsEmpty(Container.ListItem.TVShowTitle)">$INFO[Container.ListItem.TVShowTitle]</value>
         <value condition="!String.StartsWith(Container.FolderPath,plugin://)">$INFO[Container.FolderName]</value>

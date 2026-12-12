@@ -1067,3 +1067,7 @@ msgstr ""
 msgctxt "#31851"
 msgid "Change picture"
 msgstr ""
+
+msgctxt "#31904"
+msgid "Files"
+msgstr ""

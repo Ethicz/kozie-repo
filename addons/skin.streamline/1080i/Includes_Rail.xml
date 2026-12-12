@@ -113,6 +113,15 @@
                         <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">ReplaceWindow(1104)</onclick>
                         <onclick condition="String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))">RunScript(script.streamline.helper,action=mylist)</onclick>
                     </item>
+                    <!-- Files: Kodi's list of video sources. A USB drive or hard drive plugged into the
+                         box shows up there by itself, next to any network shares (Jimmy, 11 Dec).
+                         "return": Back at the top of the list leaves for the page you came from. -->
+                    <item>
+                        <label>$LOCALIZE[31904]</label>
+                        <property name="glyph">&#xf0a0;</property>
+                        <property name="page">files</property>
+                        <onclick>ReplaceWindow(Videos,sources://video/,return)</onclick>
+                    </item>
                     <!-- Who's watching: the profile in use; OK goes back to the "Who's watching?"
                          picker (LoginScreen.xml). Only when there is more than one profile. -->
                     <item>
@@ -255,5 +264,7 @@
     </variable>
     <!-- The browse grid marks the page its folder belongs to. Read inside the rail's items, so
          ListItem is the item and Container.Content the grid's folder. -->
-    <expression name="Kozie.Rail.BrowsePage">[String.IsEqual(ListItem.Property(page),mylist) + String.Contains(Container.FolderPath,sync_watchlist)] | [String.IsEqual(ListItem.Property(page),movies) + Container.Content(movies) + !String.Contains(Container.FolderPath,sync_watchlist)] | [String.IsEqual(ListItem.Property(page),tv) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !String.Contains(Container.FolderPath,sync_watchlist)]</expression>
+    <!-- Files is the page you are on from the list of sources down through any drive or share's
+         folders: anything that isn't the library, an add-on or a Kozie row. -->
+    <expression name="Kozie.Rail.BrowsePage">[String.IsEqual(ListItem.Property(page),files) + !String.IsEmpty(Container.FolderPath) + !String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,videodb://) + !String.StartsWith(Container.FolderPath,library://) + !String.StartsWith(Container.FolderPath,special://) + !String.StartsWith(Container.FolderPath,addons://)] | [String.IsEqual(ListItem.Property(page),mylist) + String.Contains(Container.FolderPath,sync_watchlist)] | [String.IsEqual(ListItem.Property(page),movies) + Container.Content(movies) + !String.Contains(Container.FolderPath,sync_watchlist)] | [String.IsEqual(ListItem.Property(page),tv) + [Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + !String.Contains(Container.FolderPath,sync_watchlist)]</expression>
 </includes>
