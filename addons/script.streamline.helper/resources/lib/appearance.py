@@ -383,6 +383,21 @@ def set_cinematic_motion(on):
     return True
 
 
+def video_file_thumbs():
+    """Files in the side menu (Kozie 2.8): videos on a USB drive or share show a still from the video
+    as their picture, and their length and quality, like a streaming app. Kodi makes those itself
+    once "Extract thumbnails" and "Extract video information" are on; turn on whichever is off,
+    once, and never turn either off."""
+    done = True
+    for setting in ("myvideos.extractthumb", "myvideos.extractflags"):
+        current = get(setting)
+        if current is None:
+            return False   # Kodi isn't answering yet: try again next start
+        if current is False and not put(setting, True):
+            done = False
+    return done
+
+
 def hide_parent_folder_item():
     """Lists opened from a row (a genre, a Trakt list) start on the first title, not on a ".." tile.
     Kodi's "Show parent folder items" is on by default; turn it off once, only if it is still on."""

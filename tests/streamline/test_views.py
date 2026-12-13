@@ -38,6 +38,22 @@ class SuitableTests(unittest.TestCase):
             self.assertIn(57, self.ids(content))
 
 
+class FilesTests(unittest.TestCase):
+    """2.8: Files (drives, shares) offers Theater and its own list, nothing else."""
+
+    def test_drives_and_their_folders(self):
+        for path in ("sources://video/", "/storage/1A2B-3C4D/Movies/", "smb://nas/films/"):
+            self.assertEqual([v for v, _ in views.suitable("", path)], [59, 49])
+            self.assertEqual([v for v, _ in views.suitable("files", path)], [59, 49])
+
+    def test_library_add_ons_and_titles_keep_their_views(self):
+        self.assertEqual([v for v, _ in views.suitable("", "plugin://plugin.video.x/")], [50, 52, 57])
+        self.assertEqual([v for v, _ in views.suitable("", "videodb://movies/genres/")], [50, 52, 57])
+        self.assertEqual([v for v, _ in views.suitable("movies", "/storage/x/")],
+                         [50, 51, 54, 55, 56, 57, 58])
+        self.assertEqual([v for v, _ in views.suitable("", "")], [50, 52, 57])
+
+
 class ChooseTests(unittest.TestCase):
     def run_choice(self, content, current, pick):
         labels = {"Container.Content": content, "Container.ViewMode": current}

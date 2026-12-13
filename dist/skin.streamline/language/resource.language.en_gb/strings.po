@@ -1072,6 +1072,34 @@ msgctxt "#32904"
 msgid "Files"
 msgstr ""
 
+msgctxt "#32905"
+msgid "Drive"
+msgstr ""
+
+msgctxt "#32906"
+msgid "Network share"
+msgstr ""
+
+msgctxt "#32907"
+msgid "Folder"
+msgstr ""
+
+msgctxt "#32908"
+msgid "Video"
+msgstr ""
+
+msgctxt "#32909"
+msgid "Add a source"
+msgstr ""
+
+msgctxt "#32910"
+msgid "Theater"
+msgstr ""
+
+msgctxt "#32911"
+msgid "items"
+msgstr ""
+
 # Arctic Fuse 3 (player)
 
 msgctxt "#31000"

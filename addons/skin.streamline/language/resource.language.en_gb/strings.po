@@ -1071,3 +1071,31 @@ msgstr ""
 msgctxt "#31904"
 msgid "Files"
 msgstr ""
+
+msgctxt "#31905"
+msgid "Drive"
+msgstr ""
+
+msgctxt "#31906"
+msgid "Network share"
+msgstr ""
+
+msgctxt "#31907"
+msgid "Folder"
+msgstr ""
+
+msgctxt "#31908"
+msgid "Video"
+msgstr ""
+
+msgctxt "#31909"
+msgid "Add a source"
+msgstr ""
+
+msgctxt "#31910"
+msgid "Theater"
+msgstr ""
+
+msgctxt "#31911"
+msgid "items"
+msgstr ""

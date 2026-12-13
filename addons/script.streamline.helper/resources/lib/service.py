@@ -95,6 +95,7 @@ def first_run_steps():
     if not kodi.on_kozie():
         return
     _once("parent_item_done", appearance.hide_parent_folder_item)
+    _once("file_thumbs_done", appearance.video_file_thumbs)
     _once("ok_info_done", appearance.ok_opens_title_page)
     _once("contrast_lower_done", appearance.lowercase_contrast_file)
     _once("english_done", upkeep.english_first)

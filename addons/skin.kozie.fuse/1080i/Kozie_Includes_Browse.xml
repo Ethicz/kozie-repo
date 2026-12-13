@@ -395,6 +395,375 @@
     <variable name="Kozie.Browse.ViewLabel">
         <value>$LOCALIZE[32426]: $INFO[Container.ViewMode]</value>
     </variable>
+    <!-- View 57, List (and 49, the same list for Files): one plain row per item. -->
+    <include name="Kozie.Browse.ListView">
+        <param name="view"/>
+        <param name="show">true</param>
+        <definition>
+            <control type="list" id="$PARAM[view]">
+                <left>Kozie.Page.Left</left>
+                <top>Kozie.Grid.Top</top>
+                <width>Kozie.Grid.W</width>
+                <height>Kozie.Grid.H</height>
+                <onleft>9000</onleft>
+                <onup>60</onup>
+                <viewtype label="32424">list</viewtype>
+                <visible>$PARAM[show]</visible>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Grid.W" height="Kozie.Item.Step">
+                    <include>Kozie.Browse.PlainRow</include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Grid.W" height="Kozie.Item.Step">
+                    <include content="Kozie.Browse.PlainRow">
+                        <param name="focused" value="Control.HasFocus($PARAM[view])"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </definition>
+    </include>
+
+    <!--
+        View 59, Theater (Kozie 2.8, Jimmy 13 Dec): Files' own view, for a USB drive, a hard drive
+        or a network share. The focused video's still fills the screen behind, graded like Home's
+        hero, drifting slowly with Slow picture motion on; over it what it is (Drive, Folder,
+        Video) in the cinema voice, its name big, its quality as outlined tags (4K, HDR, 5.1) and
+        its length and size; one row of wide stills along the foot, the focused one lifted with a
+        white rim. Kodi makes the stills and reads the quality itself: Kozie Helper turns on
+        "Extract thumbnails" and "Extract video information" once (appearance.video_file_thumbs).
+        Anything with no picture gets a quiet tile with its mark (drive, folder, film).
+        Only for Files (Kozie.Browse.Files); Files' other view is a plain list (49).
+        Reads Container(59).ListItem, so the page stays on the item while the menu has focus.
+    -->
+    <include name="Kozie.Browse.Theater">
+        <definition>
+            <control type="group">
+                <visible>Control.IsVisible(59)</visible>
+                <!-- No picture behind: a soft glow, so the page still has depth. -->
+                <control type="image">
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Tint1">kozie/spotlight.png</texture>
+                    <animation effect="fade" start="Kozie.Theater.Glow" end="Kozie.Theater.Glow" time="0" condition="true">Conditional</animation>
+                    <visible>!$EXP[Kozie.Theater.HasBackdrop]</visible>
+                </control>
+                <!-- The picture: Kodi fades between them; a held key sinks it into the shade so
+                     stills flicking past never strobe. -->
+                <control type="image">
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Screen.H</height>
+                    <aspectratio>scale</aspectratio>
+                    <fadetime>Kozie.Time.Scene</fadetime>
+                    <texture background="true">$VAR[Kozie.Theater.Backdrop]</texture>
+                    <animation effect="fade" start="100" end="35" time="Kozie.Time.Move" tween="sine" easing="out" condition="Container(59).Scrolling">Conditional</animation>
+                    <animation effect="zoom" start="Kozie.Motion.Settle" end="100" center="auto" time="Kozie.Time.Scene" tween="cubic" easing="out" condition="$EXP[Kozie.Motion]">WindowOpen</animation>
+                    <animation effect="zoom" start="100" end="Kozie.Motion.Drift" center="auto" time="Kozie.Time.Drift" tween="sine" easing="inout" condition="$EXP[Kozie.Cinematic] + System.IdleTime(10) + !Player.HasMedia">Conditional</animation>
+                </control>
+                <control type="image">
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture>kozie/grade.png</texture>
+                </control>
+                <!-- A deeper floor under the row, so names and stills read on any picture. -->
+                <control type="image">
+                    <top>Kozie.Theater.FloorTop</top>
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Theater.FloorH</height>
+                    <texture colordiffuse="Kozie.Scrim">kozie/fade-bottom.png</texture>
+                </control>
+                <control type="image">
+                    <width>Kozie.Screen.W</width>
+                    <height>Kozie.Screen.H</height>
+                    <texture colordiffuse="Kozie.Dim">kozie/white.png</texture>
+                    <visible>String.IsEqual(Skin.CurrentColourTheme,high contrast)</visible>
+                </control>
+                <!-- Where she is: "FILES · 12 ITEMS", "MOVIES · 40 ITEMS", level with the View button. -->
+                <control type="label">
+                    <left>Kozie.Page.Left</left>
+                    <top>Kozie.Browse.ViewTop</top>
+                    <width>Kozie.Theater.HeadW</width>
+                    <height>Kozie.Key.H</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.Kicker</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>[UPPERCASE]$VAR[Kozie.Browse.Title]$INFO[Container(59).NumItems,  ·  , $LOCALIZE[32911]][/UPPERCASE]</label>
+                </control>
+                <!-- The focused item. The words dip and come back as she moves along the row. -->
+                <control type="group">
+                    <left>Kozie.Page.Left</left>
+                    <animation effect="fade" start="100" end="0" time="Kozie.Time.Quick" tween="sine" easing="out" condition="Container(59).OnNext | Container(59).OnPrevious | Container(59).Scrolling">Conditional</animation>
+                    <animation effect="slide" start="0,0" end="0,Kozie.Motion.TextRise" time="Kozie.Time.Quick" tween="sine" easing="out" condition="$EXP[Kozie.Motion] + [Container(59).OnNext | Container(59).OnPrevious | Container(59).Scrolling]">Conditional</animation>
+                    <control type="label">
+                        <top>Kozie.Theater.KindTop</top>
+                        <width>Kozie.Theater.NameW</width>
+                        <height>Kozie.Theater.KindH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Kicker</font>
+                        <textcolor>Kozie.TextMute</textcolor>
+                        <label>[UPPERCASE]$VAR[Kozie.Theater.Kind][/UPPERCASE]</label>
+                    </control>
+                    <!-- File names run long: one big line that rolls on slowly to show the rest. -->
+                    <control type="label">
+                        <top>Kozie.Theater.NameTop</top>
+                        <width>Kozie.Theater.NameW</width>
+                        <height>Kozie.Theater.NameH</height>
+                        <aligny>center</aligny>
+                        <font>Kozie.Display</font>
+                        <textcolor>Kozie.Text</textcolor>
+                        <shadowcolor>Kozie.TextShadow</shadowcolor>
+                        <scroll>true</scroll>
+                        <scrollspeed>40</scrollspeed>
+                        <label>$VAR[Kozie.Theater.Name]</label>
+                    </control>
+                    <!-- Details: quality as outlined tags, then "2h 12m • 3.42 GB". Each part only
+                         when Kodi knows it. -->
+                    <control type="grouplist">
+                        <top>Kozie.Theater.MetaTop</top>
+                        <width>Kozie.Theater.MetaW</width>
+                        <height>Kozie.Hero.MetaH</height>
+                        <orientation>horizontal</orientation>
+                        <itemgap>Kozie.Hero.MetaGap</itemgap>
+                        <usecontrolcoords>true</usecontrolcoords>
+                        <include content="Kozie.Theater.Tag">
+                            <param name="label" value="$VAR[Kozie.Theater.Res]"/>
+                        </include>
+                        <include content="Kozie.Theater.Tag">
+                            <param name="label" value="$VAR[Kozie.Theater.Hdr]"/>
+                        </include>
+                        <include content="Kozie.Theater.Tag">
+                            <param name="label" value="$VAR[Kozie.Theater.Sound]"/>
+                        </include>
+                        <control type="label">
+                            <include>Kozie.Hero.MetaPart</include>
+                            <height>Kozie.Hero.MetaH</height>
+                            <aligny>center</aligny>
+                            <font>Kozie.Meta</font>
+                            <textcolor>Kozie.TextDim</textcolor>
+                            <label>$VAR[Kozie.Theater.Length]$VAR[Kozie.Theater.SizeSep]$INFO[Container(59).ListItem.Size]</label>
+                        </control>
+                    </control>
+                    <control type="textbox">
+                        <top>Kozie.Theater.PlotTop</top>
+                        <width>Kozie.Theater.PlotW</width>
+                        <height>Kozie.Theater.PlotH</height>
+                        <font>Kozie.Body</font>
+                        <textcolor>Kozie.TextDim</textcolor>
+                        <autoscroll delay="Kozie.Time.ReadDelay" time="Kozie.Time.ReadScroll" repeat="Kozie.Time.ReadRepeat">true</autoscroll>
+                        <label>$INFO[Container(59).ListItem.Plot]</label>
+                    </control>
+                </control>
+                <!-- "3 / 24" over the row's right end. -->
+                <control type="label">
+                    <left>Kozie.Theater.CountLeft</left>
+                    <top>Kozie.Theater.CountTop</top>
+                    <width>Kozie.Theater.CountW</width>
+                    <height>Kozie.Theater.CountH</height>
+                    <align>right</align>
+                    <aligny>center</aligny>
+                    <font>Kozie.Meta</font>
+                    <textcolor>Kozie.TextMute</textcolor>
+                    <label>$INFO[Container(59).CurrentItem]$INFO[Container(59).NumItems, / ]</label>
+                    <visible>Integer.IsGreater(Container(59).NumItems,1)</visible>
+                </control>
+            </control>
+            <control type="list" id="59">
+                <preloaditems>2</preloaditems>
+                <left>Kozie.Theater.RowLeft</left>
+                <top>Kozie.Theater.RowTop</top>
+                <width>Kozie.Theater.RowW</width>
+                <height>Kozie.Theater.RowH</height>
+                <orientation>horizontal</orientation>
+                <onleft>9000</onleft>
+                <onup>60</onup>
+                <viewtype label="32910">list</viewtype>
+                <visible>$EXP[Kozie.Browse.Files]</visible>
+                <include>Kozie.Scroll</include>
+                <itemlayout width="Kozie.Theater.Step" height="Kozie.Theater.RowH">
+                    <include>Kozie.Theater.Card</include>
+                </itemlayout>
+                <focusedlayout width="Kozie.Theater.Step" height="Kozie.Theater.RowH">
+                    <include content="Kozie.Theater.Card">
+                        <param name="focused" value="Control.HasFocus(59)"/>
+                    </include>
+                </focusedlayout>
+            </control>
+        </definition>
+    </include>
+
+    <!-- One outlined tag in the Theater's details line (the age badge's look); hidden when empty. -->
+    <include name="Kozie.Theater.Tag">
+        <param name="label"/>
+        <definition>
+            <control type="button">
+                <top>Kozie.Hero.BadgeTop</top>
+                <include>Kozie.Hero.BadgeSize</include>
+                <height>Kozie.Badge.H</height>
+                <enable>false</enable>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Kozie.Meta</font>
+                <disabledcolor>Kozie.Text</disabledcolor>
+                <texturenofocus border="Kozie.Badge.Slice" colordiffuse="Kozie.Ghost">kozie/badge.png</texturenofocus>
+                <texturefocus border="Kozie.Badge.Slice" colordiffuse="Kozie.Ghost">kozie/badge.png</texturefocus>
+                <label>$PARAM[label]</label>
+                <visible>!String.IsEmpty($PARAM[label])</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!-- One Theater card: a wide still (or a quiet tile with its mark), the name under it, how far
+         in and a tick once watched. The focused card grows, lifts on a shadow and gets a white
+         rim; the others rest a little dimmer while the row has focus. -->
+    <include name="Kozie.Theater.Card">
+        <param name="focused">false</param>
+        <definition>
+            <control type="group">
+                <left>Kozie.Theater.Pad</left>
+                <top>Kozie.Theater.Pad</top>
+                <animation effect="fade" start="100" end="Kozie.Theater.Rest" time="Kozie.Time.Quick" tween="sine" easing="out" condition="!$PARAM[focused] + Control.HasFocus(59)">Conditional</animation>
+                <control type="image">
+                    <left>Kozie.Card.ShadowLeft</left>
+                    <top>Kozie.Card.ShadowTop</top>
+                    <width>Kozie.Card.Wide.ShadowW</width>
+                    <height>Kozie.Card.Wide.ShadowH</height>
+                    <texture border="Kozie.Shadow.Slice" colordiffuse="Kozie.Glow">kozie/shadow.png</texture>
+                    <visible>$PARAM[focused]</visible>
+                    <animation effect="fade" start="0" end="100" time="Kozie.Time.Quick" tween="sine" easing="out">Visible</animation>
+                </control>
+                <control type="group">
+                    <width>Kozie.Theater.CardW</width>
+                    <height>Kozie.Theater.CardH</height>
+                    <animation effect="zoom" start="100" end="Kozie.Card.Lift" center="auto" time="Kozie.Time.Quick" tween="sine" easing="out" condition="$PARAM[focused] + $EXP[Kozie.Motion]">Conditional</animation>
+                    <control type="image">
+                        <width>Kozie.Theater.CardW</width>
+                        <height>Kozie.Theater.CardH</height>
+                        <texture colordiffuse="Kozie.Surface" diffuse="kozie/mask-Wide.png">kozie/white.png</texture>
+                    </control>
+                    <control type="label">
+                        <width>Kozie.Theater.CardW</width>
+                        <height>Kozie.Theater.CardH</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>Kozie.IconLarge</font>
+                        <textcolor>Kozie.TextFaint</textcolor>
+                        <label>$VAR[Kozie.Browse.Mark]</label>
+                    </control>
+                    <control type="image">
+                        <width>Kozie.Theater.CardW</width>
+                        <height>Kozie.Theater.CardH</height>
+                        <aspectratio>scale</aspectratio>
+                        <fadetime>Kozie.Time.Quick</fadetime>
+                        <texture background="true" diffuse="kozie/mask-Wide.png">$VAR[Kozie.Tile.Art]</texture>
+                    </control>
+                    <control type="progress">
+                        <left>Kozie.Card.Inset</left>
+                        <top>Kozie.Card.Wide.BarTop</top>
+                        <width>Kozie.Card.Wide.BarW</width>
+                        <height>Kozie.Card.Progress</height>
+                        <texturebg colordiffuse="Kozie.Track">kozie/white.png</texturebg>
+                        <midtexture colordiffuse="Kozie.Red">kozie/white.png</midtexture>
+                        <info>ListItem.PercentPlayed</info>
+                        <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                    </control>
+                    <control type="group">
+                        <left>Kozie.Card.Wide.TickLeft</left>
+                        <top>Kozie.Card.TickTop</top>
+                        <visible>Integer.IsGreater(ListItem.PlayCount,0)</visible>
+                        <control type="image">
+                            <width>Kozie.Card.Tick</width>
+                            <height>Kozie.Card.Tick</height>
+                            <texture colordiffuse="Kozie.Shade">kozie/knob.png</texture>
+                        </control>
+                        <control type="label">
+                            <width>Kozie.Card.Tick</width>
+                            <height>Kozie.Card.Tick</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>Kozie.Icon</font>
+                            <textcolor>Kozie.Text</textcolor>
+                            <label>&#xf00c;</label>
+                        </control>
+                    </control>
+                    <control type="image">
+                        <width>Kozie.Theater.CardW</width>
+                        <height>Kozie.Theater.CardH</height>
+                        <texture border="Kozie.Outline.Slice" colordiffuse="Kozie.Text">kozie/outline.png</texture>
+                        <visible>$PARAM[focused]</visible>
+                    </control>
+                </control>
+                <control type="label">
+                    <top>Kozie.Theater.CaptionTop</top>
+                    <width>Kozie.Theater.CaptionW</width>
+                    <height>Kozie.Theater.CaptionH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.CardTitle</font>
+                    <textcolor>Kozie.TextDim</textcolor>
+                    <label>$VAR[Kozie.Browse.Name]</label>
+                    <visible>!$PARAM[focused]</visible>
+                </control>
+                <control type="label">
+                    <top>Kozie.Theater.CaptionTop</top>
+                    <width>Kozie.Theater.CaptionW</width>
+                    <height>Kozie.Theater.CaptionH</height>
+                    <aligny>center</aligny>
+                    <font>Kozie.CardTitle</font>
+                    <textcolor>Kozie.Text</textcolor>
+                    <scroll>true</scroll>
+                    <label>$VAR[Kozie.Browse.Name]</label>
+                    <visible>$PARAM[focused]</visible>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Files: the list of sources and any drive or share's folders below it: anything that isn't
+         the library, an add-on, a playlist or a Kozie row. The menu's Files item marks itself on
+         these (Kozie.Rail.BrowsePage); Theater (59) and the Files list (49) show on them. -->
+    <expression name="Kozie.Browse.FilesPath">!String.IsEmpty(Container.FolderPath) + !String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,videodb://) + !String.StartsWith(Container.FolderPath,library://) + !String.StartsWith(Container.FolderPath,special://) + !String.StartsWith(Container.FolderPath,addons://)</expression>
+    <expression name="Kozie.Browse.Files">$EXP[Kozie.Browse.FilesPath] + [String.IsEmpty(Container.Content) | Container.Content(files)]</expression>
+    <!-- Theater's picture behind: the folder's or video's fan art, else its still or folder art.
+         Kodi's stand-in icons (DefaultFolder.png and the like) never count. -->
+    <variable name="Kozie.Theater.Backdrop">
+        <value condition="!String.IsEmpty(Container(59).ListItem.Art(fanart)) + !String.StartsWith(Container(59).ListItem.Art(fanart),Default)">$INFO[Container(59).ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(Container(59).ListItem.Art(thumb)) + !String.StartsWith(Container(59).ListItem.Art(thumb),Default)">$INFO[Container(59).ListItem.Art(thumb)]</value>
+    </variable>
+    <variable name="Kozie.Theater.Kind">
+        <value condition="String.Contains(Container(59).ListItem.Icon,AddSource)">$LOCALIZE[32909]</value>
+        <value condition="String.Contains(Container(59).ListItem.Icon,RemovableDisk) | String.Contains(Container(59).ListItem.Icon,HardDisk)">$LOCALIZE[32905]</value>
+        <value condition="String.Contains(Container(59).ListItem.Icon,DefaultNetwork)">$LOCALIZE[32906]</value>
+        <value condition="Container(59).ListItem.IsFolder">$LOCALIZE[32907]</value>
+        <value>$LOCALIZE[32908]</value>
+    </variable>
+    <variable name="Kozie.Theater.Name">
+        <value condition="!String.IsEmpty(Container(59).ListItem.Title) + !Container(59).ListItem.IsFolder">$INFO[Container(59).ListItem.Title]</value>
+        <value>$INFO[Container(59).ListItem.Label]</value>
+    </variable>
+    <variable name="Kozie.Theater.Res">
+        <value condition="String.IsEqual(Container(59).ListItem.VideoResolution,8K)">8K</value>
+        <value condition="String.IsEqual(Container(59).ListItem.VideoResolution,4K)">4K</value>
+        <value condition="String.IsEqual(Container(59).ListItem.VideoResolution,1080)">1080p</value>
+        <value condition="String.IsEqual(Container(59).ListItem.VideoResolution,720)">720p</value>
+        <value condition="!String.IsEmpty(Container(59).ListItem.VideoResolution)">SD</value>
+    </variable>
+    <variable name="Kozie.Theater.Hdr">
+        <value condition="String.IsEqual(Container(59).ListItem.HdrType,dolbyvision)">Dolby Vision</value>
+        <value condition="!String.IsEmpty(Container(59).ListItem.HdrType)">HDR</value>
+    </variable>
+    <variable name="Kozie.Theater.Sound">
+        <value condition="String.IsEqual(Container(59).ListItem.AudioChannels,8)">7.1</value>
+        <value condition="String.IsEqual(Container(59).ListItem.AudioChannels,6)">5.1</value>
+        <value condition="String.IsEqual(Container(59).ListItem.AudioChannels,2)">Stereo</value>
+    </variable>
+    <variable name="Kozie.Theater.Length">
+        <value condition="Integer.IsGreaterOrEqual(Container(59).ListItem.Duration(mins),60) + Integer.IsEqual(Container(59).ListItem.Duration(m),0)">$INFO[Container(59).ListItem.Duration(h),,h]</value>
+        <value condition="Integer.IsGreaterOrEqual(Container(59).ListItem.Duration(mins),60)">$INFO[Container(59).ListItem.Duration(h),,h]$INFO[Container(59).ListItem.Duration(m), ,m]</value>
+        <value condition="Integer.IsGreater(Container(59).ListItem.Duration(mins),0)">$INFO[Container(59).ListItem.Duration(mins),,m]</value>
+    </variable>
+    <!-- The bullet between length and size, only when both are there. -->
+    <variable name="Kozie.Theater.SizeSep">
+        <value condition="Integer.IsGreater(Container(59).ListItem.Duration(mins),0) + !String.IsEmpty(Container(59).ListItem.Size)">  •  </value>
+    </variable>
+    <expression name="Kozie.Theater.HasBackdrop">[!String.IsEmpty(Container(59).ListItem.Art(fanart)) + !String.StartsWith(Container(59).ListItem.Art(fanart),Default)] | [!String.IsEmpty(Container(59).ListItem.Art(thumb)) + !String.StartsWith(Container(59).ListItem.Art(thumb),Default)]</expression>
+
     <!-- Views that draw the focused title big at the top themselves: the page title steps aside. -->
-    <expression name="Kozie.Browse.Featured">Control.IsVisible(54) | Control.IsVisible(55) | Control.IsVisible(58)</expression>
+    <expression name="Kozie.Browse.Featured">Control.IsVisible(54) | Control.IsVisible(55) | Control.IsVisible(58) | Control.IsVisible(59)</expression>
 </includes>

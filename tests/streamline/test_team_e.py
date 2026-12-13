@@ -560,6 +560,29 @@ class ParentItemTests(unittest.TestCase):
             appearance.get, appearance.put = orig_get, orig_put
 
 
+class FileThumbsTests(unittest.TestCase):
+    """2.8: Files shows stills from the drive: thumbnail and video information extraction on."""
+
+    def test_turns_on_only_what_is_off(self):
+        from resources.lib import appearance
+        calls = []
+        orig_get, orig_put = appearance.get, appearance.put
+        try:
+            values = {"myvideos.extractthumb": False, "myvideos.extractflags": True}
+            appearance.get = values.get
+            appearance.put = lambda s, v: calls.append((s, v)) or True
+            self.assertTrue(appearance.video_file_thumbs())
+            self.assertEqual(calls, [("myvideos.extractthumb", True)])
+            calls.clear()
+            appearance.get = lambda s: True
+            self.assertTrue(appearance.video_file_thumbs())
+            self.assertEqual(calls, [])
+            appearance.get = lambda s: None
+            self.assertFalse(appearance.video_file_thumbs())
+        finally:
+            appearance.get, appearance.put = orig_get, orig_put
+
+
 class GenreArtOffTests(unittest.TestCase):
     """1.3.1: Kozie draws genre tiles itself; TMDb Helper's genre fanart lookups stay off."""
 

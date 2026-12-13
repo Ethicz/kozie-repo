@@ -1612,4 +1612,41 @@
     <constant name="Kozie.LiveRds.TextH">340</constant>
     <constant name="Kozie.LiveRds.ButtonTop">580</constant>
     <!-- end 2.5 P -->
+    <!-- 2.8: Theater, Files' own view (view 59, Includes_Browse.xml). The header lines up with
+         the View button; the focused item's name, kind and details sit above one row of wide
+         stills along the foot. The row's list is Pad bigger than its cards on the left and top,
+         so a focused card can grow and cast its shadow without being cut off. -->
+    <constant name="Kozie.Theater.HeadW">1240</constant>
+    <constant name="Kozie.Theater.KindTop">432</constant>
+    <constant name="Kozie.Theater.KindH">40</constant>
+    <constant name="Kozie.Theater.NameTop">472</constant>
+    <constant name="Kozie.Theater.NameW">1500</constant>
+    <constant name="Kozie.Theater.NameH">80</constant>
+    <constant name="Kozie.Theater.MetaTop">560</constant>
+    <constant name="Kozie.Theater.MetaW">1500</constant>
+    <constant name="Kozie.Theater.PlotTop">612</constant>
+    <constant name="Kozie.Theater.PlotW">1000</constant>
+    <constant name="Kozie.Theater.PlotH">80</constant>
+    <constant name="Kozie.Theater.FloorTop">520</constant>
+    <constant name="Kozie.Theater.FloorH">560</constant>
+    <constant name="Kozie.Theater.CountLeft">1436</constant>
+    <constant name="Kozie.Theater.CountTop">680</constant>
+    <constant name="Kozie.Theater.CountW">400</constant>
+    <constant name="Kozie.Theater.CountH">36</constant>
+    <constant name="Kozie.Theater.RowLeft">152</constant>
+    <constant name="Kozie.Theater.RowTop">716</constant>
+    <constant name="Kozie.Theater.RowW">1768</constant>
+    <constant name="Kozie.Theater.RowH">340</constant>
+    <constant name="Kozie.Theater.Pad">20</constant>
+    <constant name="Kozie.Theater.Step">416</constant>
+    <constant name="Kozie.Theater.CardW">384</constant>
+    <constant name="Kozie.Theater.CardH">216</constant>
+    <constant name="Kozie.Theater.CaptionTop">248</constant>
+    <constant name="Kozie.Theater.CaptionW">384</constant>
+    <constant name="Kozie.Theater.CaptionH">40</constant>
+    <!-- Cards she isn't on fade to this while the row has focus, so the one she is on leads. -->
+    <constant name="Kozie.Theater.Rest">72</constant>
+    <!-- With no picture behind (the list of drives, a folder with no art): a soft glow in the
+         Midnight tint, this strong, so the page still has depth. -->
+    <constant name="Kozie.Theater.Glow">45</constant>
 </includes>

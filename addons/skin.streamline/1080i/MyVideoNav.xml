@@ -5,11 +5,15 @@
     Nine views (Includes_Browse.xml), each shown only for folders it suits; the View button at the
     top right lists those (Kozie Helper views.py), and Kodi remembers the choice for each kind of
     folder.
-    Ids: 50-58 the views (Kodi's view ids), 60 the View button, 9000 rail.
+    Files (the side menu's Files: drives, shares and their folders) has its own two views: Theater
+    (59, the default: listed first, and the only "list" kind of view Kodi finds there) and the
+    Files list (49). Posters, Squares and List step aside there, so a view remembered from before
+    2.8 can't come back in their place.
+    Ids: 50-58 the views (Kodi's view ids), 59 Theater, 49 Files list, 60 the View button, 9000 rail.
 -->
 <window>
     <defaultcontrol>50</defaultcontrol>
-    <views>50,51,52,53,54,55,56,57,58</views>
+    <views>59,50,51,52,53,54,55,56,57,58,49</views>
     <backgroundcolor>Kozie.Ground</backgroundcolor>
     <controls>
         <!-- Spotlight views: the focused title big at the top, as on Home. -->
@@ -75,6 +79,9 @@
             </control>
         </control>
 
+        <!-- Files: Theater, the drive's stills big behind and in a row along the foot. -->
+        <include>Kozie.Browse.Theater</include>
+
         <control type="group">
             <visible>!$EXP[Kozie.Browse.Featured]</visible>
             <control type="label">
@@ -127,6 +134,7 @@
             <param name="card" value="Poster"/>
             <param name="label" value="31417"/>
             <param name="type" value="wrap"/>
+            <param name="show" value="!$EXP[Kozie.Browse.Files]"/>
         </include>
         <include content="Kozie.Browse.Wall">
             <param name="id" value="51"/>
@@ -140,7 +148,7 @@
             <param name="card" value="Square"/>
             <param name="label" value="31419"/>
             <param name="type" value="icon"/>
-            <param name="show" value="$EXP[Kozie.Browse.Plain]"/>
+            <param name="show" value="$EXP[Kozie.Browse.Plain] + !$EXP[Kozie.Browse.Files]"/>
         </include>
         <control type="panel" id="53">
             <left>Kozie.Page.Left</left>
@@ -207,24 +215,15 @@
                 </include>
             </focusedlayout>
         </control>
-        <control type="list" id="57">
-            <left>Kozie.Page.Left</left>
-            <top>Kozie.Grid.Top</top>
-            <width>Kozie.Grid.W</width>
-            <height>Kozie.Grid.H</height>
-            <onleft>9000</onleft>
-            <onup>60</onup>
-            <viewtype label="31424">list</viewtype>
-            <include>Kozie.Scroll</include>
-            <itemlayout width="Kozie.Grid.W" height="Kozie.Item.Step">
-                <include>Kozie.Browse.PlainRow</include>
-            </itemlayout>
-            <focusedlayout width="Kozie.Grid.W" height="Kozie.Item.Step">
-                <include content="Kozie.Browse.PlainRow">
-                    <param name="focused" value="Control.HasFocus(57)"/>
-                </include>
-            </focusedlayout>
-        </control>
+        <include content="Kozie.Browse.ListView">
+            <param name="view" value="57"/>
+            <param name="show" value="!$EXP[Kozie.Browse.Files]"/>
+        </include>
+        <!-- The same plain list for Files, under its own id (see the note at the top). -->
+        <include content="Kozie.Browse.ListView">
+            <param name="view" value="49"/>
+            <param name="show" value="$EXP[Kozie.Browse.Files]"/>
+        </include>
         <control type="list" id="58">
             <left>Kozie.Page.Left</left>
             <top>Kozie.Grid.Top</top>
