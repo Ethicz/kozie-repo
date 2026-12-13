@@ -1641,7 +1641,7 @@
     <constant name="Kozie.Theater.Step">416</constant>
     <constant name="Kozie.Theater.CardW">384</constant>
     <constant name="Kozie.Theater.CardH">216</constant>
-    <constant name="Kozie.Theater.CaptionTop">248</constant>
+    <constant name="Kozie.Theater.CaptionTop">232</constant>
     <constant name="Kozie.Theater.CaptionW">384</constant>
     <constant name="Kozie.Theater.CaptionH">40</constant>
     <!-- Cards she isn't on fade to this while the row has focus, so the one she is on leads. -->
